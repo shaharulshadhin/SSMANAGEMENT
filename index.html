@@ -210,6 +210,29 @@ body.dark .chartbar{background:#24382d}
 #publicAdmission,#guardianView{display:none;position:fixed;inset:0;z-index:180;background:var(--bg);overflow-y:auto}
 .namebtn{background:none;border:0;padding:0;font:inherit;font-weight:800;color:var(--green2);text-align:left;cursor:pointer}
 body.dark .namebtn{color:#f3d97a}
+/* Dark mode: sob lekha porishkar pora jabe — heading/number/chart/table */
+body.dark h1,body.dark h2,body.dark h3,body.dark h4,body.dark .page-title{color:#f3d97a}
+body.dark .card h3,body.dark .card h4{color:#ffe9a8}
+body.dark .stat .n{color:#7ee2a8}
+body.dark .stat .l{color:#cfe3d9}
+body.dark .sub,body.dark .muted{color:#b9cec2}
+body.dark p,body.dark td,body.dark label,body.dark .chartlabel{color:var(--text)}
+body.dark td{border-color:#2a3d33}
+body.dark a{color:#7ee2a8}
+body.dark .badge.green{background:#14532d;color:#bbf7d0}
+body.dark .badge.red{background:#5b1a14;color:#fecaca}
+body.dark .badge.gold{background:#4a3a08;color:#fde68a}
+body.dark #topbar{background:#122019;color:var(--text)}
+body.dark #drawer{background:#122019;color:var(--text)}
+body.dark .btn{background:#0e7a55;color:#fff}
+body.dark .btn.gold{background:linear-gradient(135deg,#d4af37,#b8912a);color:#1a1405}
+body.dark .btn.red{background:#b3261e;color:#fff}
+body.dark .modebtn.on-present{background:#14532d;color:#bbf7d0}
+body.dark .modebtn.on-absent{background:#5b1a14;color:#fecaca}
+body.dark ::placeholder{color:#7d9487}
+body.dark .notice b{color:#ffe9a8}
+body.dark #bottomnav button{color:#a7bcb0}
+body.dark #bottomnav button.active{color:#1a1405;background:var(--gold)}
 /* ===== PRINT ===== */
 @media print{
  @page{margin:10mm}
@@ -725,7 +748,7 @@ function loadLocal(){
     if(!c && ownLicence()) c=localStorage.getItem("schoolAppConfig");
     if(s){ var p=JSON.parse(s); Object.keys(state).forEach(function(k){ if(p[k]!==undefined) state[k]=p[k]; }); }
     if(c){ var pc=JSON.parse(c); if(pc.sheetUrl) config.sheetUrl=pc.sheetUrl;
-           if(pc.firebaseUrl) config.firebaseUrl=pc.firebaseUrl; }
+           config.firebaseUrl=DEFAULT_FIREBASE; /* Firebase HTML-ei set, customer dekhbe na */ }
   }catch(e){}
   ensureStateParts();
   if(!state.classes || !state.classes.length) state.classes=DEFAULT_CLASSES.slice();
@@ -2154,14 +2177,6 @@ function renderSettings(){
   '<button class="btn light" onclick="syncGuardianData(true)">🔄 Guardian Data Update</button></div>'+
   '<p class="muted">Guardian login-e lagbe: <b>School Code</b> ('+esc(normalizeSchoolCode(s.schoolCode)||"ekhono set hoi nai")+') + <b>Student ID</b> + <b>Guardian Mobile</b>. '+
   'Guardian sudhu nijer sontan-er attendance, result ar fee dekhte parbe.</p></div>'+
-  '<div class="card"><h3>🔗 Setup — Data Connection</h3>'+
-  '<p class="muted">System <b>licence key thekei auto connect</b> hoi. Niche manually change korle sudhu ei licence-er jonnoi change hobe — na bujhle change korben na.</p>'+
-  (licence?'<p class="muted">🔑 Licence Key: <b>'+esc(licence.key)+'</b>'+(licence.expiry?' &nbsp;•&nbsp; Expire Date: <b>'+esc(licence.expiry)+'</b>':'')+'</p>':"")+
-  '<div class="field"><label>Data Server Link</label><input id="cfg-sheet" value="'+esc(config.sheetUrl)+'" placeholder="Licence theke auto ashe"></div>'+
-  '<div class="field"><label>Live Sync Link</label><input id="cfg-firebase" value="'+esc(config.firebaseUrl)+'"></div>'+
-  '<div class="btnrow"><button class="btn gold" onclick="saveConfig()">💾 Save & Connect</button>'+
-  '<button class="btn light" onclick="testConnections()">🔍 Test Connection</button></div>'+
-  '<div id="connResult" style="margin-top:10px"></div></div>'+
   '<div class="card"><h3>🔐 Admin PIN & Backup</h3>'+
   '<p class="muted">PIN set korle Settings, Delete ar Year Update-e PIN lagbe. '+(s.adminPinHash?"<b>PIN set kora ache.</b>":"PIN set kora nai.")+'</p>'+
   '<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="new-pin" type="password" inputmode="numeric" placeholder="New PIN (4-8 digit)" style="max-width:220px">'+
