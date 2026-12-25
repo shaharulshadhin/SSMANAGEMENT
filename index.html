@@ -263,8 +263,8 @@ body.dark #bottomnav button.active{color:#1a1405;background:var(--gold)}
    border-radius:2mm;padding:1mm 1.8mm;text-align:center;line-height:1.15}
  .id-goldline{height:.8mm;flex:0 0 .8mm;background:linear-gradient(90deg,#c9a227,#f3d97a,#c9a227)}
  .id-body{flex:1;display:flex;gap:1.6mm;padding:1.6mm 1.8mm 1mm;min-height:0;overflow:hidden}
- .id-photo{width:16mm;height:22mm;flex:0 0 16mm;object-fit:cover;border:.4mm solid #064e39;border-radius:1.4mm;background:#eef4f0}
- .id-photo-ph{width:16mm;height:22mm;flex:0 0 16mm;border:.4mm solid #064e39;border-radius:1.4mm;
+ .id-photo{width:15mm;height:22mm;flex:0 0 15mm;object-fit:cover;border:.4mm solid #064e39;border-radius:1.4mm;background:#eef4f0}
+ .id-photo-ph{width:15mm;height:22mm;flex:0 0 15mm;border:.4mm solid #064e39;border-radius:1.4mm;
    background:linear-gradient(165deg,#0f6b4f,#064e39);color:#fff;display:flex;flex-direction:column;
    align-items:center;justify-content:center;gap:1mm}
  .id-photo-ph .ini{font-size:17pt;font-weight:800;color:#f3d97a;line-height:1}
@@ -277,9 +277,9 @@ body.dark #bottomnav button.active{color:#1a1405;background:var(--gold)}
  .id-val{font-size:8pt;font-weight:700;line-height:1.18;white-space:nowrap;overflow:hidden}
   .id-val.mobile{font-size:8.6pt;color:#064e39;letter-spacing:.3px}
  .id-line{display:flex;align-items:baseline;gap:1.4mm;margin-bottom:.8mm;min-width:0}
- .id-line .id-label{flex:0 0 11mm;font-size:5.2pt}
+ .id-line .id-label{flex:0 0 10.5mm;font-size:5.2pt}
  .id-line .id-val{flex:1;min-width:0}
- .id-qr{flex:0 0 16mm;text-align:center;overflow:hidden}
+ .id-qr{flex:0 0 15mm;text-align:center;overflow:hidden}
  .id-qrbox{display:inline-block;background:#fff;padding:.7mm;border:.3mm solid #c9dacf;border-radius:1.2mm;line-height:0}
  .id-qrbox img,.id-qrbox canvas{width:13.5mm!important;height:13.5mm!important}
  .id-qrcap{font-size:5.8pt;font-weight:700;color:#064e39;margin-top:.7mm;line-height:1.15}
@@ -783,9 +783,11 @@ function parseClassShakha(className, section){
 }
 /* ID card lekha auto-fit: lomba naam-e font chhoto, card-er baire jabe na. */
 function fitFontPt(text, basePt, minPt, charsAtBase){
-  var len=String(text||"").length;
+  var t=String(text||"");
+  var len=0; for(var i=0;i<t.length;i++){ var ch=t.charAt(i);
+    len += (ch>="A"&&ch<="Z")?1.18 : (ch===" "||ch==="-"||ch==="."||ch===",")?0.55 : 1; }
   if(len<=charsAtBase) return basePt;
-  var pt=basePt*charsAtBase/len;
+  var pt=basePt*charsAtBase/len*0.92;
   return Math.max(minPt, Math.round(pt*10)/10);
 }
 function initialsOf(name){
@@ -1494,7 +1496,7 @@ function idHeadHTML(back){
     (set.logo?'<img class="id-logo" src="'+set.logo+'">'
              :'<div class="id-logo-ph">'+esc(initialsOf(name))+'</div>')+
     '<div class="id-school"><div class="id-school-name" style="font-size:'+
-      fitFontPt(name,10,6.8,26)+'pt">'+esc(name)+'</div>'+
+      fitFontPt(name,10,6.2,25)+'pt">'+esc(name)+'</div>'+
     (set.address?'<div class="id-school-addr" style="font-size:'+fitFontPt(set.address,6.3,4.8,42)+'pt">'+esc(set.address)+'</div>':"")+'</div>'+
     '<div class="id-year">'+esc(set.academicYear)+'<br><span style="font-size:5.8pt;letter-spacing:.6px">'+
       (back?"ID CARD":"STUDENT")+'</span></div></div>'+
@@ -1507,7 +1509,7 @@ function idFootHTML(){
 }
 function idCardFrontHTML(s, qrKey){
   var cs=parseClassShakha(s.className, s.section);
-  var rollTxt=String(s.roll)+(s.blood?"  •  Blood "+s.blood:"");
+  var rollTxt=String(s.roll);
   function line(label, val, base, min, chars, extra){
     return '<div class="id-line"><span class="id-label">'+label+'</span>'+
       '<span class="id-val'+(extra?" "+extra:"")+'" style="font-size:'+
@@ -1519,12 +1521,12 @@ function idCardFrontHTML(s, qrKey){
             :'<div class="id-photo-ph"><div class="cap">🎓</div><div class="ini">'+esc(initialsOf(s.name))+'</div></div>')+
     '<div class="id-info">'+
       '<div class="id-label">Student Name</div>'+
-      '<div class="id-name" style="font-size:'+fitFontPt(s.name,10,6.5,20)+'pt">'+esc(s.name)+'</div>'+
-      line("Class", cs.className, 8.4, 6, 16)+
-      (cs.shakha?line("Shakha", cs.shakha, 8.4, 6, 16):"")+
-      line("Roll", rollTxt, 8.4, 6, 16)+
+      '<div class="id-name" style="font-size:'+fitFontPt(s.name,9.6,6,20)+'pt">'+esc(s.name)+'</div>'+
+      line("Class", cs.className, 8.4, 6, 14)+
+      (cs.shakha?line("Section", cs.shakha, 8.4, 6, 14):"")+
+      line("Roll", rollTxt, 8.4, 6, 14)+
       line("ID", s.id, 8.4, 6, 16)+
-      line("Guardian", s.guardianName, 8.4, 6, 18)+
+      line("Guardian", s.guardianName, 8.4, 5.8, 16)+
       '<div class="id-line" style="margin-bottom:0"><span class="id-label">Mobile</span>'+
         '<span class="id-val mobile" style="font-size:'+fitFontPt(s.guardianPhone,8.8,6.4,15)+'pt">'+esc(s.guardianPhone)+'</span></div>'+
     '</div>'+
@@ -1543,6 +1545,7 @@ function idCardBackHTML(s, qrKey){
         (contact?"<br>"+esc(contact):"")+'</div>'+
       '<div class="id-label" style="margin-top:1.2mm">Guardian Contact</div>'+
       '<div class="id-return" style="white-space:nowrap;font-size:'+fitFontPt(s.guardianName+" — "+s.guardianPhone,7,5.4,30)+'pt">'+esc(s.guardianName)+' — <b>'+esc(s.guardianPhone)+'</b></div>'+
+      (s.blood?'<div class="id-return" style="margin-top:1mm">Blood Group: <b>'+esc(s.blood)+'</b></div>':"")+
       '<ul class="id-rules">'+
         '<li>কার্ডটি সবসময় সঙ্গে রাখুন।</li>'+
         '<li>হারিয়ে গেলে অফিসে জানান।</li>'+
