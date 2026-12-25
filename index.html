@@ -246,15 +246,71 @@ body.dark #bottomnav button.active{color:#1a1405;background:var(--gold)}
  table.p-table{width:100%;border-collapse:collapse;font-size:13px;min-width:0}
  table.p-table th,table.p-table td{border:1px solid #555;padding:6px 7px;text-align:left}
  table.p-table th{background:#eef4f0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .idcard{width:86mm;height:54mm;border:2px solid #0b3d2e;border-radius:4mm;padding:3mm;page-break-inside:avoid;display:inline-block;vertical-align:top;margin:2mm;overflow:hidden;background:#fff}
- .idcard .ih{display:flex;gap:2mm;align-items:center;border-bottom:1px solid #c9a227;padding-bottom:1.5mm}
- .idcard .ih img.logo{width:11mm;height:11mm;object-fit:contain}
- .idcard .ih b{font-size:11px;color:#0b3d2e;display:block;line-height:1.2}.idcard .ih span{font-size:8px;color:#444}
- .idcard .ib{display:flex;gap:3mm;margin-top:2mm}
- .idcard img.photo{width:20mm;height:24mm;object-fit:cover;border:1px solid #999}
- .idcard .info{flex:1;font-size:9.5px;line-height:1.45}
- .idcard .info b.nm{font-size:12px;color:#0b3d2e}
- .idcard .qr{text-align:center;font-size:7.5px}
+ #printArea *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ /* ===== STUDENT ID CARD 86mm x 54mm (front + back, print-exact) ===== */
+ .idcard{width:86mm;height:54mm;border:.45mm solid #064e39;border-radius:3mm;overflow:hidden;background:#fff;
+   display:flex;flex-direction:column;font-family:Arial,Helvetica,sans-serif;color:#17231e;
+   page-break-inside:avoid;break-inside:avoid;position:relative}
+ .id-head{height:12.6mm;flex:0 0 12.6mm;display:flex;align-items:center;gap:2mm;padding:1.4mm 2.4mm;
+   background:linear-gradient(120deg,#006a4e,#064e39 70%,#043d2c);color:#fff;overflow:hidden}
+ .id-logo{width:9.4mm;height:9.4mm;flex:0 0 9.4mm;object-fit:contain;background:#fff;border-radius:1.6mm;padding:.5mm}
+ .id-logo-ph{width:9.4mm;height:9.4mm;flex:0 0 9.4mm;border-radius:1.6mm;background:#c9a227;color:#064e39;
+   display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11pt}
+ .id-school{flex:1;min-width:0}
+ .id-school-name{font-weight:800;line-height:1.12;letter-spacing:.2px;overflow:hidden;
+   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+ .id-school-addr{font-size:6.3pt;line-height:1.2;color:#d9eee3;margin-top:.5mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .id-year{flex:0 0 auto;background:#c9a227;color:#241b02;font-weight:800;font-size:7.5pt;
+   border-radius:2mm;padding:1mm 1.8mm;text-align:center;line-height:1.15}
+ .id-goldline{height:.8mm;flex:0 0 .8mm;background:linear-gradient(90deg,#c9a227,#f3d97a,#c9a227)}
+ .id-body{flex:1;display:flex;gap:2.2mm;padding:1.6mm 2.4mm 1mm;min-height:0;overflow:hidden}
+ .id-photo{width:19mm;height:24mm;flex:0 0 19mm;object-fit:cover;border:.4mm solid #064e39;border-radius:1.4mm;background:#eef4f0}
+ .id-photo-ph{width:19mm;height:24mm;flex:0 0 19mm;border:.4mm solid #064e39;border-radius:1.4mm;
+   background:linear-gradient(165deg,#0f6b4f,#064e39);color:#fff;display:flex;flex-direction:column;
+   align-items:center;justify-content:center;gap:1mm}
+ .id-photo-ph .ini{font-size:17pt;font-weight:800;color:#f3d97a;line-height:1}
+ .id-photo-ph .cap{font-size:11pt;line-height:1}
+ .id-info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden}
+ .id-label{font-size:5.6pt;font-weight:700;letter-spacing:.7px;color:#0f6b4f;text-transform:uppercase;line-height:1.15}
+ .id-name{font-weight:800;color:#064e39;line-height:1.12;overflow:hidden;word-break:break-word;
+   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin-bottom:.9mm}
+ .id-row{display:flex;gap:2mm;margin-bottom:.75mm;min-width:0}
+ .id-cell{min-width:0;overflow:hidden}
+ .id-val{font-size:7.8pt;font-weight:700;line-height:1.18;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .id-val.wrap{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+ .id-val.mobile{font-size:8.6pt;color:#064e39;letter-spacing:.3px}
+ .id-line{display:flex;align-items:baseline;gap:1.6mm;margin-bottom:.85mm;min-width:0}
+ .id-line .id-label{flex:0 0 15.5mm;font-size:5.2pt}
+ .id-line .id-val{flex:1;min-width:0}
+ .id-qr{flex:0 0 19mm;text-align:center;overflow:hidden}
+ .id-qrbox{display:inline-block;background:#fff;padding:.7mm;border:.3mm solid #c9dacf;border-radius:1.2mm;line-height:0}
+ .id-qrbox img,.id-qrbox canvas{width:16.5mm!important;height:16.5mm!important}
+ .id-qrcap{font-size:5.8pt;font-weight:700;color:#064e39;margin-top:.7mm;line-height:1.15}
+ .id-foot{height:4.2mm;flex:0 0 4.2mm;background:linear-gradient(90deg,#064e39,#006a4e 60%,#064e39);
+   color:#fff;display:flex;align-items:center;justify-content:center;gap:2mm;
+   font-size:7.4pt;font-weight:800;letter-spacing:1.6px}
+ .id-foot .dot{color:#f42a41}
+ .id-foot .gold{color:#f3d97a;letter-spacing:.4px}
+ /* back */
+ .id-back-body{flex:1;display:flex;gap:2.4mm;padding:1.8mm 2.4mm 1.2mm;min-height:0;overflow:hidden}
+ .id-back-left{flex:1;min-width:0;overflow:hidden}
+ .id-return{font-size:7pt;line-height:1.3;color:#333;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+ .id-rules{margin:1.1mm 0 0;padding-left:3.2mm;font-size:6.4pt;line-height:1.32;color:#333}
+ .id-rules li{margin-bottom:.4mm}
+ .id-back-right{flex:0 0 24mm;text-align:center;overflow:hidden}
+ .id-back-right .id-qrbox img,.id-back-right .id-qrbox canvas{width:14.5mm!important;height:14.5mm!important}
+ .id-sig{margin-top:2.2mm;border-top:.3mm solid #333;padding-top:.6mm;font-size:6.4pt;font-weight:700;color:#064e39}
+ /* single print page + A4 bulk sheet */
+ .id-single-page{height:262mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7mm;page-break-after:always;break-after:page}
+ .id-single-page:last-child{page-break-after:auto;break-after:auto}
+ .id-side-label{font-size:9pt;font-weight:800;letter-spacing:2px;color:#064e39;text-align:center;margin-bottom:2mm}
+ .id-cut{outline:.25mm dashed #b9cec2;outline-offset:1.2mm}
+ .id-a4-page{position:relative;height:272mm;padding-top:7mm;display:grid;justify-content:center;align-content:start;
+   grid-template-columns:86mm 86mm;grid-template-rows:repeat(4,54mm);column-gap:6mm;row-gap:5mm;
+   page-break-after:always;break-after:page;overflow:hidden}
+ .id-a4-page:last-child{page-break-after:auto;break-after:auto}
+ .id-a4-label{position:absolute;top:1mm;left:0;right:0;text-align:center;font-size:8pt;font-weight:700;color:#64736b}
+ .id-slot-empty{width:86mm;height:54mm;border:.25mm dashed #d5e2da;border-radius:3mm}
  .admit,.resultcard,.receipt{border:2px solid #0b3d2e;border-radius:4mm;padding:6mm;margin-bottom:6mm;page-break-inside:avoid}
  .receipt{max-width:170mm;margin:0 auto}
  .sigrow{display:flex;justify-content:space-between;margin-top:16mm;font-size:13px}
@@ -692,6 +748,54 @@ function buildGuardianSnapshot(student, ctx){
     updatedAt:ctx.updatedAt||""
   };
 }
+
+/* Admission pending: office + online dutoi age Pending, Approve-e student.
+   Duplicate check: eki naam + class + guardian mobile. */
+function admissionDuplicateCheck(pending, students, rec){
+  function key(x){
+    return String(x.name||"").trim().toLowerCase()+"|"+String(x.className||"")+"|"+normalizePhone(x.guardianPhone);
+  }
+  var k=key(rec);
+  return {
+    pending:(pending||[]).some(function(x){return key(x)===k;}),
+    active:(students||[]).some(function(x){return x.status!=="Left" && key(x)===k;})
+  };
+}
+function createStudentFromPending(p, students, archiveCount, year, today, randSuffix){
+  var student=Object.assign({}, p, {
+    id:"STU-"+year+"-"+String((students||[]).length+(archiveCount||0)+1).padStart(4,"0")+"-"+randSuffix,
+    roll:nextRoll(students||[], p.className), status:"Active", idPrinted:false,
+    admissionDate:today
+  });
+  delete student.submittedAt; delete student.source;
+  return student;
+}
+/* Bulk ID card A4: proti page-e 8 card (2 column x 4 row).
+   Back page-e column mirror — duplex flip-on-long-edge-e front-er pichone
+   thik oi student-er-i back porbe. Khali jayga null. */
+function bulkIdPages(students){
+  var pages=[];
+  for(var i=0;i<(students||[]).length;i+=8){
+    var front=students.slice(i,i+8);
+    while(front.length<8) front.push(null);
+    var back=[];
+    for(var r=0;r<4;r++){ back.push(front[r*2+1]); back.push(front[r*2]); }
+    pages.push({front:front, back:back});
+  }
+  return pages;
+}
+/* ID card lekha auto-fit: lomba naam-e font chhoto, card-er baire jabe na. */
+function fitFontPt(text, basePt, minPt, charsAtBase){
+  var len=String(text||"").length;
+  if(len<=charsAtBase) return basePt;
+  var pt=basePt*Math.sqrt(charsAtBase/len);
+  return Math.max(minPt, Math.round(pt*10)/10);
+}
+function initialsOf(name){
+  var w=String(name||"").trim().split(/\s+/).filter(Boolean);
+  if(!w.length) return "S";
+  return (w[0].charAt(0)+(w.length>1?w[w.length-1].charAt(0):"")).toUpperCase();
+}
 /* ================= PURE LOGIC END ================= */
 
 /* ================= STATE ================= */
@@ -1102,8 +1206,10 @@ var PAGES=[
  ["fees","💰","Fees"],["notices","📢","Notices"],["settings","⚙️","Settings"]
 ];
 function renderNav(){
+  var pendCount=(state.pendingAdmissions||[]).length;
   var html=PAGES.map(function(p){
-    return '<button class="navbtn'+(ui.page===p[0]?" active":"")+'" onclick="goPage(\''+p[0]+'\')">'+p[1]+" &nbsp;"+t(p[0])+"</button>";
+    var badge=(p[0]==="admission"&&pendCount)?' <span class="badge gold">'+pendCount+' pending</span>':"";
+    return '<button class="navbtn'+(ui.page===p[0]?" active":"")+'" onclick="goPage(\''+p[0]+'\')">'+p[1]+" &nbsp;"+t(p[0])+badge+"</button>";
   }).join("");
   $("sideNav").innerHTML=html; $("drawerNav").innerHTML=html;
   var bottom=[["dashboard","🏠","home"],["students","🎓","students"],["attendance","✅","present"],["fees","💰","fees"]];
@@ -1246,8 +1352,9 @@ function renderAdmission(editStudent){
   admissionPhoto=s.photo||"";
   ui.editingStudentId=s.id||"";
   var el=$("page-admission");
-  el.innerHTML='<h2 class="page-title">'+(s.id?"Edit Student":"Online Admission Form")+'</h2>'+
-  '<p class="sub">Fill student + guardian information with passport-size photo. Roll is given automatically (last in class).</p>'+
+  el.innerHTML='<h2 class="page-title">'+(s.id?"Edit Student":"Admission Form")+'</h2>'+
+  '<p class="sub">'+(s.id?"Student-er tothyo change kore Save korun.":
+    "Form submit korle age <b>Pending list</b>-e jabe. <b>Approve</b> dilei student school-e add hobe, roll class-er seshe auto bosbe.")+'</p>'+
   '<div class="card"><h3>Student Information</h3><div class="grid g2">'+
   field("Full Name *","ad-name",s.name)+
   '<div class="field"><label>Class *</label><select id="ad-class">'+classOptions(s.className||state.classes[0])+"</select></div>"+
@@ -1267,7 +1374,7 @@ function renderAdmission(editStudent){
   field("Occupation","ad-occupation",s.occupation)+field("Guardian Mobile Number *","ad-gphone",s.guardianPhone,"tel")+
   field("Email","ad-gemail",s.guardianEmail,"email")+
   '</div><div class="btnrow"><button class="btn gold" onclick="submitAdmission()">'+
-  (s.id?"💾 Save Changes":"✅ Complete Admission")+"</button>"+
+  (s.id?"💾 Save Changes":"📝 Submit Admission (Pending-e Jabe)")+"</button>"+
   (s.id?'<button class="btn light" onclick="renderAdmission()">Cancel Edit</button>':"")+"</div></div>";
   if(!s.id) el.innerHTML=pendingAdmissionsHTML()+el.innerHTML;
   function field(label,id,value,type){
@@ -1284,27 +1391,44 @@ function submitAdmission(){
   var name=val("ad-name"), className=val("ad-class"), gname=val("ad-gname"), gphone=val("ad-gphone");
   if(!name||!className||!gname||!gphone){ toast("Name, Class, Guardian name & mobile are required",true); return; }
   var editing=ui.editingStudentId?studentById(ui.editingStudentId):null;
-  var student=Object.assign({}, editing||{}, {
-    id: editing?editing.id:("STU-"+state.settings.academicYear+"-"+String(state.students.length+state.archive.length+1).padStart(4,"0")+"-"+Math.random().toString(36).slice(2,5).toUpperCase()),
+  var rec={
     name:name, className:className, section:val("ad-section"), gender:val("ad-gender"), dob:val("ad-dob"),
     blood:val("ad-blood"), religion:val("ad-religion"), previousSchool:val("ad-prev"), address:val("ad-address"),
     photo:admissionPhoto, guardianName:gname, relation:val("ad-relation"), occupation:val("ad-occupation"),
-    guardianPhone:gphone, guardianEmail:val("ad-gemail"),
-    roll: editing?(editing.className===className?editing.roll:nextRoll(state.students,className)):nextRoll(state.students,className),
-    status: editing?editing.status:"Active", idPrinted: editing?!!editing.idPrinted:false,
-    admissionDate: editing?editing.admissionDate:todayStr()
-  });
+    guardianPhone:gphone, guardianEmail:val("ad-gemail")
+  };
   if(editing){
-    state.students=state.students.map(function(s){ return s.id===student.id?student:s; });
+    /* Existing student edit direct — pending-e jabe na. */
+    var student=Object.assign({}, editing, rec, {
+      id:editing.id,
+      roll:(editing.className===className?editing.roll:nextRoll(state.students,className)),
+      status:editing.status, idPrinted:!!editing.idPrinted,
+      admissionDate:editing.admissionDate
+    });
+    state.students=state.students.map(function(x){ return x.id===student.id?student:x; });
     if(editing.className!==className) state.students=rerollClass(state.students,editing.className);
+    persist("Students", student);
+    ui.editingStudentId=""; admissionPhoto="";
     toast("Student updated: "+student.name);
-  } else {
-    state.students.push(student);
-    toast("Admission complete — "+student.name+", "+className+", Roll "+student.roll);
+    goPage("students");
+    return;
   }
-  persist("Students", student);
+  /* Notun admission (office theke holeo) age Pending list-e jabe.
+     Approve dilei student add hobe — ID + roll tokhon-i hobe. */
+  ensureStateParts();
+  var dup=admissionDuplicateCheck(state.pendingAdmissions, state.students, rec);
+  if((dup.pending||dup.active) && !confirm(
+      "⚠️ Eki naam, class ar guardian mobile diye "+
+      (dup.pending?"Pending list-e already ekta admission ache":"school-e already ekjon student ache")+
+      ".\nTobu ki Pending list-e pathaben?")) return;
+  var pending=Object.assign({id:uid("PEN"), source:"Office", submittedAt:new Date().toISOString()}, rec);
+  state.pendingAdmissions.push(pending);
+  saveLocal(); syncFirebasePart("pendingAdmissions");
   ui.editingStudentId=""; admissionPhoto="";
-  goPage("students");
+  renderAdmission(); renderNav();
+  toast("✅ Pending list-e geche, Approve dile student add hobe");
+  var pc=$("pendingCard");
+  if(pc) pc.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 /* ================= STUDENTS + ID CARD ================= */
@@ -1323,7 +1447,8 @@ function renderStudents(){
   '<div class="field"><label>Class</label><select onchange="ui.studentClass=this.value;renderStudents()">'+classOptions(ui.studentClass,true)+"</select></div>"+
   '<div class="field"><label>Search (name / ID / guardian mobile)</label><input value="'+esc(ui.studentSearch)+'" oninput="ui.studentSearch=this.value;renderStudents();var i=document.querySelector(\'#page-students input\');i.focus();i.setSelectionRange(i.value.length,i.value.length)"></div>'+
   '</div><div class="btnrow"><button class="btn" onclick="goPage(\'admission\')">📝 New Admission</button>'+
-  '<button class="btn gold" onclick="printIdCards(\''+esc(ui.studentClass)+'\')">🪪 Print ID Cards ('+esc(ui.studentClass)+")</button></div></div>"+
+  '<button class="btn gold" onclick="printBulkIdCards(\''+esc(ui.studentClass)+'\')">🖨 Bulk ID Cards (A4) — Print / PDF ('+esc(ui.studentClass)+')</button>'+
+  '<span class="muted">Proti A4 page-e 8 card, front page-er por back page</span></div></div>'+
   '<div class="card"><div class="tablewrap"><table><tr><th>Photo</th><th>Roll</th><th>Name / ID</th><th>Class</th><th>Guardian</th><th>Status</th><th>Actions</th></tr>'+
   (list.length?list.map(function(s){
     return "<tr><td>"+(s.photo?'<img class="avatar" src="'+s.photo+'">':'<div class="avatar"></div>')+"</td>"+
@@ -1334,7 +1459,8 @@ function renderStudents(){
     (s.idPrinted?' <span class="badge gold">ID Printed</span>':"")+"</td>"+
     '<td><div class="btnrow" style="margin:0">'+
     '<button class="btn small light" onclick="editStudent(\''+s.id+'\')">Edit</button>'+
-    '<button class="btn small" onclick="printIdCards(null,\''+s.id+'\')">ID Card</button>'+
+    '<button class="btn small" onclick="printIdCardSingle(\''+s.id+'\',\'both\')">🪪 ID Card (Front+Back)</button>'+
+    '<button class="btn small light" onclick="printIdCardSingle(\''+s.id+'\',\'front\')">Front Only</button>'+
     (s.status!=="Left"?'<button class="btn small gold" onclick="markLeft(\''+s.id+'\')">Left</button>':"")+
     '<button class="btn small red" onclick="deleteStudent(\''+s.id+'\')">Delete</button>'+
     "</div></td></tr>";
@@ -1363,32 +1489,130 @@ function deleteStudent(id){
   classStudents(state.students,s.className).forEach(function(x){ sheetUpsert("Students",x); });
   renderStudents(); toast("Deleted — rolls auto-adjusted");
 }
-function idCardHTML(s, qrKey){
+/* ===== Professional ID card: FRONT + BACK, 86mm x 54mm ===== */
+function idHeadHTML(back){
   var set=state.settings;
-  return '<div class="idcard"><div class="ih">'+(set.logo?'<img class="logo" src="'+set.logo+'">':"")+
-    "<div><b>"+esc(set.schoolName||"School Name")+"</b><span>"+esc(set.address||"")+"</span><br><span><b>STUDENT ID CARD</b> • "+esc(set.academicYear)+"</span></div></div>"+
-    '<div class="ib">'+(s.photo?'<img class="photo" src="'+s.photo+'">':'<div class="photo" style="width:20mm;height:24mm;border:1px solid #999"></div>')+
-    '<div class="info"><b class="nm">'+esc(s.name)+"</b><br>Class: <b>"+esc(s.className)+(s.section?" ("+esc(s.section)+")":"")+
-    "</b> &nbsp; Roll: <b>"+esc(s.roll)+"</b><br>ID: "+esc(s.id)+"<br>Guardian: "+esc(s.guardianName)+
-    "<br>Guardian Mobile: <b>"+esc(s.guardianPhone)+"</b></div>"+
-    '<div class="qr"><span class="qrbox" data-qr="'+qrKey+'"></span><br>Scan for Attendance</div></div></div>';
+  var name=set.schoolName||"School Name";
+  return '<div class="id-head">'+
+    (set.logo?'<img class="id-logo" src="'+set.logo+'">'
+             :'<div class="id-logo-ph">'+esc(initialsOf(name))+'</div>')+
+    '<div class="id-school"><div class="id-school-name" style="font-size:'+
+      fitFontPt(name,10.5,7,30)+'pt">'+esc(name)+'</div>'+
+    (set.address?'<div class="id-school-addr">'+esc(set.address)+'</div>':"")+'</div>'+
+    '<div class="id-year">'+esc(set.academicYear)+'<br><span style="font-size:5.8pt;letter-spacing:.6px">'+
+      (back?"ID CARD":"STUDENT")+'</span></div></div>'+
+    '<div class="id-goldline"></div>';
+}
+function idFootHTML(){
+  var set=state.settings;
+  return '<div class="id-foot"><span class="dot">●</span> STUDENT ID CARD '+
+    '<span class="gold">• '+esc(set.academicYear)+'</span> <span class="dot">●</span></div>';
+}
+function idCardFrontHTML(s, qrKey){
+  var classTxt=s.className+(s.section?" ("+s.section+")":"");
+  return '<div class="idcard front">'+idHeadHTML(false)+
+    '<div class="id-body">'+
+    (s.photo?'<img class="id-photo" src="'+s.photo+'">'
+            :'<div class="id-photo-ph"><div class="cap">🎓</div><div class="ini">'+esc(initialsOf(s.name))+'</div></div>')+
+    '<div class="id-info">'+
+      '<div class="id-label">Student Name</div>'+
+      '<div class="id-name" style="font-size:'+fitFontPt(s.name,10,7.4,22)+'pt">'+esc(s.name)+'</div>'+
+      '<div class="id-line"><span class="id-label">Class</span>'+
+        '<span class="id-val" style="font-size:'+fitFontPt(classTxt,7.8,6.2,17)+'pt">'+esc(classTxt)+
+        ' &nbsp;•&nbsp; Roll <b>'+esc(s.roll)+'</b>'+
+        (s.blood?' &nbsp;•&nbsp; <span style="color:#b3261e">'+esc(s.blood)+'</span>':"")+'</span></div>'+
+      '<div class="id-line"><span class="id-label">Student ID</span>'+
+        '<span class="id-val" style="font-size:'+fitFontPt(s.id,7.8,6.2,20)+'pt">'+esc(s.id)+'</span></div>'+
+      '<div class="id-line"><span class="id-label">Guardian</span>'+
+        '<span class="id-val wrap" style="font-size:'+fitFontPt(s.guardianName,7.8,6.4,26)+'pt">'+esc(s.guardianName)+'</span></div>'+
+      '<div class="id-line" style="margin-bottom:0"><span class="id-label">Guardian Mobile</span>'+
+        '<span class="id-val mobile">'+esc(s.guardianPhone)+'</span></div>'+
+    '</div>'+
+    '<div class="id-qr"><span class="id-qrbox" data-qr="'+qrKey+'"></span>'+
+      '<div class="id-qrcap">Scan for<br>Attendance</div></div>'+
+    '</div>'+idFootHTML()+'</div>';
+}
+function idCardBackHTML(s, qrKey){
+  var set=state.settings;
+  var contact=[set.address,set.phone,set.email].filter(Boolean).join(" • ");
+  return '<div class="idcard back">'+idHeadHTML(true)+
+    '<div class="id-back-body">'+
+    '<div class="id-back-left">'+
+      '<div class="id-label">If found, please return to</div>'+
+      '<div class="id-return"><b>'+esc(set.schoolName||"School")+'</b>'+
+        (contact?"<br>"+esc(contact):"")+'</div>'+
+      '<div class="id-label" style="margin-top:1.2mm">Guardian Contact</div>'+
+      '<div class="id-return">'+esc(s.guardianName)+' — <b>'+esc(s.guardianPhone)+'</b></div>'+
+      '<ul class="id-rules">'+
+        '<li>কার্ডটি সবসময় সঙ্গে রাখুন।</li>'+
+        '<li>হারিয়ে গেলে অফিসে জানান।</li>'+
+        '<li>অন্যের কার্ড ব্যবহার নিষিদ্ধ।</li>'+
+      '</ul>'+
+    '</div>'+
+    '<div class="id-back-right">'+
+      '<span class="id-qrbox" data-qr="'+qrKey+'"></span>'+
+      '<div class="id-qrcap">'+esc(s.id)+'</div>'+
+      '<div style="font-size:6.8pt;font-weight:700;margin-top:.6mm">'+esc(s.className)+' • Roll '+esc(s.roll)+'</div>'+
+      '<div class="id-sig">Head Teacher</div>'+
+    '</div></div>'+idFootHTML()+'</div>';
+}
+function markIdPrinted(list){
+  list.forEach(function(s){ if(!s.idPrinted){ s.idPrinted=true; persist("Students",s); } });
+}
+/* Single: front page, tarpor back page (center-e, cut guide shoho).
+   mode "front" hole sudhu front. */
+function printIdCardSingle(id, mode){
+  var s=studentById(id); if(!s){ toast("Student pawa jai nai",true); return; }
+  var jobs=[{key:"idf0",text:s.id,size:76}];
+  var html='<div class="id-single-page"><div><div class="id-side-label">— FRONT —</div>'+
+    '<div class="id-cut">'+idCardFrontHTML(s,"idf0")+'</div></div></div>';
+  if(mode!=="front"){
+    jobs.push({key:"idb0",text:s.id,size:64});
+    html+='<div class="id-single-page"><div><div class="id-side-label">— BACK —</div>'+
+      '<div class="id-cut">'+idCardBackHTML(s,"idb0")+'</div></div></div>';
+  }
+  markIdPrinted([s]);
+  printHTML(html,jobs);
+  toast("ID card ready — print/PDF theke download korun");
+  setTimeout(function(){ if(ui.page==="students") renderStudents(); },600);
+}
+/* Bulk A4: proti page-e 8 card (2x4) front, porer page-e mirror back —
+   duplex flip-on-long-edge dile front-er pichone thik back porbe. */
+function printBulkIdCards(className){
+  var list=(className==="All"||!className)
+    ? activeStudents().slice().sort(function(a,b){
+        var ca=state.classes.indexOf(a.className),cb=state.classes.indexOf(b.className);
+        return ca!==cb?ca-cb:(Number(a.roll)||0)-(Number(b.roll)||0); })
+    : classStudents(activeStudents(), className);
+  if(!list.length){ toast("No students to print",true); return; }
+  var pages=bulkIdPages(list);
+  if(!confirm("🖨 Bulk ID Cards (A4) — Print / PDF Download\n\n"+
+      "Student: "+list.length+" jon ("+(className||"All Classes")+")\n"+
+      "Proti A4 page-e 8-ta card. Front page: "+pages.length+"-ta, Back page: "+pages.length+"-ta, mot "+(pages.length*2)+" page.\n\n"+
+      "Duplex print-e 'Flip on long edge' select korun — front-er pichone thik back porbe.\nPrint korben?")) return;
+  var jobs=[], html="";
+  pages.forEach(function(pg,pi){
+    ["front","back"].forEach(function(side){
+      html+='<div class="id-a4-page"><div class="id-a4-label">Student ID Cards — '+
+        (side==="front"?"FRONT":"BACK")+' • Page '+(pi+1)+'/'+pages.length+
+        (className&&className!=="All"?" • "+esc(className):"")+'</div>';
+      pg[side].forEach(function(st,si){
+        if(!st){ html+='<div class="id-slot-empty"></div>'; return; }
+        var key="id"+side.charAt(0)+pi+"_"+si;
+        jobs.push({key:key,text:st.id,size:side==="front"?76:64});
+        html+=(side==="front"?idCardFrontHTML(st,key):idCardBackHTML(st,key));
+      });
+      html+='</div>';
+    });
+  });
+  markIdPrinted(list);
+  printHTML(html,jobs);
+  toast(list.length+" ID card ready ("+pages.length+" front + "+pages.length+" back page) — print/PDF download korun");
+  setTimeout(function(){ if(ui.page==="students") renderStudents(); },600);
 }
 function printIdCards(className, singleId){
-  var list=singleId?[studentById(singleId)].filter(Boolean)
-    : classStudents(activeStudents(), className==="All"?null:className);
-  if(className==="All") list=activeStudents().slice().sort(function(a,b){
-    var ca=state.classes.indexOf(a.className),cb=state.classes.indexOf(b.className);
-    return ca!==cb?ca-cb:(Number(a.roll)||0)-(Number(b.roll)||0); });
-  if(!list.length){ toast("No students to print",true); return; }
-  var jobs=[], html='<div class="p-title">Student ID Cards'+(className&&className!=="All"?" — "+esc(className):"")+"</div>";
-  list.forEach(function(s,i){
-    var key="idqr"+i; jobs.push({key:key,text:s.id,size:64});
-    html+=idCardHTML(s,key);
-    if(!s.idPrinted){ s.idPrinted=true; persist("Students",s); }
-  });
-  printHTML(html,jobs);
-  toast(list.length+" ID card ready — print/PDF theke download korun");
-  setTimeout(renderStudents,600);
+  if(singleId) return printIdCardSingle(singleId,"both");
+  return printBulkIdCards(className||"All");
 }
 
 /* ================= TEACHERS ================= */
@@ -2316,7 +2540,7 @@ var TEXT_BN={
  "New Admission":"নতুন ভর্তি","Collect Fee":"বেতন নিন","Total Students":"মোট শিক্ষার্থী",
  "Total Teachers":"মোট শিক্ষক","Classes":"ক্লাস","Present Today":"আজ উপস্থিত",
  "Absent Marked Today":"আজ অনুপস্থিত","Student Information":"শিক্ষার্থীর তথ্য",
- "Guardian Information":"অভিভাবকের তথ্য","Complete Admission":"ভর্তি সম্পন্ন করুন",
+ "Guardian Information":"অভিভাবকের তথ্য","Complete Admission":"ভর্তি সম্পন্ন করুন","Admission Form":"ভর্তি ফরম",
  "All Exams":"সব পরীক্ষা","Create Exam":"পরীক্ষা তৈরি করুন","New Notice":"নতুন নোটিশ",
  "Publish Notice":"নোটিশ প্রকাশ করুন","All Notices":"সব নোটিশ","School Profile":"স্কুল প্রোফাইল",
  "Monthly Fee by Class (৳)":"ক্লাস অনুযায়ী মাসিক বেতন (৳)","Due / Paid List":"বকেয়া / পরিশোধ তালিকা",
@@ -2445,7 +2669,8 @@ function openStudentProfile(id){
   '<div class="field" style="margin-top:16px"><label>Certificate Type</label><select id="certType">'+
   '<option>Transfer Certificate</option><option>Character Certificate</option><option>Testimonial</option></select></div>'+
   '<div class="btnrow">'+
-  '<button class="btn" onclick="printIdCards(null,\''+s.id+'\')">🪪 ID Card Print</button>'+
+  '<button class="btn" onclick="printIdCardSingle(\''+s.id+'\',\'both\')">🪪 ID Card Print (Front+Back)</button>'+
+  '<button class="btn light" onclick="printIdCardSingle(\''+s.id+'\',\'front\')">Front Only</button>'+
   '<button class="btn gold" onclick="printCertificate(\''+s.id+'\')">📜 Certificate Print</button>'+
   '<button class="btn light" onclick="closeModal();editStudent(\''+s.id+'\')">✏️ Edit</button>'+
   '<button class="btn light" onclick="closeModal()">Close</button></div>');
@@ -2561,17 +2786,19 @@ function copyAdmissionLink(){
 function pendingAdmissionsHTML(){
   ensureStateParts();
   var list=state.pendingAdmissions.slice().sort(function(a,b){return (a.submittedAt||"")<(b.submittedAt||"")?1:-1;});
-  return '<div class="card" style="border:2px solid var(--gold)"><h3>🌐 Online Admission Link</h3>'+
+  return '<div class="card" id="pendingCard" style="border:2px solid var(--gold)"><h3>🌐 Online Admission Link</h3>'+
   '<p class="muted">Ei link guardian-ke pathan — guardian nije form puron kore pathabe, apni Approve korlei student hoye jabe. Link-e sudhu <b>School Code</b> ache, licence key nai.</p>'+
   '<div style="display:flex;gap:8px;flex-wrap:wrap"><input readonly value="'+esc(admissionLink()||"Age School Code set korun — Copy chap dile auto baniye dibe")+'" style="flex:1;min-width:220px">'+
   '<button class="btn gold" onclick="copyAdmissionLink()">📋 Copy Admission Link</button>'+
   '<button class="btn light" onclick="refreshPending(true)">🔄 Refresh Pending</button></div>'+
-  '<h3 style="margin-top:18px">📝 Pending Admissions ('+list.length+')</h3>'+
-  (list.length?'<div class="tablewrap"><table><tr><th>Photo</th><th>Name / Class</th><th>Guardian</th><th>Date</th><th>Action</th></tr>'+
+  '<h3 style="margin-top:18px">📝 Pending Admissions <span class="badge gold">'+list.length+' pending</span></h3>'+
+  '<p class="muted">Office ar Online — sob admission age ekhane ashe. <b>Approve</b> dilei student school-e add hobe.</p>'+
+  (list.length?'<div class="tablewrap"><table><tr><th>Photo</th><th>Name / Class</th><th>Guardian</th><th>Source</th><th>Date</th><th>Action</th></tr>'+
     list.map(function(p){
       return "<tr><td>"+(p.photo?'<img class="avatar" src="'+p.photo+'">':'<div class="avatar"></div>')+"</td>"+
       "<td><b>"+esc(p.name)+"</b><br><span class='muted'>"+esc(p.className)+(p.section?" ("+esc(p.section)+")":"")+"</span></td>"+
       "<td>"+esc(p.guardianName)+"<br><span class='muted'>"+esc(p.guardianPhone)+"</span></td>"+
+      "<td>"+(p.source==="Office"?'<span class="badge">🏫 Office</span>':'<span class="badge green">🌐 Online</span>')+"</td>"+
       "<td>"+esc(String(p.submittedAt||"").slice(0,10))+"</td>"+
       '<td><div class="btnrow" style="margin:0">'+
       '<button class="btn small" onclick="approvePending(\''+p.id+'\')">✅ Approve</button>'+
@@ -2579,7 +2806,7 @@ function pendingAdmissionsHTML(){
       '<a class="btn small gold" target="_blank" rel="noopener" href="'+waLink(p.guardianPhone,"Assalamu Alaikum, "+schoolDisplayName()+" theke bolchi. "+p.name+"-er admission form peyechi.")+'">💬 WhatsApp</a>'+
       "</div></td></tr>";
     }).join("")+"</table></div>"
-    :'<p class="muted">Pending admission nai. Link share korle guardian-er form ekhane ashbe.</p>')+'</div>';
+    :'<p class="muted">Pending admission nai. Office form ba online link theke admission dile ekhane ashbe.</p>')+'</div>';
 }
 function refreshPending(showToast){
   if(!licence) return Promise.resolve(false);
@@ -2604,16 +2831,13 @@ function approvePending(id){
     var p=(state.pendingAdmissions||[]).find(function(x){return x.id===id;});
     if(!p){ toast("Pending admission pawa jai nai — Refresh korun",true); return; }
     if(!confirm(p.name+" ("+p.className+")-ke Approve kore student banaben?")) return;
-    var student=Object.assign({},p,{
-      id:"STU-"+state.settings.academicYear+"-"+String(state.students.length+state.archive.length+1).padStart(4,"0")+"-"+Math.random().toString(36).slice(2,5).toUpperCase(),
-      roll:nextRoll(state.students,p.className),status:"Active",idPrinted:false,admissionDate:todayStr()
-    });
-    delete student.submittedAt;
+    var student=createStudentFromPending(p, state.students, state.archive.length,
+      state.settings.academicYear, todayStr(), Math.random().toString(36).slice(2,5).toUpperCase());
     state.students.push(student);
     state.pendingAdmissions=state.pendingAdmissions.filter(function(x){return x.id!==id;});
     persist("Students",student);
     syncFirebasePart("pendingAdmissions");
-    renderAdmission();
+    renderAdmission(); renderNav();
     toast("✅ Admission approved — "+student.name+", "+student.className+", Roll "+student.roll);
   });
 }
@@ -2622,7 +2846,7 @@ function rejectPending(id){
   if(!p) return;
   if(!confirm(p.name+"-er admission Reject korben?")) return;
   state.pendingAdmissions=state.pendingAdmissions.filter(function(x){return x.id!==id;});
-  saveLocal(); syncFirebasePart("pendingAdmissions"); renderAdmission();
+  saveLocal(); syncFirebasePart("pendingAdmissions"); renderAdmission(); renderNav();
   toast("Admission rejected: "+p.name);
 }
 /* ---------- Public admission form (School Code diye, licence key na) ---------- */
@@ -2705,7 +2929,7 @@ function submitPublicAdmission(){
     dob:val("pa-dob"),blood:val("pa-blood"),religion:val("pa-religion"),previousSchool:val("pa-prev"),
     address:val("pa-address"),photo:publicPhoto,guardianName:gname,relation:val("pa-relation"),
     occupation:val("pa-occupation"),guardianPhone:gphone,guardianEmail:val("pa-gemail"),
-    submittedAt:new Date().toISOString()};
+    source:"Online",submittedAt:new Date().toISOString()};
   var btn=$("paBtn"); btn.disabled=true; btn.textContent="⏳ Submit hocche…";
   var url=DEFAULT_FIREBASE.replace(/\/+$/,"")+"/schoolAppByLicence/"+publicScopeId+"/pendingAdmissions/"+encodeURIComponent(id)+".json";
   fetch(url,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(rec)})
