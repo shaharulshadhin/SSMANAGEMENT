@@ -90,14 +90,94 @@ th{background:#eef4f0;color:var(--green);white-space:nowrap}
 .bigscan.absent{background:#8f1d17}.bigscan .save{font-size:15px;font-weight:800;margin-top:8px}
 .bigscan .flip{margin-top:12px;background:#fff;color:var(--green);border:0;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:800}
 #printArea{display:none}
-#licenceGate{position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,var(--green),#06231a);display:flex;align-items:center;justify-content:center;padding:18px}
-#licenceGate .gatebox{background:#fff;border-radius:20px;max-width:420px;width:100%;padding:32px 26px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.35);border-top:6px solid var(--gold)}
-#licenceGate .gatebox img{width:84px;height:84px;object-fit:contain}
-#licenceGate h1{color:var(--green);font-size:24px;margin:10px 0 4px}
-#licenceGate .gsub{color:var(--muted);margin:0 0 20px;font-size:14px}
-#licenceGate input{text-align:center;font-size:17px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:13px}
-#licenceGate .btn{width:100%;padding:13px;font-size:16px;margin-top:12px}
-#gateError{display:none;background:#fbe9e7;border:1px solid #efb3ae;color:#7a1710;border-radius:10px;padding:10px 12px;margin-top:14px;font-size:14px;font-weight:600}
+/* ===== LOGIN GATE — Bangladesh school theme ===== */
+#licenceGate{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:22px;overflow-y:auto;
+ background:
+  radial-gradient(circle at 88% 8%,rgba(244,42,65,.32),rgba(244,42,65,0) 34%),
+  radial-gradient(circle at 8% 92%,rgba(201,162,39,.24),rgba(201,162,39,0) 38%),
+  linear-gradient(155deg,#007a57 0%,#006a4e 38%,#043d2c 78%,#032a1f 100%)}
+#licenceGate::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;
+ background-image:radial-gradient(rgba(255,255,255,.9) 1.3px,transparent 1.4px),radial-gradient(rgba(243,217,122,.85) 1px,transparent 1.1px);
+ background-size:34px 34px,34px 34px;background-position:0 0,17px 17px}
+#licenceGate::after{content:"";position:fixed;right:-130px;top:-130px;width:360px;height:360px;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,rgba(244,42,65,.5),rgba(244,42,65,.12) 58%,transparent 70%);animation:gateSun 7s ease-in-out infinite}
+@keyframes gateSun{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes gateIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes flagWave{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+.gatewrap{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;width:100%;max-width:1060px;border-radius:28px;overflow:hidden;
+ box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.16);animation:gateIn .55s ease both;background:#fff}
+.gatebrand{position:relative;padding:38px 40px 30px;color:#fff;overflow:hidden;
+ background:linear-gradient(165deg,rgba(0,122,87,.96),rgba(0,106,78,.94) 55%,rgba(4,61,44,.98))}
+.gatebrand::before{content:"";position:absolute;inset:auto -70px -120px -70px;height:230px;border-radius:50% 50% 0 0;
+ background:repeating-radial-gradient(circle at 50% 100%,rgba(243,217,122,.2) 0 2px,transparent 2px 22px);pointer-events:none}
+.gatebrand .gbadge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);
+ border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;letter-spacing:.4px}
+.gatebrand .gbadge .dot{width:11px;height:11px;border-radius:50%;background:#f42a41;box-shadow:0 0 0 3px rgba(244,42,65,.28)}
+.gatebrand h1{font-size:34px;line-height:1.25;margin:18px 0 6px;font-weight:800;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+.gatebrand .gen{font-size:16px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:#f3d97a;margin:0}
+.gatebrand .gsub2{color:#d9eee3;font-size:14.5px;line-height:1.65;margin:12px 0 4px;max-width:430px}
+.gatesvg{display:block;width:100%;max-width:470px;height:auto;margin:10px auto 2px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.28))}
+.gatesvg .flagcloth{transform-origin:252px 38px;animation:flagWave 3.2s ease-in-out infinite}
+.gatefeatures{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative}
+.gatefeatures span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700}
+.gatefeatures span b{color:#f3d97a}
+#licenceGate .gatebox{background:#fff;padding:38px 38px 28px;text-align:center;position:relative}
+#licenceGate .gatebox::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;
+ background:linear-gradient(90deg,#006a4e 0 62%,#c9a227 62% 82%,#f42a41 82% 100%)}
+#licenceGate .gatelogo{width:74px;height:74px;object-fit:contain;border-radius:50%;background:#eef7f1;padding:5px;
+ box-shadow:0 8px 22px rgba(0,106,78,.2);border:2px solid #dcebe1}
+#licenceGate .gatebox h2{color:#064e39;font-size:27px;margin:12px 0 3px;line-height:1.3}
+#licenceGate .gsub{color:var(--muted);margin:0 0 20px;font-size:14px;line-height:1.55}
+.gatetabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#e9f2ec;border:1px solid #d7e5db;border-radius:15px;padding:5px;margin-bottom:20px}
+.gatetab{border:0;background:transparent;border-radius:11px;padding:12px 6px;font-size:14.5px;font-weight:800;color:#52705f;min-height:50px;transition:all .2s}
+.gatetab.active{background:linear-gradient(135deg,#007a57,#006a4e);color:#fff;box-shadow:0 6px 16px rgba(0,106,78,.32)}
+.gateform{text-align:left;animation:gateIn .35s ease both}
+.gateform label{font-size:13.5px;color:#33584a;margin-bottom:6px}
+#licenceGate .gateform input{font-size:16px;padding:14px 15px;border-radius:13px;border:1.5px solid #c9dacf;background:#fbfdfb;min-height:54px}
+#licenceGate .gateform input:focus{outline:none;border-color:#006a4e;box-shadow:0 0 0 4px rgba(0,106,78,.14);background:#fff}
+#gateKey{text-align:center;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+#gg-code{text-transform:uppercase;font-weight:700;letter-spacing:1px}
+#licenceGate .gateform .btn{width:100%;padding:15px;font-size:16.5px;margin-top:6px;border-radius:13px;min-height:55px;
+ box-shadow:0 10px 22px rgba(0,106,78,.24);transition:transform .15s,box-shadow .15s}
+#licenceGate .gateform .btn:hover{transform:translateY(-1px)}
+#licenceGate .gateform .btn.gold{background:linear-gradient(135deg,#dcb63a,#c9a227);color:#241b02;box-shadow:0 10px 22px rgba(201,162,39,.35)}
+.gatehint{font-size:13px;color:var(--muted);text-align:center;line-height:1.6;margin:14px 2px 0}
+.gatefoot{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px dashed #d7e5db}
+.gatefoot .btn{width:auto;margin:0;padding:9px 15px;font-size:13.5px;border-radius:999px;min-height:42px}
+#gateError{display:none;background:#fdf0ef;border:1.5px solid #f3b8b3;color:#8f1d17;border-radius:13px;padding:12px 14px;margin-top:16px;font-size:14px;font-weight:700;line-height:1.55;text-align:left}
+#gateError::before{content:"⚠️ "}
+body.dark #licenceGate .gatebox{background:#14231b;color:var(--text)}
+body.dark #licenceGate .gatebox h2{color:#f3d97a}
+body.dark .gatetabs{background:#0e1a13;border-color:#2a3d33}
+body.dark .gatetab{color:#a7bcb0}
+body.dark .gatetab.active{color:#fff}
+body.dark .gateform label{color:#cfe3d9}
+body.dark #licenceGate .gateform input{background:#0e1a13;border-color:#355044;color:var(--text)}
+body.dark .gatefoot{border-top-color:#2a3d33}
+body.dark #gateError{background:#3d1512;border-color:#7a2b24;color:#ffb4ab}
+@media(max-width:860px){
+ #licenceGate{padding:14px;align-items:flex-start}
+ .gatewrap{grid-template-columns:1fr;max-width:540px;border-radius:24px;margin:auto}
+ .gatebrand{padding:24px 24px 8px;text-align:center}
+ .gatebrand h1{font-size:26px;margin:12px 0 4px}
+ .gatebrand .gen{font-size:12.5px;letter-spacing:1.8px}
+ .gatebrand .gsub2{display:none}
+ .gatesvg{max-width:340px;margin-top:4px}
+ .gatefeatures{display:none}
+ #licenceGate .gatebox{padding:26px 22px 22px}
+ #licenceGate .gatelogo{width:62px;height:62px}
+ #licenceGate .gatebox h2{font-size:23px}
+}
+@media(max-width:430px){
+ #licenceGate{padding:10px}
+ .gatebrand{padding:20px 16px 4px}
+ .gatesvg{max-width:290px}
+ #licenceGate .gatebox{padding:24px 17px 20px}
+ .gatetab{font-size:13.5px;padding:11px 3px}
+}
+@media(prefers-reduced-motion:reduce){
+ .gatewrap,.gateform,#licenceGate::after,.gatesvg .flagcloth{animation:none!important}
+}
 .licbadge{display:inline-block;background:rgba(201,162,39,.18);color:#f3d97a;border:1px solid rgba(201,162,39,.55);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700;margin-top:6px}
 .licbadge.warn{background:rgba(179,38,30,.25);color:#ffb4ab;border-color:rgba(255,180,171,.6)}
 @media(max-width:860px){
@@ -115,7 +195,6 @@ body.dark .modal .box{background:#17241d;color:var(--text)}
 body.dark .notice{background:#1d2a20}
 body.dark #bottomnav{background:#122019}
 body.dark .modebtn{background:#17241d;color:var(--muted)}
-body.dark #licenceGate .gatebox{background:#17241d;color:var(--text)}
 body.dark .banner.ok{background:#123526;color:#9fe8c0}
 body.dark .banner.warn{background:#3a2f08;color:#ffe08a}
 body.dark .banner.err{background:#3d1512;color:#ffb4ab}
@@ -164,25 +243,95 @@ body.dark .namebtn{color:#f3d97a}
 </head>
 <body>
 <div id="licenceGate">
-  <div class="gatebox">
-    <img src="icon-192.png" alt="" onerror="this.style.display='none'">
-    <h1>School Management System</h1>
-    <p class="gsub">Enter your licence key to login</p>
-    <input id="gateKey" placeholder="ENTER LICENCE KEY" autocomplete="off" autocapitalize="characters"
-      onkeydown="if(event.key==='Enter')verifyLicenceFromGate()">
-    <button class="btn gold" id="gateBtn" onclick="verifyLicenceFromGate()">🔑 Verify &amp; Login</button>
-    <button class="btn light" onclick="toggleGuardianGate()">👨‍👩‍👧 Guardian Login</button>
-    <div id="guardianGateForm" style="display:none;margin-top:14px;text-align:left">
-      <div class="field"><label>Licence Key</label><input id="gg-key" placeholder="LICENCE KEY" style="text-transform:uppercase"></div>
-      <div class="field"><label>Student ID</label><input id="gg-id" placeholder="STU-..."></div>
-      <div class="field"><label>Guardian Mobile</label><input id="gg-mobile" type="tel"></div>
-      <button class="btn" id="ggBtn" onclick="submitGuardianGate()">👨‍👩‍👧 Guardian Login</button>
-    </div>
-    <div class="btnrow" style="justify-content:center">
-      <button class="btn small light" id="themeBtnGate" onclick="toggleTheme()">🌙 Dark</button>
-      <button class="btn small light" id="langBtnGate" onclick="toggleLang()">বাংলা</button>
-    </div>
-    <div id="gateError"></div>
+  <div class="gatewrap">
+    <section class="gatebrand" aria-hidden="false">
+      <span class="gbadge"><span class="dot"></span> বাংলাদেশ • BANGLADESH</span>
+      <h1>শিক্ষাই জাতির মেরুদণ্ড</h1>
+      <p class="gen">School Management System</p>
+      <p class="gsub2">ভর্তি, হাজিরা, পরীক্ষা, রেজাল্ট ও বেতন — আপনার প্রতিষ্ঠানের সব হিসাব এখন এক জায়গায়, সুন্দর ও নিরাপদভাবে।</p>
+      <svg class="gatesvg" viewBox="0 0 520 300" role="img" aria-label="School building with Bangladesh flag">
+      <circle cx="408" cy="62" r="40" fill="#f42a41" opacity=".92"/>
+      <circle cx="408" cy="62" r="54" fill="none" stroke="#f3d97a" stroke-width="3" stroke-dasharray="4 9" opacity=".75"/>
+      <ellipse cx="92" cy="58" rx="52" ry="17" fill="#ffffff" opacity=".22"/>
+      <ellipse cx="150" cy="44" rx="38" ry="13" fill="#ffffff" opacity=".16"/>
+      <rect x="256" y="26" width="5" height="78" rx="2.5" fill="#e9dcc0"/>
+      <g class="flagcloth">
+        <path d="M261 30 C292 20 318 38 350 28 L350 66 C318 76 292 58 261 68 Z" fill="#00935f"/>
+        <circle cx="307" cy="48" r="13" fill="#f42a41"/>
+      </g>
+      <path d="M96 142 L260 92 L424 142 L404 158 L116 158 Z" fill="#064e39"/>
+      <path d="M116 158 L404 158 L404 168 L116 168 Z" fill="#c9a227"/>
+      <rect x="126" y="168" width="268" height="96" rx="6" fill="#fff7e6"/>
+      <rect x="126" y="168" width="268" height="14" fill="#f3e3bb"/>
+      <circle cx="260" cy="196" r="15" fill="#ffffff" stroke="#006a4e" stroke-width="4"/>
+      <path d="M260 186 L260 196 L268 201" fill="none" stroke="#b3261e" stroke-width="3.5" stroke-linecap="round"/>
+      <g fill="#bfe3d2" stroke="#006a4e" stroke-width="3">
+        <path d="M150 248 v-34 a13 13 0 0 1 26 0 v34 Z"/>
+        <path d="M192 248 v-34 a13 13 0 0 1 26 0 v34 Z"/>
+        <path d="M302 248 v-34 a13 13 0 0 1 26 0 v34 Z"/>
+        <path d="M344 248 v-34 a13 13 0 0 1 26 0 v34 Z"/>
+      </g>
+      <path d="M238 264 v-40 a22 22 0 0 1 44 0 v40 Z" fill="#006a4e"/>
+      <path d="M260 224 v40" stroke="#f3d97a" stroke-width="3"/>
+      <circle cx="252" cy="246" r="3" fill="#f3d97a"/><circle cx="268" cy="246" r="3" fill="#f3d97a"/>
+      <rect x="108" y="264" width="304" height="9" rx="4" fill="#043d2c"/>
+      <g>
+        <rect x="66" y="226" width="9" height="42" rx="4" fill="#7a4a21"/>
+        <circle cx="70" cy="206" r="30" fill="#0f8a5f"/><circle cx="48" cy="222" r="20" fill="#0a6e4c"/><circle cx="94" cy="222" r="20" fill="#12a06c"/>
+        <rect x="446" y="226" width="9" height="42" rx="4" fill="#7a4a21"/>
+        <circle cx="450" cy="206" r="30" fill="#0f8a5f"/><circle cx="428" cy="222" r="20" fill="#12a06c"/><circle cx="472" cy="222" r="20" fill="#0a6e4c"/>
+      </g>
+      <path d="M226 300 L248 273 L272 273 L294 300 Z" fill="#e8d9ae"/>
+      <g transform="translate(88 268)">
+        <path d="M0 14 C14 6 28 6 40 14 L40 30 C28 23 14 23 0 30 Z" fill="#f42a41"/>
+        <path d="M40 14 C52 6 66 6 80 14 L80 30 C66 23 52 23 40 30 Z" fill="#ffffff"/>
+        <path d="M40 14 L40 30" stroke="#c9a227" stroke-width="3"/>
+      </g>
+      <g transform="translate(372 262)">
+        <path d="M38 4 L76 20 L38 36 L0 20 Z" fill="#17231e"/>
+        <path d="M18 28 v14 c0 8 40 8 40 0 V28 L38 37 Z" fill="#24382d"/>
+        <path d="M76 20 v18" stroke="#c9a227" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="76" cy="42" r="5" fill="#c9a227"/>
+      </g>
+    </svg>
+      <div class="gatefeatures">
+        <span><b>✓</b> হাজিরা Attendance</span>
+        <span><b>✓</b> রেজাল্ট Result</span>
+        <span><b>✓</b> বেতন Fees</span>
+        <span><b>✓</b> ভর্তি Admission</span>
+      </div>
+    </section>
+    <section class="gatebox">
+      <img class="gatelogo" src="icon-192.png" alt="" onerror="this.style.display='none'">
+      <h2>স্বাগতম <span style="color:#c9a227">•</span> Welcome</h2>
+      <p class="gsub">লগইন করতে আপনার তথ্য দিন<br>Please login to continue</p>
+      <div class="gatetabs" role="tablist" aria-label="Login type">
+        <button type="button" class="gatetab active" id="tabLicenceBtn" role="tab" aria-selected="true" onclick="setGateTab('licence')">🔑 Licence Login</button>
+        <button type="button" class="gatetab" id="tabGuardianBtn" role="tab" aria-selected="false" onclick="setGateTab('guardian')">👨‍👩‍👧 Guardian Login</button>
+      </div>
+      <div id="licenceGateForm" class="gateform">
+        <div class="field"><label>Licence Key • লাইসেন্স কী</label>
+          <input id="gateKey" placeholder="ENTER LICENCE KEY" autocomplete="off" autocapitalize="characters"
+            onkeydown="if(event.key==='Enter')verifyLicenceFromGate()">
+        </div>
+        <button class="btn gold" id="gateBtn" onclick="verifyLicenceFromGate()">🔑 Verify &amp; Login</button>
+        <p class="gatehint">প্রতিষ্ঠানের অ্যাডমিনের জন্য • For school admin only</p>
+      </div>
+      <div id="guardianGateForm" class="gateform" style="display:none">
+        <div class="field"><label>School Code • স্কুল কোড</label><input id="gg-code" placeholder="SCHOOL CODE" autocomplete="off" autocapitalize="characters"></div>
+        <div class="field"><label>Student ID • শিক্ষার্থীর আইডি</label><input id="gg-id" placeholder="STU-..." autocomplete="off"></div>
+        <div class="field"><label>Guardian Mobile • অভিভাবকের মোবাইল</label><input id="gg-mobile" type="tel" placeholder="01XXXXXXXXX" autocomplete="tel"
+          onkeydown="if(event.key==='Enter')submitGuardianGate()"></div>
+        <button class="btn" id="ggBtn" onclick="submitGuardianGate()">👨‍👩‍👧 Guardian Login</button>
+        <p class="gatehint">অভিভাবক শুধু নিজের সন্তানের তথ্য দেখতে পারবেন</p>
+      </div>
+      <div id="gateError" role="alert"></div>
+      <div class="gatefoot">
+        <button class="btn small light" onclick="installApp()">📲 App Download</button>
+        <button class="btn small light" id="themeBtnGate" onclick="toggleTheme()">🌙 Dark</button>
+        <button class="btn small light" id="langBtnGate" onclick="toggleLang()">বাংলা</button>
+      </div>
+    </section>
   </div>
 </div>
 <div id="topbar">
@@ -447,6 +596,79 @@ function meritOrder(records){
       return pa!==pb ? pa-pb : (Number(b.total)||0)-(Number(a.total)||0);
     });
 }
+
+/* School Code: guardian-ke licence key na diye ei code dewa hobe.
+   Normalize: boro letter, space/underscore -> dash, sudhu A-Z 0-9 dash. */
+function normalizeSchoolCode(code){
+  return String(code||"").trim().toUpperCase().replace(/[\s_]+/g,"-")
+    .replace(/[^A-Z0-9-]/g,"").replace(/-+/g,"-").replace(/^-+|-+$/g,"");
+}
+function suggestSchoolCode(schoolName){
+  var words=String(schoolName||"").trim().split(/\s+/).filter(Boolean);
+  if(!words.length) return "";
+  var code="";
+  if(words.length===1) code=words[0].slice(0,6);
+  else code=words.map(function(w){return w.charAt(0);}).join("");
+  code=normalizeSchoolCode(code);
+  if(code.length<3) code=normalizeSchoolCode(words.join("").slice(0,6));
+  return code;
+}
+function hashString(str){
+  var h1=5381, h2=52711, s2=String(str||"");
+  for(var i=0;i<s2.length;i++){
+    var c=s2.charCodeAt(i);
+    h1=(((h1<<5)+h1)+c)|0;
+    h2=(((h2<<5)-h2)+c)|0;
+  }
+  return ("0000000"+(h1>>>0).toString(16)).slice(-8)+("0000000"+(h2>>>0).toString(16)).slice(-8);
+}
+function licenceIndexId(key){ return "LIC-"+hashString(normalizeLicenceKey(key)); }
+function scopeDecision(indexVal, legacyHasData, newScopeId){
+  if(indexVal && indexVal.scopeId) return {action:"use", scopeId:String(indexVal.scopeId)};
+  if(legacyHasData) return {action:"create-migrate", scopeId:newScopeId};
+  return {action:"create", scopeId:newScopeId};
+}
+function guardianSnapshotMatch(snapshot, mobile){
+  if(!snapshot) return false;
+  var m=normalizePhone(mobile);
+  return m.length>=10 && normalizePhone(snapshot.guardianMobile||snapshot.guardianPhone)===m;
+}
+/* Guardian snapshot: sudhu oi ek student-er tothyo. Mobile check UI-level
+   (client side) — eta strong security na, UI-te serokom claim kora hobe na. */
+function buildGuardianSnapshot(student, ctx){
+  ctx=ctx||{};
+  var month=ctx.month||"", att=ctx.attendance||{}, fees=ctx.fees||[],
+      results=ctx.results||[], feeByClass=ctx.feeByClass||{};
+  var present=0, absent=0, recent=[];
+  Object.keys(att).sort().reverse().forEach(function(d){
+    var st=(att[d]||{})[student.id];
+    if(!st) return;
+    if(d.slice(0,7)===month){ if(st==="Present")present++; else if(st==="Absent")absent++; }
+    if(recent.length<14) recent.push({date:d,status:st});
+  });
+  var marked=present+absent;
+  var fee=Number(feeByClass[student.className]||0);
+  var pays=fees.filter(function(f){return f.studentId===student.id;});
+  var paid=pays.filter(function(f){return f.month===month;})
+    .reduce(function(a,f){return a+(Number(f.amount)||0);},0);
+  return {
+    id:student.id, name:student.name, className:student.className,
+    section:student.section||"", roll:student.roll, status:student.status||"Active",
+    photo:(student.photo && String(student.photo).length<60000)?student.photo:"",
+    guardianName:student.guardianName||"", guardianMobile:student.guardianPhone||"",
+    schoolName:ctx.schoolName||"", academicYear:ctx.academicYear||"",
+    attendanceMonth:month, attendancePresent:present, attendanceAbsent:absent,
+    attendancePct:marked?Math.round(present*100/marked):0, recentAttendance:recent,
+    feeMonth:month, feeAmount:fee, feePaid:paid, feeDue:Math.max(0,fee-paid),
+    payments:pays.slice().reverse().slice(0,8).map(function(f){
+      return {month:f.month,amount:Number(f.amount)||0,date:f.date||"",receiptNo:f.receiptNo||""};
+    }),
+    results:results.filter(function(r){return r.studentId===student.id;}).slice().reverse().slice(0,6)
+      .map(function(r){return {examName:r.examName||"",total:r.total,fullTotal:r.fullTotal,
+        grade:r.grade||"",gpa:Number(r.gpa||0),position:r.position||null,status:r.status||""};}),
+    updatedAt:ctx.updatedAt||""
+  };
+}
 /* ================= PURE LOGIC END ================= */
 
 /* ================= STATE ================= */
@@ -457,18 +679,18 @@ var DEFAULT_SHEET = "https://script.google.com/macros/s/AKfycbx_ehm5kuI0t3ShszAr
 var DEFAULT_CLASSES = ["Nursery","KG","Class 1","Class 2","Class 3","Class 4","Class 5","Class 6","Class 7","Class 8","Class 9","Class 10"];
 var state = {
   settings:{schoolName:"",address:"",phone:"",email:"",startTime:"",academicYear:String(new Date().getFullYear()),
-            logo:"",adminPinHash:"",feeByClass:{}},
+            logo:"",adminPinHash:"",feeByClass:{},schoolCode:""},
   classes:DEFAULT_CLASSES.slice(),
   teachers:[], students:[], fees:[], results:[], archive:[],
   routine:[], notices:[], exams:[], attendance:{}, attendanceMeta:{}, finalResults:{},
   pendingAdmissions:[], teacherAttendance:{}, teacherSalary:{salaries:{},payments:[]}, holidays:[]
 };
 var LICENSE_API_URL = "https://script.google.com/macros/s/AKfycbzq2Y3UI-I5ydX6vJgvYUph3hHqzVGK8sXDaooTtwzStqDJ5S6LlHBtatjLIQFJwBTkJQ/exec";
-var licence = null; /* {key, scriptUrl, expiry, passwordHash} */
+var licence = null; /* {key, scriptUrl, expiry, passwordHash, scopeId} — scopeId licence key na, alada random id */
 var config = {sheetUrl:DEFAULT_SHEET, firebaseUrl:DEFAULT_FIREBASE};
 function freshState(){
   return {settings:{schoolName:"",address:"",phone:"",email:"",startTime:"",
-            academicYear:String(new Date().getFullYear()),logo:"",adminPinHash:"",feeByClass:{}},
+            academicYear:String(new Date().getFullYear()),logo:"",adminPinHash:"",feeByClass:{},schoolCode:""},
     classes:DEFAULT_CLASSES.slice(), teachers:[], students:[], fees:[], results:[], archive:[],
     routine:[], notices:[], exams:[], attendance:{}, attendanceMeta:{}, finalResults:{},
     pendingAdmissions:[], teacherAttendance:{}, teacherSalary:{salaries:{},payments:[]}, holidays:[]};
@@ -493,6 +715,7 @@ function toast(msg, isErr){
 function saveLocal(){
   try{ localStorage.setItem(storageKey("schoolAppState"), JSON.stringify(state));
        localStorage.setItem(storageKey("schoolAppConfig"), JSON.stringify(config)); }catch(e){}
+  if(typeof scheduleGuardianSync==="function") scheduleGuardianSync();
 }
 function loadLocal(){
   try{
@@ -526,9 +749,87 @@ function requirePin(actionLabel){
 function fbBase(){ return (config.firebaseUrl||"").replace(/\/+$/,""); }
 /* Prottek licence-er alada Firebase node — ek school onno school-er
    data dekhte parbe na (SFBD company isolation-er moto). */
+function legacyFbRootForKey(key){
+  var k=normalizeLicenceKey(key);
+  return "schoolAppByLicence/"+k.replace(/[^A-Z0-9_-]/g,"_")+"_"+pinHash(k);
+}
 function fbRoot(){
   if(!licence) return "schoolApp";
-  return "schoolAppByLicence/"+licence.key.replace(/[^A-Z0-9_-]/g,"_")+"_"+pinHash(licence.key);
+  if(licence.scopeId) return "schoolAppByLicence/"+licence.scopeId;
+  return legacyFbRootForKey(licence.key); /* scope resolve na howa porjonto purono node */
+}
+function fbUrl(path){
+  return (fbBase()||DEFAULT_FIREBASE.replace(/\/+$/,""))+"/"+path+".json";
+}
+function fbGetPath(path){
+  return fetch(fbUrl(path)).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});
+}
+function fbPutPath(path,data){
+  return fetch(fbUrl(path),{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})
+    .then(function(r){return r.ok;}).catch(function(){return false;});
+}
+/* Scope ID: licence key theke alada random id. Index node hash diye khuje,
+   na thakle notun baniye purono licence-key node theke data copy (migration,
+   purono node delete hoi na). Guardian scopeId janleo licence key pabe na. */
+var scopeResolvePromise=null;
+function resolveScopeId(){
+  if(!licence) return Promise.resolve(null);
+  if(licence.scopeId) return Promise.resolve(licence.scopeId);
+  if(scopeResolvePromise) return scopeResolvePromise;
+  var key=licence.key, indexId=licenceIndexId(key);
+  scopeResolvePromise=fbGetPath("schoolLicenceIndex/"+indexId).then(function(indexVal){
+    if(indexVal && indexVal.scopeId){
+      if(licence && licence.key===key){ licence.scopeId=String(indexVal.scopeId); saveLicence(); }
+      return licence?licence.scopeId:null;
+    }
+    var newScopeId="SC-"+uid("").replace(/^-/,"")+Math.random().toString(36).slice(2,8).toUpperCase();
+    return fbGetPath(legacyFbRootForKey(key)).then(function(legacy){
+      var decision=scopeDecision(indexVal, !!(legacy&&Object.keys(legacy).length), newScopeId);
+      var copyJob=(decision.action==="create-migrate")
+        ? fbPutPath("schoolAppByLicence/"+decision.scopeId, legacy)
+        : Promise.resolve(true);
+      return copyJob.then(function(){
+        return fbPutPath("schoolLicenceIndex/"+indexId,
+          {scopeId:decision.scopeId, updatedAt:new Date().toISOString()});
+      }).then(function(ok){
+        if(ok && licence && licence.key===key){ licence.scopeId=decision.scopeId; saveLicence(); }
+        return (licence&&licence.scopeId)||null;
+      });
+    });
+  }).catch(function(){ return null; }).then(function(v){ scopeResolvePromise=null; return v; });
+  return scopeResolvePromise;
+}
+function publishSchoolPublic(){
+  var code=normalizeSchoolCode(state.settings.schoolCode);
+  if(!licence || !licence.scopeId || !code) return Promise.resolve(false);
+  return fbPutPath("schoolPublic/"+encodeURIComponent(code),
+    {scopeId:licence.scopeId, schoolName:state.settings.schoolName||"", updatedAt:new Date().toISOString()});
+}
+/* Guardian snapshot sync: admin app data pull/save hole prottek student-er
+   alada snapshot scoped node-e jay. Guardian sudhu nijer sontan-er ta pore. */
+var guardianSyncTimer=null, pullDone=false;
+function scheduleGuardianSync(){
+  if(!licence) return;
+  clearTimeout(guardianSyncTimer);
+  guardianSyncTimer=setTimeout(function(){ syncGuardianData(false); },2500);
+}
+function syncGuardianData(manual){
+  if(!licence) return Promise.resolve(false);
+  if(!pullDone && !manual) return Promise.resolve(false); /* data load howar age snapshot muche felbe na */
+  return resolveScopeId().then(function(scopeId){
+    if(!scopeId){ if(manual) toast("Connection hoi nai — abar try korun",true); return false; }
+    var month=todayStr().slice(0,7), obj={};
+    (state.students||[]).filter(function(st){return st.status!=="Left";}).forEach(function(st){
+      obj[st.id]=buildGuardianSnapshot(st,{month:month,attendance:state.attendance,
+        fees:state.fees,results:state.results,feeByClass:state.settings.feeByClass,
+        schoolName:state.settings.schoolName,academicYear:state.settings.academicYear,
+        updatedAt:new Date().toISOString()});
+    });
+    return fbPut("guardianData",obj).then(function(ok){
+      if(manual) toast(ok?"Guardian data update hoyeche ✅":"Guardian data update hoi nai ❌",!ok);
+      return ok;
+    });
+  });
 }
 function fbPut(path, data){
   if(!fbBase()) return Promise.resolve(false);
@@ -550,6 +851,9 @@ function fbPutRoot(data){
 }
 function syncFirebasePart(part){
   ensureStateParts();
+  if(licence && !licence.scopeId){
+    return resolveScopeId().then(function(){ return syncFirebasePart(part); });
+  }
   var map={settings:state.settings, classes:state.classes, routine:state.routine,
            notices:state.notices, exams:state.exams, finalResults:state.finalResults,
            pendingAdmissions:state.pendingAdmissions, teacherAttendance:state.teacherAttendance,
@@ -643,6 +947,7 @@ function renderBanner(){
 }
 function pullRemote(){
   if(!licence) return Promise.resolve(false);
+  if(!licence.scopeId) return resolveScopeId().then(function(){ return pullRemote(); });
   return Promise.all([fbGetAll(), sheetGetAll()]).then(function(res){
     var d=res[0], j=res[1];
     /* Legacy migration: scoped node khali + nijer school hole ager
@@ -757,6 +1062,9 @@ function finishPull(d, j){
       }
     }
     flushPendingSheet();
+    pullDone=true;
+    publishSchoolPublic();
+    scheduleGuardianSync();
 }
 function persist(sheetName, record){
   saveLocal();
@@ -1834,6 +2142,18 @@ function renderSettings(){
   state.classes.map(function(c){
     return '<div class="field"><label>'+esc(c)+'</label><input type="number" min="0" id="fee-'+esc(c)+'" value="'+Number(s.feeByClass[c]||0)+'"></div>';
   }).join("")+'</div><button class="btn gold" onclick="saveFees()">💾 Save Fees</button></div>'+
+  '<div class="card" style="border:2px solid var(--gold)"><h3>🏫 School Code & Guardian Access</h3>'+
+  '<p class="muted">Guardian-ke <b>School Code + Student ID + tar nijer mobile number</b> diben. '+
+  '<b>⚠️ Licence Key guardian-ke kokhono diben na</b> — licence key sudhu admin-er kache thakbe, key pele se sob dekhte parbe.</p>'+
+  '<div class="grid g2"><div class="field"><label>School Code</label>'+
+  '<input id="st-schoolcode" value="'+esc(s.schoolCode||"")+'" placeholder="'+esc(suggestSchoolCode(s.schoolName)||"e.g. RUHS")+'" style="text-transform:uppercase"></div>'+
+  '<div class="field"><label>Admission Link (guardian-er jonno)</label>'+
+  '<input readonly value="'+esc(admissionLink()||"Age School Code save korun")+'"></div></div>'+
+  '<div class="btnrow"><button class="btn gold" onclick="saveSchoolCodeFromSettings()">💾 Save School Code</button>'+
+  '<button class="btn light" onclick="copyAdmissionLink()">📋 Copy Admission Link</button>'+
+  '<button class="btn light" onclick="syncGuardianData(true)">🔄 Guardian Data Update</button></div>'+
+  '<p class="muted">Guardian login-e lagbe: <b>School Code</b> ('+esc(normalizeSchoolCode(s.schoolCode)||"ekhono set hoi nai")+') + <b>Student ID</b> + <b>Guardian Mobile</b>. '+
+  'Guardian sudhu nijer sontan-er attendance, result ar fee dekhte parbe.</p></div>'+
   '<div class="card"><h3>🔗 Setup — Data Connection</h3>'+
   '<p class="muted">System <b>licence key thekei auto connect</b> hoi. Niche manually change korle sudhu ei licence-er jonnoi change hobe — na bujhle change korben na.</p>'+
   (licence?'<p class="muted">🔑 Licence Key: <b>'+esc(licence.key)+'</b>'+(licence.expiry?' &nbsp;•&nbsp; Expire Date: <b>'+esc(licence.expiry)+'</b>':'')+'</p>':"")+
@@ -1862,7 +2182,13 @@ function logoPicked(input){
 function saveProfile(){
   Object.assign(state.settings,{schoolName:val("st-name"),address:val("st-address"),phone:val("st-phone"),
     email:val("st-email"),startTime:val("st-start"),academicYear:val("st-year")||state.settings.academicYear,logo:logoData});
-  saveLocal(); syncFirebasePart("settings"); renderAll(); toast("School profile saved");
+  saveLocal(); syncFirebasePart("settings"); publishSchoolPublic(); scheduleGuardianSync();
+  renderAll(); toast("School profile saved");
+}
+function saveSchoolCodeFromSettings(){
+  var code=normalizeSchoolCode(val("st-schoolcode"))||suggestSchoolCode(state.settings.schoolName);
+  if(!code){ toast("School Code din (e.g. RUHS)",true); return; }
+  saveSchoolCodeValue(code).then(function(ok){ if(ok) renderSettings(); });
 }
 function addClass(){
   var name=val("new-class"); if(!name) return;
@@ -2023,6 +2349,8 @@ function translateChrome(){
   });
 }
 function ensureStateParts(){
+  if(!state.settings) state.settings={};
+  if(state.settings.schoolCode===undefined) state.settings.schoolCode="";
   if(!Array.isArray(state.pendingAdmissions)) state.pendingAdmissions=[];
   if(!state.teacherAttendance||typeof state.teacherAttendance!=="object") state.teacherAttendance={};
   if(!state.teacherSalary||typeof state.teacherSalary!=="object") state.teacherSalary={salaries:{},payments:[]};
@@ -2171,21 +2499,56 @@ function dashboardChartsHTML(){
 }
 /* ---------- Pending online admission (admin side) ---------- */
 function admissionLink(){
-  return location.origin+location.pathname+"?admission="+encodeURIComponent(licence?licence.key:"");
+  var code=normalizeSchoolCode(state.settings.schoolCode);
+  if(!code) return "";
+  return location.origin+location.pathname+"?admission="+encodeURIComponent(code);
+}
+/* School Code na thakle auto baniye save kore admin-ke janano hobe.
+   Link-e licence key kokhono jabe na — sudhu School Code. */
+function ensureSchoolCode(){
+  var code=normalizeSchoolCode(state.settings.schoolCode);
+  if(code) return resolveScopeId().then(function(){ return publishSchoolPublic().then(function(){return code;}); });
+  code=suggestSchoolCode(state.settings.schoolName)||
+       ("SCHOOL-"+Math.random().toString(36).slice(2,6).toUpperCase());
+  return saveSchoolCodeValue(code).then(function(ok){ return ok?code:""; });
+}
+function saveSchoolCodeValue(code){
+  code=normalizeSchoolCode(code);
+  if(code.length<3){ toast("School Code kompokkhe 3 letter/number din",true); return Promise.resolve(false); }
+  return resolveScopeId().then(function(scopeId){
+    if(!scopeId){ toast("Connection hoi nai — internet check kore abar try korun",true); return false; }
+    return fbGetPath("schoolPublic/"+encodeURIComponent(code)).then(function(existing){
+      if(existing && existing.scopeId && existing.scopeId!==scopeId){
+        toast("Ei School Code onno school niye niyeche — onno code din",true);
+        return false;
+      }
+      state.settings.schoolCode=code;
+      saveLocal(); syncFirebasePart("settings");
+      return publishSchoolPublic().then(function(ok){
+        if(ok) toast("School Code save hoyeche ✅ Code: "+code);
+        else toast("School Code save hoi nai ❌ internet check korun",true);
+        return ok;
+      });
+    });
+  });
 }
 function copyAdmissionLink(){
-  var link=admissionLink();
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(link).then(function(){toast("Admission link copy hoyeche ✅ Guardian-ke pathan");})
-    .catch(function(){prompt("Admission link copy korun:",link);});
-  }else prompt("Admission link copy korun:",link);
+  ensureSchoolCode().then(function(code){
+    if(!code){ toast("Age Settings-e School Code set korun",true); goPage("settings"); return; }
+    var link=admissionLink();
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(function(){toast("Admission link copy hoyeche ✅ School Code: "+code+" — guardian-ke pathan");})
+      .catch(function(){prompt("Admission link copy korun (School Code: "+code+"):",link);});
+    }else prompt("Admission link copy korun (School Code: "+code+"):",link);
+    if(ui.page==="admission") renderAdmission();
+  });
 }
 function pendingAdmissionsHTML(){
   ensureStateParts();
   var list=state.pendingAdmissions.slice().sort(function(a,b){return (a.submittedAt||"")<(b.submittedAt||"")?1:-1;});
   return '<div class="card" style="border:2px solid var(--gold)"><h3>🌐 Online Admission Link</h3>'+
-  '<p class="muted">Ei link guardian-ke pathan — guardian nije form puron kore pathabe, apni Approve korlei student hoye jabe.</p>'+
-  '<div style="display:flex;gap:8px;flex-wrap:wrap"><input readonly value="'+esc(admissionLink())+'" style="flex:1;min-width:220px">'+
+  '<p class="muted">Ei link guardian-ke pathan — guardian nije form puron kore pathabe, apni Approve korlei student hoye jabe. Link-e sudhu <b>School Code</b> ache, licence key nai.</p>'+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap"><input readonly value="'+esc(admissionLink()||"Age School Code set korun — Copy chap dile auto baniye dibe")+'" style="flex:1;min-width:220px">'+
   '<button class="btn gold" onclick="copyAdmissionLink()">📋 Copy Admission Link</button>'+
   '<button class="btn light" onclick="refreshPending(true)">🔄 Refresh Pending</button></div>'+
   '<h3 style="margin-top:18px">📝 Pending Admissions ('+list.length+')</h3>'+
@@ -2247,29 +2610,40 @@ function rejectPending(id){
   saveLocal(); syncFirebasePart("pendingAdmissions"); renderAdmission();
   toast("Admission rejected: "+p.name);
 }
-/* ---------- Public admission form ---------- */
-var publicKey="", publicPhoto="", publicClasses=DEFAULT_CLASSES.slice(), publicSchoolName="";
-function fbRootForKey(key){
-  var k=normalizeLicenceKey(key);
-  return "schoolAppByLicence/"+k.replace(/[^A-Z0-9_-]/g,"_")+"_"+pinHash(k);
+/* ---------- Public admission form (School Code diye, licence key na) ---------- */
+var publicCode="", publicScopeId="", publicPhoto="",
+    publicClasses=DEFAULT_CLASSES.slice(), publicSchoolName="";
+function publicFbGet(path){
+  return fetch(DEFAULT_FIREBASE.replace(/\/+$/,"")+"/"+path+".json")
+    .then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});
 }
-function startPublicAdmission(key){
-  publicKey=normalizeLicenceKey(key);
+function startPublicAdmission(codeParam){
+  publicCode=normalizeSchoolCode(codeParam);
   $("licenceGate").style.display="none";
   $("topbar").style.display="none"; $("app").style.display="none";
   $("bottomnav").style.display="none";
   $("publicAdmission").style.display="block";
   applyPrefs();
-  var base=DEFAULT_FIREBASE.replace(/\/+$/,"")+"/"+fbRootForKey(publicKey);
-  Promise.all([
-    fetch(base+"/settings.json").then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
-    fetch(base+"/classes.json").then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
-  ]).then(function(res){
-    if(res[0]&&res[0].schoolName) publicSchoolName=res[0].schoolName;
-    if(Array.isArray(res[1])&&res[1].length) publicClasses=res[1];
-    renderPublicAdmission();
+  $("publicAdmission").innerHTML='<div style="max-width:560px;margin:60px auto;padding:18px;text-align:center">'+
+    '<div style="font-size:52px">🏫</div><p class="muted">Loading…</p></div>';
+  /* Param sudhu School Code hisebe check hobe — licence key dileo cholbe na. */
+  publicFbGet("schoolPublic/"+encodeURIComponent(publicCode)).then(function(pub){
+    if(!pub || !pub.scopeId){
+      $("publicAdmission").innerHTML='<div style="max-width:560px;margin:60px auto;padding:18px;text-align:center">'+
+        '<div style="font-size:64px">⚠️</div><h1 style="color:var(--green)">Link Thik Nai</h1>'+
+        '<p class="muted">Ei admission link-ta kaj korche na. School theke notun link nin.</p></div>';
+      return;
+    }
+    publicScopeId=String(pub.scopeId);
+    publicSchoolName=pub.schoolName||"";
+    var base="schoolAppByLicence/"+publicScopeId;
+    return Promise.all([publicFbGet(base+"/settings"), publicFbGet(base+"/classes")])
+      .then(function(res){
+        if(res[0]&&res[0].schoolName) publicSchoolName=res[0].schoolName;
+        if(Array.isArray(res[1])&&res[1].length) publicClasses=res[1];
+        renderPublicAdmission();
+      });
   });
-  renderPublicAdmission();
 }
 function renderPublicAdmission(){
   function f(label,id,type){return '<div class="field"><label>'+label+'</label><input id="'+id+'" type="'+(type||"text")+'"></div>';}
@@ -2318,7 +2692,7 @@ function submitPublicAdmission(){
     occupation:val("pa-occupation"),guardianPhone:gphone,guardianEmail:val("pa-gemail"),
     submittedAt:new Date().toISOString()};
   var btn=$("paBtn"); btn.disabled=true; btn.textContent="⏳ Submit hocche…";
-  var url=DEFAULT_FIREBASE.replace(/\/+$/,"")+"/"+fbRootForKey(publicKey)+"/pendingAdmissions/"+encodeURIComponent(id)+".json";
+  var url=DEFAULT_FIREBASE.replace(/\/+$/,"")+"/schoolAppByLicence/"+publicScopeId+"/pendingAdmissions/"+encodeURIComponent(id)+".json";
   fetch(url,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(rec)})
     .then(function(r){
       if(!r.ok) throw new Error("save failed");
@@ -2334,23 +2708,35 @@ function submitPublicAdmission(){
 }
 /* ---------- Guardian view ---------- */
 function guardianViewHTML(ctx){
-  var s=ctx.student, month=todayStr().slice(0,7);
-  var att=studentMonthStats(s,month,ctx.attendance);
-  var fd=studentFeeDue(s,month,ctx.fees,ctx.feeByClass);
-  var results=(ctx.results||[]).filter(function(r){return r.studentId===s.id;}).slice().reverse();
-  var pays=(ctx.fees||[]).filter(function(f){return f.studentId===s.id;}).slice().reverse();
+  var snap=ctx.snapshot||null;
+  var s=snap||ctx.student, month=todayStr().slice(0,7);
+  var att, fd, results, pays;
+  if(snap){
+    att={pct:snap.attendancePct||0,present:snap.attendancePresent||0,absent:snap.attendanceAbsent||0};
+    month=snap.attendanceMonth||month;
+    fd={due:Number(snap.feeDue||0),paid:Number(snap.feePaid||0)};
+    results=snap.results||[]; pays=snap.payments||[];
+  }else{
+    att=studentMonthStats(s,month,ctx.attendance);
+    fd=studentFeeDue(s,month,ctx.fees,ctx.feeByClass);
+    results=(ctx.results||[]).filter(function(r){return r.studentId===s.id;}).slice().reverse();
+    pays=(ctx.fees||[]).filter(function(f){return f.studentId===s.id;}).slice().reverse();
+  }
+  var recent=snap?(snap.recentAttendance||[]):[];
   return '<div style="max-width:680px;margin:0 auto;padding:18px 12px 40px">'+
   '<div style="text-align:center"><div style="font-size:44px">👨‍👩‍👧</div>'+
-  '<h1 style="color:var(--green);margin:4px 0">'+esc(ctx.schoolName||"School")+'</h1>'+
+  '<h1 style="color:var(--green);margin:4px 0">'+esc(ctx.schoolName||(snap&&snap.schoolName)||"School")+'</h1>'+
   '<p class="muted">Guardian View — sudhu apnar sontan-er tothyo</p></div>'+
   '<div class="card" style="text-align:center">'+
   (s.photo?'<img src="'+s.photo+'" style="width:110px;height:132px;object-fit:cover;border-radius:12px;border:3px solid var(--gold)">':'<div style="font-size:64px">🎓</div>')+
   '<h3 style="font-size:22px;margin:8px 0 2px">'+esc(s.name)+'</h3>'+
-  '<p class="muted">'+esc(s.className)+' • Roll '+esc(s.roll)+' • '+esc(s.id)+'</p>'+
+  '<p class="muted">'+esc(s.className)+(s.section?" ("+esc(s.section)+")":"")+' • Roll '+esc(s.roll)+' • '+esc(s.id)+'</p>'+
   '<div class="grid g3">'+
   '<div class="stat"><div class="n">'+att.pct+'%</div><div class="l">Attendance ('+month+')<br>'+att.present+' present / '+att.absent+' absent</div></div>'+
   '<div class="stat"><div class="n">৳ '+fd.due.toLocaleString()+'</div><div class="l">Fee Due ('+month+')</div></div>'+
   '<div class="stat"><div class="n">৳ '+fd.paid.toLocaleString()+'</div><div class="l">Fee Paid ('+month+')</div></div></div></div>'+
+  (recent.length?'<div class="card"><h3>✅ Recent Attendance</h3><p>'+
+    recent.map(function(r){return esc(r.date)+": <b>"+esc(r.status)+"</b>";}).join(" &nbsp;•&nbsp; ")+'</p></div>':"")+
   '<div class="card"><h3>🏆 Latest Results</h3>'+
   (results.length?'<div class="tablewrap"><table style="min-width:0"><tr><th>Exam</th><th>Total</th><th>Grade</th><th>GPA</th><th>Position</th></tr>'+
     results.slice(0,6).map(function(r){return "<tr><td>"+esc(r.examName)+"</td><td>"+(r.status==="Absent"?"Absent":esc(r.total)+"/"+esc(r.fullTotal))+"</td><td><b>"+esc(r.grade)+"</b></td><td>"+Number(r.gpa||0).toFixed(2)+"</td><td>"+(r.position||"—")+"</td></tr>";}).join("")+"</table></div>"
@@ -2372,66 +2758,83 @@ function closeGuardianView(){
   if(licence && licenceGateDecision(licence)==="enter"){ hideGate(); }
   else showGate("");
 }
-function toggleGuardianGate(){
-  var f=$("guardianGateForm");
-  f.style.display=f.style.display==="none"?"block":"none";
+function setGateTab(tab){
+  var guardian=tab==="guardian";
+  var lf=$("licenceGateForm"), gf=$("guardianGateForm");
+  var lt=$("tabLicenceBtn"), gt=$("tabGuardianBtn");
+  if(lf) lf.style.display=guardian?"none":"block";
+  if(gf) gf.style.display=guardian?"block":"none";
+  if(lt){ lt.classList.toggle("active",!guardian); lt.setAttribute("aria-selected",guardian?"false":"true"); }
+  if(gt){ gt.classList.toggle("active",guardian); gt.setAttribute("aria-selected",guardian?"true":"false"); }
+  var err=$("gateError"); if(err) err.style.display="none";
+}
+function toggleGuardianGate(){ setGateTab("guardian"); }
+/* Guardian login: School Code + Student ID + Guardian Mobile.
+   Licence key guardian-ke kokhono dewa hobe na, chaowao hobe na. */
+function fetchGuardianSnapshot(code, sid){
+  code=normalizeSchoolCode(code);
+  return publicFbGet("schoolPublic/"+encodeURIComponent(code)).then(function(pub){
+    if(!pub || !pub.scopeId) throw new Error("code");
+    var base="schoolAppByLicence/"+pub.scopeId+"/guardianData/";
+    return publicFbGet(base+encodeURIComponent(sid)).then(function(snap){
+      if(snap) return {snapshot:snap,schoolName:pub.schoolName||snap.schoolName||""};
+      var upper=String(sid||"").trim().toUpperCase();
+      if(upper===sid) return {snapshot:null,schoolName:pub.schoolName||""};
+      return publicFbGet(base+encodeURIComponent(upper)).then(function(snap2){
+        return {snapshot:snap2,schoolName:pub.schoolName||(snap2&&snap2.schoolName)||""};
+      });
+    });
+  });
 }
 function submitGuardianGate(){
-  var key=normalizeLicenceKey(val("gg-key")), sid=val("gg-id"), mobile=val("gg-mobile");
+  var code=normalizeSchoolCode(val("gg-code")), sid=val("gg-id"), mobile=val("gg-mobile");
   var err=$("gateError");
   function fail(m){ err.textContent=m; err.style.display="block"; }
-  if(!key||!sid||!mobile){ fail("Licence Key, Student ID ar Guardian Mobile — 3-tai din."); return; }
+  if(!code||!sid||!mobile){ fail("School Code, Student ID ar Guardian Mobile — 3-tai din."); return; }
   var btn=$("ggBtn"); btn.disabled=true; btn.textContent="⏳ Checking…";
-  fetchLicence(key).then(function(j){
-    if(!j||j.status!=="SUCCESS") throw new Error("licence");
-    var lic=licenceFromResponse(key,j);
-    if(licenceGateDecision(lic)==="expired") throw new Error("expired");
-    var sheetUrl=lic.scriptUrl||DEFAULT_SHEET;
-    var base=DEFAULT_FIREBASE.replace(/\/+$/,"")+"/"+fbRootForKey(key);
-    return Promise.all([
-      fetch(sheetUrl+"?action=listAll").then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
-      fetch(base+".json").then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
-    ]).then(function(res){
-      var sheetData=(res[0]&&res[0].ok&&res[0].data)?res[0].data:{};
-      var fb=res[1]||{};
-      var students=sheetData.Students||[];
-      var s=students.find(function(x){return String(x.id).toLowerCase()===sid.toLowerCase();});
-      if(!s||!guardianMobileMatch(s,mobile)) throw new Error("match");
-      var settings=fb.settings||{};
-      var att=fb.attendance||{};
-      (sheetData.Attendance||[]).forEach(function(r){
-        if(r&&r.date&&r.studentId){ if(!att[r.date])att[r.date]={}; att[r.date][r.studentId]=r.status; }
-      });
-      btn.disabled=false; btn.textContent="👨‍👩‍👧 Guardian Login";
-      showGuardianView({student:s,schoolName:settings.schoolName||"",attendance:att,
-        fees:sheetData.Fees||[],results:sheetData.Results||[],feeByClass:settings.feeByClass||{}});
-    });
+  fetchGuardianSnapshot(code,sid).then(function(res){
+    btn.disabled=false; btn.textContent="👨‍👩‍👧 Guardian Login";
+    if(!res.snapshot || !guardianSnapshotMatch(res.snapshot,mobile)){
+      fail("Student ID ba Guardian Mobile mile nai — abar check korun."); return;
+    }
+    err.style.display="none";
+    showGuardianView({snapshot:res.snapshot,schoolName:res.schoolName});
   }).catch(function(e){
     btn.disabled=false; btn.textContent="👨‍👩‍👧 Guardian Login";
-    if(e&&e.message==="match") fail("Student ID ba Guardian Mobile mile nai — abar check korun.");
-    else if(e&&e.message==="expired") fail("Licence expired — school-e jogajog korun.");
-    else if(e&&e.message==="licence") fail("Licence Key thik nai.");
+    if(e&&e.message==="code") fail("School Code thik nai — school theke sothik code nin.");
     else fail("Internet connection check korun.");
   });
 }
 function openGuardianInApp(){
+  var code=normalizeSchoolCode(state.settings.schoolCode);
   showModal('<h3>👨‍👩‍👧 Guardian View</h3>'+
-  '<p class="muted">Student ID ar Guardian Mobile dile sudhu oi student-er tothyo dekhabe.</p>'+
+  '<p class="muted">School Code, Student ID ar Guardian Mobile dile sudhu oi student-er tothyo dekhabe. Licence key lagbe na.</p>'+
+  '<div class="field"><label>School Code</label><input id="gv-code" value="'+esc(code)+'" placeholder="SCHOOL CODE" style="text-transform:uppercase"></div>'+
   '<div class="field"><label>Student ID</label><input id="gv-id" placeholder="STU-..."></div>'+
   '<div class="field"><label>Guardian Mobile</label><input id="gv-mobile" type="tel"></div>'+
   '<div id="gvErr"></div><div class="btnrow">'+
-  '<button class="btn gold" onclick="submitGuardianInApp()">View</button>'+
+  '<button class="btn gold" id="gvBtn" onclick="submitGuardianInApp()">View</button>'+
   '<button class="btn light" onclick="closeModal()">Cancel</button></div>');
 }
 function submitGuardianInApp(){
-  var sid=val("gv-id"), mobile=val("gv-mobile");
-  var s=state.students.find(function(x){return String(x.id).toLowerCase()===sid.toLowerCase();});
-  if(!s||!guardianMobileMatch(s,mobile)){
-    $("gvErr").innerHTML='<div class="banner err">Student ID ba Guardian Mobile mile nai.</div>'; return;
-  }
-  closeModal();
-  showGuardianView({student:s,schoolName:state.settings.schoolName,attendance:state.attendance,
-    fees:state.fees,results:state.results,feeByClass:state.settings.feeByClass});
+  var code=normalizeSchoolCode(val("gv-code")), sid=val("gv-id"), mobile=val("gv-mobile");
+  function fail(m){ $("gvErr").innerHTML='<div class="banner err">'+esc(m)+'</div>'; }
+  if(!code||!sid||!mobile){ fail("School Code, Student ID ar Guardian Mobile — 3-tai din."); return; }
+  var btn=$("gvBtn"); btn.disabled=true; btn.textContent="⏳ Checking…";
+  /* Age nijer school-er snapshot fresh kore neya, tarpor code diye pora */
+  syncGuardianData(false).then(function(){ return fetchGuardianSnapshot(code,sid); })
+  .then(function(res){
+    btn.disabled=false; btn.textContent="View";
+    if(!res.snapshot || !guardianSnapshotMatch(res.snapshot,mobile)){
+      fail("Student ID ba Guardian Mobile mile nai."); return;
+    }
+    closeModal();
+    showGuardianView({snapshot:res.snapshot,schoolName:res.schoolName});
+  }).catch(function(e){
+    btn.disabled=false; btn.textContent="View";
+    if(e&&e.message==="code") fail("School Code thik nai.");
+    else fail("Internet connection check korun.");
+  });
 }
 /* ---------- Teacher attendance + salary ---------- */
 function teacherAttendanceHTML(){
@@ -2691,7 +3094,8 @@ function licenceFromResponse(key, j){
   var expiry=pickLicenceField(j,["expiryDate","expiry","expireDate","Expiry_Date","Expire_Date","validUntil","valid_until"]);
   var password=pickLicenceField(j,["password","Password","adminPassword","managerPassword","Admin_Password"]);
   return {key:key, scriptUrl:scriptUrl||DEFAULT_SHEET, expiry:expiry,
-          passwordHash:password?pinHash(password):""};
+          passwordHash:password?pinHash(password):"",
+          scopeId:(licence&&licence.key===key&&licence.scopeId)?licence.scopeId:""};
 }
 function fetchLicence(key){
   return fetch(LICENSE_API_URL+"?key="+encodeURIComponent(key))
@@ -2736,6 +3140,7 @@ function verifyLicenceBackground(){
     }
     var sheetChanged=lic.scriptUrl!==licence.scriptUrl;
     licence=lic; saveLicence();
+    resolveScopeId().then(function(){ publishSchoolPublic(); scheduleGuardianSync(); });
     if(sheetChanged){ config.sheetUrl=lic.scriptUrl; saveLocal(); pullRemote(); }
     renderLicenceBadge();
   }).catch(function(){ /* offline: cached licence diye cholbe, expiry future thakle */ });
@@ -2755,7 +3160,7 @@ function enterApp(switched, freshLogin){
   if(!config.sheetUrl) config.sheetUrl=DEFAULT_SHEET;
   renderAll();
   goPage("dashboard");
-  pullRemote();
+  resolveScopeId().then(function(){ publishSchoolPublic(); pullRemote(); });
   if(!appStarted){
     appStarted=true;
     setInterval(function(){
