@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Management System</title>
+<meta name="theme-color" content="#0b3d2e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="School App">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--green:#0b3d2e;--green2:#0f6b4f;--gold:#c9a227;--bg:#f4f6f5;--card:#fff;--text:#17231e;--muted:#64736b;--red:#b3261e;--line:#dfe7e2;--radius:14px}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+a{color:var(--green2)}button{font-family:inherit;cursor:pointer}
+#app{display:flex;min-height:100vh}
+#sidebar{width:238px;flex:0 0 238px;background:linear-gradient(180deg,var(--green),#082a20);color:#fff;padding:18px 12px;position:sticky;top:0;height:100vh;overflow-y:auto}
+#sidebar .brand{text-align:center;padding:8px 4px 16px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:14px}
+#sidebar .brand img{width:72px;height:72px;object-fit:contain;background:#fff;border-radius:50%;padding:4px}
+#sidebar .brand h1{font-size:17px;margin:8px 0 2px;line-height:1.3}
+#sidebar .brand p{margin:0;font-size:12px;color:#cfe3d9}
+.navbtn{display:block;width:100%;text-align:left;background:transparent;border:0;color:#e8f2ec;padding:11px 12px;border-radius:10px;font-size:15px;margin:2px 0}
+.navbtn:hover{background:rgba(255,255,255,.1)}.navbtn.active{background:var(--gold);color:#1d1802;font-weight:700}
+#main{flex:1;min-width:0;padding:18px 18px 90px}
+#topbar{display:none;align-items:center;gap:10px;background:var(--green);color:#fff;padding:10px 12px;position:sticky;top:0;z-index:40}
+#topbar img{width:38px;height:38px;object-fit:contain;background:#fff;border-radius:50%;padding:2px}
+#topbar .t{flex:1;min-width:0}#topbar .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#topbar .t span{font-size:12px;color:#cfe3d9}
+.iconbtn{background:rgba(255,255,255,.14);border:0;color:#fff;font-size:20px;border-radius:9px;padding:6px 11px}
+.page{display:none}.page.active{display:block}
+h2.page-title{margin:2px 0 4px;font-size:24px;color:var(--green)}
+.sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:16px;box-shadow:0 1px 4px rgba(11,61,46,.06)}
+.card h3{margin:0 0 12px;color:var(--green);font-size:17px}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.stat{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:var(--radius);padding:14px}
+.stat .n{font-size:28px;font-weight:800;color:var(--green)}.stat .l{color:var(--muted);font-size:13px}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:0 0 5px}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid #c6d2cb;border-radius:10px;font-size:15px;background:#fff;color:var(--text)}
+textarea{min-height:64px}input:focus,select:focus,textarea:focus{outline:2px solid var(--green2);border-color:var(--green2)}
+.field{margin-bottom:12px}
+.btn{display:inline-block;border:0;border-radius:10px;padding:10px 16px;font-size:15px;font-weight:700;background:var(--green2);color:#fff;text-decoration:none}
+.btn:hover{background:var(--green)}.btn.gold{background:var(--gold);color:#1d1802}.btn.light{background:#e7efea;color:var(--green)}
+.btn.red{background:var(--red)}.btn.small{padding:6px 10px;font-size:13px;border-radius:8px}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{background:#eef4f0;color:var(--green);white-space:nowrap}
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:700;background:#e7efea;color:var(--green)}
+.badge.red{background:#fbe9e7;color:var(--red)}.badge.gold{background:#f7ecc8;color:#6d5703}.badge.green{background:#dff2e6;color:#0c5a3c}
+.banner{border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:14px}
+.banner.warn{background:#fff4d6;border:1px solid #e5c65b;color:#5c4a02}
+.banner.ok{background:#dff2e6;border:1px solid #8fceac;color:#0c5a3c}
+.banner.err{background:#fbe9e7;border:1px solid #efb3ae;color:#7a1710}
+.avatar{width:46px;height:56px;object-fit:cover;border-radius:8px;background:#e7efea;border:1px solid var(--line)}
+.photoprev{width:110px;height:132px;object-fit:cover;border-radius:10px;border:2px solid var(--line);background:#e7efea;display:block}
+.notice{border-left:4px solid var(--gold);padding:8px 12px;background:#fdfaf0;border-radius:8px;margin-bottom:10px}
+.notice b{color:var(--green)}.notice small{color:var(--muted)}
+#bottomnav{display:none;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:50;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+#bottomnav .row{display:flex}#bottomnav button{flex:1;background:none;border:0;font-size:11px;color:var(--muted);padding:5px 2px;border-radius:9px}
+#bottomnav button .ic{display:block;font-size:19px;line-height:1.15}
+#bottomnav button.active{color:var(--green);font-weight:800;background:#e7efea}
+#drawer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60}
+#drawer .panel{background:var(--green);color:#fff;width:270px;max-width:84vw;height:100%;padding:18px 12px;overflow-y:auto}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:70;overflow-y:auto;padding:18px 10px}
+.modal .box{background:#fff;border-radius:16px;max-width:640px;margin:0 auto;padding:20px}
+.modal h3{margin-top:0;color:var(--green)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--green);color:#fff;padding:12px 18px;border-radius:12px;z-index:90;display:none;max-width:92vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25);font-weight:600}
+#toast.err{background:var(--red)}
+.bigscan{border-radius:16px;padding:22px;text-align:center;color:#fff;margin:14px 0;display:none}
+.bigscan.ok{background:var(--green2)}.bigscan.bad{background:var(--red)}
+.bigscan .nm{font-size:26px;font-weight:800}.bigscan .dt{font-size:16px;opacity:.92}
+#qr-reader{max-width:420px;margin:10px auto;border-radius:14px;overflow:hidden}
+.qrbox{display:inline-block;background:#fff;padding:5px;border:1px solid #ccc}
+.muted{color:var(--muted);font-size:13px}.right{text-align:right}.center{text-align:center}
+.classrow{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.classrow .nm{flex:1;font-weight:700}
+.installbtn{background:var(--gold);color:#1d1802;border:0;font-weight:800;font-size:13px;border-radius:20px;padding:8px 12px;white-space:nowrap}
+.modebtn{flex:1;border:2px solid var(--line);background:#fff;border-radius:12px;padding:13px 8px;font-size:16px;font-weight:800;color:var(--muted)}
+.modebtn.on-present{background:var(--green2);border-color:var(--green2);color:#fff}
+.modebtn.on-absent{background:var(--red);border-color:var(--red);color:#fff}
+.bigscan.absent{background:#8f1d17}.bigscan .save{font-size:15px;font-weight:800;margin-top:8px}
+.bigscan .flip{margin-top:12px;background:#fff;color:var(--green);border:0;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:800}
+#printArea{display:none}
+@media(max-width:860px){
+ #sidebar{display:none}#topbar{display:flex}#main{padding:14px 12px 96px}
+ #bottomnav{display:block}.g2,.g3,.g4{grid-template-columns:repeat(2,1fr)}
+ h2.page-title{font-size:21px}table{min-width:520px}
+}
+@media(max-width:430px){.g3,.g4{grid-template-columns:repeat(2,1fr)}.stat .n{font-size:23px}}
+/* ===== PRINT ===== */
+@media print{
+ @page{margin:10mm}
+ body{background:#fff}
+ #app,#topbar,#bottomnav,#drawer,.modal,#toast{display:none!important}
+ #printArea{display:block!important;color:#000;font-family:Arial,sans-serif}
+ .p-head{text-align:center;border-bottom:3px double #0b3d2e;padding-bottom:8px;margin-bottom:14px}
+ .p-head img{width:64px;height:64px;object-fit:contain}
+ .p-head h1{margin:4px 0 2px;font-size:22px;color:#0b3d2e}.p-head p{margin:1px 0;font-size:13px}
+ .p-title{text-align:center;font-size:17px;font-weight:800;margin:8px 0 12px;text-decoration:underline}
+ table.p-table{width:100%;border-collapse:collapse;font-size:13px;min-width:0}
+ table.p-table th,table.p-table td{border:1px solid #555;padding:6px 7px;text-align:left}
+ table.p-table th{background:#eef4f0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .idcard{width:86mm;height:54mm;border:2px solid #0b3d2e;border-radius:4mm;padding:3mm;page-break-inside:avoid;display:inline-block;vertical-align:top;margin:2mm;overflow:hidden;background:#fff}
+ .idcard .ih{display:flex;gap:2mm;align-items:center;border-bottom:1px solid #c9a227;padding-bottom:1.5mm}
+ .idcard .ih img.logo{width:11mm;height:11mm;object-fit:contain}
+ .idcard .ih b{font-size:11px;color:#0b3d2e;display:block;line-height:1.2}.idcard .ih span{font-size:8px;color:#444}
+ .idcard .ib{display:flex;gap:3mm;margin-top:2mm}
+ .idcard img.photo{width:20mm;height:24mm;object-fit:cover;border:1px solid #999}
+ .idcard .info{flex:1;font-size:9.5px;line-height:1.45}
+ .idcard .info b.nm{font-size:12px;color:#0b3d2e}
+ .idcard .qr{text-align:center;font-size:7.5px}
+ .admit,.resultcard,.receipt{border:2px solid #0b3d2e;border-radius:4mm;padding:6mm;margin-bottom:6mm;page-break-inside:avoid}
+ .receipt{max-width:170mm;margin:0 auto}
+ .sigrow{display:flex;justify-content:space-between;margin-top:16mm;font-size:13px}
+ .sigrow div{border-top:1px solid #333;padding-top:3px;width:42mm;text-align:center}
+ .pagebreak{page-break-after:always}
+}
+</style>
+</head>
+<body>
+<div id="topbar">
+  <button class="iconbtn" onclick="openDrawer()" aria-label="Menu">☰</button>
+  <img id="topLogo" alt="">
+  <div class="t"><b id="topSchool">School Management</b><span id="topSub">Management System</span></div>
+  <button class="installbtn" onclick="installApp()">📲 App Download</button>
+</div>
+<div id="app">
+  <aside id="sidebar">
+    <div class="brand">
+      <img id="sideLogo" alt="">
+      <h1 id="sideSchool">School Management</h1>
+      <p id="sideSub">Management System</p>
+    </div>
+    <nav id="sideNav"></nav>
+    <button class="navbtn" onclick="installApp()">📲 &nbsp;App Download / Install</button>
+  </aside>
+  <main id="main">
+    <div id="connBanner"></div>
+    <section class="page" id="page-dashboard"></section>
+    <section class="page" id="page-admission"></section>
+    <section class="page" id="page-students"></section>
+    <section class="page" id="page-teachers"></section>
+    <section class="page" id="page-routine"></section>
+    <section class="page" id="page-attendance"></section>
+    <section class="page" id="page-exams"></section>
+    <section class="page" id="page-resultsheet"></section>
+    <section class="page" id="page-final"></section>
+    <section class="page" id="page-fees"></section>
+    <section class="page" id="page-notices"></section>
+    <section class="page" id="page-settings"></section>
+  </main>
+</div>
+<div id="drawer" onclick="if(event.target===this)closeDrawer()"><div class="panel">
+  <div class="brand" style="text-align:center;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:12px">
+    <img id="drawerLogo" alt="" style="width:60px;height:60px;object-fit:contain;background:#fff;border-radius:50%;padding:3px">
+    <div id="drawerSchool" style="font-weight:800;margin-top:6px">School Management</div>
+  </div>
+  <nav id="drawerNav"></nav>
+  <button class="navbtn" onclick="closeDrawer();installApp()">📲 &nbsp;App Download / Install</button>
+</div></div>
+<nav id="bottomnav"><div class="row" id="bottomNavRow"></div></nav>
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<div id="toast"></div>
+<div id="printArea"></div>
+<script>
+"use strict";
+/* ================= PURE LOGIC START (no DOM — unit tested) ================= */
+function gradeFor(pct){
+  pct = Number(pct) || 0;
+  if(pct >= 80) return {grade:"A+", point:5.00};
+  if(pct >= 70) return {grade:"A",  point:4.00};
+  if(pct >= 60) return {grade:"A-", point:3.50};
+  if(pct >= 50) return {grade:"B",  point:3.00};
+  if(pct >= 40) return {grade:"C",  point:2.00};
+  if(pct >= 33) return {grade:"D",  point:1.00};
+  return {grade:"F", point:0.00};
+}
+/* subjects: [{name,full}]  marks: array of number | "A" (absent) aligned with subjects */
+function computeResult(subjects, marks){
+  var rows = [], total = 0, fullTotal = 0, pointSum = 0, hasAbsent = false, hasFail = false;
+  subjects.forEach(function(s, i){
+    var full = Number(s.full) || 0; fullTotal += full;
+    var m = marks ? marks[i] : "";
+    if(m === "A" || m === "a" || m === "Absent"){
+      hasAbsent = true;
+      rows.push({subject:s.name, full:full, mark:"Absent", grade:"Absent", point:0});
+    } else {
+      var num = Number(m) || 0; total += num;
+      var pct = full > 0 ? (num / full) * 100 : 0;
+      var g = gradeFor(pct);
+      if(pct < 33) hasFail = true;
+      pointSum += g.point;
+      rows.push({subject:s.name, full:full, mark:num, grade:g.grade, point:g.point});
+    }
+  });
+  var percentage = fullTotal > 0 ? Math.round((total / fullTotal) * 10000) / 100 : 0;
+  var status = hasAbsent ? "Absent" : (hasFail ? "Fail" : "Pass");
+  var gpa = status === "Pass" && subjects.length ? Math.round((pointSum / subjects.length) * 100) / 100 : 0;
+  var overall = status === "Pass" ? gradeFor(percentage).grade : status;
+  return {rows:rows, total:total, fullTotal:fullTotal, percentage:percentage,
+          gpa:gpa, grade:overall, status:status};
+}
+/* entries: [{studentId,total,status}] -> {studentId: position|null} Pass only, by total desc, ties share position */
+function computePositions(entries){
+  var pass = entries.filter(function(e){ return e.status === "Pass"; })
+                    .slice().sort(function(a,b){ return (Number(b.total)||0) - (Number(a.total)||0); });
+  var out = {}, pos = 0, prevTotal = null;
+  pass.forEach(function(e, i){
+    if(prevTotal === null || Number(e.total) !== prevTotal){ pos = i + 1; prevTotal = Number(e.total); }
+    out[e.studentId] = pos;
+  });
+  entries.forEach(function(e){ if(!(e.studentId in out)) out[e.studentId] = null; });
+  return out;
+}
+function classStudents(students, className){
+  return students.filter(function(s){ return s.className === className; })
+                 .slice().sort(function(a,b){ return (Number(a.roll)||0) - (Number(b.roll)||0); });
+}
+function nextRoll(students, className){
+  var list = classStudents(students, className);
+  return list.length ? Math.max.apply(null, list.map(function(s){ return Number(s.roll)||0; })) + 1 : 1;
+}
+/* Re-roll a class 1..n keeping current order. Mutates copies, returns full students array. */
+function rerollClass(students, className){
+  var ordered = classStudents(students, className), rollOf = {};
+  ordered.forEach(function(s, i){ rollOf[s.id] = i + 1; });
+  return students.map(function(s){
+    if(s.className !== className) return s;
+    var c = Object.assign({}, s); c.roll = rollOf[s.id]; return c;
+  });
+}
+function canDeleteStudent(student){ return !student.idPrinted && student.status !== "Left"; }
+/* Delete + auto re-roll. Returns {students} or {error} when ID card already printed. */
+function deleteStudentLogic(students, studentId){
+  var st = students.find(function(s){ return s.id === studentId; });
+  if(!st) return {error:"Student not found"};
+  if(st.idPrinted) return {error:"ID card already printed — delete blocked until Year Update. Mark as Left instead."};
+  var rest = students.filter(function(s){ return s.id !== studentId; });
+  return {students: rerollClass(rest, st.className)};
+}
+/*
+ Year Update. students: all current; classes: ordered names;
+ finalMap: {studentId:{total,status}} status Pass|Fail|Absent; year: academic year label.
+ Rules: Pass -> next class by merit (total desc); last class Pass -> Archive(year).
+ Fail/Absent -> stay in same class, rolls AFTER incoming promoted students
+   (Fail first by total desc, then Absent by old roll).
+ Left -> Archive(reason Left), removed. Missing final entry (active) -> error, nothing changes.
+*/
+function yearUpdateLogic(students, classes, finalMap, year){
+  var missing = students.filter(function(s){
+    return s.status !== "Left" && !(finalMap && finalMap[s.id] && finalMap[s.id].status);
+  });
+  if(missing.length) return {error:"Final result missing for " + missing.length + " student(s)", missing:missing.map(function(s){return s.id;})};
+  var incoming = {}, repeaters = {}, archive = [];
+  classes.forEach(function(c){ incoming[c] = []; repeaters[c] = []; });
+  students.forEach(function(s){
+    if(s.status === "Left"){
+      archive.push({id:"ARC-" + s.id + "-" + year, studentId:s.id, name:s.name, className:s.className,
+                    roll:s.roll, year:String(year), reason:"Left", guardianPhone:s.guardianPhone || ""});
+      return;
+    }
+    var f = finalMap[s.id], idx = classes.indexOf(s.className);
+    if(f.status === "Pass"){
+      if(idx === classes.length - 1 || idx === -1){
+        archive.push({id:"ARC-" + s.id + "-" + year, studentId:s.id, name:s.name, className:s.className,
+                      roll:s.roll, year:String(year), reason:"Passed Out", total:Number(f.total)||0,
+                      guardianPhone:s.guardianPhone || ""});
+      } else {
+        incoming[classes[idx + 1]].push({student:s, total:Number(f.total)||0});
+      }
+    } else {
+      repeaters[s.className] = repeaters[s.className] || [];
+      repeaters[s.className].push({student:s, total:Number(f.total)||0, status:f.status});
+    }
+  });
+  var newStudents = [];
+  classes.forEach(function(c){
+    var inc = (incoming[c] || []).slice().sort(function(a,b){ return b.total - a.total; });
+    var rep = (repeaters[c] || []).slice().sort(function(a,b){
+      if(a.status !== b.status) return a.status === "Fail" ? -1 : 1;
+      if(a.status === "Fail") return b.total - a.total;
+      return (Number(a.student.roll)||0) - (Number(b.student.roll)||0);
+    });
+    inc.concat(rep).forEach(function(item, i){
+      var cpy = Object.assign({}, item.student);
+      cpy.className = c; cpy.roll = i + 1; cpy.status = "Active"; cpy.idPrinted = false;
+      newStudents.push(cpy);
+    });
+  });
+  return {students:newStudents, archive:archive};
+}
+function nextAcademicYear(year){
+  var n = parseInt(String(year).replace(/[^0-9]/g, ""), 10);
+  return isNaN(n) ? String(year) : String(n + 1);
+}
+/* ================= PURE LOGIC END ================= */
+
+/* ================= STATE ================= */
+var DEFAULT_FIREBASE = "https://school-managment-app-3ed82-default-rtdb.firebaseio.com";
+/* Apps Script link bosano ache — app khullei Google Sheet-e auto connect hobe.
+   Settings > Setup theke chaile change kora jabe. */
+var DEFAULT_SHEET = "https://script.google.com/macros/s/AKfycbx_ehm5kuI0t3ShszArUQgOKUP1NM2yDM9PgvdFjSSLg-RqzrElYLJPqPEdW2D7Um6T/exec";
+var DEFAULT_CLASSES = ["Nursery","KG","Class 1","Class 2","Class 3","Class 4","Class 5","Class 6","Class 7","Class 8","Class 9","Class 10"];
+var state = {
+  settings:{schoolName:"",address:"",phone:"",email:"",startTime:"",academicYear:String(new Date().getFullYear()),
+            logo:"",adminPinHash:"",feeByClass:{}},
+  classes:DEFAULT_CLASSES.slice(),
+  teachers:[], students:[], fees:[], results:[], archive:[],
+  routine:[], notices:[], exams:[], attendance:{}, attendanceMeta:{}, finalResults:{}
+};
+var config = {sheetUrl:DEFAULT_SHEET, firebaseUrl:DEFAULT_FIREBASE};
+var ui = {page:"dashboard", studentClass:"All", studentSearch:"", attClass:"", attDate:todayStr(),
+          feeMonth:todayStr().slice(0,7), feeClass:"All", finalClass:"", resultExamId:"", routineClass:"",
+          pinUnlocked:false, editingStudentId:"", editingTeacherId:"", editingExamId:"", lastResults:[],
+          attMode:"Present", attMarkedBy:""};
+var deferredInstall = null, qrScanner = null, scanning = false;
+
+function todayStr(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function uid(prefix){ return prefix + "-" + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2,6).toUpperCase(); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function $(id){ return document.getElementById(id); }
+function val(id){ var e=$(id); return e ? e.value.trim() : ""; }
+function toast(msg, isErr){
+  var t=$("toast"); t.textContent=msg; t.className=isErr?"err":""; t.style.display="block";
+  clearTimeout(t._h); t._h=setTimeout(function(){ t.style.display="none"; }, 3400);
+}
+function saveLocal(){
+  try{ localStorage.setItem("schoolAppState", JSON.stringify(state));
+       localStorage.setItem("schoolAppConfig", JSON.stringify(config)); }catch(e){}
+}
+function loadLocal(){
+  try{
+    var s=localStorage.getItem("schoolAppState"), c=localStorage.getItem("schoolAppConfig");
+    if(s){ var p=JSON.parse(s); Object.keys(state).forEach(function(k){ if(p[k]!==undefined) state[k]=p[k]; }); }
+    if(c){ var pc=JSON.parse(c); if(pc.sheetUrl) config.sheetUrl=pc.sheetUrl;
+           if(pc.firebaseUrl) config.firebaseUrl=pc.firebaseUrl; }
+  }catch(e){}
+  if(!state.classes || !state.classes.length) state.classes=DEFAULT_CLASSES.slice();
+  if(!ui.attClass) ui.attClass=state.classes[0];
+  if(!ui.finalClass) ui.finalClass=state.classes[0];
+  if(!ui.routineClass) ui.routineClass=state.classes[0];
+}
+function pinHash(pin){ var h=0; for(var i=0;i<pin.length;i++){ h=((h<<5)-h+pin.charCodeAt(i))|0; } return "h"+h; }
+function requirePin(actionLabel){
+  if(!state.settings.adminPinHash || ui.pinUnlocked) return true;
+  var pin=prompt("Admin PIN required for " + actionLabel + ":");
+  if(pin!==null && pinHash(pin)===state.settings.adminPinHash){ ui.pinUnlocked=true; return true; }
+  toast("Wrong PIN — cancelled", true); return false;
+}
+
+/* ================= SYNC: Firebase (REST) ================= */
+function fbBase(){ return (config.firebaseUrl||"").replace(/\/+$/,""); }
+function fbPut(path, data){
+  if(!fbBase()) return Promise.resolve(false);
+  return fetch(fbBase()+"/schoolApp/"+path+".json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})
+    .then(function(r){ return r.ok; }).catch(function(){ return false; });
+}
+function fbGetAll(){
+  if(!fbBase()) return Promise.resolve(null);
+  return fetch(fbBase()+"/schoolApp.json").then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; });
+}
+function syncFirebasePart(part){
+  var map={settings:state.settings, classes:state.classes, routine:state.routine,
+           notices:state.notices, exams:state.exams, finalResults:state.finalResults};
+  if(part==="attendanceDay"){
+    fbPut("attendanceMeta/"+ui.attDate, (state.attendanceMeta||{})[ui.attDate]||{});
+    return fbPut("attendance/"+ui.attDate, state.attendance[ui.attDate]||{});
+  }
+  if(map[part]!==undefined){
+    /* SOB SHEET A SAVE: Firebase live sync + Google Sheet-er Settings tab-e
+       backup/record hisebe o save hobe (id = part name). */
+    sheetUpsert("Settings",{id:part, updatedAt:new Date().toISOString(), data:map[part]});
+    return fbPut(part, map[part]);
+  }
+  return Promise.resolve(false);
+}
+/* ================= SYNC: Google Sheets (Apps Script) ================= */
+/* Sheet-e save fail hole (internet nai / purono script version) queue-te
+   thakbe, connection fire ele auto retry hobe. Fake success dekhano hobe na. */
+var pendingSheet=[];
+try{ pendingSheet=JSON.parse(localStorage.getItem("schoolAppPendingSheet")||"[]"); }catch(e){ pendingSheet=[]; }
+function savePendingSheet(){ try{ localStorage.setItem("schoolAppPendingSheet",JSON.stringify(pendingSheet)); }catch(e){} }
+function queueSheet(payload){
+  var key=payload.action+"|"+payload.sheet+"|"+((payload.record&&payload.record.id)||payload.id||"");
+  pendingSheet=pendingSheet.filter(function(q){
+    return (q.action+"|"+q.sheet+"|"+((q.record&&q.record.id)||q.id||""))!==key;
+  });
+  pendingSheet.push(payload); savePendingSheet();
+}
+function sheetPost(payload, noQueue){
+  if(!config.sheetUrl){ if(!noQueue) queueSheet(payload); return Promise.resolve(false); }
+  return fetch(config.sheetUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+    .then(function(r){ return r.json().catch(function(){return {};}); })
+    .then(function(j){
+      var ok=!!(j && j.ok);
+      if(!ok && !noQueue) queueSheet(payload);
+      return ok;
+    }).catch(function(){ if(!noQueue) queueSheet(payload); return false; });
+}
+var flushingSheet=false;
+function flushPendingSheet(){
+  if(flushingSheet || !pendingSheet.length || !config.sheetUrl) return Promise.resolve(false);
+  flushingSheet=true;
+  var items=pendingSheet.slice();
+  var chain=Promise.resolve(), allOk=true;
+  items.forEach(function(payload){
+    chain=chain.then(function(){
+      return sheetPost(payload,true).then(function(ok){
+        if(ok){ pendingSheet=pendingSheet.filter(function(q){ return q!==payload; }); savePendingSheet(); }
+        else allOk=false;
+      });
+    });
+  });
+  return chain.then(function(){
+    flushingSheet=false;
+    if(allOk && !pendingSheet.length) toast("Sheet-e baki save gula hoye geche ✅");
+    renderBanner();
+    return allOk;
+  });
+}
+function sheetUpsert(sheet, record){ return sheetPost({action:"upsert",sheet:sheet,record:record}); }
+function sheetDelete(sheet, id){ return sheetPost({action:"delete",sheet:sheet,id:id}); }
+function sheetReplaceAll(sheet, records){ return sheetPost({action:"replaceAll",sheet:sheet,records:records}); }
+function sheetGetAll(){
+  if(!config.sheetUrl) return Promise.resolve(null);
+  return fetch(config.sheetUrl+"?action=listAll").then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; });
+}
+function connected(){ return !!(config.sheetUrl || fbBase()); }
+function renderBanner(){
+  var b=$("connBanner");
+  if(!config.sheetUrl){
+    b.innerHTML='<div class="banner warn"><b>Not connected to Google Sheet yet</b> — data is only on this device. '+
+      'Go to <a href="#" onclick="goPage(\'settings\');return false">Settings → Setup</a> and paste the Apps Script link.</div>';
+  } else if(pendingSheet.length){
+    b.innerHTML='<div class="banner err"><b>Sheet-e '+pendingSheet.length+'-ta save baki ache ❌</b> — internet check korun, '+
+      'ba Apps Script notun version deploy kora hoyeche kina dekhen. Connection ele auto save hobe. '+
+      '<a href="#" onclick="flushPendingSheet();return false">Ekhon retry korun</a></div>';
+  } else {
+    b.innerHTML='<div class="banner ok">Connected ✅ — Sob data Google Sheet-e save hoy (student/teacher/fee/result/attendance/settings) + Firebase live sync on.</div>';
+  }
+}
+function pullRemote(){
+  return Promise.all([fbGetAll(), sheetGetAll()]).then(function(res){
+    var d=res[0], j=res[1];
+    var sheetData=(j && j.ok && j.data) ? j.data : null;
+    /* Settings backup theke restore — sudhu Firebase-e na thakle
+       (Firebase live source, Sheet holo record/backup). */
+    var backup={};
+    if(sheetData && sheetData.Settings){
+      sheetData.Settings.forEach(function(r){ if(r && r.id) backup[r.id]=r.data; });
+    }
+    function pick(part, fbVal){
+      if(fbVal!==undefined && fbVal!==null && !(Array.isArray(fbVal)&&!fbVal.length&&backup[part])) return fbVal;
+      return backup[part];
+    }
+    if(d || sheetData){
+      var st=pick("settings", d&&d.settings);
+      if(st) state.settings=Object.assign(state.settings,st);
+      var cl=pick("classes", d&&d.classes);
+      if(cl && cl.length) state.classes=cl;
+      var rt=pick("routine", d&&d.routine); if(rt) state.routine=rt;
+      var nt=pick("notices", d&&d.notices); if(nt) state.notices=nt;
+      var ex=pick("exams", d&&d.exams); if(ex) state.exams=ex;
+      var fr=pick("finalResults", d&&d.finalResults); if(fr) state.finalResults=fr;
+    }
+    if(sheetData){
+      if(sheetData.Students) state.students=sheetData.Students;
+      if(sheetData.Teachers) state.teachers=sheetData.Teachers;
+      if(sheetData.Fees) state.fees=sheetData.Fees;
+      if(sheetData.Results) state.results=sheetData.Results;
+      if(sheetData.Archive) state.archive=sheetData.Archive;
+    }
+    /* Attendance merge: Firebase (live) + Google Sheet (record).
+       Conflict hole jeta pore mark kora (latest time) seta jitbe;
+       time na thakle Sheet-er ta jitbe. */
+    var att={}, meta={};
+    function putAtt(date,sid,status,time,markedBy,force){
+      if(!date||!sid||!status) return;
+      if(!att[date]){ att[date]={}; meta[date]={}; }
+      var old=meta[date][sid];
+      if(force || !old || !old.time || (time && time>=old.time)){
+        att[date][sid]=status;
+        meta[date][sid]={status:status,time:time||(old&&old.time)||"",markedBy:markedBy||(old&&old.markedBy)||""};
+      }
+    }
+    Object.keys(state.attendance||{}).forEach(function(date){
+      Object.keys(state.attendance[date]||{}).forEach(function(sid){
+        var m=((state.attendanceMeta||{})[date]||{})[sid]||{};
+        putAtt(date,sid,state.attendance[date][sid],m.time,m.markedBy,false);
+      });
+    });
+    if(d && d.attendance){
+      Object.keys(d.attendance).forEach(function(date){
+        Object.keys(d.attendance[date]||{}).forEach(function(sid){
+          var m=(((d.attendanceMeta||{})[date])||{})[sid]||{};
+          putAtt(date,sid,d.attendance[date][sid],m.time,m.markedBy,false);
+        });
+      });
+    }
+    if(sheetData && sheetData.Attendance){
+      sheetData.Attendance.forEach(function(r){
+        if(r) putAtt(r.date,r.studentId,r.status,r.time,r.markedBy,false);
+      });
+    }
+    /* Queue-te thaka (ekhono Sheet-e jay nai) attendance local-ei thakbe */
+    pendingSheet.forEach(function(q){
+      if(q.sheet==="Attendance" && q.record)
+        putAtt(q.record.date,q.record.studentId,q.record.status,q.record.time,q.record.markedBy,true);
+    });
+    state.attendance=att; state.attendanceMeta=meta;
+    saveLocal(); renderAll();
+    /* Backfill: Sheet-e na thaka settings/attendance auto Sheet-e pathano
+       hobe (purono script hole queue-te thakbe, redeploy-er por jabe). */
+    if(sheetData){
+      ["settings","classes","routine","notices","exams","finalResults"].forEach(function(part){
+        if(backup[part]===undefined) syncFirebasePart(part);
+      });
+      if(!(sheetData.Attendance && sheetData.Attendance.length)){
+        var attRecords=[];
+        Object.keys(att).forEach(function(date){
+          Object.keys(att[date]).forEach(function(sid){
+            var stu=studentById(sid)||{id:sid,name:"",className:"",roll:""};
+            var m=(meta[date]||{})[sid]||{};
+            attRecords.push(attendanceRecord(date,stu,att[date][sid],m.markedBy,m.time||""));
+          });
+        });
+        if(attRecords.length) sheetPost({action:"bulk",sheet:"Attendance",records:attRecords});
+      }
+    }
+    flushPendingSheet();
+  });
+}
+function persist(sheetName, record){
+  saveLocal();
+  if(sheetName && record) sheetUpsert(sheetName, record);
+}
+
+/* ================= NAV / RENDER CORE ================= */
+var PAGES=[
+ ["dashboard","🏠","Dashboard"],["admission","📝","Admission"],["students","🎓","Students"],
+ ["teachers","👩‍🏫","Teachers"],["routine","🕘","Routine"],["attendance","✅","Attendance"],
+ ["exams","📄","Exams & Admit"],["resultsheet","🏆","Result Sheet"],["final","🎯","Final & Year Update"],
+ ["fees","💰","Fees"],["notices","📢","Notices"],["settings","⚙️","Settings"]
+];
+function renderNav(){
+  var html=PAGES.map(function(p){
+    return '<button class="navbtn'+(ui.page===p[0]?" active":"")+'" onclick="goPage(\''+p[0]+'\')">'+p[1]+" &nbsp;"+p[2]+"</button>";
+  }).join("");
+  $("sideNav").innerHTML=html; $("drawerNav").innerHTML=html;
+  var bottom=[["dashboard","🏠","Home"],["students","🎓","Students"],["attendance","✅","Present"],["fees","💰","Fees"]];
+  $("bottomNavRow").innerHTML=bottom.map(function(p){
+    return '<button class="'+(ui.page===p[0]?"active":"")+'" onclick="goPage(\''+p[0]+'\')"><span class="ic">'+p[1]+"</span>"+p[2]+"</button>";
+  }).join("")+'<button onclick="openDrawer()"><span class="ic">☰</span>More</button>';
+  var name=state.settings.schoolName||"School Management";
+  var sub=(state.settings.academicYear?("Academic Year "+state.settings.academicYear):"Management System");
+  $("sideSchool").textContent=name; $("topSchool").textContent=name; $("drawerSchool").textContent=name;
+  $("sideSub").textContent=sub; $("topSub").textContent=sub;
+  document.title=name+" — Management System";
+  var logo=state.settings.logo||"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0f6b4f"/><text x="50" y="64" font-size="42" text-anchor="middle" fill="#c9a227" font-family="Arial" font-weight="bold">S</text></svg>');
+  $("sideLogo").src=logo; $("topLogo").src=logo; $("drawerLogo").src=logo;
+}
+function openDrawer(){ $("drawer").style.display="block"; }
+function closeDrawer(){ $("drawer").style.display="none"; }
+function goPage(page){
+  if(page==="settings" && state.settings.adminPinHash && !ui.pinUnlocked){
+    if(!requirePin("Settings")) return;
+  }
+  if(page!=="attendance") stopScan();
+  ui.page=page; closeDrawer();
+  PAGES.forEach(function(p){ $("page-"+p[0]).classList.toggle("active", p[0]===page); });
+  renderNav(); renderPage(page);
+  window.scrollTo(0,0);
+}
+function renderPage(page){
+  ({dashboard:renderDashboard,admission:renderAdmission,students:renderStudents,teachers:renderTeachers,
+    routine:renderRoutine,attendance:renderAttendance,exams:renderExams,resultsheet:renderResultSheet,
+    final:renderFinal,fees:renderFees,notices:renderNotices,settings:renderSettings}[page]||renderDashboard)();
+}
+function renderAll(){ renderBanner(); renderNav(); renderPage(ui.page); }
+function classOptions(selected, includeAll){
+  var h=includeAll?'<option value="All"'+(selected==="All"?" selected":"")+'>All Classes</option>':"";
+  return h+state.classes.map(function(c){
+    return '<option value="'+esc(c)+'"'+(c===selected?" selected":"")+">"+esc(c)+"</option>";
+  }).join("");
+}
+function studentById(id){ return state.students.find(function(s){ return s.id===id; }); }
+function activeStudents(){ return state.students.filter(function(s){ return s.status!=="Left"; }); }
+function showModal(html){ $("modalBox").innerHTML=html; $("modal").style.display="block"; }
+function closeModal(){ $("modal").style.display="none"; }
+$("modal").addEventListener("click",function(e){ if(e.target===this) closeModal(); });
+
+/* Photo: compress to passport thumbnail so base64 fits a Sheet cell */
+function compressPhoto(file, maxW, maxH, cb){
+  var reader=new FileReader();
+  reader.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      var scale=Math.min(1, maxW/img.width, maxH/img.height);
+      var canvas=document.createElement("canvas");
+      canvas.width=Math.max(1,Math.round(img.width*scale));
+      canvas.height=Math.max(1,Math.round(img.height*scale));
+      canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+      cb(canvas.toDataURL("image/jpeg",0.72));
+    };
+    img.onerror=function(){ toast("Photo could not be read",true); };
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+function makeQR(el, text, size){
+  if(typeof QRCode==="undefined"){ el.innerHTML='<span class="muted">QR unavailable (no internet)</span>'; return; }
+  el.innerHTML="";
+  new QRCode(el,{text:String(text),width:size||90,height:size||90,correctLevel:QRCode.CorrectLevel.M});
+}
+function printHTML(html, qrJobs){
+  $("printArea").innerHTML=html;
+  (qrJobs||[]).forEach(function(job){
+    var el=document.querySelector('[data-qr="'+job.key+'"]');
+    if(el) makeQR(el, job.text, job.size||90);
+  });
+  setTimeout(function(){ window.print(); }, 250);
+}
+function schoolHeaderHTML(){
+  var s=state.settings;
+  return '<div class="p-head">'+(s.logo?'<img src="'+s.logo+'">':"")+
+    "<h1>"+esc(s.schoolName||"School Name")+"</h1>"+
+    (s.address?"<p>"+esc(s.address)+"</p>":"")+
+    ((s.phone||s.email)?"<p>"+esc([s.phone,s.email].filter(Boolean).join("  |  "))+"</p>":"")+
+    "</div>";
+}
+
+/* ================= DASHBOARD ================= */
+function renderDashboard(){
+  var today=state.attendance[todayStr()]||{};
+  var present=Object.keys(today).filter(function(k){ return today[k]==="Present" && studentById(k); }).length;
+  var absentMarked=Object.keys(today).filter(function(k){ return today[k]==="Absent" && studentById(k); }).length;
+  var month=todayStr().slice(0,7);
+  var feeMonth=state.fees.filter(function(f){ return f.month===month; })
+    .reduce(function(a,f){ return a+(Number(f.amount)||0); },0);
+  var el=$("page-dashboard");
+  el.innerHTML='<h2 class="page-title">Dashboard</h2><p class="sub">'+
+    esc(state.settings.schoolName||"Set your school name in Settings")+
+    (state.settings.startTime?(" &nbsp;•&nbsp; School starts "+esc(state.settings.startTime)):"")+"</p>"+
+    '<div class="grid g4">'+
+    stat(activeStudents().length,"Total Students")+stat(state.teachers.length,"Total Teachers")+
+    stat(state.classes.length,"Classes")+stat(present,"Present Today")+
+    stat(absentMarked,"Absent Marked Today")+stat("৳ "+feeMonth.toLocaleString(),"Fee Collected ("+month+")")+
+    stat(state.students.filter(function(s){return s.status==="Left";}).length,"Left (waiting Year Update)")+
+    stat(state.archive.length,"Archived Students")+"</div>"+
+    '<div class="card" style="margin-top:16px"><h3>Quick Actions</h3><div class="btnrow">'+
+    '<button class="btn" onclick="goPage(\'admission\')">📝 New Admission</button>'+
+    '<button class="btn gold" onclick="goPage(\'attendance\')">✅ Take Attendance (QR Scan)</button>'+
+    '<button class="btn light" onclick="goPage(\'students\')">🎓 Students & ID Cards</button>'+
+    '<button class="btn light" onclick="goPage(\'fees\')">💰 Collect Fee</button>'+
+    '<button class="btn gold" onclick="installApp()">📲 App Download / Install</button></div></div>'+
+    '<div class="card"><h3>📢 Notice Board</h3>'+
+    (state.notices.length? state.notices.slice().reverse().slice(0,5).map(function(n){
+      return '<div class="notice"><b>'+esc(n.title)+'</b> <small>'+esc(n.date)+'</small><br>'+esc(n.body)+"</div>";
+    }).join("") : '<p class="muted">No notices yet. Add from Notices page.</p>')+"</div>"+
+    '<div class="card"><h3>Students by Class</h3><div class="tablewrap"><table><tr><th>Class</th><th>Students</th><th>Monthly Fee</th></tr>'+
+    state.classes.map(function(c){
+      return "<tr><td>"+esc(c)+"</td><td>"+classStudents(activeStudents(),c).length+"</td><td>৳ "+
+        Number(state.settings.feeByClass[c]||0).toLocaleString()+"</td></tr>";
+    }).join("")+"</table></div></div>";
+  function stat(n,l){ return '<div class="stat"><div class="n">'+n+'</div><div class="l">'+l+"</div></div>"; }
+}
+
+/* ================= ADMISSION ================= */
+var admissionPhoto="";
+function renderAdmission(editStudent){
+  var s=editStudent||{};
+  admissionPhoto=s.photo||"";
+  ui.editingStudentId=s.id||"";
+  var el=$("page-admission");
+  el.innerHTML='<h2 class="page-title">'+(s.id?"Edit Student":"Online Admission Form")+'</h2>'+
+  '<p class="sub">Fill student + guardian information with passport-size photo. Roll is given automatically (last in class).</p>'+
+  '<div class="card"><h3>Student Information</h3><div class="grid g2">'+
+  field("Full Name *","ad-name",s.name)+
+  '<div class="field"><label>Class *</label><select id="ad-class">'+classOptions(s.className||state.classes[0])+"</select></div>"+
+  field("Section","ad-section",s.section)+
+  '<div class="field"><label>Gender</label><select id="ad-gender">'+
+    ["Male","Female","Other"].map(function(g){return '<option'+(s.gender===g?" selected":"")+">"+g+"</option>";}).join("")+"</select></div>"+
+  '<div class="field"><label>Date of Birth</label><input type="date" id="ad-dob" value="'+esc(s.dob||"")+'"></div>'+
+  '<div class="field"><label>Blood Group</label><select id="ad-blood"><option value="">—</option>'+
+    ["A+","A-","B+","B-","AB+","AB-","O+","O-"].map(function(g){return '<option'+(s.blood===g?" selected":"")+">"+g+"</option>";}).join("")+"</select></div>"+
+  field("Religion","ad-religion",s.religion)+field("Previous School","ad-prev",s.previousSchool)+
+  '</div><div class="field"><label>Address</label><textarea id="ad-address">'+esc(s.address||"")+"</textarea></div>"+
+  '<div class="field"><label>Passport-size Photo</label>'+
+  '<img class="photoprev" id="ad-photo-prev" src="'+(admissionPhoto||"")+'" alt="" onerror="this.style.visibility=\'hidden\'" onload="this.style.visibility=\'visible\'">'+
+  '<input type="file" accept="image/*" style="margin-top:8px" onchange="admissionPhotoPicked(this)"></div></div>'+
+  '<div class="card"><h3>Guardian Information</h3><div class="grid g2">'+
+  field("Guardian Name *","ad-gname",s.guardianName)+field("Relation (Father/Mother/…)","ad-relation",s.relation)+
+  field("Occupation","ad-occupation",s.occupation)+field("Guardian Mobile Number *","ad-gphone",s.guardianPhone,"tel")+
+  field("Email","ad-gemail",s.guardianEmail,"email")+
+  '</div><div class="btnrow"><button class="btn gold" onclick="submitAdmission()">'+
+  (s.id?"💾 Save Changes":"✅ Complete Admission")+"</button>"+
+  (s.id?'<button class="btn light" onclick="renderAdmission()">Cancel Edit</button>':"")+"</div></div>";
+  function field(label,id,value,type){
+    return '<div class="field"><label>'+label+'</label><input id="'+id+'" type="'+(type||"text")+'" value="'+esc(value||"")+'"></div>';
+  }
+}
+function admissionPhotoPicked(input){
+  if(!input.files[0]) return;
+  compressPhoto(input.files[0],160,200,function(data){
+    admissionPhoto=data; var p=$("ad-photo-prev"); p.src=data; p.style.visibility="visible";
+  });
+}
+function submitAdmission(){
+  var name=val("ad-name"), className=val("ad-class"), gname=val("ad-gname"), gphone=val("ad-gphone");
+  if(!name||!className||!gname||!gphone){ toast("Name, Class, Guardian name & mobile are required",true); return; }
+  var editing=ui.editingStudentId?studentById(ui.editingStudentId):null;
+  var student=Object.assign({}, editing||{}, {
+    id: editing?editing.id:("STU-"+state.settings.academicYear+"-"+String(state.students.length+state.archive.length+1).padStart(4,"0")+"-"+Math.random().toString(36).slice(2,5).toUpperCase()),
+    name:name, className:className, section:val("ad-section"), gender:val("ad-gender"), dob:val("ad-dob"),
+    blood:val("ad-blood"), religion:val("ad-religion"), previousSchool:val("ad-prev"), address:val("ad-address"),
+    photo:admissionPhoto, guardianName:gname, relation:val("ad-relation"), occupation:val("ad-occupation"),
+    guardianPhone:gphone, guardianEmail:val("ad-gemail"),
+    roll: editing?(editing.className===className?editing.roll:nextRoll(state.students,className)):nextRoll(state.students,className),
+    status: editing?editing.status:"Active", idPrinted: editing?!!editing.idPrinted:false,
+    admissionDate: editing?editing.admissionDate:todayStr()
+  });
+  if(editing){
+    state.students=state.students.map(function(s){ return s.id===student.id?student:s; });
+    if(editing.className!==className) state.students=rerollClass(state.students,editing.className);
+    toast("Student updated: "+student.name);
+  } else {
+    state.students.push(student);
+    toast("Admission complete — "+student.name+", "+className+", Roll "+student.roll);
+  }
+  persist("Students", student);
+  ui.editingStudentId=""; admissionPhoto="";
+  goPage("students");
+}
+
+/* ================= STUDENTS + ID CARD ================= */
+function renderStudents(){
+  var list=state.students.filter(function(s){
+    if(ui.studentClass!=="All" && s.className!==ui.studentClass) return false;
+    var q=ui.studentSearch.toLowerCase();
+    if(q && (s.name+" "+s.id+" "+(s.guardianPhone||"")).toLowerCase().indexOf(q)===-1) return false;
+    return true;
+  }).sort(function(a,b){
+    var ca=state.classes.indexOf(a.className), cb=state.classes.indexOf(b.className);
+    return ca!==cb?ca-cb:(Number(a.roll)||0)-(Number(b.roll)||0);
+  });
+  $("page-students").innerHTML='<h2 class="page-title">Students</h2><p class="sub">'+list.length+' student(s) shown. ID card print korle delete bondho — Left mark korte hobe, Year Update-e remove hobe.</p>'+
+  '<div class="card"><div class="grid g2">'+
+  '<div class="field"><label>Class</label><select onchange="ui.studentClass=this.value;renderStudents()">'+classOptions(ui.studentClass,true)+"</select></div>"+
+  '<div class="field"><label>Search (name / ID / guardian mobile)</label><input value="'+esc(ui.studentSearch)+'" oninput="ui.studentSearch=this.value;renderStudents();var i=document.querySelector(\'#page-students input\');i.focus();i.setSelectionRange(i.value.length,i.value.length)"></div>'+
+  '</div><div class="btnrow"><button class="btn" onclick="goPage(\'admission\')">📝 New Admission</button>'+
+  '<button class="btn gold" onclick="printIdCards(\''+esc(ui.studentClass)+'\')">🪪 Print ID Cards ('+esc(ui.studentClass)+")</button></div></div>"+
+  '<div class="card"><div class="tablewrap"><table><tr><th>Photo</th><th>Roll</th><th>Name / ID</th><th>Class</th><th>Guardian</th><th>Status</th><th>Actions</th></tr>'+
+  (list.length?list.map(function(s){
+    return "<tr><td>"+(s.photo?'<img class="avatar" src="'+s.photo+'">':'<div class="avatar"></div>')+"</td>"+
+    "<td><b>"+esc(s.roll)+"</b></td><td><b>"+esc(s.name)+"</b><br><span class='muted'>"+esc(s.id)+"</span></td>"+
+    "<td>"+esc(s.className)+(s.section?" ("+esc(s.section)+")":"")+"</td>"+
+    "<td>"+esc(s.guardianName)+"<br><span class='muted'>"+esc(s.guardianPhone)+"</span></td>"+
+    "<td>"+(s.status==="Left"?'<span class="badge red">Left</span>':'<span class="badge green">Active</span>')+
+    (s.idPrinted?' <span class="badge gold">ID Printed</span>':"")+"</td>"+
+    '<td><div class="btnrow" style="margin:0">'+
+    '<button class="btn small light" onclick="editStudent(\''+s.id+'\')">Edit</button>'+
+    '<button class="btn small" onclick="printIdCards(null,\''+s.id+'\')">ID Card</button>'+
+    (s.status!=="Left"?'<button class="btn small gold" onclick="markLeft(\''+s.id+'\')">Left</button>':"")+
+    '<button class="btn small red" onclick="deleteStudent(\''+s.id+'\')">Delete</button>'+
+    "</div></td></tr>";
+  }).join(""):'<tr><td colspan="7" class="muted">No students found. Admission form theke student add korun.</td></tr>')+
+  "</table></div></div>";
+}
+function editStudent(id){
+  var s=studentById(id); if(!s) return;
+  ui.page="admission";
+  PAGES.forEach(function(p){ $("page-"+p[0]).classList.toggle("active",p[0]==="admission"); });
+  renderNav(); renderAdmission(s); window.scrollTo(0,0);
+}
+function markLeft(id){
+  var s=studentById(id); if(!s) return;
+  if(!confirm(s.name+" ke Left mark korben? Roll reserved thakbe, QR scan-e Left dekhabe. Year Update-e remove/archive hobe.")) return;
+  s.status="Left"; persist("Students",s); renderStudents(); toast(s.name+" marked Left");
+}
+function deleteStudent(id){
+  var s=studentById(id); if(!s) return;
+  if(!requirePin("Delete student")) return;
+  var res=deleteStudentLogic(state.students,id);
+  if(res.error){ toast(res.error,true); return; }
+  if(!confirm("Delete "+s.name+" ("+s.className+", Roll "+s.roll+")? Class-er roll auto thik hoye jabe.")) return;
+  state.students=res.students; saveLocal();
+  sheetDelete("Students",id);
+  classStudents(state.students,s.className).forEach(function(x){ sheetUpsert("Students",x); });
+  renderStudents(); toast("Deleted — rolls auto-adjusted");
+}
+function idCardHTML(s, qrKey){
+  var set=state.settings;
+  return '<div class="idcard"><div class="ih">'+(set.logo?'<img class="logo" src="'+set.logo+'">':"")+
+    "<div><b>"+esc(set.schoolName||"School Name")+"</b><span>"+esc(set.address||"")+"</span><br><span><b>STUDENT ID CARD</b> • "+esc(set.academicYear)+"</span></div></div>"+
+    '<div class="ib">'+(s.photo?'<img class="photo" src="'+s.photo+'">':'<div class="photo" style="width:20mm;height:24mm;border:1px solid #999"></div>')+
+    '<div class="info"><b class="nm">'+esc(s.name)+"</b><br>Class: <b>"+esc(s.className)+(s.section?" ("+esc(s.section)+")":"")+
+    "</b> &nbsp; Roll: <b>"+esc(s.roll)+"</b><br>ID: "+esc(s.id)+"<br>Guardian: "+esc(s.guardianName)+
+    "<br>Guardian Mobile: <b>"+esc(s.guardianPhone)+"</b></div>"+
+    '<div class="qr"><span class="qrbox" data-qr="'+qrKey+'"></span><br>Scan for Attendance</div></div></div>';
+}
+function printIdCards(className, singleId){
+  var list=singleId?[studentById(singleId)].filter(Boolean)
+    : classStudents(activeStudents(), className==="All"?null:className);
+  if(className==="All") list=activeStudents().slice().sort(function(a,b){
+    var ca=state.classes.indexOf(a.className),cb=state.classes.indexOf(b.className);
+    return ca!==cb?ca-cb:(Number(a.roll)||0)-(Number(b.roll)||0); });
+  if(!list.length){ toast("No students to print",true); return; }
+  var jobs=[], html='<div class="p-title">Student ID Cards'+(className&&className!=="All"?" — "+esc(className):"")+"</div>";
+  list.forEach(function(s,i){
+    var key="idqr"+i; jobs.push({key:key,text:s.id,size:64});
+    html+=idCardHTML(s,key);
+    if(!s.idPrinted){ s.idPrinted=true; persist("Students",s); }
+  });
+  printHTML(html,jobs);
+  toast(list.length+" ID card ready — print/PDF theke download korun");
+  setTimeout(renderStudents,600);
+}
+
+/* ================= TEACHERS ================= */
+var teacherPhoto="";
+function renderTeachers(){
+  var editing=ui.editingTeacherId?state.teachers.find(function(t){return t.id===ui.editingTeacherId;}):null;
+  teacherPhoto=editing?(editing.photo||""):"";
+  $("page-teachers").innerHTML='<h2 class="page-title">Teachers</h2><p class="sub">Total teachers: <b>'+state.teachers.length+"</b></p>"+
+  '<div class="card"><h3>'+(editing?"Edit Teacher":"Add Teacher")+'</h3><div class="grid g2">'+
+  '<div class="field"><label>Name *</label><input id="tc-name" value="'+esc(editing?editing.name:"")+'"></div>'+
+  '<div class="field"><label>Subject</label><input id="tc-subject" value="'+esc(editing?editing.subject:"")+'"></div>'+
+  '<div class="field"><label>Mobile</label><input id="tc-phone" type="tel" value="'+esc(editing?editing.phone:"")+'"></div>'+
+  '<div class="field"><label>Qualification</label><input id="tc-qual" value="'+esc(editing?editing.qualification:"")+'"></div>'+
+  '</div><div class="field"><label>Photo</label><img class="photoprev" id="tc-photo-prev" src="'+teacherPhoto+'" alt="" onerror="this.style.visibility=\'hidden\'" onload="this.style.visibility=\'visible\'">'+
+  '<input type="file" accept="image/*" style="margin-top:8px" onchange="teacherPhotoPicked(this)"></div>'+
+  '<div class="btnrow"><button class="btn gold" onclick="saveTeacher()">'+(editing?"💾 Save Changes":"➕ Add Teacher")+"</button>"+
+  (editing?'<button class="btn light" onclick="ui.editingTeacherId=\'\';renderTeachers()">Cancel</button>':"")+"</div></div>"+
+  '<div class="card"><div class="tablewrap"><table><tr><th>Photo</th><th>Name</th><th>Subject</th><th>Mobile</th><th>Qualification</th><th>Actions</th></tr>'+
+  (state.teachers.length?state.teachers.map(function(t){
+    return "<tr><td>"+(t.photo?'<img class="avatar" src="'+t.photo+'">':'<div class="avatar"></div>')+"</td><td><b>"+esc(t.name)+
+    "</b></td><td>"+esc(t.subject)+"</td><td>"+esc(t.phone)+"</td><td>"+esc(t.qualification)+"</td>"+
+    '<td><div class="btnrow" style="margin:0"><button class="btn small light" onclick="ui.editingTeacherId=\''+t.id+'\';renderTeachers()">Edit</button>'+
+    '<button class="btn small red" onclick="deleteTeacher(\''+t.id+'\')">Delete</button></div></td></tr>';
+  }).join(""):'<tr><td colspan="6" class="muted">No teachers yet.</td></tr>')+"</table></div></div>";
+}
+function teacherPhotoPicked(input){
+  if(!input.files[0]) return;
+  compressPhoto(input.files[0],160,200,function(data){
+    teacherPhoto=data; var p=$("tc-photo-prev"); p.src=data; p.style.visibility="visible";
+  });
+}
+function saveTeacher(){
+  var name=val("tc-name"); if(!name){ toast("Teacher name required",true); return; }
+  var t={id:ui.editingTeacherId||uid("TCH"),name:name,subject:val("tc-subject"),phone:val("tc-phone"),
+         qualification:val("tc-qual"),photo:teacherPhoto};
+  if(ui.editingTeacherId) state.teachers=state.teachers.map(function(x){return x.id===t.id?t:x;});
+  else state.teachers.push(t);
+  ui.editingTeacherId=""; persist("Teachers",t); renderTeachers(); toast("Teacher saved: "+name);
+}
+function deleteTeacher(id){
+  if(!requirePin("Delete teacher")) return;
+  if(!confirm("Delete this teacher?")) return;
+  state.teachers=state.teachers.filter(function(t){return t.id!==id;});
+  saveLocal(); sheetDelete("Teachers",id); renderTeachers();
+}
+
+/* ================= ROUTINE ================= */
+function renderRoutine(){
+  var rows=state.routine.filter(function(r){return r.className===ui.routineClass;});
+  var days=["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday","Friday"];
+  $("page-routine").innerHTML='<h2 class="page-title">Class Routine</h2><p class="sub">School start: '+esc(state.settings.startTime||"— (Settings-e set korun)")+"</p>"+
+  '<div class="card"><div class="grid g3">'+
+  '<div class="field"><label>Class</label><select onchange="ui.routineClass=this.value;renderRoutine()">'+classOptions(ui.routineClass)+"</select></div>"+
+  '<div class="field"><label>Day</label><select id="rt-day">'+days.map(function(d){return "<option>"+d+"</option>";}).join("")+"</select></div>"+
+  '<div class="field"><label>Period</label><input id="rt-period" placeholder="1st / 2nd / 3rd"></div>'+
+  '<div class="field"><label>Start Time</label><input id="rt-start" type="time"></div>'+
+  '<div class="field"><label>End Time</label><input id="rt-end" type="time"></div>'+
+  '<div class="field"><label>Subject</label><input id="rt-subject"></div>'+
+  '<div class="field"><label>Teacher</label><select id="rt-teacher"><option value="">—</option>'+
+    state.teachers.map(function(t){return '<option value="'+esc(t.name)+'">'+esc(t.name)+"</option>";}).join("")+"</select></div>"+
+  '</div><div class="btnrow"><button class="btn gold" onclick="addRoutine()">➕ Add Period</button>'+
+  '<button class="btn light" onclick="printRoutine()">🖨 Print Routine ('+esc(ui.routineClass)+")</button></div></div>"+
+  '<div class="card"><div class="tablewrap"><table><tr><th>Day</th><th>Period</th><th>Time</th><th>Subject</th><th>Teacher</th><th></th></tr>'+
+  (rows.length?rows.map(function(r){
+    return "<tr><td>"+esc(r.day)+"</td><td>"+esc(r.period)+"</td><td>"+esc(r.start)+" – "+esc(r.end)+"</td><td><b>"+
+      esc(r.subject)+"</b></td><td>"+esc(r.teacher)+'</td><td><button class="btn small red" onclick="deleteRoutine(\''+r.id+'\')">Delete</button></td></tr>';
+  }).join(""):'<tr><td colspan="6" class="muted">No routine for this class yet.</td></tr>')+"</table></div></div>";
+}
+function addRoutine(){
+  var subject=val("rt-subject"); if(!subject){ toast("Subject required",true); return; }
+  state.routine.push({id:uid("RT"),className:ui.routineClass,day:val("rt-day"),period:val("rt-period"),
+    start:val("rt-start"),end:val("rt-end"),subject:subject,teacher:val("rt-teacher")});
+  saveLocal(); syncFirebasePart("routine"); renderRoutine(); toast("Period added");
+}
+function deleteRoutine(id){
+  state.routine=state.routine.filter(function(r){return r.id!==id;});
+  saveLocal(); syncFirebasePart("routine"); renderRoutine();
+}
+function printRoutine(){
+  var rows=state.routine.filter(function(r){return r.className===ui.routineClass;});
+  printHTML(schoolHeaderHTML()+'<div class="p-title">Class Routine — '+esc(ui.routineClass)+"</div>"+
+    '<table class="p-table"><tr><th>Day</th><th>Period</th><th>Time</th><th>Subject</th><th>Teacher</th></tr>'+
+    rows.map(function(r){return "<tr><td>"+esc(r.day)+"</td><td>"+esc(r.period)+"</td><td>"+esc(r.start)+" – "+esc(r.end)+
+      "</td><td>"+esc(r.subject)+"</td><td>"+esc(r.teacher)+"</td></tr>";}).join("")+"</table>");
+}
+
+/* ================= ATTENDANCE (QR scan) ================= */
+function attDay(){ if(!state.attendance[ui.attDate]) state.attendance[ui.attDate]={}; return state.attendance[ui.attDate]; }
+function renderAttendance(){
+  var list=classStudents(state.students,ui.attClass);
+  var day=attDay();
+  var present=list.filter(function(s){return day[s.id]==="Present";}).length;
+  var absent=list.filter(function(s){return day[s.id]==="Absent";}).length;
+  $("page-attendance").innerHTML='<h2 class="page-title">Daily Attendance</h2>'+
+  '<p class="sub">Teacher mobile diye ID card-er QR scan korun — <b>Present Scan</b> ba <b>Absent Scan</b> mode beche nin. Prottek mark <b>Google Sheet-e save</b> hobe + sob device-e live dekhabe.</p>'+
+  '<div class="card"><div class="grid g2">'+
+  '<div class="field"><label>Class</label><select onchange="ui.attClass=this.value;renderAttendance()">'+classOptions(ui.attClass)+"</select></div>"+
+  '<div class="field"><label>Date</label><input type="date" value="'+ui.attDate+'" onchange="ui.attDate=this.value;renderAttendance()"></div></div>'+
+  '<div class="grid g3"><div class="stat"><div class="n">'+present+'</div><div class="l">Present</div></div>'+
+  '<div class="stat"><div class="n">'+absent+'</div><div class="l">Absent</div></div>'+
+  '<div class="stat"><div class="n">'+(list.length-present-absent)+'</div><div class="l">Not Marked</div></div></div>'+
+  '<div style="display:flex;gap:8px;margin:14px 0 4px">'+
+  '<button class="modebtn'+(ui.attMode==="Present"?" on-present":"")+'" onclick="setAttMode(\'Present\')">✅ Present Scan</button>'+
+  '<button class="modebtn'+(ui.attMode==="Absent"?" on-absent":"")+'" onclick="setAttMode(\'Absent\')">❌ Absent Scan</button></div>'+
+  '<div class="field"><label>Marked By (Teacher)</label><select onchange="ui.attMarkedBy=this.value">'+
+  '<option value="">Class Teacher</option>'+
+  state.teachers.map(function(t){return '<option value="'+esc(t.name)+'"'+(ui.attMarkedBy===t.name?" selected":"")+">"+esc(t.name)+"</option>";}).join("")+
+  '</select></div>'+
+  '<div id="scanResult" class="bigscan"></div><div id="qr-reader"></div>'+
+  '<div class="btnrow" style="justify-content:center">'+
+  '<button class="btn gold" id="scanBtn" onclick="toggleScan()">📷 Start QR Scan</button>'+
+  '<button class="btn light" onclick="printAttendance()">🖨 Print Report</button></div>'+
+  '<div class="field" style="margin-top:14px"><label>Camera kaj na korle Student ID likhe '+ui.attMode+' korun</label>'+
+  '<div style="display:flex;gap:8px"><input id="manualId" placeholder="STU-..." style="flex:1">'+
+  '<button class="btn" onclick="markById(val(\'manualId\'))">'+ui.attMode+'</button></div></div></div>'+
+  '<div class="card"><h3>'+esc(ui.attClass)+" — "+esc(ui.attDate)+'</h3><div class="tablewrap"><table><tr><th>Roll</th><th>Name</th><th>Status</th><th>Mark</th></tr>'+
+  (list.length?list.map(function(s){
+    var st=day[s.id]||"";
+    return "<tr><td><b>"+esc(s.roll)+"</b></td><td>"+esc(s.name)+
+      (s.status==="Left"?' <span class="badge red">Left</span>':"")+"</td><td>"+
+      (st==="Present"?'<span class="badge green">Present</span>':st==="Absent"?'<span class="badge red">Absent</span>':'<span class="badge">Not Marked</span>')+
+      '</td><td><div class="btnrow" style="margin:0">'+
+      '<button class="btn small" onclick="setAttendance(\''+s.id+'\',\'Present\')">Present</button>'+
+      '<button class="btn small red" onclick="setAttendance(\''+s.id+'\',\'Absent\')">Absent</button></div></td></tr>';
+  }).join(""):'<tr><td colspan="4" class="muted">No students in this class.</td></tr>')+"</table></div>"+
+  '<h3 style="margin-top:16px">Absent List</h3><p>'+
+  (list.filter(function(s){return day[s.id]==="Absent";}).map(function(s){return esc(s.roll)+". "+esc(s.name);}).join(" &nbsp;•&nbsp; ")||'<span class="muted">None marked absent</span>')+
+  "</p></div>";
+}
+function setAttMode(mode){
+  ui.attMode=mode;
+  if(scanning) stopScan();
+  renderAttendance();
+}
+function attendanceRecord(date, student, status, markedBy, timeISO){
+  return {id:date+"_"+student.id, date:date, studentId:student.id,
+          studentName:student.name, className:student.className, roll:student.roll,
+          status:status, time:timeISO, markedBy:markedBy||"Class Teacher"};
+}
+function setAttendance(studentId, status, silent){
+  var s=studentById(studentId);
+  if(!s) return Promise.resolve(false);
+  if(s.status==="Left"){
+    showScanResult(false, s.name, s.className+" Roll "+s.roll+" — LEFT student (blocked, kichu save hoi nai)");
+    beep(false);
+    if(!silent) toast("Left student — blocked",true);
+    return Promise.resolve(false);
+  }
+  attDay()[studentId]=status;
+  if(!state.attendanceMeta) state.attendanceMeta={};
+  if(!state.attendanceMeta[ui.attDate]) state.attendanceMeta[ui.attDate]={};
+  var nowISO=new Date().toISOString();
+  state.attendanceMeta[ui.attDate][studentId]={status:status,time:nowISO,markedBy:ui.attMarkedBy||"Class Teacher"};
+  saveLocal(); syncFirebasePart("attendanceDay");
+  /* SOB SHEET A SAVE: attendance Google Sheet-er Attendance tab-e upsert
+     (id = date_studentId, tai ek dine abar mark korle ek row-i update hobe) */
+  var rec=attendanceRecord(ui.attDate,s,status,ui.attMarkedBy,nowISO);
+  var savePromise=sheetUpsert("Attendance",rec);
+  if(!silent){
+    renderAttendance();
+    savePromise.then(function(ok){
+      if(ok) toast(s.name+" — "+status+" • Sheet-e save hoyeche ✅");
+      else { toast("SAVE HOI NAI ❌ — "+s.name+" "+status+" Sheet-e jay nai, queue-te ache",true); renderBanner(); }
+    });
+  }
+  return savePromise;
+}
+function showScanResult(ok, name, detail, studentId, status, saveState){
+  var el=$("scanResult"); if(!el) return;
+  el.className="bigscan "+(ok?(status==="Absent"?"absent":"ok"):"bad"); el.style.display="block";
+  var saveHtml="";
+  if(saveState==="saving") saveHtml='<div class="save">⏳ Sheet-e save hocche…</div>';
+  else if(saveState==="saved") saveHtml='<div class="save">Sheet-e save hoyeche ✅</div>';
+  else if(saveState==="failed") saveHtml='<div class="save">SAVE HOI NAI ❌ — queue-te ache, connection ele auto save hobe</div>';
+  var flipHtml="";
+  if(ok && studentId){
+    var other=status==="Present"?"Absent":"Present";
+    flipHtml='<button class="flip" onclick="flipAttendance(\''+studentId+'\')">↔ '+other+' korun</button>';
+  }
+  el.innerHTML='<div class="nm">'+(ok?(status==="Absent"?"❌ ":"✅ "):"⛔ ")+esc(name)+'</div><div class="dt">'+esc(detail)+"</div>"+saveHtml+flipHtml;
+}
+function flipAttendance(studentId){
+  var cur=attDay()[studentId];
+  var next=cur==="Present"?"Absent":"Present";
+  ui.attMode=next;
+  markStudent(studentId,next);
+}
+function beep(ok){
+  try{
+    var ctx=new (window.AudioContext||window.webkitAudioContext)();
+    var o=ctx.createOscillator(), g=ctx.createGain();
+    o.frequency.value=ok?880:220; o.connect(g); g.connect(ctx.destination);
+    g.gain.value=0.15; o.start(); o.stop(ctx.currentTime+0.18);
+  }catch(e){}
+  if(navigator.vibrate) navigator.vibrate(ok?120:[120,60,120]);
+}
+function markStudent(studentId, status){
+  var s=studentById(studentId);
+  if(!s) return;
+  if(s.status==="Left"){ showScanResult(false,s.name,s.className+" Roll "+s.roll+" — LEFT (blocked, kichu save hoi nai)"); beep(false); return; }
+  var already=attDay()[s.id]===status;
+  var detail=s.className+" • Roll "+s.roll+" • "+ui.attDate+(already?" • Age thekei "+status:" • "+status+" ✓");
+  showScanResult(true,s.name,detail,s.id,status,"saving");
+  beep(status==="Present");
+  setAttendance(s.id,status,true).then(function(ok){
+    /* Scan card thakbe, pichone list/stats update hobe */
+    if(ui.page==="attendance"){
+      var keepEl=$("scanResult");
+      var keep=keepEl?keepEl.innerHTML:"", cls=keepEl?keepEl.className:"";
+      renderAttendance();
+      var el=$("scanResult");
+      if(el){ el.innerHTML=keep; el.className=cls; el.style.display="block"; }
+      var b=$("scanBtn"); if(b && scanning) b.textContent="⏹ Stop Scan";
+    }
+    showScanResult(true,s.name,detail,s.id,status,ok?"saved":"failed");
+    if(!ok) renderBanner();
+  });
+}
+function markById(rawId){
+  var id=String(rawId||"").trim();
+  var s=state.students.find(function(x){ return x.id===id; }) ||
+        state.students.find(function(x){ return x.id.toLowerCase()===id.toLowerCase(); });
+  if(!s){ showScanResult(false,"Not Found","ID: "+id); beep(false); return; }
+  markStudent(s.id, ui.attMode);
+}
+function toggleScan(){ scanning?stopScan():startScan(); }
+function startScan(){
+  if(typeof Html5Qrcode==="undefined"){ toast("QR scanner load hoi nai — internet check korun, ba ID likhe "+ui.attMode+" korun",true); return; }
+  qrScanner=new Html5Qrcode("qr-reader");
+  scanning=true;
+  var btn=$("scanBtn"); if(btn) btn.textContent="⏹ Stop Scan";
+  var lastId="", lastTime=0;
+  qrScanner.start({facingMode:"environment"},{fps:10,qrbox:{width:230,height:230}},
+    function(decoded){
+      var now=Date.now();
+      if(decoded===lastId && now-lastTime<2500) return;
+      lastId=decoded; lastTime=now;
+      markById(decoded);
+    },
+    function(){}
+  ).catch(function(err){
+    scanning=false;
+    toast("Camera open hoi nai — permission din, ba ID likhe "+ui.attMode+" korun",true);
+    var b=$("scanBtn"); if(b) b.textContent="📷 Start QR Scan";
+  });
+}
+function stopScan(){
+  if(qrScanner && scanning){
+    qrScanner.stop().catch(function(){}).finally(function(){ qrScanner=null; });
+  }
+  scanning=false;
+}
+function printAttendance(){
+  var list=classStudents(state.students,ui.attClass), day=attDay();
+  printHTML(schoolHeaderHTML()+'<div class="p-title">Attendance Report — '+esc(ui.attClass)+" • "+esc(ui.attDate)+"</div>"+
+    '<table class="p-table"><tr><th>Roll</th><th>Name</th><th>ID</th><th>Status</th></tr>'+
+    list.map(function(s){return "<tr><td>"+esc(s.roll)+"</td><td>"+esc(s.name)+"</td><td>"+esc(s.id)+"</td><td>"+
+      esc(day[s.id]||"Not Marked")+"</td></tr>";}).join("")+"</table>"+
+    "<p>Present: "+list.filter(function(s){return day[s.id]==="Present";}).length+
+    " &nbsp; Absent: "+list.filter(function(s){return day[s.id]==="Absent";}).length+
+    " &nbsp; Total: "+list.length+"</p>");
+}
+
+/* ================= EXAMS + ADMIT CARD ================= */
+function subjectRowsHTML(subjects){
+  return (subjects&&subjects.length?subjects:[{name:"",full:100}]).map(function(s,i){
+    return '<div class="grid g2 subj-row"><div class="field"><label>Subject '+(i+1)+'</label><input class="subj-name" value="'+esc(s.name)+'"></div>'+
+      '<div class="field"><label>Full Marks</label><input class="subj-full" type="number" min="1" value="'+esc(s.full)+'"></div></div>';
+  }).join("");
+}
+function readSubjects(containerId){
+  var names=document.querySelectorAll("#"+containerId+" .subj-name");
+  var fulls=document.querySelectorAll("#"+containerId+" .subj-full");
+  var out=[];
+  names.forEach(function(n,i){
+    if(n.value.trim()) out.push({name:n.value.trim(), full:Number(fulls[i].value)||100});
+  });
+  return out;
+}
+function renderExams(){
+  var editing=ui.editingExamId?state.exams.find(function(e){return e.id===ui.editingExamId;}):null;
+  $("page-exams").innerHTML='<h2 class="page-title">Exams & Admit Cards</h2><p class="sub">Exam banan, tarpor class-er sobar ba ekjoner Admit Card print korun.</p>'+
+  '<div class="card"><h3>'+(editing?"Edit Exam":"Create Exam")+'</h3><div class="grid g3">'+
+  '<div class="field"><label>Exam Name *</label><input id="ex-name" value="'+esc(editing?editing.name:"")+'" placeholder="Final Exam / 1st Term"></div>'+
+  '<div class="field"><label>Class *</label><select id="ex-class">'+classOptions(editing?editing.className:state.classes[0])+"</select></div>"+
+  '<div class="field"><label>Exam Date</label><input id="ex-date" type="date" value="'+esc(editing?editing.date:"")+'"></div></div>'+
+  '<div id="ex-subjects">'+subjectRowsHTML(editing?editing.subjects:null)+"</div>"+
+  '<div class="btnrow"><button class="btn light" onclick="addSubjectRow(\'ex-subjects\')">➕ Add Subject</button>'+
+  '<button class="btn gold" onclick="saveExam()">'+(editing?"💾 Save Exam":"✅ Create Exam")+"</button>"+
+  (editing?'<button class="btn light" onclick="ui.editingExamId=\'\';renderExams()">Cancel</button>':"")+"</div></div>"+
+  '<div class="card"><h3>All Exams</h3><div class="tablewrap"><table><tr><th>Exam</th><th>Class</th><th>Date</th><th>Subjects</th><th>Actions</th></tr>'+
+  (state.exams.length?state.exams.map(function(e){
+    return "<tr><td><b>"+esc(e.name)+"</b></td><td>"+esc(e.className)+"</td><td>"+esc(e.date)+"</td><td>"+
+      e.subjects.map(function(s){return esc(s.name)+" ("+s.full+")";}).join(", ")+"</td>"+
+      '<td><div class="btnrow" style="margin:0">'+
+      '<button class="btn small" onclick="printAdmitCards(\''+e.id+'\')">Admit Cards (Class)</button>'+
+      '<button class="btn small light" onclick="ui.editingExamId=\''+e.id+'\';renderExams()">Edit</button>'+
+      '<button class="btn small red" onclick="deleteExam(\''+e.id+'\')">Delete</button></div></td></tr>';
+  }).join(""):'<tr><td colspan="5" class="muted">No exams yet.</td></tr>')+"</table></div></div>";
+}
+function addSubjectRow(containerId){
+  var div=document.createElement("div");
+  div.innerHTML=subjectRowsHTML([{name:"",full:100}]);
+  $(containerId).appendChild(div.firstChild);
+}
+function saveExam(){
+  var name=val("ex-name"), subjects=readSubjects("ex-subjects");
+  if(!name){ toast("Exam name required",true); return; }
+  if(!subjects.length){ toast("At least one subject required",true); return; }
+  var exam={id:ui.editingExamId||uid("EXM"),name:name,className:val("ex-class"),date:val("ex-date"),subjects:subjects};
+  if(ui.editingExamId) state.exams=state.exams.map(function(e){return e.id===exam.id?exam:e;});
+  else state.exams.push(exam);
+  ui.editingExamId=""; saveLocal(); syncFirebasePart("exams"); renderExams(); toast("Exam saved: "+name);
+}
+function deleteExam(id){
+  if(!requirePin("Delete exam")) return;
+  if(!confirm("Delete this exam?")) return;
+  state.exams=state.exams.filter(function(e){return e.id!==id;});
+  saveLocal(); syncFirebasePart("exams"); renderExams();
+}
+function admitHTML(exam,s){
+  return '<div class="admit">'+schoolHeaderHTML()+'<div class="p-title">ADMIT CARD — '+esc(exam.name)+"</div>"+
+    '<div style="display:flex;gap:14px">'+(s.photo?'<img src="'+s.photo+'" style="width:28mm;height:34mm;object-fit:cover;border:1px solid #999">':"")+
+    '<table class="p-table" style="flex:1"><tr><th style="width:34mm">Student Name</th><td><b>'+esc(s.name)+"</b></td></tr>"+
+    "<tr><th>Class / Roll</th><td>"+esc(s.className)+(s.section?" ("+esc(s.section)+")":"")+" / Roll "+esc(s.roll)+"</td></tr>"+
+    "<tr><th>Student ID</th><td>"+esc(s.id)+"</td></tr>"+
+    "<tr><th>Exam Date</th><td>"+esc(exam.date||"—")+"</td></tr></table></div>"+
+    '<table class="p-table" style="margin-top:10px"><tr><th>Subject</th><th>Full Marks</th></tr>'+
+    exam.subjects.map(function(sub){return "<tr><td>"+esc(sub.name)+"</td><td>"+esc(sub.full)+"</td></tr>";}).join("")+"</table>"+
+    '<div class="sigrow"><div>Class Teacher</div><div>Head of Institution</div></div></div>';
+}
+function printAdmitCards(examId, singleId){
+  var exam=state.exams.find(function(e){return e.id===examId;});
+  if(!exam) return;
+  var list=singleId?[studentById(singleId)].filter(Boolean):classStudents(activeStudents(),exam.className);
+  if(!list.length){ toast("No students in "+exam.className,true); return; }
+  printHTML(list.map(function(s){return admitHTML(exam,s);}).join(""));
+}
+
+/* ================= RESULT SHEET (Excel template -> upload -> cards) ================= */
+function renderResultSheet(){
+  if(!ui.resultExamId && state.exams.length) ui.resultExamId=state.exams[state.exams.length-1].id;
+  var exam=state.exams.find(function(e){return e.id===ui.resultExamId;});
+  var saved=exam?state.results.filter(function(r){return r.examId===exam.id;}):[];
+  $("page-resultsheet").innerHTML='<h2 class="page-title">Result Sheet</h2>'+
+  '<p class="sub">1) Exam select korun → 2) Excel template download (sudu mark-er ghor edit hobe) → 3) Mark bosiye upload korun → 4) Grade/GPA/Position soho result sheet print korun. Absent hole mark-er ghore <b>A</b> likhun.</p>'+
+  '<div class="card"><div class="field"><label>Exam (Exams page theke banano)</label>'+
+  '<select onchange="ui.resultExamId=this.value;ui.lastResults=[];renderResultSheet()">'+
+  (state.exams.length?state.exams.map(function(e){
+    return '<option value="'+e.id+'"'+(e.id===ui.resultExamId?" selected":"")+">"+esc(e.name)+" — "+esc(e.className)+"</option>";
+  }).join(""):'<option value="">No exam yet — Exams page-e banan</option>')+"</select></div>"+
+  (exam?'<p class="muted">Subjects: '+exam.subjects.map(function(s){return esc(s.name)+" ("+s.full+")";}).join(", ")+
+    " &nbsp;•&nbsp; Students: "+classStudents(activeStudents(),exam.className).length+"</p>":"")+
+  '<div class="btnrow"><button class="btn gold" onclick="downloadResultTemplate()">⬇ Download Excel Template</button>'+
+  '<label class="btn" style="margin:0">⬆ Upload Filled Excel<input type="file" accept=".xlsx,.xls" style="display:none" onchange="uploadResultExcel(this)"></label>'+
+  (saved.length?'<button class="btn light" onclick="printResultCards()">🖨 Print All Result Cards</button>':"")+
+  "</div></div><div id=\"resultOut\">"+resultSummaryHTML(saved,exam)+"</div>";
+}
+function resultSummaryHTML(records, exam){
+  if(!exam || !records.length) return "";
+  var sorted=records.slice().sort(function(a,b){
+    if(a.position&&b.position) return a.position-b.position;
+    if(a.position) return -1; if(b.position) return 1;
+    return (Number(a.roll)||0)-(Number(b.roll)||0);
+  });
+  return '<div class="card"><h3>Class Summary — '+esc(exam.name)+" ("+esc(exam.className)+')</h3>'+
+  '<div class="tablewrap"><table><tr><th>Position</th><th>Roll</th><th>Name</th><th>Total</th><th>%</th><th>GPA</th><th>Grade</th><th>Status</th><th></th></tr>'+
+  sorted.map(function(r){
+    return "<tr><td><b>"+(r.position||"—")+"</b></td><td>"+esc(r.roll)+"</td><td>"+esc(r.studentName)+"</td><td>"+
+      (r.status==="Absent"?"Absent":esc(r.total)+" / "+esc(r.fullTotal))+"</td><td>"+esc(r.percentage)+"%</td><td>"+
+      Number(r.gpa).toFixed(2)+"</td><td><b>"+esc(r.grade)+"</b></td><td>"+
+      (r.status==="Pass"?'<span class="badge green">Pass</span>':r.status==="Fail"?'<span class="badge red">Fail</span>':'<span class="badge gold">Absent</span>')+
+      '</td><td><button class="btn small light" onclick="printResultCards(\''+r.studentId+'\')">Result Card</button></td></tr>';
+  }).join("")+"</table></div>"+
+  '<p class="muted">Fail/Absent student-der position hobe na. Ei result Final & Year Update page-e load kora jabe.</p></div>';
+}
+function downloadResultTemplate(){
+  var exam=state.exams.find(function(e){return e.id===ui.resultExamId;});
+  if(!exam){ toast("Age Exams page-e exam banan",true); return; }
+  if(typeof ExcelJS==="undefined"){ toast("Excel library load hoi nai — internet check korun",true); return; }
+  var students=classStudents(activeStudents(),exam.className);
+  if(!students.length){ toast("Ei class-e student nai",true); return; }
+  var wb=new ExcelJS.Workbook();
+  var ws=wb.addWorksheet("Marks");
+  var headers=["Student ID","Student Name","Roll"].concat(exam.subjects.map(function(s){return s.name+" ("+s.full+")";}));
+  ws.mergeCells(1,1,1,headers.length);
+  var title=ws.getCell(1,1);
+  title.value=(state.settings.schoolName||"School")+" — "+exam.name+" — "+exam.className+" — Sudu mark-er ghor puron korun (Absent = A)";
+  title.font={bold:true,size:12,color:{argb:"FF0B3D2E"}};
+  headers.forEach(function(h,i){
+    var c=ws.getCell(2,i+1); c.value=h;
+    c.font={bold:true,color:{argb:"FFFFFFFF"}};
+    c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF0F6B4F"}};
+    c.alignment={horizontal:"center"};
+    ws.getColumn(i+1).width=i===1?28:(i===0?22:16);
+  });
+  students.forEach(function(s,r){
+    var row=ws.getRow(r+3);
+    row.getCell(1).value=s.id; row.getCell(2).value=s.name; row.getCell(3).value=Number(s.roll)||s.roll;
+    exam.subjects.forEach(function(sub,i){
+      var c=row.getCell(4+i);
+      c.value=null; c.protection={locked:false};
+      c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFFFF6D6"}};
+      c.alignment={horizontal:"center"};
+    });
+  });
+  ws.protect("school123",{selectLockedCells:true,selectUnlockedCells:true,formatCells:false,insertRows:false,deleteRows:false});
+  wb.xlsx.writeBuffer().then(function(buf){
+    var blob=new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download=(exam.name+"_"+exam.className+"_Marks").replace(/[^A-Za-z0-9]+/g,"_")+".xlsx";
+    a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+    toast("Template download hoyeche — sudu holud mark-er ghor edit hobe");
+  }).catch(function(){ toast("Excel banano jai nai",true); });
+}
+function uploadResultExcel(input){
+  var exam=state.exams.find(function(e){return e.id===ui.resultExamId;});
+  if(!exam||!input.files[0]) return;
+  if(typeof XLSX==="undefined"){ toast("Excel reader load hoi nai — internet check korun",true); return; }
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var wb=XLSX.read(new Uint8Array(reader.result),{type:"array"});
+      var ws=wb.Sheets[wb.SheetNames[0]];
+      var rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:""});
+      var headerIdx=-1, idCol=-1, subjCols=[];
+      rows.forEach(function(row,i){
+        row.forEach(function(cell,j){
+          if(String(cell).trim().toLowerCase()==="student id"){ headerIdx=i; idCol=j; }
+        });
+      });
+      if(headerIdx===-1){ toast("Excel-e 'Student ID' column pawa jai nai — template file-tai upload korun",true); return; }
+      var header=rows[headerIdx].map(function(h){return String(h).trim();});
+      exam.subjects.forEach(function(sub){
+        var col=header.findIndex(function(h){ return h.replace(/\s*\(\d+\)\s*$/,"")===sub.name; });
+        subjCols.push(col);
+      });
+      if(subjCols.indexOf(-1)!==-1){ toast("Subject column mile nai — ei exam-er template upload korun",true); return; }
+      var entries=[];
+      rows.slice(headerIdx+1).forEach(function(row){
+        var id=String(row[idCol]||"").trim(); if(!id) return;
+        var s=studentById(id); if(!s) return;
+        var marks=subjCols.map(function(c){
+          var v=row[c];
+          if(typeof v==="string" && v.trim().toUpperCase()==="A") return "A";
+          return v===""||v==null?"A":Number(v);
+        });
+        var res=computeResult(exam.subjects,marks);
+        entries.push({student:s,res:res});
+      });
+      if(!entries.length){ toast("Excel-e kono student-er mark pawa jai nai",true); return; }
+      var positions=computePositions(entries.map(function(e){
+        return {studentId:e.student.id,total:e.res.total,status:e.res.status};
+      }));
+      var records=entries.map(function(e){
+        return {id:"RES-"+exam.id+"-"+e.student.id,examId:exam.id,examName:exam.name,className:exam.className,
+          studentId:e.student.id,studentName:e.student.name,roll:e.student.roll,
+          total:e.res.total,fullTotal:e.res.fullTotal,percentage:e.res.percentage,gpa:e.res.gpa,
+          grade:e.res.grade,status:e.res.status,position:positions[e.student.id],
+          subjects:e.res.rows,date:todayStr()};
+      });
+      state.results=state.results.filter(function(r){return r.examId!==exam.id;}).concat(records);
+      ui.lastResults=records;
+      saveLocal();
+      records.forEach(function(r){ sheetUpsert("Results",r); });
+      renderResultSheet();
+      toast(records.length+" student-er result ready — Grade/GPA/Position hisab hoye geche");
+    }catch(err){ toast("Excel pora jai nai — template file check korun",true); }
+  };
+  reader.readAsArrayBuffer(input.files[0]);
+  input.value="";
+}
+function printResultCards(singleId){
+  var exam=state.exams.find(function(e){return e.id===ui.resultExamId;});
+  var records=state.results.filter(function(r){return r.examId===ui.resultExamId;});
+  if(singleId) records=records.filter(function(r){return r.studentId===singleId;});
+  if(!exam||!records.length){ toast("Result nai — age Excel upload korun",true); return; }
+  records=records.slice().sort(function(a,b){return (Number(a.roll)||0)-(Number(b.roll)||0);});
+  printHTML(records.map(function(r){
+    var s=studentById(r.studentId)||{};
+    return '<div class="resultcard">'+schoolHeaderHTML()+'<div class="p-title">RESULT SHEET — '+esc(exam.name)+"</div>"+
+      '<table class="p-table"><tr><th style="width:36mm">Student Name</th><td><b>'+esc(r.studentName)+"</b></td>"+
+      '<th style="width:30mm">Class / Roll</th><td>'+esc(r.className)+" / "+esc(r.roll)+"</td></tr>"+
+      "<tr><th>Student ID</th><td>"+esc(r.studentId)+'</td><th>Position</th><td><b>'+(r.position||"—")+"</b></td></tr></table>"+
+      '<table class="p-table" style="margin-top:10px"><tr><th>Subject</th><th>Full Marks</th><th>Marks Obtained</th><th>Grade</th><th>Point</th></tr>'+
+      (r.subjects||[]).map(function(sub){
+        return "<tr><td>"+esc(sub.subject)+"</td><td>"+esc(sub.full)+"</td><td><b>"+esc(sub.mark)+"</b></td><td>"+
+          esc(sub.grade)+"</td><td>"+Number(sub.point).toFixed(2)+"</td></tr>";
+      }).join("")+"</table>"+
+      '<table class="p-table" style="margin-top:10px"><tr><th>Total</th><th>Percentage</th><th>GPA</th><th>Grade</th><th>Result</th></tr>'+
+      "<tr><td><b>"+(r.status==="Absent"?"Absent":esc(r.total)+" / "+esc(r.fullTotal))+"</b></td><td>"+esc(r.percentage)+
+      "%</td><td>"+Number(r.gpa).toFixed(2)+"</td><td><b>"+esc(r.grade)+"</b></td><td><b>"+esc(r.status)+"</b></td></tr></table>"+
+      '<div class="sigrow"><div>Class Teacher</div><div>Head of Institution</div></div></div>';
+  }).join(""));
+}
+
+/* ================= FINAL RESULT + YEAR UPDATE ================= */
+function renderFinal(){
+  var list=classStudents(state.students,ui.finalClass);
+  var classExams=state.exams.filter(function(e){return e.className===ui.finalClass;});
+  var missing=state.students.filter(function(s){return s.status!=="Left"&&!(state.finalResults[s.id]&&state.finalResults[s.id].status);}).length;
+  $("page-final").innerHTML='<h2 class="page-title">Final Result & Year Update</h2>'+
+  '<p class="sub">Proti class-er final total + Pass/Fail/Absent din. Pass student-ra total onujayi notun roll peye porer class-e uthbe. Fail/Absent same class-e thakbe, roll hobe sobar seshe. Last class Pass → Archive (year onujayi).</p>'+
+  '<div class="card"><div class="grid g2">'+
+  '<div class="field"><label>Class</label><select onchange="ui.finalClass=this.value;renderFinal()">'+classOptions(ui.finalClass)+"</select></div>"+
+  '<div class="field"><label>Result Sheet theke total load korun (optional)</label><div style="display:flex;gap:8px">'+
+  '<select id="final-exam" style="flex:1">'+(classExams.length?classExams.map(function(e){
+      return '<option value="'+e.id+'">'+esc(e.name)+"</option>";}).join(""):'<option value="">Ei class-er exam nai</option>')+"</select>"+
+  '<button class="btn light" onclick="loadFinalFromExam()">Load</button></div></div></div>'+
+  '<div class="tablewrap"><table><tr><th>Roll</th><th>Name</th><th>Total Marks</th><th>Status</th><th>New Roll Preview</th></tr>'+
+  (list.length?list.map(function(s){
+    var f=state.finalResults[s.id]||{};
+    return "<tr><td><b>"+esc(s.roll)+"</b></td><td>"+esc(s.name)+
+      (s.status==="Left"?' <span class="badge red">Left — Year Update-e remove</span>':"")+"</td>"+
+      '<td><input type="number" min="0" style="max-width:130px" id="fin-total-'+s.id+'" value="'+(f.total!=null?esc(f.total):"")+'" '+(s.status==="Left"?"disabled":"")+'></td>'+
+      '<td><select id="fin-status-'+s.id+'" style="max-width:140px" '+(s.status==="Left"?"disabled":"")+">"+
+      '<option value="">— Select —</option>'+
+      ["Pass","Fail","Absent"].map(function(st){return '<option'+(f.status===st?" selected":"")+">"+st+"</option>";}).join("")+
+      '</select></td><td id="fin-preview-'+s.id+'">'+finalPreviewText(s)+"</td></tr>";
+  }).join(""):'<tr><td colspan="5" class="muted">No students in this class.</td></tr>')+"</table></div>"+
+  '<div class="btnrow"><button class="btn gold" onclick="saveFinal()">💾 Save Final Result ('+esc(ui.finalClass)+")</button></div></div>"+
+  '<div class="card" style="border:2px solid var(--gold)"><h3>🎯 Year Update — Academic Year '+esc(state.settings.academicYear)+" → "+esc(nextAcademicYear(state.settings.academicYear))+"</h3>"+
+  (missing?'<div class="banner warn"><b>'+missing+' student-er final result baki ache.</b> Sob class-er result save na kore Year Update hobe na.</div>'
+          :'<div class="banner ok">Sob student-er final result ready. Year Update kora jabe.</div>')+
+  "<p class='muted'>Year Update-er age auto backup (JSON) download hobe. Pass → porer class-e merit roll, Fail/Absent → same class-e seshe roll, last class Pass → Archive, Left → remove/archive, prothom class khali hobe (sudu repeaters thakbe).</p>"+
+  '<div class="btnrow"><button class="btn light" onclick="previewYearUpdate()">👀 Preview Year Update</button>'+
+  '<button class="btn red" onclick="doYearUpdate()">🎯 YEAR UPDATE korun</button></div>'+
+  '<div id="yearPreview" style="margin-top:12px"></div></div>';
+}
+function finalPreviewText(s){
+  var f=state.finalResults[s.id];
+  if(s.status==="Left") return '<span class="badge red">Remove/Archive</span>';
+  if(!f||!f.status) return '<span class="muted">—</span>';
+  if(f.status==="Fail") return '<span class="badge red">Fail — same class, seshe roll</span>';
+  if(f.status==="Absent") return '<span class="badge gold">Absent — same class, seshe roll</span>';
+  var idx=state.classes.indexOf(s.className);
+  if(idx===state.classes.length-1) return '<span class="badge green">Passed Out → Archive '+esc(state.settings.academicYear)+"</span>";
+  var passList=classStudents(state.students,s.className).filter(function(x){
+    var fx=state.finalResults[x.id]; return x.status!=="Left"&&fx&&fx.status==="Pass";
+  }).sort(function(a,b){return (Number(state.finalResults[b.id].total)||0)-(Number(state.finalResults[a.id].total)||0);});
+  var pos=passList.findIndex(function(x){return x.id===s.id;})+1;
+  return '<span class="badge green">'+esc(state.classes[idx+1])+" — New Roll "+pos+"</span>";
+}
+function saveFinal(){
+  classStudents(state.students,ui.finalClass).forEach(function(s){
+    if(s.status==="Left") return;
+    var status=val("fin-status-"+s.id);
+    if(!status){ delete state.finalResults[s.id]; return; }
+    state.finalResults[s.id]={total:status==="Absent"?null:(Number(val("fin-total-"+s.id))||0),status:status};
+  });
+  saveLocal(); syncFirebasePart("finalResults"); renderFinal();
+  toast("Final result saved — "+ui.finalClass);
+}
+function loadFinalFromExam(){
+  var examId=val("final-exam"); if(!examId){ toast("Exam select korun",true); return; }
+  var records=state.results.filter(function(r){return r.examId===examId;});
+  if(!records.length){ toast("Ei exam-er result upload kora nai — Result Sheet page theke upload korun",true); return; }
+  records.forEach(function(r){
+    state.finalResults[r.studentId]={total:r.status==="Absent"?null:r.total,status:r.status};
+  });
+  saveLocal(); syncFirebasePart("finalResults"); renderFinal();
+  toast(records.length+" student-er total load hoyeche");
+}
+function previewYearUpdate(){
+  var res=yearUpdateLogic(state.students,state.classes,state.finalResults,state.settings.academicYear);
+  var box=$("yearPreview");
+  if(res.error){ box.innerHTML='<div class="banner err">'+esc(res.error)+". Sob class-er final result save korun.</div>"; return; }
+  box.innerHTML=state.classes.map(function(c){
+    var list=classStudents(res.students,c);
+    return "<h4>"+esc(c)+" ("+list.length+")</h4><p>"+
+      (list.map(function(s){return esc(s.roll)+". "+esc(s.name);}).join(" &nbsp;•&nbsp; ")||'<span class="muted">Khali — new admission-er jonno ready</span>')+"</p>";
+  }).join("")+"<h4>Archive ("+res.archive.length+")</h4><p>"+
+    (res.archive.map(function(a){return esc(a.name)+" ("+esc(a.className)+", "+esc(a.reason)+")";}).join(" &nbsp;•&nbsp; ")||"—")+"</p>";
+}
+function doYearUpdate(){
+  if(!requirePin("Year Update")) return;
+  var res=yearUpdateLogic(state.students,state.classes,state.finalResults,state.settings.academicYear);
+  if(res.error){ toast(res.error,true); previewYearUpdate(); return; }
+  exportBackup("before-year-update");
+  if(!confirm("YEAR UPDATE confirm korun?\n\n• Pass student-ra porer class-e uthbe (merit roll)\n• Fail/Absent same class-e seshe roll pabe\n• Last class Pass + Left student-ra Archive-e jabe\n• Academic Year "+state.settings.academicYear+" → "+nextAcademicYear(state.settings.academicYear)+"\n\nBackup download hoyeche. Eta ferano jabe na.")) return;
+  state.students=res.students;
+  state.archive=state.archive.concat(res.archive);
+  state.settings.academicYear=nextAcademicYear(state.settings.academicYear);
+  state.finalResults={};
+  saveLocal();
+  sheetReplaceAll("Students",state.students);
+  sheetReplaceAll("Archive",state.archive);
+  syncFirebasePart("settings"); syncFirebasePart("finalResults");
+  renderFinal();
+  toast("🎉 Year Update complete! Notun Academic Year: "+state.settings.academicYear);
+}
+
+/* ================= FEES ================= */
+function feePaid(studentId, month){
+  return state.fees.filter(function(f){return f.studentId===studentId&&f.month===month;})
+    .reduce(function(a,f){return a+(Number(f.amount)||0);},0);
+}
+function renderFees(){
+  var list=activeStudents().filter(function(s){return ui.feeClass==="All"||s.className===ui.feeClass;})
+    .sort(function(a,b){var ca=state.classes.indexOf(a.className),cb=state.classes.indexOf(b.className);
+      return ca!==cb?ca-cb:(Number(a.roll)||0)-(Number(b.roll)||0);});
+  var monthTotal=state.fees.filter(function(f){return f.month===ui.feeMonth;})
+    .reduce(function(a,f){return a+(Number(f.amount)||0);},0);
+  var dueCount=list.filter(function(s){
+    var fee=Number(state.settings.feeByClass[s.className]||0);
+    return fee>0 && feePaid(s.id,ui.feeMonth)<fee;
+  }).length;
+  $("page-fees").innerHTML='<h2 class="page-title">Monthly Fees</h2><p class="sub">Class onujayi monthly fee Settings-e set korun. Payment nile A4 receipt print hobe QR soho.</p>'+
+  '<div class="card"><div class="grid g2">'+
+  '<div class="field"><label>Month</label><input type="month" value="'+ui.feeMonth+'" onchange="ui.feeMonth=this.value;renderFees()"></div>'+
+  '<div class="field"><label>Class</label><select onchange="ui.feeClass=this.value;renderFees()">'+classOptions(ui.feeClass,true)+"</select></div></div>"+
+  '<div class="grid g3"><div class="stat"><div class="n">৳ '+monthTotal.toLocaleString()+'</div><div class="l">Collected ('+esc(ui.feeMonth)+')</div></div>'+
+  '<div class="stat"><div class="n">'+dueCount+'</div><div class="l">Students with Due</div></div>'+
+  '<div class="stat"><div class="n">'+state.fees.filter(function(f){return f.month===ui.feeMonth;}).length+'</div><div class="l">Payments</div></div></div></div>'+
+  '<div class="card"><h3>Due / Paid List — '+esc(ui.feeMonth)+'</h3><div class="tablewrap"><table><tr><th>Roll</th><th>Name</th><th>Class</th><th>Monthly Fee</th><th>Paid</th><th>Due</th><th>Action</th></tr>'+
+  (list.length?list.map(function(s){
+    var fee=Number(state.settings.feeByClass[s.className]||0), paid=feePaid(s.id,ui.feeMonth), due=Math.max(0,fee-paid);
+    return "<tr><td><b>"+esc(s.roll)+"</b></td><td>"+esc(s.name)+"</td><td>"+esc(s.className)+"</td><td>৳ "+fee.toLocaleString()+
+      "</td><td>৳ "+paid.toLocaleString()+"</td><td>"+(due>0?'<span class="badge red">৳ '+due.toLocaleString()+" due</span>":'<span class="badge green">Paid</span>')+
+      '</td><td><button class="btn small gold" onclick="collectFee(\''+s.id+'\')">Collect Fee</button></td></tr>';
+  }).join(""):'<tr><td colspan="7" class="muted">No students.</td></tr>')+"</table></div></div>"+
+  '<div class="card"><h3>Payment History ('+esc(ui.feeMonth)+')</h3><div class="tablewrap"><table><tr><th>Receipt</th><th>Student</th><th>Class/Roll</th><th>Amount</th><th>Date</th><th>Method</th><th></th></tr>'+
+  (state.fees.filter(function(f){return f.month===ui.feeMonth;}).length?
+    state.fees.filter(function(f){return f.month===ui.feeMonth;}).slice().reverse().map(function(f){
+      return "<tr><td>"+esc(f.receiptNo)+"</td><td>"+esc(f.studentName)+"</td><td>"+esc(f.className)+" / "+esc(f.roll)+
+        "</td><td>৳ "+Number(f.amount).toLocaleString()+"</td><td>"+esc(f.date)+"</td><td>"+esc(f.method)+
+        '</td><td><button class="btn small light" onclick="printReceipt(\''+f.id+'\')">Receipt</button></td></tr>';
+    }).join(""):'<tr><td colspan="7" class="muted">Ei month-e payment nai.</td></tr>')+"</table></div></div>";
+}
+function collectFee(studentId){
+  var s=studentById(studentId); if(!s) return;
+  var fee=Number(state.settings.feeByClass[s.className]||0);
+  var due=Math.max(0,fee-feePaid(s.id,ui.feeMonth));
+  showModal("<h3>Collect Fee — "+esc(s.name)+"</h3>"+
+    "<p class='muted'>"+esc(s.className)+" • Roll "+esc(s.roll)+" • Month "+esc(ui.feeMonth)+" • Due ৳ "+due.toLocaleString()+"</p>"+
+    '<div class="field"><label>Amount (৳)</label><input id="fee-amount" type="number" min="1" value="'+(due||fee||"")+'"></div>'+
+    '<div class="field"><label>Method</label><select id="fee-method"><option>Cash</option><option>bKash</option><option>Nagad</option><option>Bank</option></select></div>'+
+    '<div class="btnrow"><button class="btn gold" onclick="saveFee(\''+s.id+'\')">💰 Save & Print Receipt</button>'+
+    '<button class="btn light" onclick="closeModal()">Cancel</button></div>');
+}
+function saveFee(studentId){
+  var s=studentById(studentId); var amount=Number(val("fee-amount"))||0;
+  if(!s||amount<=0){ toast("Sothik amount din",true); return; }
+  var fee={id:uid("FEE"),receiptNo:"RCP-"+Date.now().toString().slice(-8),studentId:s.id,studentName:s.name,
+    className:s.className,roll:s.roll,month:ui.feeMonth,amount:amount,date:todayStr(),method:val("fee-method")};
+  state.fees.push(fee); persist("Fees",fee); closeModal(); renderFees();
+  toast("Fee saved — Receipt "+fee.receiptNo);
+  printReceipt(fee.id);
+}
+function printReceipt(feeId){
+  var f=state.fees.find(function(x){return x.id===feeId;}); if(!f) return;
+  var verify="Receipt: "+f.receiptNo+" | "+(state.settings.schoolName||"School")+" | Student: "+f.studentName+
+    " ("+f.studentId+") | "+f.className+" Roll "+f.roll+" | Month: "+f.month+" | Amount: BDT "+f.amount+" | Date: "+f.date;
+  printHTML('<div class="receipt">'+schoolHeaderHTML()+'<div class="p-title">FEE RECEIPT</div>'+
+    '<table class="p-table"><tr><th style="width:42mm">Receipt No</th><td><b>'+esc(f.receiptNo)+'</b></td><th style="width:32mm">Date</th><td>'+esc(f.date)+"</td></tr>"+
+    "<tr><th>Student Name</th><td><b>"+esc(f.studentName)+"</b></td><th>Student ID</th><td>"+esc(f.studentId)+"</td></tr>"+
+    "<tr><th>Class / Roll</th><td>"+esc(f.className)+" / Roll "+esc(f.roll)+"</td><th>Month</th><td>"+esc(f.month)+"</td></tr>"+
+    "<tr><th>Amount Paid</th><td><b>৳ "+Number(f.amount).toLocaleString()+"</b></td><th>Method</th><td>"+esc(f.method)+"</td></tr></table>"+
+    '<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:12mm">'+
+    '<div class="qr" style="text-align:center;font-size:10px"><span class="qrbox" data-qr="rcpqr"></span><br>Scan to verify receipt</div>'+
+    '<div style="border-top:1px solid #333;padding-top:3px;width:45mm;text-align:center">Received By</div></div></div>',
+    [{key:"rcpqr",text:verify,size:100}]);
+}
+
+/* ================= NOTICES ================= */
+function renderNotices(){
+  $("page-notices").innerHTML='<h2 class="page-title">Notice Board</h2><p class="sub">Notice sob device-e live dekhabe (Firebase).</p>'+
+  '<div class="card"><h3>New Notice</h3>'+
+  '<div class="field"><label>Title</label><input id="nt-title"></div>'+
+  '<div class="field"><label>Details</label><textarea id="nt-body"></textarea></div>'+
+  '<button class="btn gold" onclick="addNotice()">📢 Publish Notice</button></div>'+
+  '<div class="card"><h3>All Notices</h3>'+
+  (state.notices.length?state.notices.slice().reverse().map(function(n){
+    return '<div class="notice"><b>'+esc(n.title)+'</b> <small>'+esc(n.date)+'</small><br>'+esc(n.body)+
+      '<div class="btnrow"><button class="btn small red" onclick="deleteNotice(\''+n.id+'\')">Delete</button></div></div>';
+  }).join(""):'<p class="muted">No notices yet.</p>')+"</div>";
+}
+function addNotice(){
+  var title=val("nt-title"); if(!title){ toast("Notice title required",true); return; }
+  state.notices.push({id:uid("NT"),title:title,body:val("nt-body"),date:todayStr()});
+  saveLocal(); syncFirebasePart("notices"); renderNotices(); toast("Notice published");
+}
+function deleteNotice(id){
+  state.notices=state.notices.filter(function(n){return n.id!==id;});
+  saveLocal(); syncFirebasePart("notices"); renderNotices();
+}
+
+/* ================= SETTINGS / SETUP / BACKUP ================= */
+var logoData="";
+function renderSettings(){
+  var s=state.settings; logoData=s.logo||"";
+  $("page-settings").innerHTML='<h2 class="page-title">Settings</h2><p class="sub">School profile, class list, fee, connection setup ar backup — sob ekhane.</p>'+
+  '<div class="card"><h3>🏫 School Profile</h3><div class="grid g2">'+
+  '<div class="field"><label>School / Institution Name</label><input id="st-name" value="'+esc(s.schoolName)+'"></div>'+
+  '<div class="field"><label>Address</label><input id="st-address" value="'+esc(s.address)+'"></div>'+
+  '<div class="field"><label>Phone</label><input id="st-phone" value="'+esc(s.phone)+'"></div>'+
+  '<div class="field"><label>Email</label><input id="st-email" value="'+esc(s.email)+'"></div>'+
+  '<div class="field"><label>School Start Time</label><input id="st-start" value="'+esc(s.startTime)+'" placeholder="8:00 AM"></div>'+
+  '<div class="field"><label>Academic Year</label><input id="st-year" value="'+esc(s.academicYear)+'"></div></div>'+
+  '<div class="field"><label>School Logo</label><img class="photoprev" id="st-logo-prev" src="'+logoData+'" alt="" onerror="this.style.visibility=\'hidden\'" onload="this.style.visibility=\'visible\'">'+
+  '<input type="file" accept="image/*" style="margin-top:8px" onchange="logoPicked(this)"></div>'+
+  '<button class="btn gold" onclick="saveProfile()">💾 Save School Profile</button></div>'+
+  '<div class="card"><h3>🎓 Classes (order = promotion order)</h3>'+
+  state.classes.map(function(c,i){
+    return '<div class="classrow"><span class="nm">'+(i+1)+". "+esc(c)+'</span>'+
+      '<button class="btn small light" onclick="moveClass('+i+',-1)">↑</button>'+
+      '<button class="btn small light" onclick="moveClass('+i+',1)">↓</button>'+
+      '<button class="btn small red" onclick="removeClass('+i+')">Remove</button></div>';
+  }).join("")+
+  '<div style="display:flex;gap:8px;margin-top:12px"><input id="new-class" placeholder="New class name (e.g. Class 11)" style="flex:1">'+
+  '<button class="btn" onclick="addClass()">➕ Add Class</button></div></div>'+
+  '<div class="card"><h3>💰 Monthly Fee by Class (৳)</h3><div class="grid g3">'+
+  state.classes.map(function(c){
+    return '<div class="field"><label>'+esc(c)+'</label><input type="number" min="0" id="fee-'+esc(c)+'" value="'+Number(s.feeByClass[c]||0)+'"></div>';
+  }).join("")+'</div><button class="btn gold" onclick="saveFees()">💾 Save Fees</button></div>'+
+  '<div class="card"><h3>🔗 Setup — Data Connection</h3>'+
+  '<p class="muted"><b>Sob data Google Sheet-e save hoy</b> — Student, Teacher, Fee, Result, Archive, <b>Attendance</b>, Settings/Routine/Notice/Exam (Settings tab). Firebase sudhu live sync-er jonno. Apps Script link age thekei bosano ache, app khullei auto connect hobe.</p>'+
+  '<div class="field"><label>Google Apps Script Web App Link</label><input id="cfg-sheet" value="'+esc(config.sheetUrl)+'" placeholder="https://script.google.com/macros/s/.../exec"></div>'+
+  '<div class="field"><label>Firebase Realtime Database Link</label><input id="cfg-firebase" value="'+esc(config.firebaseUrl)+'"></div>'+
+  '<div class="btnrow"><button class="btn gold" onclick="saveConfig()">💾 Save & Connect</button>'+
+  '<button class="btn light" onclick="testConnections()">🔍 Test Connection</button></div>'+
+  '<div id="connResult" style="margin-top:10px"></div></div>'+
+  '<div class="card"><h3>🔐 Admin PIN & Backup</h3>'+
+  '<p class="muted">PIN set korle Settings, Delete ar Year Update-e PIN lagbe. '+(s.adminPinHash?"<b>PIN set kora ache.</b>":"PIN set kora nai.")+'</p>'+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="new-pin" type="password" inputmode="numeric" placeholder="New PIN (4-8 digit)" style="max-width:220px">'+
+  '<button class="btn light" onclick="setPin()">Set PIN</button>'+
+  (s.adminPinHash?'<button class="btn light" onclick="removePin()">Remove PIN</button>':"")+"</div>"+
+  '<div class="btnrow" style="margin-top:16px"><button class="btn" onclick="exportBackup(\'manual\')">⬇ Export Backup (JSON)</button>'+
+  '<label class="btn light" style="margin:0">⬆ Import Backup<input type="file" accept=".json" style="display:none" onchange="importBackup(this)"></label>'+
+  '<button class="btn gold" onclick="installApp()">📲 App Download / Install</button></div>'+
+  '<p class="muted">Archive-e ache '+state.archive.length+' student (passed out / left, year onujayi Google Sheet-er Archive tab-e).</p></div>';
+}
+function logoPicked(input){
+  if(!input.files[0]) return;
+  compressPhoto(input.files[0],240,240,function(data){
+    logoData=data; var p=$("st-logo-prev"); p.src=data; p.style.visibility="visible";
+  });
+}
+function saveProfile(){
+  Object.assign(state.settings,{schoolName:val("st-name"),address:val("st-address"),phone:val("st-phone"),
+    email:val("st-email"),startTime:val("st-start"),academicYear:val("st-year")||state.settings.academicYear,logo:logoData});
+  saveLocal(); syncFirebasePart("settings"); renderAll(); toast("School profile saved");
+}
+function addClass(){
+  var name=val("new-class"); if(!name) return;
+  if(state.classes.indexOf(name)!==-1){ toast("Ei class age thekei ache",true); return; }
+  state.classes.push(name); saveLocal(); syncFirebasePart("classes"); renderSettings(); toast("Class added: "+name);
+}
+function removeClass(i){
+  var c=state.classes[i];
+  if(state.students.some(function(s){return s.className===c;})){ toast(c+"-e student ache — age student soran",true); return; }
+  if(!confirm("Remove class "+c+"?")) return;
+  state.classes.splice(i,1); saveLocal(); syncFirebasePart("classes"); renderSettings();
+}
+function moveClass(i,dir){
+  var j=i+dir; if(j<0||j>=state.classes.length) return;
+  var t=state.classes[i]; state.classes[i]=state.classes[j]; state.classes[j]=t;
+  saveLocal(); syncFirebasePart("classes"); renderSettings();
+}
+function saveFees(){
+  state.classes.forEach(function(c){
+    var el=document.getElementById("fee-"+c);
+    if(el) state.settings.feeByClass[c]=Number(el.value)||0;
+  });
+  saveLocal(); syncFirebasePart("settings"); toast("Monthly fees saved");
+}
+function saveConfig(){
+  config.sheetUrl=val("cfg-sheet")||DEFAULT_SHEET; config.firebaseUrl=val("cfg-firebase")||DEFAULT_FIREBASE;
+  saveLocal(); renderBanner();
+  toast("Connecting…");
+  pullRemote().then(function(){ toast("Connected — data load hoyeche"); renderSettings(); });
+}
+function testConnections(){
+  var box=$("connResult"); box.innerHTML='<p class="muted">Testing…</p>';
+  var sheetUrl=val("cfg-sheet"), fb=(val("cfg-firebase")||"").replace(/\/+$/,"");
+  var jobs=[];
+  jobs.push(sheetUrl?fetch(sheetUrl+"?action=ping").then(function(r){return r.json();})
+    .then(function(j){return "Google Sheet: "+(j&&j.ok?"✅ Connected":"❌ Response thik nai");})
+    .catch(function(){return "Google Sheet: ❌ Connect hoi nai — link/deploy check korun";})
+    :Promise.resolve("Google Sheet: ⚠️ Link dewa nai"));
+  jobs.push(fb?fetch(fb+"/schoolApp/settings.json").then(function(r){return "Firebase: "+(r.ok?"✅ Connected":"❌ Rules/permission problem ("+r.status+")");})
+    .catch(function(){return "Firebase: ❌ Connect hoi nai";})
+    :Promise.resolve("Firebase: ⚠️ Link dewa nai"));
+  Promise.all(jobs).then(function(lines){
+    box.innerHTML='<div class="banner ok">'+lines.map(esc).join("<br>")+"</div>";
+  });
+}
+function setPin(){
+  var pin=val("new-pin");
+  if(pin.length<4){ toast("PIN kompokkhe 4 digit din",true); return; }
+  state.settings.adminPinHash=pinHash(pin); ui.pinUnlocked=true;
+  saveLocal(); syncFirebasePart("settings"); renderSettings(); toast("Admin PIN set hoyeche");
+}
+function removePin(){
+  state.settings.adminPinHash=""; saveLocal(); syncFirebasePart("settings"); renderSettings(); toast("PIN remove hoyeche");
+}
+function exportBackup(tag){
+  var blob=new Blob([JSON.stringify({state:state,exportedAt:new Date().toISOString()},null,2)],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="school-backup-"+tag+"-"+todayStr()+".json";
+  a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+}
+function importBackup(input){
+  if(!input.files[0]) return;
+  if(!requirePin("Import backup")) return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var data=JSON.parse(reader.result);
+      if(!data.state) throw new Error("bad");
+      if(!confirm("Backup import korle ekhonkar data replace hoye jabe. Confirm?")) return;
+      state=data.state; saveLocal();
+      syncFirebasePart("settings"); syncFirebasePart("classes"); syncFirebasePart("routine");
+      syncFirebasePart("notices"); syncFirebasePart("exams"); syncFirebasePart("finalResults");
+      sheetReplaceAll("Students",state.students); sheetReplaceAll("Teachers",state.teachers);
+      sheetReplaceAll("Fees",state.fees); sheetReplaceAll("Results",state.results);
+      sheetReplaceAll("Archive",state.archive);
+      var attRecords=[];
+      Object.keys(state.attendance||{}).forEach(function(date){
+        Object.keys(state.attendance[date]||{}).forEach(function(sid){
+          var stu=studentById(sid)||{id:sid,name:"",className:"",roll:""};
+          var m=((state.attendanceMeta||{})[date]||{})[sid]||{};
+          attRecords.push(attendanceRecord(date,stu,state.attendance[date][sid],m.markedBy,m.time||""));
+        });
+      });
+      sheetReplaceAll("Attendance",attRecords);
+      renderAll(); toast("Backup import complete");
+    }catch(e){ toast("Backup file thik nai",true); }
+  };
+  reader.readAsText(input.files[0]);
+  input.value="";
+}
+
+/* ================= INSTALL + INIT ================= */
+window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); deferredInstall=e; });
+window.addEventListener("appinstalled",function(){ deferredInstall=null; toast("App install hoye geche ✅"); });
+window.addEventListener("online",function(){ flushPendingSheet(); });
+if("serviceWorker" in navigator){
+  window.addEventListener("load",function(){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  });
+}
+function installApp(){
+  if(deferredInstall){
+    deferredInstall.prompt();
+    deferredInstall.userChoice.then(function(){ deferredInstall=null; });
+  } else {
+    showModal("<h3>📲 App Install korun</h3>"+
+      "<p><b>Android (Chrome):</b> browser-er ⋮ menu → <b>Install app</b> / <b>Add to Home screen</b></p>"+
+      "<p><b>iPhone (Safari):</b> Share button ⬆ → <b>Add to Home Screen</b></p>"+
+      "<p><b>Computer (Chrome):</b> address bar-er dan pashe install icon ⬇</p>"+
+      '<div class="btnrow"><button class="btn gold" onclick="closeModal()">Bujhlam</button></div>');
+  }
+}
+loadLocal();
+renderAll();
+goPage("dashboard");
+pullRemote();
+setInterval(function(){
+  if(ui.page==="attendance" && !scanning) pullRemote();
+  else flushPendingSheet();
+}, 30000);
+</script>
+</body>
+</html>
