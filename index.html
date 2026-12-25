@@ -106,6 +106,31 @@ th{background:#eef4f0;color:var(--green);white-space:nowrap}
  h2.page-title{font-size:21px}table{min-width:520px}
 }
 @media(max-width:430px){.g3,.g4{grid-template-columns:repeat(2,1fr)}.stat .n{font-size:23px}}
+
+/* ===== DARK MODE + CHARTS + OVERLAYS ===== */
+body.dark{--bg:#0e1713;--card:#17241d;--text:#e8f2ec;--muted:#a7bcb0;--line:#2a3d33}
+body.dark input,body.dark select,body.dark textarea{background:#101c16;color:var(--text);border-color:#355044}
+body.dark th{background:#1d2f26;color:#f3d97a}
+body.dark .modal .box{background:#17241d;color:var(--text)}
+body.dark .notice{background:#1d2a20}
+body.dark #bottomnav{background:#122019}
+body.dark .modebtn{background:#17241d;color:var(--muted)}
+body.dark #licenceGate .gatebox{background:#17241d;color:var(--text)}
+body.dark .banner.ok{background:#123526;color:#9fe8c0}
+body.dark .banner.warn{background:#3a2f08;color:#ffe08a}
+body.dark .banner.err{background:#3d1512;color:#ffb4ab}
+body.dark .badge{background:#24382d;color:#cfe3d9}
+body.dark .btn.light{background:#24382d;color:#e8f2ec}
+.chartrow{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14px}
+.chartlabel{flex:0 0 92px;font-weight:600}
+.chartbar{flex:1;height:16px;background:#e7efea;border-radius:20px;overflow:hidden;display:block}
+body.dark .chartbar{background:#24382d}
+.chartbar>span{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--gold));border-radius:20px;min-width:2px}
+.chartbar.red>span{background:linear-gradient(90deg,#b3261e,#e5734d)}
+.chartbar.big{height:26px}
+#publicAdmission,#guardianView{display:none;position:fixed;inset:0;z-index:180;background:var(--bg);overflow-y:auto}
+.namebtn{background:none;border:0;padding:0;font:inherit;font-weight:800;color:var(--green2);text-align:left;cursor:pointer}
+body.dark .namebtn{color:#f3d97a}
 /* ===== PRINT ===== */
 @media print{
  @page{margin:10mm}
@@ -133,6 +158,7 @@ th{background:#eef4f0;color:var(--green);white-space:nowrap}
  .sigrow{display:flex;justify-content:space-between;margin-top:16mm;font-size:13px}
  .sigrow div{border-top:1px solid #333;padding-top:3px;width:42mm;text-align:center}
  .pagebreak{page-break-after:always}
+ .certificate{border:4px double #0b3d2e;border-radius:4mm;padding:10mm;min-height:250mm}
 }
 </style>
 </head>
@@ -145,6 +171,17 @@ th{background:#eef4f0;color:var(--green);white-space:nowrap}
     <input id="gateKey" placeholder="ENTER LICENCE KEY" autocomplete="off" autocapitalize="characters"
       onkeydown="if(event.key==='Enter')verifyLicenceFromGate()">
     <button class="btn gold" id="gateBtn" onclick="verifyLicenceFromGate()">🔑 Verify &amp; Login</button>
+    <button class="btn light" onclick="toggleGuardianGate()">👨‍👩‍👧 Guardian Login</button>
+    <div id="guardianGateForm" style="display:none;margin-top:14px;text-align:left">
+      <div class="field"><label>Licence Key</label><input id="gg-key" placeholder="LICENCE KEY" style="text-transform:uppercase"></div>
+      <div class="field"><label>Student ID</label><input id="gg-id" placeholder="STU-..."></div>
+      <div class="field"><label>Guardian Mobile</label><input id="gg-mobile" type="tel"></div>
+      <button class="btn" id="ggBtn" onclick="submitGuardianGate()">👨‍👩‍👧 Guardian Login</button>
+    </div>
+    <div class="btnrow" style="justify-content:center">
+      <button class="btn small light" id="themeBtnGate" onclick="toggleTheme()">🌙 Dark</button>
+      <button class="btn small light" id="langBtnGate" onclick="toggleLang()">বাংলা</button>
+    </div>
     <div id="gateError"></div>
   </div>
 </div>
@@ -153,6 +190,8 @@ th{background:#eef4f0;color:var(--green);white-space:nowrap}
   <img id="topLogo" alt="">
   <div class="t"><b id="topSchool">School Management</b><span id="topSub">Management System</span></div>
   <span class="licbadge" id="topLicBadge" style="display:none"></span>
+  <button class="iconbtn" id="themeBtnTop" onclick="toggleTheme()" style="font-size:13px">🌙 Dark</button>
+  <button class="iconbtn" id="langBtnTop" onclick="toggleLang()" style="font-size:13px">বাংলা</button>
   <button class="installbtn" onclick="installApp()">📲 App Download</button>
 </div>
 <div id="app">
@@ -165,6 +204,9 @@ th{background:#eef4f0;color:var(--green);white-space:nowrap}
     </div>
     <nav id="sideNav"></nav>
     <button class="navbtn" onclick="installApp()">📲 &nbsp;App Download / Install</button>
+    <button class="navbtn" onclick="openGuardianInApp()">👨‍👩‍👧 &nbsp;Guardian View</button>
+    <button class="navbtn" id="themeBtnSide" onclick="toggleTheme()">🌙 Dark</button>
+    <button class="navbtn" id="langBtnSide" onclick="toggleLang()">বাংলা</button>
     <button class="navbtn" onclick="logoutLicence()">🔑 &nbsp;Logout Licence</button>
   </aside>
   <main id="main">
@@ -190,9 +232,14 @@ th{background:#eef4f0;color:var(--green);white-space:nowrap}
   </div>
   <nav id="drawerNav"></nav>
   <button class="navbtn" onclick="closeDrawer();installApp()">📲 &nbsp;App Download / Install</button>
+  <button class="navbtn" onclick="closeDrawer();openGuardianInApp()">👨‍👩‍👧 &nbsp;Guardian View</button>
+  <button class="navbtn" id="themeBtnDrawer" onclick="toggleTheme()">🌙 Dark</button>
+  <button class="navbtn" id="langBtnDrawer" onclick="toggleLang()">বাংলা</button>
   <button class="navbtn" onclick="closeDrawer();logoutLicence()">🔑 &nbsp;Logout Licence</button>
 </div></div>
 <nav id="bottomnav"><div class="row" id="bottomNavRow"></div></nav>
+<div id="publicAdmission"></div>
+<div id="guardianView"></div>
 <div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
 <div id="toast"></div>
 <div id="printArea"></div>
@@ -365,6 +412,41 @@ function pickLicenceField(obj, names){
   }
   return "";
 }
+
+function normalizePhone(p){
+  var d=String(p||"").replace(/\D/g,"");
+  if(d.indexOf("880")===0) return d;
+  if(d.charAt(0)==="0") return "880"+d.slice(1);
+  if(d.length===10 && d.charAt(0)==="1") return "880"+d;
+  return d;
+}
+function guardianMobileMatch(student, mobile){
+  var m=normalizePhone(mobile);
+  return !!student && m.length>=10 && normalizePhone(student.guardianPhone)===m;
+}
+function teacherMonthCount(att, teacherId, month){
+  var present=0, absent=0;
+  Object.keys(att||{}).forEach(function(d){
+    if(d.slice(0,7)!==month) return;
+    var st=(att[d]||{})[teacherId];
+    if(st==="Present") present++; else if(st==="Absent") absent++;
+  });
+  return {present:present, absent:absent};
+}
+function distributeSeatPlan(students, roomName, seatsPerRoom){
+  var per=Math.max(1, Number(seatsPerRoom)||30), rooms=[];
+  for(var i=0;i<students.length;i+=per){
+    rooms.push({room:(roomName||"Room")+" "+(rooms.length+1), students:students.slice(i,i+per)});
+  }
+  return rooms;
+}
+function meritOrder(records){
+  return (records||[]).filter(function(r){return r.status==="Pass";}).slice()
+    .sort(function(a,b){
+      var pa=a.position||999, pb=b.position||999;
+      return pa!==pb ? pa-pb : (Number(b.total)||0)-(Number(a.total)||0);
+    });
+}
 /* ================= PURE LOGIC END ================= */
 
 /* ================= STATE ================= */
@@ -378,7 +460,8 @@ var state = {
             logo:"",adminPinHash:"",feeByClass:{}},
   classes:DEFAULT_CLASSES.slice(),
   teachers:[], students:[], fees:[], results:[], archive:[],
-  routine:[], notices:[], exams:[], attendance:{}, attendanceMeta:{}, finalResults:{}
+  routine:[], notices:[], exams:[], attendance:{}, attendanceMeta:{}, finalResults:{},
+  pendingAdmissions:[], teacherAttendance:{}, teacherSalary:{salaries:{},payments:[]}, holidays:[]
 };
 var LICENSE_API_URL = "https://script.google.com/macros/s/AKfycbzq2Y3UI-I5ydX6vJgvYUph3hHqzVGK8sXDaooTtwzStqDJ5S6LlHBtatjLIQFJwBTkJQ/exec";
 var licence = null; /* {key, scriptUrl, expiry, passwordHash} */
@@ -387,14 +470,15 @@ function freshState(){
   return {settings:{schoolName:"",address:"",phone:"",email:"",startTime:"",
             academicYear:String(new Date().getFullYear()),logo:"",adminPinHash:"",feeByClass:{}},
     classes:DEFAULT_CLASSES.slice(), teachers:[], students:[], fees:[], results:[], archive:[],
-    routine:[], notices:[], exams:[], attendance:{}, attendanceMeta:{}, finalResults:{}};
+    routine:[], notices:[], exams:[], attendance:{}, attendanceMeta:{}, finalResults:{},
+    pendingAdmissions:[], teacherAttendance:{}, teacherSalary:{salaries:{},payments:[]}, holidays:[]};
 }
 function storageKey(base){ return licence ? base+"_"+licence.key : base; }
 function ownLicence(){ return !!(licence && licence.scriptUrl===DEFAULT_SHEET); }
 var ui = {page:"dashboard", studentClass:"All", studentSearch:"", attClass:"", attDate:todayStr(), attMonth:todayStr().slice(0,7),
           feeMonth:todayStr().slice(0,7), feeClass:"All", finalClass:"", resultExamId:"", routineClass:"",
           pinUnlocked:false, editingStudentId:"", editingTeacherId:"", editingExamId:"", lastResults:[],
-          attMode:"Present", attMarkedBy:""};
+          attMode:"Present", attMarkedBy:"", tAttDate:todayStr(), tSalMonth:todayStr().slice(0,7), seatExamId:""};
 var deferredInstall = null, qrScanner = null, scanning = false;
 
 function todayStr(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
@@ -420,6 +504,7 @@ function loadLocal(){
     if(c){ var pc=JSON.parse(c); if(pc.sheetUrl) config.sheetUrl=pc.sheetUrl;
            if(pc.firebaseUrl) config.firebaseUrl=pc.firebaseUrl; }
   }catch(e){}
+  ensureStateParts();
   if(!state.classes || !state.classes.length) state.classes=DEFAULT_CLASSES.slice();
   if(!ui.attClass) ui.attClass=state.classes[0];
   if(!ui.finalClass) ui.finalClass=state.classes[0];
@@ -464,8 +549,11 @@ function fbPutRoot(data){
     .then(function(r){ return r.ok; }).catch(function(){ return false; });
 }
 function syncFirebasePart(part){
+  ensureStateParts();
   var map={settings:state.settings, classes:state.classes, routine:state.routine,
-           notices:state.notices, exams:state.exams, finalResults:state.finalResults};
+           notices:state.notices, exams:state.exams, finalResults:state.finalResults,
+           pendingAdmissions:state.pendingAdmissions, teacherAttendance:state.teacherAttendance,
+           teacherSalary:state.teacherSalary, holidays:state.holidays};
   if(part==="attendanceDay"){
     fbPut("attendanceMeta/"+ui.attDate, (state.attendanceMeta||{})[ui.attDate]||{});
     return fbPut("attendance/"+ui.attDate, state.attendance[ui.attDate]||{});
@@ -474,6 +562,10 @@ function syncFirebasePart(part){
     /* SOB SHEET A SAVE: Firebase live sync + Google Sheet-er Settings tab-e
        backup/record hisebe o save hobe (id = part name). */
     sheetUpsert("Settings",{id:part, updatedAt:new Date().toISOString(), data:map[part]});
+    if(part==="pendingAdmissions"){
+      var obj={}; (state.pendingAdmissions||[]).forEach(function(p){ if(p&&p.id) obj[p.id]=p; });
+      return fbPut(part, obj);
+    }
     return fbPut(part, map[part]);
   }
   return Promise.resolve(false);
@@ -523,7 +615,7 @@ function flushPendingSheet(){
   });
   return chain.then(function(){
     flushingSheet=false;
-    if(allOk && !pendingSheet.length) toast("Sheet-e baki save gula hoye geche ✅");
+    if(allOk && !pendingSheet.length) toast("Baki save gula hoye geche ✅");
     renderBanner();
     return allOk;
   });
@@ -539,14 +631,14 @@ function connected(){ return !!(config.sheetUrl || fbBase()); }
 function renderBanner(){
   var b=$("connBanner");
   if(!config.sheetUrl){
-    b.innerHTML='<div class="banner warn"><b>Not connected to Google Sheet yet</b> — data is only on this device. '+
-      'Go to <a href="#" onclick="goPage(\'settings\');return false">Settings → Setup</a> and paste the Apps Script link.</div>';
+    b.innerHTML='<div class="banner warn"><b>🔴 Not connected</b> — internet connection check korun. '+
+      'Go to <a href="#" onclick="goPage(\'settings\');return false">Settings → Setup</a> theke connection check korun.</div>';
   } else if(pendingSheet.length){
-    b.innerHTML='<div class="banner err"><b>Sheet-e '+pendingSheet.length+'-ta save baki ache ❌</b> — internet check korun, '+
-      'ba Apps Script notun version deploy kora hoyeche kina dekhen. Connection ele auto save hobe. '+
+    b.innerHTML='<div class="banner err"><b>⚠️ '+pendingSheet.length+'-ta save baki ache</b> — internet check korun, '+
+      'Connection ele auto save hoye jabe. '+
       '<a href="#" onclick="flushPendingSheet();return false">Ekhon retry korun</a></div>';
   } else {
-    b.innerHTML='<div class="banner ok">Connected ✅ — Sob data Google Sheet-e save hoy (student/teacher/fee/result/attendance/settings) + Firebase live sync on.</div>';
+    b.innerHTML='<div class="banner ok">🟢 <b>Connected</b></div>';
   }
 }
 function pullRemote(){
@@ -586,6 +678,19 @@ function finishPull(d, j){
       var nt=pick("notices", d&&d.notices); if(nt) state.notices=nt;
       var ex=pick("exams", d&&d.exams); if(ex) state.exams=ex;
       var fr=pick("finalResults", d&&d.finalResults); if(fr) state.finalResults=fr;
+      var ta=pick("teacherAttendance", d&&d.teacherAttendance); if(ta) state.teacherAttendance=ta;
+      var ts=pick("teacherSalary", d&&d.teacherSalary); if(ts) state.teacherSalary=ts;
+      var hol=pick("holidays", d&&d.holidays); if(hol) state.holidays=hol;
+      /* Pending admissions: public form map akare lekhe, admin array rakhe — merge */
+      var pendById={};
+      (state.pendingAdmissions||[]).forEach(function(p){ if(p&&p.id) pendById[p.id]=p; });
+      var pendSrc=(d&&d.pendingAdmissions)||backup.pendingAdmissions;
+      if(pendSrc){
+        var pendArr=Array.isArray(pendSrc)?pendSrc:Object.keys(pendSrc).map(function(k){return pendSrc[k];});
+        pendArr.forEach(function(p){ if(p&&p.id) pendById[p.id]=p; });
+      }
+      state.pendingAdmissions=Object.keys(pendById).map(function(k){return pendById[k];});
+      ensureStateParts();
     }
     if(sheetData){
       if(sheetData.Students) state.students=sheetData.Students;
@@ -636,7 +741,7 @@ function finishPull(d, j){
     /* Backfill: Sheet-e na thaka settings/attendance auto Sheet-e pathano
        hobe (purono script hole queue-te thakbe, redeploy-er por jabe). */
     if(sheetData){
-      ["settings","classes","routine","notices","exams","finalResults"].forEach(function(part){
+      ["settings","classes","routine","notices","exams","finalResults","pendingAdmissions","teacherAttendance","teacherSalary","holidays"].forEach(function(part){
         if(backup[part]===undefined) syncFirebasePart(part);
       });
       if(!(sheetData.Attendance && sheetData.Attendance.length)){
@@ -667,13 +772,13 @@ var PAGES=[
 ];
 function renderNav(){
   var html=PAGES.map(function(p){
-    return '<button class="navbtn'+(ui.page===p[0]?" active":"")+'" onclick="goPage(\''+p[0]+'\')">'+p[1]+" &nbsp;"+p[2]+"</button>";
+    return '<button class="navbtn'+(ui.page===p[0]?" active":"")+'" onclick="goPage(\''+p[0]+'\')">'+p[1]+" &nbsp;"+t(p[0])+"</button>";
   }).join("");
   $("sideNav").innerHTML=html; $("drawerNav").innerHTML=html;
-  var bottom=[["dashboard","🏠","Home"],["students","🎓","Students"],["attendance","✅","Present"],["fees","💰","Fees"]];
+  var bottom=[["dashboard","🏠","home"],["students","🎓","students"],["attendance","✅","present"],["fees","💰","fees"]];
   $("bottomNavRow").innerHTML=bottom.map(function(p){
-    return '<button class="'+(ui.page===p[0]?"active":"")+'" onclick="goPage(\''+p[0]+'\')"><span class="ic">'+p[1]+"</span>"+p[2]+"</button>";
-  }).join("")+'<button onclick="openDrawer()"><span class="ic">☰</span>More</button>';
+    return '<button class="'+(ui.page===p[0]?"active":"")+'" onclick="goPage(\''+p[0]+'\')"><span class="ic">'+p[1]+"</span>"+t(p[2])+"</button>";
+  }).join("")+'<button onclick="openDrawer()"><span class="ic">☰</span>'+t("more")+'</button>';
   var name=state.settings.schoolName||"School Management";
   var sub=(state.settings.academicYear?("Academic Year "+state.settings.academicYear):"Management System");
   $("sideSchool").textContent=name; $("topSchool").textContent=name; $("drawerSchool").textContent=name;
@@ -711,6 +816,7 @@ function renderPage(page){
   ({dashboard:renderDashboard,admission:renderAdmission,students:renderStudents,teachers:renderTeachers,
     routine:renderRoutine,attendance:renderAttendance,exams:renderExams,resultsheet:renderResultSheet,
     final:renderFinal,fees:renderFees,notices:renderNotices,settings:renderSettings}[page]||renderDashboard)();
+  translateChrome();
 }
 function renderAll(){ renderBanner(); renderNav(); renderPage(ui.page); }
 function classOptions(selected, includeAll){
@@ -793,6 +899,7 @@ function renderDashboard(){
     (state.notices.length? state.notices.slice().reverse().slice(0,5).map(function(n){
       return '<div class="notice"><b>'+esc(n.title)+'</b> <small>'+esc(n.date)+'</small><br>'+esc(n.body)+"</div>";
     }).join("") : '<p class="muted">No notices yet. Add from Notices page.</p>')+"</div>"+
+    dashboardChartsHTML()+
     '<div class="card"><h3>Students by Class</h3><div class="tablewrap"><table><tr><th>Class</th><th>Students</th><th>Monthly Fee</th></tr>'+
     state.classes.map(function(c){
       return "<tr><td>"+esc(c)+"</td><td>"+classStudents(activeStudents(),c).length+"</td><td>৳ "+
@@ -831,6 +938,7 @@ function renderAdmission(editStudent){
   '</div><div class="btnrow"><button class="btn gold" onclick="submitAdmission()">'+
   (s.id?"💾 Save Changes":"✅ Complete Admission")+"</button>"+
   (s.id?'<button class="btn light" onclick="renderAdmission()">Cancel Edit</button>':"")+"</div></div>";
+  if(!s.id) el.innerHTML=pendingAdmissionsHTML()+el.innerHTML;
   function field(label,id,value,type){
     return '<div class="field"><label>'+label+'</label><input id="'+id+'" type="'+(type||"text")+'" value="'+esc(value||"")+'"></div>';
   }
@@ -888,7 +996,7 @@ function renderStudents(){
   '<div class="card"><div class="tablewrap"><table><tr><th>Photo</th><th>Roll</th><th>Name / ID</th><th>Class</th><th>Guardian</th><th>Status</th><th>Actions</th></tr>'+
   (list.length?list.map(function(s){
     return "<tr><td>"+(s.photo?'<img class="avatar" src="'+s.photo+'">':'<div class="avatar"></div>')+"</td>"+
-    "<td><b>"+esc(s.roll)+"</b></td><td><b>"+esc(s.name)+"</b><br><span class='muted'>"+esc(s.id)+"</span></td>"+
+    "<td><b>"+esc(s.roll)+"</b></td><td><button class='namebtn' onclick=\"openStudentProfile('"+s.id+"')\">"+esc(s.name)+"</button><br><span class='muted'>"+esc(s.id)+"</span></td>"+
     "<td>"+esc(s.className)+(s.section?" ("+esc(s.section)+")":"")+"</td>"+
     "<td>"+esc(s.guardianName)+"<br><span class='muted'>"+esc(s.guardianPhone)+"</span></td>"+
     "<td>"+(s.status==="Left"?'<span class="badge red">Left</span>':'<span class="badge green">Active</span>')+
@@ -973,7 +1081,8 @@ function renderTeachers(){
     "</b></td><td>"+esc(t.subject)+"</td><td>"+esc(t.phone)+"</td><td>"+esc(t.qualification)+"</td>"+
     '<td><div class="btnrow" style="margin:0"><button class="btn small light" onclick="ui.editingTeacherId=\''+t.id+'\';renderTeachers()">Edit</button>'+
     '<button class="btn small red" onclick="deleteTeacher(\''+t.id+'\')">Delete</button></div></td></tr>';
-  }).join(""):'<tr><td colspan="6" class="muted">No teachers yet.</td></tr>')+"</table></div></div>";
+  }).join(""):'<tr><td colspan="6" class="muted">No teachers yet.</td></tr>')+"</table></div></div>"+
+  teacherAttendanceHTML()+teacherSalaryHTML();
 }
 function teacherPhotoPicked(input){
   if(!input.files[0]) return;
@@ -1044,7 +1153,7 @@ function renderAttendance(){
   var present=list.filter(function(s){return day[s.id]==="Present";}).length;
   var absent=list.filter(function(s){return day[s.id]==="Absent";}).length;
   $("page-attendance").innerHTML='<h2 class="page-title">Daily Attendance</h2>'+
-  '<p class="sub">Teacher mobile diye ID card-er QR scan korun — <b>Present Scan</b> ba <b>Absent Scan</b> mode beche nin. Prottek mark <b>Google Sheet-e save</b> hobe + sob device-e live dekhabe.</p>'+
+  '<p class="sub">Teacher mobile diye ID card-er QR scan korun — <b>Present Scan</b> ba <b>Absent Scan</b> mode beche nin. Prottek mark <b>online save</b> hobe + sob device-e live dekhabe.</p>'+
   '<div class="card"><div class="grid g2">'+
   '<div class="field"><label>Class</label><select onchange="ui.attClass=this.value;renderAttendance()">'+classOptions(ui.attClass)+"</select></div>"+
   '<div class="field"><label>Date</label><input type="date" value="'+ui.attDate+'" onchange="ui.attDate=this.value;renderAttendance()"></div></div>'+
@@ -1075,9 +1184,15 @@ function renderAttendance(){
       '<button class="btn small" onclick="setAttendance(\''+s.id+'\',\'Present\')">Present</button>'+
       '<button class="btn small red" onclick="setAttendance(\''+s.id+'\',\'Absent\')">Absent</button></div></td></tr>';
   }).join(""):'<tr><td colspan="4" class="muted">No students in this class.</td></tr>')+"</table></div>"+
-  '<h3 style="margin-top:16px">Absent List</h3><p>'+
-  (list.filter(function(s){return day[s.id]==="Absent";}).map(function(s){return esc(s.roll)+". "+esc(s.name);}).join(" &nbsp;•&nbsp; ")||'<span class="muted">None marked absent</span>')+
-  "</p></div>"+monthlyAttendanceHTML(list);
+  '<h3 style="margin-top:16px">Absent List</h3>'+
+  (list.filter(function(s){return day[s.id]==="Absent";}).length?
+    list.filter(function(s){return day[s.id]==="Absent";}).map(function(s){
+      return '<div class="classrow"><span class="nm">'+esc(s.roll)+". "+esc(s.name)+'</span>'+
+      '<a class="btn small gold" target="_blank" rel="noopener" href="'+absentWaLink(s,ui.attDate)+'">💬 WhatsApp Guardian</a>'+
+      '<a class="btn small light" href="tel:'+esc(s.guardianPhone)+'">📞 Call</a></div>';
+    }).join("")
+    :'<p><span class="muted">None marked absent</span></p>')+
+  "</div>"+monthlyAttendanceHTML(list);
 }
 function monthlyAttendanceRows(list){
   var dates=Object.keys(state.attendance||{}).filter(function(d){return d.slice(0,7)===ui.attMonth;}).sort();
@@ -1095,7 +1210,7 @@ function monthlyAttendanceRows(list){
 function monthlyAttendanceHTML(list){
   var m=monthlyAttendanceRows(list);
   return '<div class="card"><h3>📅 Monthly Attendance Report — '+esc(ui.attClass)+'</h3>'+
-  '<p class="muted">Proti diner Present/Absent online save thake (Google Sheet Attendance tab + Firebase). Month beche nile oi maser hisab dekhabe.</p>'+
+  '<p class="muted">Proti diner Present/Absent online save thake. Month beche nile oi maser hisab dekhabe.</p>'+
   '<div class="grid g2"><div class="field"><label>Month</label><input type="month" value="'+esc(ui.attMonth)+'" onchange="ui.attMonth=this.value;renderAttendance()"></div>'+
   '<div class="field"><label>&nbsp;</label><button class="btn light" onclick="printMonthlyAttendance()">🖨 Print Monthly Report</button></div></div>'+
   '<p><b>'+esc(ui.attMonth)+'</b> — attendance newa hoyeche <b>'+m.dates.length+' din</b></p>'+
@@ -1144,8 +1259,8 @@ function setAttendance(studentId, status, silent){
   if(!silent){
     renderAttendance();
     savePromise.then(function(ok){
-      if(ok) toast(s.name+" — "+status+" • Sheet-e save hoyeche ✅");
-      else { toast("SAVE HOI NAI ❌ — "+s.name+" "+status+" Sheet-e jay nai, queue-te ache",true); renderBanner(); }
+      if(ok) toast(s.name+" — "+status+" • Online save hoyeche ✅");
+      else { toast("SAVE HOI NAI ❌ — "+s.name+" "+status+" online save hoi nai, queue-te ache",true); renderBanner(); }
     });
   }
   return savePromise;
@@ -1154,8 +1269,8 @@ function showScanResult(ok, name, detail, studentId, status, saveState){
   var el=$("scanResult"); if(!el) return;
   el.className="bigscan "+(ok?(status==="Absent"?"absent":"ok"):"bad"); el.style.display="block";
   var saveHtml="";
-  if(saveState==="saving") saveHtml='<div class="save">⏳ Sheet-e save hocche…</div>';
-  else if(saveState==="saved") saveHtml='<div class="save">Sheet-e save hoyeche ✅</div>';
+  if(saveState==="saving") saveHtml='<div class="save">⏳ Online save hocche…</div>';
+  else if(saveState==="saved") saveHtml='<div class="save">Online save hoyeche ✅</div>';
   else if(saveState==="failed") saveHtml='<div class="save">SAVE HOI NAI ❌ — queue-te ache, connection ele auto save hobe</div>';
   var flipHtml="";
   if(ok && studentId){
@@ -1281,7 +1396,7 @@ function renderExams(){
       '<button class="btn small" onclick="printAdmitCards(\''+e.id+'\')">Admit Cards (Class)</button>'+
       '<button class="btn small light" onclick="ui.editingExamId=\''+e.id+'\';renderExams()">Edit</button>'+
       '<button class="btn small red" onclick="deleteExam(\''+e.id+'\')">Delete</button></div></td></tr>';
-  }).join(""):'<tr><td colspan="5" class="muted">No exams yet.</td></tr>')+"</table></div></div>";
+  }).join(""):'<tr><td colspan="5" class="muted">No exams yet.</td></tr>')+"</table></div></div>"+seatPlanHTML();
 }
 function addSubjectRow(containerId){
   var div=document.createElement("div");
@@ -1338,7 +1453,9 @@ function renderResultSheet(){
     " &nbsp;•&nbsp; Students: "+classStudents(activeStudents(),exam.className).length+"</p>":"")+
   '<div class="btnrow"><button class="btn gold" onclick="downloadResultTemplate()">⬇ Download Excel Template</button>'+
   '<label class="btn" style="margin:0">⬆ Upload Filled Excel<input type="file" accept=".xlsx,.xls" style="display:none" onchange="uploadResultExcel(this)"></label>'+
-  (saved.length?'<button class="btn light" onclick="printResultCards()">🖨 Print All Result Cards</button>':"")+
+  (saved.length?'<button class="btn light" onclick="printResultCards()">🖨 Print All Result Cards</button>'+
+  '<button class="btn gold" onclick="printMeritList()">🏆 Merit List Print</button>'+
+  '<button class="btn" onclick="printTabulation()">📋 Tabulation Sheet Print</button>':"")+
   "</div></div><div id=\"resultOut\">"+resultSummaryHTML(saved,exam)+"</div>";
 }
 function resultSummaryHTML(records, exam){
@@ -1619,7 +1736,9 @@ function renderFees(){
     var fee=Number(state.settings.feeByClass[s.className]||0), paid=feePaid(s.id,ui.feeMonth), due=Math.max(0,fee-paid);
     return "<tr><td><b>"+esc(s.roll)+"</b></td><td>"+esc(s.name)+"</td><td>"+esc(s.className)+"</td><td>৳ "+fee.toLocaleString()+
       "</td><td>৳ "+paid.toLocaleString()+"</td><td>"+(due>0?'<span class="badge red">৳ '+due.toLocaleString()+" due</span>":'<span class="badge green">Paid</span>')+
-      '</td><td><button class="btn small gold" onclick="collectFee(\''+s.id+'\')">Collect Fee</button></td></tr>';
+      '</td><td><div class="btnrow" style="margin:0"><button class="btn small gold" onclick="collectFee(\''+s.id+'\')">Collect Fee</button>'+
+      (due>0?'<a class="btn small light" target="_blank" rel="noopener" href="'+feeWaLink(s,ui.feeMonth,due)+'">💬 WhatsApp</a>':"")+
+      '</div></td></tr>';
   }).join(""):'<tr><td colspan="7" class="muted">No students.</td></tr>')+"</table></div></div>"+
   '<div class="card"><h3>Payment History ('+esc(ui.feeMonth)+')</h3><div class="tablewrap"><table><tr><th>Receipt</th><th>Student</th><th>Class/Roll</th><th>Amount</th><th>Date</th><th>Method</th><th></th></tr>'+
   (state.fees.filter(function(f){return f.month===ui.feeMonth;}).length?
@@ -1666,7 +1785,7 @@ function printReceipt(feeId){
 
 /* ================= NOTICES ================= */
 function renderNotices(){
-  $("page-notices").innerHTML='<h2 class="page-title">Notice Board</h2><p class="sub">Notice sob device-e live dekhabe (Firebase).</p>'+
+  $("page-notices").innerHTML='<h2 class="page-title">Notice Board</h2><p class="sub">Notice sob device-e live dekhabe.</p>'+
   '<div class="card"><h3>New Notice</h3>'+
   '<div class="field"><label>Title</label><input id="nt-title"></div>'+
   '<div class="field"><label>Details</label><textarea id="nt-body"></textarea></div>'+
@@ -1675,7 +1794,7 @@ function renderNotices(){
   (state.notices.length?state.notices.slice().reverse().map(function(n){
     return '<div class="notice"><b>'+esc(n.title)+'</b> <small>'+esc(n.date)+'</small><br>'+esc(n.body)+
       '<div class="btnrow"><button class="btn small red" onclick="deleteNotice(\''+n.id+'\')">Delete</button></div></div>';
-  }).join(""):'<p class="muted">No notices yet.</p>')+"</div>";
+  }).join(""):'<p class="muted">No notices yet.</p>')+"</div>"+holidaysHTML();
 }
 function addNotice(){
   var title=val("nt-title"); if(!title){ toast("Notice title required",true); return; }
@@ -1716,10 +1835,10 @@ function renderSettings(){
     return '<div class="field"><label>'+esc(c)+'</label><input type="number" min="0" id="fee-'+esc(c)+'" value="'+Number(s.feeByClass[c]||0)+'"></div>';
   }).join("")+'</div><button class="btn gold" onclick="saveFees()">💾 Save Fees</button></div>'+
   '<div class="card"><h3>🔗 Setup — Data Connection</h3>'+
-  '<p class="muted"><b>Sob data Google Sheet-e save hoy</b> — Student, Teacher, Fee, Result, Archive, <b>Attendance</b>, Settings/Routine/Notice/Exam (Settings tab). Firebase sudhu live sync-er jonno. <b>Licence key theke Apps Script link auto ashe</b> — niche manually change korle sudhu ei licence-er jonnoi change hobe.</p>'+
+  '<p class="muted">System <b>licence key thekei auto connect</b> hoi. Niche manually change korle sudhu ei licence-er jonnoi change hobe — na bujhle change korben na.</p>'+
   (licence?'<p class="muted">🔑 Licence Key: <b>'+esc(licence.key)+'</b>'+(licence.expiry?' &nbsp;•&nbsp; Expire Date: <b>'+esc(licence.expiry)+'</b>':'')+'</p>':"")+
-  '<div class="field"><label>Google Apps Script Web App Link</label><input id="cfg-sheet" value="'+esc(config.sheetUrl)+'" placeholder="https://script.google.com/macros/s/.../exec"></div>'+
-  '<div class="field"><label>Firebase Realtime Database Link</label><input id="cfg-firebase" value="'+esc(config.firebaseUrl)+'"></div>'+
+  '<div class="field"><label>Data Server Link</label><input id="cfg-sheet" value="'+esc(config.sheetUrl)+'" placeholder="Licence theke auto ashe"></div>'+
+  '<div class="field"><label>Live Sync Link</label><input id="cfg-firebase" value="'+esc(config.firebaseUrl)+'"></div>'+
   '<div class="btnrow"><button class="btn gold" onclick="saveConfig()">💾 Save & Connect</button>'+
   '<button class="btn light" onclick="testConnections()">🔍 Test Connection</button></div>'+
   '<div id="connResult" style="margin-top:10px"></div></div>'+
@@ -1732,7 +1851,7 @@ function renderSettings(){
   '<label class="btn light" style="margin:0">⬆ Import Backup<input type="file" accept=".json" style="display:none" onchange="importBackup(this)"></label>'+
   '<button class="btn gold" onclick="installApp()">📲 App Download / Install</button>'+
   '<button class="btn red" onclick="logoutLicence()">🔑 Logout Licence</button></div>'+
-  '<p class="muted">Archive-e ache '+state.archive.length+' student (passed out / left, year onujayi Google Sheet-er Archive tab-e).</p></div>';
+  '<p class="muted">Archive-e ache '+state.archive.length+' student (passed out / left, year onujayi save kora ache).</p></div>';
 }
 function logoPicked(input){
   if(!input.files[0]) return;
@@ -1779,12 +1898,12 @@ function testConnections(){
   var sheetUrl=val("cfg-sheet"), fb=(val("cfg-firebase")||"").replace(/\/+$/,"");
   var jobs=[];
   jobs.push(sheetUrl?fetch(sheetUrl+"?action=ping").then(function(r){return r.json();})
-    .then(function(j){return "Google Sheet: "+(j&&j.ok?"✅ Connected":"❌ Response thik nai");})
-    .catch(function(){return "Google Sheet: ❌ Connect hoi nai — link/deploy check korun";})
-    :Promise.resolve("Google Sheet: ⚠️ Link dewa nai"));
-  jobs.push(fb?fetch(fb+"/"+fbRoot()+"/settings.json").then(function(r){return "Firebase: "+(r.ok?"✅ Connected":"❌ Rules/permission problem ("+r.status+")");})
-    .catch(function(){return "Firebase: ❌ Connect hoi nai";})
-    :Promise.resolve("Firebase: ⚠️ Link dewa nai"));
+    .then(function(j){return "Data Server: "+(j&&j.ok?"✅ Connected":"❌ Response thik nai");})
+    .catch(function(){return "Data Server: ❌ Connect hoi nai";})
+    :Promise.resolve("Data Server: ⚠️ Link dewa nai"));
+  jobs.push(fb?fetch(fb+"/"+fbRoot()+"/settings.json").then(function(r){return "Live Sync: "+(r.ok?"✅ Connected":"❌ Problem ("+r.status+")");})
+    .catch(function(){return "Live Sync: ❌ Connect hoi nai";})
+    :Promise.resolve("Live Sync: ⚠️ Link dewa nai"));
   Promise.all(jobs).then(function(lines){
     box.innerHTML='<div class="banner ok">'+lines.map(esc).join("<br>")+"</div>";
   });
@@ -1814,9 +1933,11 @@ function importBackup(input){
       var data=JSON.parse(reader.result);
       if(!data.state) throw new Error("bad");
       if(!confirm("Backup import korle ekhonkar data replace hoye jabe. Confirm?")) return;
-      state=data.state; saveLocal();
+      state=data.state; ensureStateParts(); saveLocal();
       syncFirebasePart("settings"); syncFirebasePart("classes"); syncFirebasePart("routine");
       syncFirebasePart("notices"); syncFirebasePart("exams"); syncFirebasePart("finalResults");
+      syncFirebasePart("pendingAdmissions"); syncFirebasePart("teacherAttendance");
+      syncFirebasePart("teacherSalary"); syncFirebasePart("holidays");
       sheetReplaceAll("Students",state.students); sheetReplaceAll("Teachers",state.teachers);
       sheetReplaceAll("Fees",state.fees); sheetReplaceAll("Results",state.results);
       sheetReplaceAll("Archive",state.archive);
@@ -1834,6 +1955,680 @@ function importBackup(input){
   };
   reader.readAsText(input.files[0]);
   input.value="";
+}
+
+
+/* ================= UPGRADES: PROFILE / WHATSAPP / PENDING / GUARDIAN / CERTIFICATE / TEACHER SALARY / SEAT PLAN / HOLIDAYS / THEME+LANG ================= */
+var LANG_DICT={
+ dashboard:["Dashboard","ড্যাশবোর্ড"],admission:["Admission","ভর্তি"],students:["Students","শিক্ষার্থী"],
+ teachers:["Teachers","শিক্ষক"],routine:["Routine","রুটিন"],attendance:["Attendance","হাজিরা"],
+ exams:["Exams & Admit","পরীক্ষা ও এডমিট"],resultsheet:["Result Sheet","রেজাল্ট শীট"],
+ final:["Final & Year Update","ফাইনাল ও ইয়ার আপডেট"],fees:["Fees","বেতন"],notices:["Notices","নোটিশ"],
+ settings:["Settings","সেটিংস"],home:["Home","হোম"],present:["Present","উপস্থিত"],more:["More","আরো"]
+};
+var TEXT_BN={
+ "Dashboard":"ড্যাশবোর্ড","Online Admission Form":"অনলাইন ভর্তি ফরম","Edit Student":"শিক্ষার্থী এডিট",
+ "Students":"শিক্ষার্থী","Teachers":"শিক্ষক","Class Routine":"ক্লাস রুটিন","Daily Attendance":"দৈনিক হাজিরা",
+ "Exams & Admit Cards":"পরীক্ষা ও এডমিট কার্ড","Result Sheet":"রেজাল্ট শীট",
+ "Final Result & Year Update":"ফাইনাল রেজাল্ট ও ইয়ার আপডেট","Monthly Fees":"মাসিক বেতন",
+ "Notice Board":"নোটিশ বোর্ড","Settings":"সেটিংস","Quick Actions":"দ্রুত কাজ",
+ "New Admission":"নতুন ভর্তি","Collect Fee":"বেতন নিন","Total Students":"মোট শিক্ষার্থী",
+ "Total Teachers":"মোট শিক্ষক","Classes":"ক্লাস","Present Today":"আজ উপস্থিত",
+ "Absent Marked Today":"আজ অনুপস্থিত","Student Information":"শিক্ষার্থীর তথ্য",
+ "Guardian Information":"অভিভাবকের তথ্য","Complete Admission":"ভর্তি সম্পন্ন করুন",
+ "All Exams":"সব পরীক্ষা","Create Exam":"পরীক্ষা তৈরি করুন","New Notice":"নতুন নোটিশ",
+ "Publish Notice":"নোটিশ প্রকাশ করুন","All Notices":"সব নোটিশ","School Profile":"স্কুল প্রোফাইল",
+ "Monthly Fee by Class (৳)":"ক্লাস অনুযায়ী মাসিক বেতন (৳)","Due / Paid List":"বকেয়া / পরিশোধ তালিকা",
+ "Absent List":"অনুপস্থিত তালিকা","Monthly Attendance Report":"মাসিক হাজিরা রিপোর্ট",
+ "Present Scan":"উপস্থিত স্ক্যান","Absent Scan":"অনুপস্থিত স্ক্যান","Start QR Scan":"QR স্ক্যান শুরু করুন",
+ "Print Report":"রিপোর্ট প্রিন্ট","Students by Class":"ক্লাস অনুযায়ী শিক্ষার্থী",
+ "Pending Admissions":"অপেক্ষমাণ ভর্তি","Holiday Calendar & Events":"ছুটির ক্যালেন্ডার ও অনুষ্ঠান",
+ "Teacher Attendance":"শিক্ষক হাজিরা","Teacher Salary":"শিক্ষক বেতন",
+ "Exam Seat Plan":"পরীক্ষার আসন পরিকল্পনা","Upcoming Holidays & Events":"আসন্ন ছুটি ও অনুষ্ঠান"
+};
+var appLang="en", appTheme="light";
+try{ appLang=localStorage.getItem("schoolLang")||"en"; appTheme=localStorage.getItem("schoolTheme")||"light"; }catch(e){}
+function t(key){ var e=LANG_DICT[key]; return e?(appLang==="bn"?e[1]:e[0]):key; }
+function applyPrefs(){
+  document.body.classList.toggle("dark",appTheme==="dark");
+  document.documentElement.lang=appLang==="bn"?"bn":"en";
+  ["themeBtnTop","themeBtnSide","themeBtnDrawer","themeBtnGate"].forEach(function(id){
+    var el=$(id); if(el) el.textContent=appTheme==="dark"?"☀️ Light":"🌙 Dark";
+  });
+  ["langBtnTop","langBtnSide","langBtnDrawer","langBtnGate"].forEach(function(id){
+    var el=$(id); if(el) el.textContent=appLang==="bn"?"EN":"বাংলা";
+  });
+}
+function toggleTheme(){
+  appTheme=appTheme==="dark"?"light":"dark";
+  try{ localStorage.setItem("schoolTheme",appTheme); }catch(e){}
+  applyPrefs();
+}
+function toggleLang(){
+  appLang=appLang==="bn"?"en":"bn";
+  try{ localStorage.setItem("schoolLang",appLang); }catch(e){}
+  applyPrefs(); renderAll();
+}
+function translateChrome(){
+  if(appLang!=="bn") return;
+  var nodes=document.querySelectorAll("#main h2.page-title,#main h3,#main label,#main button,#main .stat .l");
+  nodes.forEach(function(n){
+    var txt=n.textContent.trim();
+    if(TEXT_BN[txt]) n.textContent=TEXT_BN[txt];
+    else{
+      Object.keys(TEXT_BN).forEach(function(k){
+        if(txt.indexOf(k)===0 && txt.length>k.length) n.textContent=TEXT_BN[k]+txt.slice(k.length);
+      });
+    }
+  });
+}
+function ensureStateParts(){
+  if(!Array.isArray(state.pendingAdmissions)) state.pendingAdmissions=[];
+  if(!state.teacherAttendance||typeof state.teacherAttendance!=="object") state.teacherAttendance={};
+  if(!state.teacherSalary||typeof state.teacherSalary!=="object") state.teacherSalary={salaries:{},payments:[]};
+  if(!state.teacherSalary.salaries) state.teacherSalary.salaries={};
+  if(!Array.isArray(state.teacherSalary.payments)) state.teacherSalary.payments=[];
+  if(!Array.isArray(state.holidays)) state.holidays=[];
+}
+function waLink(phone,msg){
+  return "https://wa.me/"+normalizePhone(phone)+"?text="+encodeURIComponent(msg);
+}
+function schoolDisplayName(){ return state.settings.schoolName||"School"; }
+function absentWaLink(s,date){
+  var msg="Assalamu Alaikum, "+schoolDisplayName()+" theke bolchi. Apnar sontan "+s.name+
+    " ("+s.className+", Roll "+s.roll+") ajke ("+date+") school-e ABSENT chilo. Karon janaben please.";
+  return waLink(s.guardianPhone,msg);
+}
+function feeWaLink(s,month,due){
+  var msg="Assalamu Alaikum, "+schoolDisplayName()+" theke bolchi. "+s.name+
+    " ("+s.className+", Roll "+s.roll+")-er "+month+" maser fee due ache ৳"+Number(due).toLocaleString()+
+    ". Please porishodh korun.";
+  return waLink(s.guardianPhone,msg);
+}
+function studentMonthStats(s,month,att){
+  att=att||state.attendance||{};
+  var present=0,absent=0;
+  Object.keys(att).forEach(function(d){
+    if(d.slice(0,7)!==month) return;
+    var st=(att[d]||{})[s.id];
+    if(st==="Present") present++; else if(st==="Absent") absent++;
+  });
+  var marked=present+absent;
+  return {present:present,absent:absent,marked:marked,pct:marked?Math.round(present*100/marked):0};
+}
+function studentFeeDue(s,month,fees,feeByClass){
+  fees=fees||state.fees; feeByClass=feeByClass||state.settings.feeByClass||{};
+  var fee=Number(feeByClass[s.className]||0);
+  var paid=fees.filter(function(f){return f.studentId===s.id&&f.month===month;})
+    .reduce(function(a,f){return a+(Number(f.amount)||0);},0);
+  return {fee:fee,paid:paid,due:Math.max(0,fee-paid)};
+}
+function openStudentProfile(id){
+  var s=studentById(id); if(!s) return;
+  var month=todayStr().slice(0,7);
+  var att=studentMonthStats(s,month);
+  var fd=studentFeeDue(s,month);
+  var pays=state.fees.filter(function(f){return f.studentId===s.id;}).slice().reverse();
+  var results=state.results.filter(function(r){return r.studentId===s.id;}).slice().reverse();
+  showModal(
+  '<div style="text-align:center">'+
+  (s.photo?'<img src="'+s.photo+'" style="width:110px;height:132px;object-fit:cover;border-radius:12px;border:3px solid var(--gold)">':'<div style="font-size:64px">🎓</div>')+
+  '<h3 style="margin:8px 0 2px;font-size:22px">'+esc(s.name)+'</h3>'+
+  '<p class="muted" style="margin:0">'+esc(s.className)+(s.section?" ("+esc(s.section)+")":"")+' • Roll '+esc(s.roll)+' • '+esc(s.id)+
+  (s.status==="Left"?' <span class="badge red">Left</span>':' <span class="badge green">Active</span>')+'</p></div>'+
+  '<div class="grid g3" style="margin-top:14px">'+
+  '<div class="stat"><div class="n">'+att.pct+'%</div><div class="l">Attendance ('+month+')<br>'+att.present+' present / '+att.absent+' absent</div></div>'+
+  '<div class="stat"><div class="n">৳ '+fd.due.toLocaleString()+'</div><div class="l">Fee Due ('+month+')</div></div>'+
+  '<div class="stat"><div class="n">'+results.length+'</div><div class="l">Exam Results</div></div></div>'+
+  '<div class="tablewrap" style="margin-top:12px"><table style="min-width:0">'+
+  '<tr><th>Guardian</th><td>'+esc(s.guardianName)+(s.relation?" ("+esc(s.relation)+")":"")+'</td></tr>'+
+  '<tr><th>Guardian Mobile</th><td><b>'+esc(s.guardianPhone)+'</b></td></tr>'+
+  '<tr><th>Date of Birth</th><td>'+esc(s.dob||"—")+'</td></tr>'+
+  '<tr><th>Blood Group</th><td>'+esc(s.blood||"—")+'</td></tr>'+
+  '<tr><th>Address</th><td>'+esc(s.address||"—")+'</td></tr>'+
+  '<tr><th>Admission Date</th><td>'+esc(s.admissionDate||"—")+'</td></tr></table></div>'+
+  '<div class="btnrow">'+
+  '<a class="btn" href="tel:'+esc(s.guardianPhone)+'">📞 Call Guardian</a>'+
+  '<a class="btn gold" target="_blank" rel="noopener" href="'+absentWaLink(s,todayStr())+'">💬 WhatsApp (Absent)</a>'+
+  (fd.due>0?'<a class="btn light" target="_blank" rel="noopener" href="'+feeWaLink(s,month,fd.due)+'">💬 WhatsApp (Fee Due)</a>':"")+
+  '</div><h3 style="margin-top:16px">💰 Payment History</h3>'+
+  (pays.length?'<div class="tablewrap"><table style="min-width:0"><tr><th>Month</th><th>Amount</th><th>Date</th><th>Receipt</th></tr>'+
+    pays.slice(0,8).map(function(f){return "<tr><td>"+esc(f.month)+"</td><td>৳ "+Number(f.amount).toLocaleString()+"</td><td>"+esc(f.date)+"</td><td>"+esc(f.receiptNo)+"</td></tr>";}).join("")+"</table></div>"
+    :'<p class="muted">No payments yet.</p>')+
+  '<h3 style="margin-top:16px">🏆 Result History</h3>'+
+  (results.length?'<div class="tablewrap"><table style="min-width:0"><tr><th>Exam</th><th>Total</th><th>Grade</th><th>GPA</th><th>Position</th></tr>'+
+    results.map(function(r){return "<tr><td>"+esc(r.examName)+"</td><td>"+(r.status==="Absent"?"Absent":esc(r.total)+"/"+esc(r.fullTotal))+"</td><td><b>"+esc(r.grade)+"</b></td><td>"+Number(r.gpa||0).toFixed(2)+"</td><td>"+(r.position||"—")+"</td></tr>";}).join("")+"</table></div>"
+    :'<p class="muted">No results yet.</p>')+
+  '<div class="field" style="margin-top:16px"><label>Certificate Type</label><select id="certType">'+
+  '<option>Transfer Certificate</option><option>Character Certificate</option><option>Testimonial</option></select></div>'+
+  '<div class="btnrow">'+
+  '<button class="btn" onclick="printIdCards(null,\''+s.id+'\')">🪪 ID Card Print</button>'+
+  '<button class="btn gold" onclick="printCertificate(\''+s.id+'\')">📜 Certificate Print</button>'+
+  '<button class="btn light" onclick="closeModal();editStudent(\''+s.id+'\')">✏️ Edit</button>'+
+  '<button class="btn light" onclick="closeModal()">Close</button></div>');
+}
+function printCertificate(studentId){
+  var s=studentById(studentId); if(!s) return;
+  var type=val("certType")||"Transfer Certificate";
+  var certNo="CERT-"+Date.now().toString().slice(-8);
+  var body="";
+  if(type==="Transfer Certificate"){
+    body="This is to certify that <b>"+esc(s.name)+"</b>, son/daughter of <b>"+esc(s.guardianName)+
+    "</b>, was a student of <b>"+esc(s.className)+"</b> (Roll "+esc(s.roll)+") of this institution. "+
+    "His/Her date of birth is <b>"+esc(s.dob||"—")+"</b> as per admission record. He/She is hereby granted transfer from this institution. "+
+    "We wish him/her every success in future.";
+  }else if(type==="Character Certificate"){
+    body="This is to certify that <b>"+esc(s.name)+"</b>, son/daughter of <b>"+esc(s.guardianName)+
+    "</b>, is a student of <b>"+esc(s.className)+"</b> (Roll "+esc(s.roll)+") of this institution. "+
+    "To the best of my knowledge, he/she bears a good moral character and his/her conduct has been satisfactory during his/her stay in this institution.";
+  }else{
+    body="This is to certify that <b>"+esc(s.name)+"</b>, son/daughter of <b>"+esc(s.guardianName)+
+    "</b>, is/was a student of <b>"+esc(s.className)+"</b> (Roll "+esc(s.roll)+") of this institution in the academic year <b>"+
+    esc(state.settings.academicYear)+"</b>. He/She is sincere, obedient and hardworking. I wish him/her a bright future.";
+  }
+  printHTML('<div class="certificate">'+schoolHeaderHTML()+
+    '<div class="p-title" style="font-size:22px">'+esc(type.toUpperCase())+'</div>'+
+    '<p style="display:flex;justify-content:space-between"><span>Certificate No: <b>'+certNo+'</b></span><span>Date: <b>'+todayStr()+'</b></span></p>'+
+    '<p style="font-size:16px;line-height:1.9;text-align:justify;margin-top:18px">'+body+'</p>'+
+    '<table class="p-table" style="margin-top:14px"><tr><th style="width:42mm">Student Name</th><td><b>'+esc(s.name)+'</b></td><th style="width:36mm">Student ID</th><td>'+esc(s.id)+'</td></tr>'+
+    '<tr><th>Class / Roll</th><td>'+esc(s.className)+' / Roll '+esc(s.roll)+'</td><th>Academic Year</th><td>'+esc(state.settings.academicYear)+'</td></tr>'+
+    '<tr><th>Guardian</th><td>'+esc(s.guardianName)+'</td><th>Guardian Mobile</th><td>'+esc(s.guardianPhone)+'</td></tr>'+
+    '<tr><th>Date of Birth</th><td>'+esc(s.dob||"—")+'</td><th>Admission Date</th><td>'+esc(s.admissionDate||"—")+'</td></tr></table>'+
+    '<div class="sigrow" style="margin-top:26mm"><div>Class Teacher</div><div>Head Teacher</div></div></div>');
+}
+/* ---------- Dashboard charts ---------- */
+function dashboardChartsHTML(){
+  var counts=state.classes.map(function(c){return {c:c,n:classStudents(activeStudents(),c).length};});
+  var max=Math.max(1,Math.max.apply(null,counts.map(function(x){return x.n;})));
+  var today=state.attendance[todayStr()]||{};
+  var present=Object.keys(today).filter(function(k){return today[k]==="Present"&&studentById(k);}).length;
+  var absent=Object.keys(today).filter(function(k){return today[k]==="Absent"&&studentById(k);}).length;
+  var marked=present+absent, pct=marked?Math.round(present*100/marked):0;
+  var month=todayStr().slice(0,7);
+  var collected=state.fees.filter(function(f){return f.month===month;}).reduce(function(a,f){return a+(Number(f.amount)||0);},0);
+  var dueTotal=activeStudents().reduce(function(a,s){return a+studentFeeDue(s,month).due;},0);
+  var feeMax=Math.max(1,collected+dueTotal);
+  var upcoming=(state.holidays||[]).filter(function(h){return h.date>=todayStr();})
+    .sort(function(a,b){return a.date<b.date?-1:1;}).slice(0,5);
+  return '<div class="grid g2" style="margin-top:16px">'+
+  '<div class="card"><h3>📊 Students by Class</h3>'+
+  counts.map(function(x){
+    return '<div class="chartrow"><span class="chartlabel">'+esc(x.c)+'</span>'+
+      '<span class="chartbar"><span style="width:'+Math.round(x.n*100/max)+'%"></span></span><b>'+x.n+'</b></div>';
+  }).join("")+'</div>'+
+  '<div class="card"><h3>✅ Today Present: '+pct+'%</h3>'+
+  '<div class="chartbar big"><span style="width:'+pct+'%"></span></div>'+
+  '<p class="muted">'+present+' present • '+absent+' absent • '+Math.max(0,activeStudents().length-marked)+' not marked</p>'+
+  '<h3 style="margin-top:16px">💰 Fee This Month ('+month+')</h3>'+
+  '<div class="chartrow"><span class="chartlabel">Collected</span><span class="chartbar"><span style="width:'+Math.round(collected*100/feeMax)+'%"></span></span><b>৳'+collected.toLocaleString()+'</b></div>'+
+  '<div class="chartrow"><span class="chartlabel">Due</span><span class="chartbar red"><span style="width:'+Math.round(dueTotal*100/feeMax)+'%"></span></span><b>৳'+dueTotal.toLocaleString()+'</b></div>'+
+  '<div class="btnrow"><button class="btn gold" onclick="goPage(\'admission\')">📝 Pending Admissions: '+(state.pendingAdmissions||[]).length+'</button>'+
+  '<button class="btn light" onclick="openGuardianInApp()">👨‍👩‍👧 Guardian View</button></div></div></div>'+
+  '<div class="card"><h3>📅 Upcoming Holidays & Events</h3>'+
+  (upcoming.length?upcoming.map(function(h){
+    return '<div class="notice"><b>'+esc(h.title)+'</b> <span class="badge gold">'+esc(h.type)+'</span> <small>'+esc(h.date)+'</small></div>';
+  }).join(""):'<p class="muted">No upcoming holiday/event. Notices page theke add korun.</p>')+'</div>';
+}
+/* ---------- Pending online admission (admin side) ---------- */
+function admissionLink(){
+  return location.origin+location.pathname+"?admission="+encodeURIComponent(licence?licence.key:"");
+}
+function copyAdmissionLink(){
+  var link=admissionLink();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(link).then(function(){toast("Admission link copy hoyeche ✅ Guardian-ke pathan");})
+    .catch(function(){prompt("Admission link copy korun:",link);});
+  }else prompt("Admission link copy korun:",link);
+}
+function pendingAdmissionsHTML(){
+  ensureStateParts();
+  var list=state.pendingAdmissions.slice().sort(function(a,b){return (a.submittedAt||"")<(b.submittedAt||"")?1:-1;});
+  return '<div class="card" style="border:2px solid var(--gold)"><h3>🌐 Online Admission Link</h3>'+
+  '<p class="muted">Ei link guardian-ke pathan — guardian nije form puron kore pathabe, apni Approve korlei student hoye jabe.</p>'+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap"><input readonly value="'+esc(admissionLink())+'" style="flex:1;min-width:220px">'+
+  '<button class="btn gold" onclick="copyAdmissionLink()">📋 Copy Admission Link</button>'+
+  '<button class="btn light" onclick="refreshPending(true)">🔄 Refresh Pending</button></div>'+
+  '<h3 style="margin-top:18px">📝 Pending Admissions ('+list.length+')</h3>'+
+  (list.length?'<div class="tablewrap"><table><tr><th>Photo</th><th>Name / Class</th><th>Guardian</th><th>Date</th><th>Action</th></tr>'+
+    list.map(function(p){
+      return "<tr><td>"+(p.photo?'<img class="avatar" src="'+p.photo+'">':'<div class="avatar"></div>')+"</td>"+
+      "<td><b>"+esc(p.name)+"</b><br><span class='muted'>"+esc(p.className)+(p.section?" ("+esc(p.section)+")":"")+"</span></td>"+
+      "<td>"+esc(p.guardianName)+"<br><span class='muted'>"+esc(p.guardianPhone)+"</span></td>"+
+      "<td>"+esc(String(p.submittedAt||"").slice(0,10))+"</td>"+
+      '<td><div class="btnrow" style="margin:0">'+
+      '<button class="btn small" onclick="approvePending(\''+p.id+'\')">✅ Approve</button>'+
+      '<button class="btn small red" onclick="rejectPending(\''+p.id+'\')">Reject</button>'+
+      '<a class="btn small gold" target="_blank" rel="noopener" href="'+waLink(p.guardianPhone,"Assalamu Alaikum, "+schoolDisplayName()+" theke bolchi. "+p.name+"-er admission form peyechi.")+'">💬 WhatsApp</a>'+
+      "</div></td></tr>";
+    }).join("")+"</table></div>"
+    :'<p class="muted">Pending admission nai. Link share korle guardian-er form ekhane ashbe.</p>')+'</div>';
+}
+function refreshPending(showToast){
+  if(!licence) return Promise.resolve(false);
+  return fetch(fbBase()+"/"+fbRoot()+"/pendingAdmissions.json")
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(data){
+      if(data){
+        var arr=Array.isArray(data)?data.filter(Boolean):Object.keys(data).map(function(k){return data[k];}).filter(Boolean);
+        var byId={};
+        (state.pendingAdmissions||[]).forEach(function(p){byId[p.id]=p;});
+        arr.forEach(function(p){if(p&&p.id)byId[p.id]=p;});
+        state.pendingAdmissions=Object.keys(byId).map(function(k){return byId[k];});
+        saveLocal();
+        if(ui.page==="admission") renderAdmission();
+        if(showToast) toast("Pending admission: "+state.pendingAdmissions.length+"-ta");
+      }
+      return true;
+    }).catch(function(){ if(showToast) toast("Refresh hoi nai — internet check korun",true); return false; });
+}
+function approvePending(id){
+  refreshPending(false).then(function(){
+    var p=(state.pendingAdmissions||[]).find(function(x){return x.id===id;});
+    if(!p){ toast("Pending admission pawa jai nai — Refresh korun",true); return; }
+    if(!confirm(p.name+" ("+p.className+")-ke Approve kore student banaben?")) return;
+    var student=Object.assign({},p,{
+      id:"STU-"+state.settings.academicYear+"-"+String(state.students.length+state.archive.length+1).padStart(4,"0")+"-"+Math.random().toString(36).slice(2,5).toUpperCase(),
+      roll:nextRoll(state.students,p.className),status:"Active",idPrinted:false,admissionDate:todayStr()
+    });
+    delete student.submittedAt;
+    state.students.push(student);
+    state.pendingAdmissions=state.pendingAdmissions.filter(function(x){return x.id!==id;});
+    persist("Students",student);
+    syncFirebasePart("pendingAdmissions");
+    renderAdmission();
+    toast("✅ Admission approved — "+student.name+", "+student.className+", Roll "+student.roll);
+  });
+}
+function rejectPending(id){
+  var p=(state.pendingAdmissions||[]).find(function(x){return x.id===id;});
+  if(!p) return;
+  if(!confirm(p.name+"-er admission Reject korben?")) return;
+  state.pendingAdmissions=state.pendingAdmissions.filter(function(x){return x.id!==id;});
+  saveLocal(); syncFirebasePart("pendingAdmissions"); renderAdmission();
+  toast("Admission rejected: "+p.name);
+}
+/* ---------- Public admission form ---------- */
+var publicKey="", publicPhoto="", publicClasses=DEFAULT_CLASSES.slice(), publicSchoolName="";
+function fbRootForKey(key){
+  var k=normalizeLicenceKey(key);
+  return "schoolAppByLicence/"+k.replace(/[^A-Z0-9_-]/g,"_")+"_"+pinHash(k);
+}
+function startPublicAdmission(key){
+  publicKey=normalizeLicenceKey(key);
+  $("licenceGate").style.display="none";
+  $("topbar").style.display="none"; $("app").style.display="none";
+  $("bottomnav").style.display="none";
+  $("publicAdmission").style.display="block";
+  applyPrefs();
+  var base=DEFAULT_FIREBASE.replace(/\/+$/,"")+"/"+fbRootForKey(publicKey);
+  Promise.all([
+    fetch(base+"/settings.json").then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
+    fetch(base+"/classes.json").then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
+  ]).then(function(res){
+    if(res[0]&&res[0].schoolName) publicSchoolName=res[0].schoolName;
+    if(Array.isArray(res[1])&&res[1].length) publicClasses=res[1];
+    renderPublicAdmission();
+  });
+  renderPublicAdmission();
+}
+function renderPublicAdmission(){
+  function f(label,id,type){return '<div class="field"><label>'+label+'</label><input id="'+id+'" type="'+(type||"text")+'"></div>';}
+  $("publicAdmission").innerHTML=
+  '<div style="max-width:760px;margin:0 auto;padding:18px 12px 40px">'+
+  '<div style="text-align:center;margin-bottom:14px"><div style="font-size:52px">🏫</div>'+
+  '<h1 style="color:var(--green);margin:4px 0">'+esc(publicSchoolName||"School Admission")+'</h1>'+
+  '<p class="muted">Online Admission Form — form puron kore Submit korun, school theke jogajog kora hobe.</p></div>'+
+  '<div class="card"><h3>Student Information</h3><div class="grid g2">'+
+  f("Full Name *","pa-name")+
+  '<div class="field"><label>Class *</label><select id="pa-class">'+
+  publicClasses.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+"</option>";}).join("")+"</select></div>"+
+  f("Section","pa-section")+
+  '<div class="field"><label>Gender</label><select id="pa-gender"><option>Male</option><option>Female</option><option>Other</option></select></div>'+
+  f("Date of Birth","pa-dob","date")+
+  '<div class="field"><label>Blood Group</label><select id="pa-blood"><option value="">—</option>'+
+  ["A+","A-","B+","B-","AB+","AB-","O+","O-"].map(function(g){return "<option>"+g+"</option>";}).join("")+"</select></div>"+
+  f("Religion","pa-religion")+f("Previous School","pa-prev")+
+  '</div><div class="field"><label>Address</label><textarea id="pa-address"></textarea></div>'+
+  '<div class="field"><label>Passport-size Photo</label>'+
+  '<img class="photoprev" id="pa-photo-prev" alt="" style="visibility:hidden">'+
+  '<input type="file" accept="image/*" style="margin-top:8px" onchange="publicPhotoPicked(this)"></div></div>'+
+  '<div class="card"><h3>Guardian Information</h3><div class="grid g2">'+
+  f("Guardian Name *","pa-gname")+f("Relation (Father/Mother/…)","pa-relation")+
+  f("Occupation","pa-occupation")+f("Guardian Mobile Number *","pa-gphone","tel")+
+  f("Email","pa-gemail","email")+
+  '</div><button class="btn gold" id="paBtn" style="width:100%;padding:14px;font-size:16px" onclick="submitPublicAdmission()">✅ Submit Admission Form</button>'+
+  '<div id="paMsg" style="margin-top:12px"></div></div></div>';
+}
+function publicPhotoPicked(input){
+  if(!input.files[0]) return;
+  compressPhoto(input.files[0],160,200,function(data){
+    publicPhoto=data; var p=$("pa-photo-prev"); p.src=data; p.style.visibility="visible";
+  });
+}
+function submitPublicAdmission(){
+  var name=val("pa-name"),gname=val("pa-gname"),gphone=val("pa-gphone");
+  var msg=$("paMsg");
+  if(!name||!gname||!gphone){
+    msg.innerHTML='<div class="banner err">Name, Guardian Name ar Guardian Mobile Number ditei hobe.</div>'; return;
+  }
+  var id=uid("PEN");
+  var rec={id:id,name:name,className:val("pa-class"),section:val("pa-section"),gender:val("pa-gender"),
+    dob:val("pa-dob"),blood:val("pa-blood"),religion:val("pa-religion"),previousSchool:val("pa-prev"),
+    address:val("pa-address"),photo:publicPhoto,guardianName:gname,relation:val("pa-relation"),
+    occupation:val("pa-occupation"),guardianPhone:gphone,guardianEmail:val("pa-gemail"),
+    submittedAt:new Date().toISOString()};
+  var btn=$("paBtn"); btn.disabled=true; btn.textContent="⏳ Submit hocche…";
+  var url=DEFAULT_FIREBASE.replace(/\/+$/,"")+"/"+fbRootForKey(publicKey)+"/pendingAdmissions/"+encodeURIComponent(id)+".json";
+  fetch(url,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(rec)})
+    .then(function(r){
+      if(!r.ok) throw new Error("save failed");
+      $("publicAdmission").innerHTML='<div style="max-width:560px;margin:60px auto;padding:18px;text-align:center">'+
+      '<div style="font-size:70px">✅</div><h1 style="color:var(--green)">Admission Form Submit Hoyeche!</h1>'+
+      '<p class="muted">'+esc(name)+' ('+esc(rec.className)+')-er form school-e pouche geche. '+
+      'School theke guardian mobile-e jogajog kora hobe. Dhonnobad!</p></div>';
+    })
+    .catch(function(){
+      btn.disabled=false; btn.textContent="✅ Submit Admission Form";
+      msg.innerHTML='<div class="banner err">Submit hoi nai — internet check kore abar try korun.</div>';
+    });
+}
+/* ---------- Guardian view ---------- */
+function guardianViewHTML(ctx){
+  var s=ctx.student, month=todayStr().slice(0,7);
+  var att=studentMonthStats(s,month,ctx.attendance);
+  var fd=studentFeeDue(s,month,ctx.fees,ctx.feeByClass);
+  var results=(ctx.results||[]).filter(function(r){return r.studentId===s.id;}).slice().reverse();
+  var pays=(ctx.fees||[]).filter(function(f){return f.studentId===s.id;}).slice().reverse();
+  return '<div style="max-width:680px;margin:0 auto;padding:18px 12px 40px">'+
+  '<div style="text-align:center"><div style="font-size:44px">👨‍👩‍👧</div>'+
+  '<h1 style="color:var(--green);margin:4px 0">'+esc(ctx.schoolName||"School")+'</h1>'+
+  '<p class="muted">Guardian View — sudhu apnar sontan-er tothyo</p></div>'+
+  '<div class="card" style="text-align:center">'+
+  (s.photo?'<img src="'+s.photo+'" style="width:110px;height:132px;object-fit:cover;border-radius:12px;border:3px solid var(--gold)">':'<div style="font-size:64px">🎓</div>')+
+  '<h3 style="font-size:22px;margin:8px 0 2px">'+esc(s.name)+'</h3>'+
+  '<p class="muted">'+esc(s.className)+' • Roll '+esc(s.roll)+' • '+esc(s.id)+'</p>'+
+  '<div class="grid g3">'+
+  '<div class="stat"><div class="n">'+att.pct+'%</div><div class="l">Attendance ('+month+')<br>'+att.present+' present / '+att.absent+' absent</div></div>'+
+  '<div class="stat"><div class="n">৳ '+fd.due.toLocaleString()+'</div><div class="l">Fee Due ('+month+')</div></div>'+
+  '<div class="stat"><div class="n">৳ '+fd.paid.toLocaleString()+'</div><div class="l">Fee Paid ('+month+')</div></div></div></div>'+
+  '<div class="card"><h3>🏆 Latest Results</h3>'+
+  (results.length?'<div class="tablewrap"><table style="min-width:0"><tr><th>Exam</th><th>Total</th><th>Grade</th><th>GPA</th><th>Position</th></tr>'+
+    results.slice(0,6).map(function(r){return "<tr><td>"+esc(r.examName)+"</td><td>"+(r.status==="Absent"?"Absent":esc(r.total)+"/"+esc(r.fullTotal))+"</td><td><b>"+esc(r.grade)+"</b></td><td>"+Number(r.gpa||0).toFixed(2)+"</td><td>"+(r.position||"—")+"</td></tr>";}).join("")+"</table></div>"
+    :'<p class="muted">Ekhono result nai.</p>')+'</div>'+
+  '<div class="card"><h3>💰 Fee Payment History</h3>'+
+  (pays.length?'<div class="tablewrap"><table style="min-width:0"><tr><th>Month</th><th>Amount</th><th>Date</th><th>Receipt</th></tr>'+
+    pays.slice(0,8).map(function(f){return "<tr><td>"+esc(f.month)+"</td><td>৳ "+Number(f.amount).toLocaleString()+"</td><td>"+esc(f.date)+"</td><td>"+esc(f.receiptNo)+"</td></tr>";}).join("")+"</table></div>"
+    :'<p class="muted">Payment history nai.</p>')+
+  '<div class="btnrow"><button class="btn red" onclick="closeGuardianView()">Logout</button></div></div></div>';
+}
+function showGuardianView(ctx){
+  $("guardianView").innerHTML=guardianViewHTML(ctx);
+  $("guardianView").style.display="block";
+  $("licenceGate").style.display="none";
+}
+function closeGuardianView(){
+  $("guardianView").style.display="none";
+  $("guardianView").innerHTML="";
+  if(licence && licenceGateDecision(licence)==="enter"){ hideGate(); }
+  else showGate("");
+}
+function toggleGuardianGate(){
+  var f=$("guardianGateForm");
+  f.style.display=f.style.display==="none"?"block":"none";
+}
+function submitGuardianGate(){
+  var key=normalizeLicenceKey(val("gg-key")), sid=val("gg-id"), mobile=val("gg-mobile");
+  var err=$("gateError");
+  function fail(m){ err.textContent=m; err.style.display="block"; }
+  if(!key||!sid||!mobile){ fail("Licence Key, Student ID ar Guardian Mobile — 3-tai din."); return; }
+  var btn=$("ggBtn"); btn.disabled=true; btn.textContent="⏳ Checking…";
+  fetchLicence(key).then(function(j){
+    if(!j||j.status!=="SUCCESS") throw new Error("licence");
+    var lic=licenceFromResponse(key,j);
+    if(licenceGateDecision(lic)==="expired") throw new Error("expired");
+    var sheetUrl=lic.scriptUrl||DEFAULT_SHEET;
+    var base=DEFAULT_FIREBASE.replace(/\/+$/,"")+"/"+fbRootForKey(key);
+    return Promise.all([
+      fetch(sheetUrl+"?action=listAll").then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
+      fetch(base+".json").then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
+    ]).then(function(res){
+      var sheetData=(res[0]&&res[0].ok&&res[0].data)?res[0].data:{};
+      var fb=res[1]||{};
+      var students=sheetData.Students||[];
+      var s=students.find(function(x){return String(x.id).toLowerCase()===sid.toLowerCase();});
+      if(!s||!guardianMobileMatch(s,mobile)) throw new Error("match");
+      var settings=fb.settings||{};
+      var att=fb.attendance||{};
+      (sheetData.Attendance||[]).forEach(function(r){
+        if(r&&r.date&&r.studentId){ if(!att[r.date])att[r.date]={}; att[r.date][r.studentId]=r.status; }
+      });
+      btn.disabled=false; btn.textContent="👨‍👩‍👧 Guardian Login";
+      showGuardianView({student:s,schoolName:settings.schoolName||"",attendance:att,
+        fees:sheetData.Fees||[],results:sheetData.Results||[],feeByClass:settings.feeByClass||{}});
+    });
+  }).catch(function(e){
+    btn.disabled=false; btn.textContent="👨‍👩‍👧 Guardian Login";
+    if(e&&e.message==="match") fail("Student ID ba Guardian Mobile mile nai — abar check korun.");
+    else if(e&&e.message==="expired") fail("Licence expired — school-e jogajog korun.");
+    else if(e&&e.message==="licence") fail("Licence Key thik nai.");
+    else fail("Internet connection check korun.");
+  });
+}
+function openGuardianInApp(){
+  showModal('<h3>👨‍👩‍👧 Guardian View</h3>'+
+  '<p class="muted">Student ID ar Guardian Mobile dile sudhu oi student-er tothyo dekhabe.</p>'+
+  '<div class="field"><label>Student ID</label><input id="gv-id" placeholder="STU-..."></div>'+
+  '<div class="field"><label>Guardian Mobile</label><input id="gv-mobile" type="tel"></div>'+
+  '<div id="gvErr"></div><div class="btnrow">'+
+  '<button class="btn gold" onclick="submitGuardianInApp()">View</button>'+
+  '<button class="btn light" onclick="closeModal()">Cancel</button></div>');
+}
+function submitGuardianInApp(){
+  var sid=val("gv-id"), mobile=val("gv-mobile");
+  var s=state.students.find(function(x){return String(x.id).toLowerCase()===sid.toLowerCase();});
+  if(!s||!guardianMobileMatch(s,mobile)){
+    $("gvErr").innerHTML='<div class="banner err">Student ID ba Guardian Mobile mile nai.</div>'; return;
+  }
+  closeModal();
+  showGuardianView({student:s,schoolName:state.settings.schoolName,attendance:state.attendance,
+    fees:state.fees,results:state.results,feeByClass:state.settings.feeByClass});
+}
+/* ---------- Teacher attendance + salary ---------- */
+function teacherAttendanceHTML(){
+  ensureStateParts();
+  var date=ui.tAttDate||todayStr(), month=date.slice(0,7);
+  var day=state.teacherAttendance[date]||{};
+  return '<div class="card"><h3>✅ Teacher Attendance</h3>'+
+  '<div class="grid g2"><div class="field"><label>Date</label><input type="date" value="'+date+'" onchange="ui.tAttDate=this.value;renderTeachers()"></div></div>'+
+  '<div class="tablewrap"><table><tr><th>Teacher</th><th>Status ('+esc(date)+')</th><th>Mark</th><th>This Month</th></tr>'+
+  (state.teachers.length?state.teachers.map(function(t){
+    var c=teacherMonthCount(state.teacherAttendance,t.id,month);
+    var st=day[t.id]||"";
+    return "<tr><td><b>"+esc(t.name)+"</b><br><span class='muted'>"+esc(t.subject)+"</span></td><td>"+
+      (st==="Present"?'<span class="badge green">Present</span>':st==="Absent"?'<span class="badge red">Absent</span>':'<span class="badge">Not Marked</span>')+
+      '</td><td><div class="btnrow" style="margin:0">'+
+      '<button class="btn small" onclick="markTeacher(\''+t.id+'\',\'Present\')">Present</button>'+
+      '<button class="btn small red" onclick="markTeacher(\''+t.id+'\',\'Absent\')">Absent</button></div></td>'+
+      "<td>"+c.present+" present / "+c.absent+" absent</td></tr>";
+  }).join(""):'<tr><td colspan="4" class="muted">No teachers yet.</td></tr>')+"</table></div></div>";
+}
+function markTeacher(teacherId,status){
+  ensureStateParts();
+  var date=ui.tAttDate||todayStr();
+  if(!state.teacherAttendance[date]) state.teacherAttendance[date]={};
+  state.teacherAttendance[date][teacherId]=status;
+  saveLocal(); syncFirebasePart("teacherAttendance"); renderTeachers();
+  var t=state.teachers.find(function(x){return x.id===teacherId;});
+  toast((t?t.name:"Teacher")+" — "+status+" ("+date+")");
+}
+function teacherSalaryHTML(){
+  ensureStateParts();
+  var month=ui.tSalMonth||todayStr().slice(0,7);
+  var pays=state.teacherSalary.payments.filter(function(p){return p.month===month;});
+  return '<div class="card"><h3>💰 Teacher Salary</h3>'+
+  '<div class="grid g2"><div class="field"><label>Month</label><input type="month" value="'+month+'" onchange="ui.tSalMonth=this.value;renderTeachers()"></div></div>'+
+  '<div class="tablewrap"><table><tr><th>Teacher</th><th>Monthly Salary (৳)</th><th>Paid ('+esc(month)+')</th><th>Due</th><th>Action</th></tr>'+
+  (state.teachers.length?state.teachers.map(function(t){
+    var sal=Number(state.teacherSalary.salaries[t.id]||0);
+    var paid=pays.filter(function(p){return p.teacherId===t.id;}).reduce(function(a,p){return a+(Number(p.amount)||0);},0);
+    var due=Math.max(0,sal-paid);
+    return "<tr><td><b>"+esc(t.name)+"</b></td>"+
+      '<td><input type="number" min="0" id="sal-'+t.id+'" value="'+(sal||"")+'" style="max-width:130px"></td>'+
+      "<td>৳ "+paid.toLocaleString()+"</td><td>"+(due>0?'<span class="badge red">৳ '+due.toLocaleString()+' due</span>':'<span class="badge green">Paid</span>')+"</td>"+
+      '<td><div class="btnrow" style="margin:0">'+
+      '<button class="btn small light" onclick="saveTeacherSalary(\''+t.id+'\')">Save Salary</button>'+
+      '<button class="btn small gold" onclick="payTeacherSalary(\''+t.id+'\')">Pay</button></div></td></tr>';
+  }).join(""):'<tr><td colspan="5" class="muted">No teachers yet.</td></tr>')+"</table></div>"+
+  '<h3 style="margin-top:16px">Salary Payment History ('+esc(month)+')</h3>'+
+  (pays.length?'<div class="tablewrap"><table><tr><th>Receipt</th><th>Teacher</th><th>Amount</th><th>Date</th><th>Method</th><th></th></tr>'+
+    pays.slice().reverse().map(function(p){
+      return "<tr><td>"+esc(p.receiptNo)+"</td><td>"+esc(p.teacherName)+"</td><td>৳ "+Number(p.amount).toLocaleString()+
+      "</td><td>"+esc(p.date)+"</td><td>"+esc(p.method)+"</td>"+
+      '<td><button class="btn small light" onclick="printSalarySlip(\''+p.id+'\')">Salary Slip</button></td></tr>';
+    }).join("")+"</table></div>":'<p class="muted">Ei month-e salary payment nai.</p>')+'</div>';
+}
+function saveTeacherSalary(teacherId){
+  ensureStateParts();
+  state.teacherSalary.salaries[teacherId]=Number(val("sal-"+teacherId))||0;
+  saveLocal(); syncFirebasePart("teacherSalary"); renderTeachers(); toast("Salary saved");
+}
+function payTeacherSalary(teacherId){
+  ensureStateParts();
+  var t=state.teachers.find(function(x){return x.id===teacherId;}); if(!t) return;
+  var month=ui.tSalMonth||todayStr().slice(0,7);
+  var sal=Number(state.teacherSalary.salaries[teacherId]||0);
+  var paid=state.teacherSalary.payments.filter(function(p){return p.teacherId===teacherId&&p.month===month;})
+    .reduce(function(a,p){return a+(Number(p.amount)||0);},0);
+  var due=Math.max(0,sal-paid);
+  showModal("<h3>Pay Salary — "+esc(t.name)+"</h3>"+
+    "<p class='muted'>Month "+esc(month)+" • Salary ৳ "+sal.toLocaleString()+" • Due ৳ "+due.toLocaleString()+"</p>"+
+    '<div class="field"><label>Amount (৳)</label><input id="tsal-amount" type="number" min="1" value="'+(due||sal||"")+'"></div>'+
+    '<div class="field"><label>Method</label><select id="tsal-method"><option>Cash</option><option>bKash</option><option>Nagad</option><option>Bank</option></select></div>'+
+    '<div class="btnrow"><button class="btn gold" onclick="saveTeacherPayment(\''+t.id+'\')">💰 Save & Print Slip</button>'+
+    '<button class="btn light" onclick="closeModal()">Cancel</button></div>');
+}
+function saveTeacherPayment(teacherId){
+  ensureStateParts();
+  var t=state.teachers.find(function(x){return x.id===teacherId;});
+  var amount=Number(val("tsal-amount"))||0;
+  if(!t||amount<=0){ toast("Sothik amount din",true); return; }
+  var pay={id:uid("SAL"),receiptNo:"SAL-"+Date.now().toString().slice(-8),teacherId:t.id,teacherName:t.name,
+    month:ui.tSalMonth||todayStr().slice(0,7),amount:amount,date:todayStr(),method:val("tsal-method")};
+  state.teacherSalary.payments.push(pay);
+  saveLocal(); syncFirebasePart("teacherSalary"); closeModal(); renderTeachers();
+  toast("Salary paid — "+pay.receiptNo);
+  printSalarySlip(pay.id);
+}
+function printSalarySlip(payId){
+  ensureStateParts();
+  var p=state.teacherSalary.payments.find(function(x){return x.id===payId;}); if(!p) return;
+  var t=state.teachers.find(function(x){return x.id===p.teacherId;})||{};
+  printHTML('<div class="receipt">'+schoolHeaderHTML()+'<div class="p-title">TEACHER SALARY SLIP</div>'+
+    '<table class="p-table"><tr><th style="width:42mm">Receipt No</th><td><b>'+esc(p.receiptNo)+'</b></td><th style="width:32mm">Date</th><td>'+esc(p.date)+'</td></tr>'+
+    '<tr><th>Teacher Name</th><td><b>'+esc(p.teacherName)+'</b></td><th>Subject</th><td>'+esc(t.subject||"—")+'</td></tr>'+
+    '<tr><th>Month</th><td>'+esc(p.month)+'</td><th>Method</th><td>'+esc(p.method)+'</td></tr>'+
+    '<tr><th>Amount Paid</th><td colspan="3"><b>৳ '+Number(p.amount).toLocaleString()+'</b></td></tr></table>'+
+    '<div class="sigrow"><div>Received By (Teacher)</div><div>Head Teacher</div></div></div>');
+}
+/* ---------- Seat plan / merit / tabulation ---------- */
+function seatPlanHTML(){
+  if(!ui.seatExamId && state.exams.length) ui.seatExamId=state.exams[state.exams.length-1].id;
+  return '<div class="card"><h3>🪑 Exam Seat Plan</h3>'+
+  '<div class="grid g3"><div class="field"><label>Exam</label><select onchange="ui.seatExamId=this.value">'+
+  (state.exams.length?state.exams.map(function(e){
+    return '<option value="'+e.id+'"'+(e.id===ui.seatExamId?" selected":"")+">"+esc(e.name)+" — "+esc(e.className)+"</option>";
+  }).join(""):'<option value="">No exam yet</option>')+"</select></div>"+
+  '<div class="field"><label>Room Name</label><input id="seat-room" value="Room"></div>'+
+  '<div class="field"><label>Seats Per Room</label><input id="seat-per" type="number" min="1" value="30"></div></div>'+
+  '<label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="seat-shuffle" style="width:auto"> Shuffle seats (roll order ulta-palta)</label>'+
+  '<div class="btnrow"><button class="btn gold" onclick="printSeatPlan()">🖨 Generate & Print Seat Plan</button></div></div>';
+}
+function printSeatPlan(){
+  var exam=state.exams.find(function(e){return e.id===ui.seatExamId;});
+  if(!exam){ toast("Age exam banan",true); return; }
+  var list=classStudents(activeStudents(),exam.className).slice();
+  if(!list.length){ toast("Ei class-e student nai",true); return; }
+  var shuffleEl=$("seat-shuffle");
+  if(shuffleEl&&shuffleEl.checked){
+    for(var i=list.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var tmp=list[i]; list[i]=list[j]; list[j]=tmp; }
+  }
+  var rooms=distributeSeatPlan(list,val("seat-room")||"Room",Number(val("seat-per"))||30);
+  printHTML(schoolHeaderHTML()+'<div class="p-title">SEAT PLAN — '+esc(exam.name)+' ('+esc(exam.className)+')</div>'+
+    rooms.map(function(r){
+      return '<h3>'+esc(r.room)+' ('+r.students.length+' students)</h3>'+
+      '<table class="p-table"><tr><th>Seat</th><th>Roll</th><th>Student Name</th><th>Student ID</th></tr>'+
+      r.students.map(function(s,i){
+        return "<tr><td>"+(i+1)+"</td><td><b>"+esc(s.roll)+"</b></td><td>"+esc(s.name)+"</td><td>"+esc(s.id)+"</td></tr>";
+      }).join("")+"</table>";
+    }).join(""));
+}
+function printMeritList(){
+  var exam=state.exams.find(function(e){return e.id===ui.resultExamId;});
+  var records=meritOrder(state.results.filter(function(r){return r.examId===ui.resultExamId;}));
+  if(!exam||!records.length){ toast("Merit list-er jonno age result upload korun",true); return; }
+  printHTML(schoolHeaderHTML()+'<div class="p-title">MERIT LIST — '+esc(exam.name)+' ('+esc(exam.className)+')</div>'+
+    '<table class="p-table"><tr><th>Position</th><th>Roll</th><th>Student Name</th><th>Total</th><th>%</th><th>GPA</th><th>Grade</th></tr>'+
+    records.map(function(r){
+      return "<tr><td><b>"+(r.position||"—")+"</b></td><td>"+esc(r.roll)+"</td><td>"+esc(r.studentName)+"</td><td>"+
+      esc(r.total)+"/"+esc(r.fullTotal)+"</td><td>"+esc(r.percentage)+"%</td><td>"+Number(r.gpa||0).toFixed(2)+
+      "</td><td><b>"+esc(r.grade)+"</b></td></tr>";
+    }).join("")+"</table>"+
+    '<div class="sigrow"><div>Class Teacher</div><div>Head Teacher</div></div>');
+}
+function printTabulation(){
+  var exam=state.exams.find(function(e){return e.id===ui.resultExamId;});
+  var records=state.results.filter(function(r){return r.examId===ui.resultExamId;})
+    .slice().sort(function(a,b){return (Number(a.roll)||0)-(Number(b.roll)||0);});
+  if(!exam||!records.length){ toast("Tabulation-er jonno age result upload korun",true); return; }
+  printHTML(schoolHeaderHTML()+'<div class="p-title">TABULATION SHEET — '+esc(exam.name)+' ('+esc(exam.className)+')</div>'+
+    '<table class="p-table" style="font-size:11px"><tr><th>Roll</th><th>Name</th>'+
+    exam.subjects.map(function(s){return "<th>"+esc(s.name)+"<br>("+esc(s.full)+")</th>";}).join("")+
+    '<th>Total</th><th>GPA</th><th>Grade</th><th>Position</th><th>Status</th></tr>'+
+    records.map(function(r){
+      var bySubject={};
+      (r.subjects||[]).forEach(function(sub){bySubject[sub.subject]=sub.mark;});
+      return "<tr><td><b>"+esc(r.roll)+"</b></td><td>"+esc(r.studentName)+"</td>"+
+      exam.subjects.map(function(s){return "<td>"+esc(bySubject[s.name]!==undefined?bySubject[s.name]:"—")+"</td>";}).join("")+
+      "<td><b>"+(r.status==="Absent"?"Absent":esc(r.total))+"</b></td><td>"+Number(r.gpa||0).toFixed(2)+
+      "</td><td><b>"+esc(r.grade)+"</b></td><td>"+(r.position||"—")+"</td><td>"+esc(r.status)+"</td></tr>";
+    }).join("")+"</table>"+
+    '<div class="sigrow"><div>Class Teacher</div><div>Head Teacher</div></div>');
+}
+/* ---------- Holidays & events ---------- */
+function holidaysHTML(){
+  ensureStateParts();
+  var list=state.holidays.slice().sort(function(a,b){return a.date<b.date?-1:1;});
+  return '<div class="card"><h3>📅 Holiday Calendar & Events</h3>'+
+  '<div class="grid g3"><div class="field"><label>Date</label><input id="hol-date" type="date" value="'+todayStr()+'"></div>'+
+  '<div class="field"><label>Title</label><input id="hol-title" placeholder="Eid Holiday / Annual Sports"></div>'+
+  '<div class="field"><label>Type</label><select id="hol-type"><option>Holiday</option><option>Event</option><option>Exam</option></select></div></div>'+
+  '<div class="btnrow"><button class="btn gold" onclick="addHoliday()">➕ Add</button>'+
+  '<button class="btn light" onclick="printHolidays()">🖨 Print Holiday List</button></div>'+
+  '<div style="margin-top:14px">'+
+  (list.length?list.map(function(h){
+    return '<div class="notice"><b>'+esc(h.title)+'</b> <span class="badge gold">'+esc(h.type)+'</span> <small>'+esc(h.date)+'</small>'+
+      '<div class="btnrow"><button class="btn small red" onclick="deleteHoliday(\''+h.id+'\')">Delete</button></div></div>';
+  }).join(""):'<p class="muted">No holiday/event yet.</p>')+'</div></div>';
+}
+function addHoliday(){
+  ensureStateParts();
+  var title=val("hol-title"), date=val("hol-date");
+  if(!title||!date){ toast("Date ar Title din",true); return; }
+  state.holidays.push({id:uid("HOL"),date:date,title:title,type:val("hol-type")});
+  saveLocal(); syncFirebasePart("holidays"); renderNotices(); toast("Added: "+title);
+}
+function deleteHoliday(id){
+  ensureStateParts();
+  state.holidays=state.holidays.filter(function(h){return h.id!==id;});
+  saveLocal(); syncFirebasePart("holidays"); renderNotices();
+}
+function printHolidays(){
+  ensureStateParts();
+  var list=state.holidays.slice().sort(function(a,b){return a.date<b.date?-1:1;});
+  printHTML(schoolHeaderHTML()+'<div class="p-title">HOLIDAY & EVENT LIST — '+esc(state.settings.academicYear)+'</div>'+
+    '<table class="p-table"><tr><th>Date</th><th>Title</th><th>Type</th></tr>'+
+    list.map(function(h){return "<tr><td>"+esc(h.date)+"</td><td><b>"+esc(h.title)+"</b></td><td>"+esc(h.type)+"</td></tr>";}).join("")+
+    "</table>");
 }
 
 /* ================= INSTALL + INIT ================= */
@@ -1970,6 +2765,11 @@ function enterApp(switched, freshLogin){
     }, 30000);
   }
 }
+applyPrefs();
+var admissionParam=new URLSearchParams(location.search).get("admission");
+if(admissionParam){
+  startPublicAdmission(admissionParam);
+} else {
 loadLicence();
 if(licenceGateDecision(licence)==="enter"){
   enterApp(true,false);
@@ -1981,6 +2781,7 @@ if(licenceGateDecision(licence)==="enter"){
   $("gateKey").value=expiredKey;
 } else {
   showGate("");
+}
 }
 </script>
 </body>
