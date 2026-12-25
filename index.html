@@ -90,6 +90,16 @@ th{background:#eef4f0;color:var(--green);white-space:nowrap}
 .bigscan.absent{background:#8f1d17}.bigscan .save{font-size:15px;font-weight:800;margin-top:8px}
 .bigscan .flip{margin-top:12px;background:#fff;color:var(--green);border:0;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:800}
 #printArea{display:none}
+#licenceGate{position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,var(--green),#06231a);display:flex;align-items:center;justify-content:center;padding:18px}
+#licenceGate .gatebox{background:#fff;border-radius:20px;max-width:420px;width:100%;padding:32px 26px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.35);border-top:6px solid var(--gold)}
+#licenceGate .gatebox img{width:84px;height:84px;object-fit:contain}
+#licenceGate h1{color:var(--green);font-size:24px;margin:10px 0 4px}
+#licenceGate .gsub{color:var(--muted);margin:0 0 20px;font-size:14px}
+#licenceGate input{text-align:center;font-size:17px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:13px}
+#licenceGate .btn{width:100%;padding:13px;font-size:16px;margin-top:12px}
+#gateError{display:none;background:#fbe9e7;border:1px solid #efb3ae;color:#7a1710;border-radius:10px;padding:10px 12px;margin-top:14px;font-size:14px;font-weight:600}
+.licbadge{display:inline-block;background:rgba(201,162,39,.18);color:#f3d97a;border:1px solid rgba(201,162,39,.55);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700;margin-top:6px}
+.licbadge.warn{background:rgba(179,38,30,.25);color:#ffb4ab;border-color:rgba(255,180,171,.6)}
 @media(max-width:860px){
  #sidebar{display:none}#topbar{display:flex}#main{padding:14px 12px 96px}
  #bottomnav{display:block}.g2,.g3,.g4{grid-template-columns:repeat(2,1fr)}
@@ -100,7 +110,7 @@ th{background:#eef4f0;color:var(--green);white-space:nowrap}
 @media print{
  @page{margin:10mm}
  body{background:#fff}
- #app,#topbar,#bottomnav,#drawer,.modal,#toast{display:none!important}
+ #app,#topbar,#bottomnav,#drawer,.modal,#toast,#licenceGate{display:none!important}
  #printArea{display:block!important;color:#000;font-family:Arial,sans-serif}
  .p-head{text-align:center;border-bottom:3px double #0b3d2e;padding-bottom:8px;margin-bottom:14px}
  .p-head img{width:64px;height:64px;object-fit:contain}
@@ -127,10 +137,22 @@ th{background:#eef4f0;color:var(--green);white-space:nowrap}
 </style>
 </head>
 <body>
+<div id="licenceGate">
+  <div class="gatebox">
+    <img src="icon-192.png" alt="" onerror="this.style.display='none'">
+    <h1>School Management System</h1>
+    <p class="gsub">Enter your licence key to login</p>
+    <input id="gateKey" placeholder="ENTER LICENCE KEY" autocomplete="off" autocapitalize="characters"
+      onkeydown="if(event.key==='Enter')verifyLicenceFromGate()">
+    <button class="btn gold" id="gateBtn" onclick="verifyLicenceFromGate()">🔑 Verify &amp; Login</button>
+    <div id="gateError"></div>
+  </div>
+</div>
 <div id="topbar">
   <button class="iconbtn" onclick="openDrawer()" aria-label="Menu">☰</button>
   <img id="topLogo" alt="">
   <div class="t"><b id="topSchool">School Management</b><span id="topSub">Management System</span></div>
+  <span class="licbadge" id="topLicBadge" style="display:none"></span>
   <button class="installbtn" onclick="installApp()">📲 App Download</button>
 </div>
 <div id="app">
@@ -139,9 +161,11 @@ th{background:#eef4f0;color:var(--green);white-space:nowrap}
       <img id="sideLogo" alt="">
       <h1 id="sideSchool">School Management</h1>
       <p id="sideSub">Management System</p>
+      <span class="licbadge" id="sideLicBadge" style="display:none"></span>
     </div>
     <nav id="sideNav"></nav>
     <button class="navbtn" onclick="installApp()">📲 &nbsp;App Download / Install</button>
+    <button class="navbtn" onclick="logoutLicence()">🔑 &nbsp;Logout Licence</button>
   </aside>
   <main id="main">
     <div id="connBanner"></div>
@@ -166,6 +190,7 @@ th{background:#eef4f0;color:var(--green);white-space:nowrap}
   </div>
   <nav id="drawerNav"></nav>
   <button class="navbtn" onclick="closeDrawer();installApp()">📲 &nbsp;App Download / Install</button>
+  <button class="navbtn" onclick="closeDrawer();logoutLicence()">🔑 &nbsp;Logout Licence</button>
 </div></div>
 <nav id="bottomnav"><div class="row" id="bottomNavRow"></div></nav>
 <div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
@@ -307,6 +332,39 @@ function nextAcademicYear(year){
   var n = parseInt(String(year).replace(/[^0-9]/g, ""), 10);
   return isNaN(n) ? String(year) : String(n + 1);
 }
+/* Licence: key normalize (case/space-e scope vag hobe na), expiry parse
+   (ISO / DD-MM-YYYY / DD/MM/YYYY, diner sesh porjonto valid), gate decision. */
+function normalizeLicenceKey(key){ return String(key||"").trim().toUpperCase().replace(/\s+/g,""); }
+function parseExpiryDate(v){
+  if(v===null||v===undefined||v==="") return null;
+  if(typeof v==="number" && v>0) return v;
+  var s=String(v).trim();
+  var m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if(m) return new Date(+m[1],+m[2]-1,+m[3],23,59,59,999).getTime();
+  m=s.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/);
+  if(m) return new Date(+m[3],+m[2]-1,+m[1],23,59,59,999).getTime();
+  var t=Date.parse(s);
+  return isNaN(t)?null:t;
+}
+function licenceDaysLeft(expiry, nowMs){
+  var exp=parseExpiryDate(expiry);
+  if(exp===null) return null;
+  return Math.max(0, Math.floor((exp-(nowMs||Date.now()))/86400000));
+}
+function licenceGateDecision(saved, nowMs){
+  if(!saved || !saved.key) return "gate";
+  var exp=parseExpiryDate(saved.expiry);
+  if(exp!==null && exp < (nowMs||Date.now())) return "expired";
+  return "enter";
+}
+function pickLicenceField(obj, names){
+  if(!obj) return "";
+  for(var i=0;i<names.length;i++){
+    var v=obj[names[i]];
+    if(v!==undefined && v!==null && String(v).trim()!=="") return String(v).trim();
+  }
+  return "";
+}
 /* ================= PURE LOGIC END ================= */
 
 /* ================= STATE ================= */
@@ -322,8 +380,18 @@ var state = {
   teachers:[], students:[], fees:[], results:[], archive:[],
   routine:[], notices:[], exams:[], attendance:{}, attendanceMeta:{}, finalResults:{}
 };
+var LICENSE_API_URL = "https://script.google.com/macros/s/AKfycbzq2Y3UI-I5ydX6vJgvYUph3hHqzVGK8sXDaooTtwzStqDJ5S6LlHBtatjLIQFJwBTkJQ/exec";
+var licence = null; /* {key, scriptUrl, expiry, passwordHash} */
 var config = {sheetUrl:DEFAULT_SHEET, firebaseUrl:DEFAULT_FIREBASE};
-var ui = {page:"dashboard", studentClass:"All", studentSearch:"", attClass:"", attDate:todayStr(),
+function freshState(){
+  return {settings:{schoolName:"",address:"",phone:"",email:"",startTime:"",
+            academicYear:String(new Date().getFullYear()),logo:"",adminPinHash:"",feeByClass:{}},
+    classes:DEFAULT_CLASSES.slice(), teachers:[], students:[], fees:[], results:[], archive:[],
+    routine:[], notices:[], exams:[], attendance:{}, attendanceMeta:{}, finalResults:{}};
+}
+function storageKey(base){ return licence ? base+"_"+licence.key : base; }
+function ownLicence(){ return !!(licence && licence.scriptUrl===DEFAULT_SHEET); }
+var ui = {page:"dashboard", studentClass:"All", studentSearch:"", attClass:"", attDate:todayStr(), attMonth:todayStr().slice(0,7),
           feeMonth:todayStr().slice(0,7), feeClass:"All", finalClass:"", resultExamId:"", routineClass:"",
           pinUnlocked:false, editingStudentId:"", editingTeacherId:"", editingExamId:"", lastResults:[],
           attMode:"Present", attMarkedBy:""};
@@ -339,12 +407,15 @@ function toast(msg, isErr){
   clearTimeout(t._h); t._h=setTimeout(function(){ t.style.display="none"; }, 3400);
 }
 function saveLocal(){
-  try{ localStorage.setItem("schoolAppState", JSON.stringify(state));
-       localStorage.setItem("schoolAppConfig", JSON.stringify(config)); }catch(e){}
+  try{ localStorage.setItem(storageKey("schoolAppState"), JSON.stringify(state));
+       localStorage.setItem(storageKey("schoolAppConfig"), JSON.stringify(config)); }catch(e){}
 }
 function loadLocal(){
   try{
-    var s=localStorage.getItem("schoolAppState"), c=localStorage.getItem("schoolAppConfig");
+    var s=localStorage.getItem(storageKey("schoolAppState")), c=localStorage.getItem(storageKey("schoolAppConfig"));
+    /* Nijer school (embedded Sheet) hole ager unscoped local data migration */
+    if(!s && ownLicence()) s=localStorage.getItem("schoolAppState");
+    if(!c && ownLicence()) c=localStorage.getItem("schoolAppConfig");
     if(s){ var p=JSON.parse(s); Object.keys(state).forEach(function(k){ if(p[k]!==undefined) state[k]=p[k]; }); }
     if(c){ var pc=JSON.parse(c); if(pc.sheetUrl) config.sheetUrl=pc.sheetUrl;
            if(pc.firebaseUrl) config.firebaseUrl=pc.firebaseUrl; }
@@ -356,22 +427,41 @@ function loadLocal(){
 }
 function pinHash(pin){ var h=0; for(var i=0;i<pin.length;i++){ h=((h<<5)-h+pin.charCodeAt(i))|0; } return "h"+h; }
 function requirePin(actionLabel){
-  if(!state.settings.adminPinHash || ui.pinUnlocked) return true;
-  var pin=prompt("Admin PIN required for " + actionLabel + ":");
-  if(pin!==null && pinHash(pin)===state.settings.adminPinHash){ ui.pinUnlocked=true; return true; }
-  toast("Wrong PIN — cancelled", true); return false;
+  var licHash=(licence && licence.passwordHash)||"";
+  if((!state.settings.adminPinHash && !licHash) || ui.pinUnlocked) return true;
+  var pin=prompt("Admin Password required for " + actionLabel + ":");
+  if(pin!==null && ((licHash && pinHash(pin)===licHash) ||
+                    (state.settings.adminPinHash && pinHash(pin)===state.settings.adminPinHash))){
+    ui.pinUnlocked=true; return true;
+  }
+  toast("Wrong password — cancelled", true); return false;
 }
 
 /* ================= SYNC: Firebase (REST) ================= */
 function fbBase(){ return (config.firebaseUrl||"").replace(/\/+$/,""); }
+/* Prottek licence-er alada Firebase node — ek school onno school-er
+   data dekhte parbe na (SFBD company isolation-er moto). */
+function fbRoot(){
+  if(!licence) return "schoolApp";
+  return "schoolAppByLicence/"+licence.key.replace(/[^A-Z0-9_-]/g,"_")+"_"+pinHash(licence.key);
+}
 function fbPut(path, data){
   if(!fbBase()) return Promise.resolve(false);
-  return fetch(fbBase()+"/schoolApp/"+path+".json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})
+  return fetch(fbBase()+"/"+fbRoot()+"/"+path+".json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})
     .then(function(r){ return r.ok; }).catch(function(){ return false; });
 }
 function fbGetAll(){
   if(!fbBase()) return Promise.resolve(null);
+  return fetch(fbBase()+"/"+fbRoot()+".json").then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; });
+}
+function fbGetLegacy(){
+  if(!fbBase()) return Promise.resolve(null);
   return fetch(fbBase()+"/schoolApp.json").then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; });
+}
+function fbPutRoot(data){
+  if(!fbBase()) return Promise.resolve(false);
+  return fetch(fbBase()+"/"+fbRoot()+".json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})
+    .then(function(r){ return r.ok; }).catch(function(){ return false; });
 }
 function syncFirebasePart(part){
   var map={settings:state.settings, classes:state.classes, routine:state.routine,
@@ -392,8 +482,14 @@ function syncFirebasePart(part){
 /* Sheet-e save fail hole (internet nai / purono script version) queue-te
    thakbe, connection fire ele auto retry hobe. Fake success dekhano hobe na. */
 var pendingSheet=[];
-try{ pendingSheet=JSON.parse(localStorage.getItem("schoolAppPendingSheet")||"[]"); }catch(e){ pendingSheet=[]; }
-function savePendingSheet(){ try{ localStorage.setItem("schoolAppPendingSheet",JSON.stringify(pendingSheet)); }catch(e){} }
+function loadPendingSheet(){
+  try{
+    var raw=localStorage.getItem(storageKey("schoolAppPendingSheet"));
+    if(!raw && ownLicence()) raw=localStorage.getItem("schoolAppPendingSheet");
+    pendingSheet=JSON.parse(raw||"[]");
+  }catch(e){ pendingSheet=[]; }
+}
+function savePendingSheet(){ try{ localStorage.setItem(storageKey("schoolAppPendingSheet"),JSON.stringify(pendingSheet)); }catch(e){} }
 function queueSheet(payload){
   var key=payload.action+"|"+payload.sheet+"|"+((payload.record&&payload.record.id)||payload.id||"");
   pendingSheet=pendingSheet.filter(function(q){
@@ -454,8 +550,22 @@ function renderBanner(){
   }
 }
 function pullRemote(){
+  if(!licence) return Promise.resolve(false);
   return Promise.all([fbGetAll(), sheetGetAll()]).then(function(res){
     var d=res[0], j=res[1];
+    /* Legacy migration: scoped node khali + nijer school hole ager
+       schoolApp node theke ekbar copy kore scoped node-e rakha hobe. */
+    var legacyJob=Promise.resolve(d);
+    if((!d || !Object.keys(d).length) && ownLicence()){
+      legacyJob=fbGetLegacy().then(function(legacy){
+        if(legacy && Object.keys(legacy).length){ fbPutRoot(legacy); return legacy; }
+        return d;
+      });
+    }
+    return legacyJob.then(function(d){ return finishPull(d, j); });
+  });
+}
+function finishPull(d, j){
     var sheetData=(j && j.ok && j.data) ? j.data : null;
     /* Settings backup theke restore — sudhu Firebase-e na thakle
        (Firebase live source, Sheet holo record/backup). */
@@ -542,7 +652,6 @@ function pullRemote(){
       }
     }
     flushPendingSheet();
-  });
 }
 function persist(sheetName, record){
   saveLocal();
@@ -572,11 +681,24 @@ function renderNav(){
   document.title=name+" — Management System";
   var logo=state.settings.logo||"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0f6b4f"/><text x="50" y="64" font-size="42" text-anchor="middle" fill="#c9a227" font-family="Arial" font-weight="bold">S</text></svg>');
   $("sideLogo").src=logo; $("topLogo").src=logo; $("drawerLogo").src=logo;
+  renderLicenceBadge();
+}
+function renderLicenceBadge(){
+  var days=licence?licenceDaysLeft(licence.expiry):null;
+  var txt="";
+  if(licence && days!==null) txt="🔑 Licence: "+days+"d Left";
+  else if(licence) txt="🔑 Licence Active";
+  ["sideLicBadge","topLicBadge"].forEach(function(id){
+    var el=$(id); if(!el) return;
+    el.textContent=txt; el.style.display=txt?"inline-block":"none";
+    el.className="licbadge"+((days!==null&&days<=30)?" warn":"");
+    if(licence && licence.expiry) el.title="Expire: "+licence.expiry;
+  });
 }
 function openDrawer(){ $("drawer").style.display="block"; }
 function closeDrawer(){ $("drawer").style.display="none"; }
 function goPage(page){
-  if(page==="settings" && state.settings.adminPinHash && !ui.pinUnlocked){
+  if(page==="settings" && (state.settings.adminPinHash || (licence && licence.passwordHash)) && !ui.pinUnlocked){
     if(!requirePin("Settings")) return;
   }
   if(page!=="attendance") stopScan();
@@ -955,7 +1077,40 @@ function renderAttendance(){
   }).join(""):'<tr><td colspan="4" class="muted">No students in this class.</td></tr>')+"</table></div>"+
   '<h3 style="margin-top:16px">Absent List</h3><p>'+
   (list.filter(function(s){return day[s.id]==="Absent";}).map(function(s){return esc(s.roll)+". "+esc(s.name);}).join(" &nbsp;•&nbsp; ")||'<span class="muted">None marked absent</span>')+
-  "</p></div>";
+  "</p></div>"+monthlyAttendanceHTML(list);
+}
+function monthlyAttendanceRows(list){
+  var dates=Object.keys(state.attendance||{}).filter(function(d){return d.slice(0,7)===ui.attMonth;}).sort();
+  return {dates:dates, rows:list.map(function(s){
+    var present=0, absent=0;
+    dates.forEach(function(d){
+      var st=(state.attendance[d]||{})[s.id];
+      if(st==="Present") present++; else if(st==="Absent") absent++;
+    });
+    var marked=present+absent;
+    return {student:s, present:present, absent:absent, marked:marked,
+            pct:marked?Math.round(present*100/marked):0};
+  })};
+}
+function monthlyAttendanceHTML(list){
+  var m=monthlyAttendanceRows(list);
+  return '<div class="card"><h3>📅 Monthly Attendance Report — '+esc(ui.attClass)+'</h3>'+
+  '<p class="muted">Proti diner Present/Absent online save thake (Google Sheet Attendance tab + Firebase). Month beche nile oi maser hisab dekhabe.</p>'+
+  '<div class="grid g2"><div class="field"><label>Month</label><input type="month" value="'+esc(ui.attMonth)+'" onchange="ui.attMonth=this.value;renderAttendance()"></div>'+
+  '<div class="field"><label>&nbsp;</label><button class="btn light" onclick="printMonthlyAttendance()">🖨 Print Monthly Report</button></div></div>'+
+  '<p><b>'+esc(ui.attMonth)+'</b> — attendance newa hoyeche <b>'+m.dates.length+' din</b></p>'+
+  '<div class="tablewrap"><table><tr><th>Roll</th><th>Name</th><th>Present (din)</th><th>Absent (din)</th><th>Present %</th></tr>'+
+  (m.rows.length?m.rows.map(function(r){
+    return "<tr><td><b>"+esc(r.student.roll)+"</b></td><td>"+esc(r.student.name)+"</td><td>"+r.present+"</td><td>"+r.absent+"</td><td><b>"+r.pct+"%</b></td></tr>";
+  }).join(""):'<tr><td colspan="5" class="muted">No students in this class.</td></tr>')+"</table></div></div>";
+}
+function printMonthlyAttendance(){
+  var list=classStudents(state.students,ui.attClass);
+  var m=monthlyAttendanceRows(list);
+  printHTML(schoolHeaderHTML()+'<div class="p-title">Monthly Attendance Report — '+esc(ui.attClass)+" • "+esc(ui.attMonth)+"</div>"+
+    "<p>Attendance newa hoyeche: "+m.dates.length+" din</p>"+
+    '<table class="p-table"><tr><th>Roll</th><th>Name</th><th>ID</th><th>Present (din)</th><th>Absent (din)</th><th>Present %</th></tr>'+
+    m.rows.map(function(r){return "<tr><td>"+esc(r.student.roll)+"</td><td>"+esc(r.student.name)+"</td><td>"+esc(r.student.id)+"</td><td>"+r.present+"</td><td>"+r.absent+"</td><td>"+r.pct+"%</td></tr>";}).join("")+"</table>");
 }
 function setAttMode(mode){
   ui.attMode=mode;
@@ -1419,7 +1574,10 @@ function doYearUpdate(){
   if(res.error){ toast(res.error,true); previewYearUpdate(); return; }
   var pw=prompt("Year Update password din:");
   if(pw===null) return;
-  if(pw.trim().toUpperCase()!=="SSMANAGEMENT"){ toast("Password vul — Year Update hoi nai",true); return; }
+  if(pw.trim().toUpperCase()!=="SSMANAGEMENT" &&
+     !(licence && licence.passwordHash && pinHash(pw)===licence.passwordHash)){
+    toast("Password vul — Year Update hoi nai",true); return;
+  }
   exportBackup("before-year-update");
   if(!confirm("YEAR UPDATE confirm korun?\n\n• Pass student-ra porer class-e uthbe (merit roll)\n• Fail/Absent same class-e seshe roll pabe\n• Last class Pass + Left student-ra Archive-e jabe\n• Academic Year "+state.settings.academicYear+" → "+nextAcademicYear(state.settings.academicYear)+"\n\nBackup download hoyeche. Eta ferano jabe na.")) return;
   state.students=res.students;
@@ -1558,7 +1716,8 @@ function renderSettings(){
     return '<div class="field"><label>'+esc(c)+'</label><input type="number" min="0" id="fee-'+esc(c)+'" value="'+Number(s.feeByClass[c]||0)+'"></div>';
   }).join("")+'</div><button class="btn gold" onclick="saveFees()">💾 Save Fees</button></div>'+
   '<div class="card"><h3>🔗 Setup — Data Connection</h3>'+
-  '<p class="muted"><b>Sob data Google Sheet-e save hoy</b> — Student, Teacher, Fee, Result, Archive, <b>Attendance</b>, Settings/Routine/Notice/Exam (Settings tab). Firebase sudhu live sync-er jonno. Apps Script link age thekei bosano ache, app khullei auto connect hobe.</p>'+
+  '<p class="muted"><b>Sob data Google Sheet-e save hoy</b> — Student, Teacher, Fee, Result, Archive, <b>Attendance</b>, Settings/Routine/Notice/Exam (Settings tab). Firebase sudhu live sync-er jonno. <b>Licence key theke Apps Script link auto ashe</b> — niche manually change korle sudhu ei licence-er jonnoi change hobe.</p>'+
+  (licence?'<p class="muted">🔑 Licence Key: <b>'+esc(licence.key)+'</b>'+(licence.expiry?' &nbsp;•&nbsp; Expire Date: <b>'+esc(licence.expiry)+'</b>':'')+'</p>':"")+
   '<div class="field"><label>Google Apps Script Web App Link</label><input id="cfg-sheet" value="'+esc(config.sheetUrl)+'" placeholder="https://script.google.com/macros/s/.../exec"></div>'+
   '<div class="field"><label>Firebase Realtime Database Link</label><input id="cfg-firebase" value="'+esc(config.firebaseUrl)+'"></div>'+
   '<div class="btnrow"><button class="btn gold" onclick="saveConfig()">💾 Save & Connect</button>'+
@@ -1571,7 +1730,8 @@ function renderSettings(){
   (s.adminPinHash?'<button class="btn light" onclick="removePin()">Remove PIN</button>':"")+"</div>"+
   '<div class="btnrow" style="margin-top:16px"><button class="btn" onclick="exportBackup(\'manual\')">⬇ Export Backup (JSON)</button>'+
   '<label class="btn light" style="margin:0">⬆ Import Backup<input type="file" accept=".json" style="display:none" onchange="importBackup(this)"></label>'+
-  '<button class="btn gold" onclick="installApp()">📲 App Download / Install</button></div>'+
+  '<button class="btn gold" onclick="installApp()">📲 App Download / Install</button>'+
+  '<button class="btn red" onclick="logoutLicence()">🔑 Logout Licence</button></div>'+
   '<p class="muted">Archive-e ache '+state.archive.length+' student (passed out / left, year onujayi Google Sheet-er Archive tab-e).</p></div>';
 }
 function logoPicked(input){
@@ -1622,7 +1782,7 @@ function testConnections(){
     .then(function(j){return "Google Sheet: "+(j&&j.ok?"✅ Connected":"❌ Response thik nai");})
     .catch(function(){return "Google Sheet: ❌ Connect hoi nai — link/deploy check korun";})
     :Promise.resolve("Google Sheet: ⚠️ Link dewa nai"));
-  jobs.push(fb?fetch(fb+"/schoolApp/settings.json").then(function(r){return "Firebase: "+(r.ok?"✅ Connected":"❌ Rules/permission problem ("+r.status+")");})
+  jobs.push(fb?fetch(fb+"/"+fbRoot()+"/settings.json").then(function(r){return "Firebase: "+(r.ok?"✅ Connected":"❌ Rules/permission problem ("+r.status+")");})
     .catch(function(){return "Firebase: ❌ Connect hoi nai";})
     :Promise.resolve("Firebase: ⚠️ Link dewa nai"));
   Promise.all(jobs).then(function(lines){
@@ -1697,14 +1857,131 @@ function installApp(){
       '<div class="btnrow"><button class="btn gold" onclick="closeModal()">Bujhlam</button></div>');
   }
 }
-loadLocal();
-renderAll();
-goPage("dashboard");
-pullRemote();
-setInterval(function(){
-  if(ui.page==="attendance" && !scanning) pullRemote();
-  else flushPendingSheet();
-}, 30000);
+/* ================= LICENCE GATE (SFBD style) ================= */
+function loadLicence(){
+  try{
+    var raw=localStorage.getItem("schoolLicence");
+    licence=raw?JSON.parse(raw):null;
+    if(licence) licence.key=normalizeLicenceKey(licence.key);
+  }catch(e){ licence=null; }
+}
+function saveLicence(){
+  try{
+    if(licence) localStorage.setItem("schoolLicence",JSON.stringify(licence));
+    else localStorage.removeItem("schoolLicence");
+  }catch(e){}
+}
+function showGate(msg){
+  $("licenceGate").style.display="flex";
+  var err=$("gateError");
+  if(msg){ err.textContent=msg; err.style.display="block"; }
+  else err.style.display="none";
+  var input=$("gateKey");
+  if(input && licence && licence.key) input.value=licence.key;
+}
+function hideGate(){ $("licenceGate").style.display="none"; }
+function lockLicence(msg){
+  stopScan();
+  licence=null; saveLicence();
+  ui.pinUnlocked=false;
+  showGate(msg);
+}
+function logoutLicence(){
+  if(!confirm("Licence logout korben? Abar login korte licence key lagbe.")) return;
+  licence=null; saveLicence();
+  location.reload();
+}
+function licenceFromResponse(key, j){
+  var scriptUrl=pickLicenceField(j,["scriptUrl","script_url","appsScriptUrl","Apps_Script_URL","apps_script_url"]);
+  var expiry=pickLicenceField(j,["expiryDate","expiry","expireDate","Expiry_Date","Expire_Date","validUntil","valid_until"]);
+  var password=pickLicenceField(j,["password","Password","adminPassword","managerPassword","Admin_Password"]);
+  return {key:key, scriptUrl:scriptUrl||DEFAULT_SHEET, expiry:expiry,
+          passwordHash:password?pinHash(password):""};
+}
+function fetchLicence(key){
+  return fetch(LICENSE_API_URL+"?key="+encodeURIComponent(key))
+    .then(function(r){ return r.json(); });
+}
+function verifyLicenceFromGate(){
+  var key=normalizeLicenceKey(val("gateKey"));
+  if(!key){ showGate("Licence key din."); return; }
+  var btn=$("gateBtn"); btn.disabled=true; btn.textContent="⏳ Checking…";
+  fetchLicence(key).then(function(j){
+    btn.disabled=false; btn.textContent="🔑 Verify & Login";
+    if(!j || j.status!=="SUCCESS"){
+      showGate((j&&j.message)||"Invalid Licence Key!");
+      return;
+    }
+    var lic=licenceFromResponse(key,j);
+    if(licenceGateDecision(lic)==="expired"){
+      showGate("Licence expired ("+lic.expiry+"). Renew kore abar login korun.");
+      return;
+    }
+    var switched=!licence || licence.key!==key;
+    licence=lic; saveLicence();
+    enterApp(switched, true);
+  }).catch(function(){
+    btn.disabled=false; btn.textContent="🔑 Verify & Login";
+    showGate("Internet connection check korun — licence verify hoi nai.");
+  });
+}
+function verifyLicenceBackground(){
+  if(!licence) return;
+  var key=licence.key;
+  fetchLicence(key).then(function(j){
+    if(!licence || licence.key!==key) return;
+    if(!j || j.status!=="SUCCESS"){
+      lockLicence((j&&j.message)||"Licence invalid — abar login korun.");
+      return;
+    }
+    var lic=licenceFromResponse(key,j);
+    if(licenceGateDecision(lic)==="expired"){
+      lockLicence("Licence expired ("+lic.expiry+"). Renew kore abar login korun.");
+      return;
+    }
+    var sheetChanged=lic.scriptUrl!==licence.scriptUrl;
+    licence=lic; saveLicence();
+    if(sheetChanged){ config.sheetUrl=lic.scriptUrl; saveLocal(); pullRemote(); }
+    renderLicenceBadge();
+  }).catch(function(){ /* offline: cached licence diye cholbe, expiry future thakle */ });
+}
+var appStarted=false;
+function enterApp(switched, freshLogin){
+  hideGate();
+  if(switched){
+    state=freshState();
+    config={sheetUrl:(licence&&licence.scriptUrl)||DEFAULT_SHEET, firebaseUrl:DEFAULT_FIREBASE};
+    ui.pinUnlocked=false; ui.page="dashboard";
+    ui.attClass=""; ui.finalClass=""; ui.routineClass="";
+  }
+  loadLocal();
+  loadPendingSheet();
+  if(freshLogin && licence && licence.scriptUrl) config.sheetUrl=licence.scriptUrl;
+  if(!config.sheetUrl) config.sheetUrl=DEFAULT_SHEET;
+  renderAll();
+  goPage("dashboard");
+  pullRemote();
+  if(!appStarted){
+    appStarted=true;
+    setInterval(function(){
+      if(!licence) return;
+      if(ui.page==="attendance" && !scanning) pullRemote();
+      else flushPendingSheet();
+    }, 30000);
+  }
+}
+loadLicence();
+if(licenceGateDecision(licence)==="enter"){
+  enterApp(true,false);
+  verifyLicenceBackground();
+} else if(licenceGateDecision(licence)==="expired"){
+  var expiredKey=licence.key, expiredDate=licence.expiry;
+  licence=null; saveLicence();
+  showGate("Licence expired ("+expiredDate+"). Renew kore abar login korun.");
+  $("gateKey").value=expiredKey;
+} else {
+  showGate("");
+}
 </script>
 </body>
 </html>
