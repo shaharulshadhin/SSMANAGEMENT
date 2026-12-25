@@ -795,6 +795,33 @@ function initialsOf(name){
   if(!w.length) return "S";
   return (w[0].charAt(0)+(w.length>1?w[w.length-1].charAt(0):"")).toUpperCase();
 }
+/* Daily class-wise summary: scan/mark Present = Present,
+   baki sobai (scan hoi nai + Absent mark) = Absent. Left bad. */
+function dailyClassSummary(students, classes, dayMap){
+  dayMap=dayMap||{};
+  var rows=(classes||[]).map(function(c){
+    var list=(students||[]).filter(function(x){ return x.className===c && x.status!=="Left"; });
+    var present=list.filter(function(x){ return dayMap[x.id]==="Present"; }).length;
+    var left=(students||[]).filter(function(x){ return x.className===c && x.status==="Left"; }).length;
+    return {className:c, total:list.length, present:present, absent:list.length-present,
+            pct:list.length?Math.round(present*100/list.length):0, left:left};
+  });
+  var g={total:0,present:0,absent:0,left:0};
+  rows.forEach(function(r){ g.total+=r.total; g.present+=r.present; g.absent+=r.absent; g.left+=r.left; });
+  g.pct=g.total?Math.round(g.present*100/g.total):0;
+  return {rows:rows, grand:g};
+}
+function attNoteOf(meta, date, sid){
+  var m=((meta||{})[date]||{})[sid]||{};
+  return m.note||"";
+}
+/* Note bosano status/time bodlay na */
+function applyAttNote(meta, date, sid, note){
+  if(!meta[date]) meta[date]={};
+  var old=meta[date][sid]||{};
+  meta[date][sid]={status:old.status||"", time:old.time||"", markedBy:old.markedBy||"", note:String(note||"").trim()};
+  return meta;
+}
 /* ================= PURE LOGIC END ================= */
 
 /* ================= STATE ================= */
@@ -826,7 +853,7 @@ function ownLicence(){ return !!(licence && licence.scriptUrl===DEFAULT_SHEET); 
 var ui = {page:"dashboard", studentClass:"All", studentSearch:"", attClass:"", attDate:todayStr(), attMonth:todayStr().slice(0,7),
           feeMonth:todayStr().slice(0,7), feeClass:"All", finalClass:"", resultExamId:"", routineClass:"",
           pinUnlocked:false, editingStudentId:"", editingTeacherId:"", editingExamId:"", lastResults:[],
-          attMode:"Present", attMarkedBy:"", tAttDate:todayStr(), tSalMonth:todayStr().slice(0,7), seatExamId:""};
+          attMode:"Present", attMarkedBy:"", attReportClass:"All", tAttDate:todayStr(), tSalMonth:todayStr().slice(0,7), seatExamId:""};
 var deferredInstall = null, qrScanner = null, scanning = false;
 
 function todayStr(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
@@ -1167,6 +1194,40 @@ function finishPull(d, j){
       if(q.sheet==="Attendance" && q.record)
         putAtt(q.record.date,q.record.studentId,q.record.status,q.record.time,q.record.markedBy,true);
     });
+    /* Note merge: status na thakleo note thakbe (osustho/chuti note) */
+    var noteMap={};
+    function putNote(date,sid,note,force){
+      if(!date||!sid) return;
+      if(note || force){ if(!noteMap[date]) noteMap[date]={}; noteMap[date][sid]=note||""; }
+    }
+    [state.attendanceMeta, d&&d.attendanceMeta].forEach(function(src){
+      Object.keys(src||{}).forEach(function(date){
+        Object.keys(src[date]||{}).forEach(function(sid){ putNote(date,sid,(src[date][sid]||{}).note,false); });
+      });
+    });
+    Object.keys(backup).forEach(function(k){
+      if(k.indexOf("attendanceMeta_")===0 && backup[k]){
+        var date=k.slice("attendanceMeta_".length);
+        Object.keys(backup[k]).forEach(function(sid){ putNote(date,sid,(backup[k][sid]||{}).note,false); });
+      }
+    });
+    if(sheetData && sheetData.Attendance){
+      sheetData.Attendance.forEach(function(r){ if(r) putNote(r.date,r.studentId,r.note,false); });
+    }
+    pendingSheet.forEach(function(q){
+      if(q.sheet==="Attendance" && q.record) putNote(q.record.date,q.record.studentId,q.record.note,true);
+      if(q.sheet==="Settings" && q.record && String(q.record.id||"").indexOf("attendanceMeta_")===0){
+        var qd=String(q.record.id).slice("attendanceMeta_".length), qdata=q.record.data||{};
+        Object.keys(qdata).forEach(function(sid){ putNote(qd,sid,(qdata[sid]||{}).note,true); });
+      }
+    });
+    Object.keys(noteMap).forEach(function(date){
+      Object.keys(noteMap[date]).forEach(function(sid){
+        if(!meta[date]) meta[date]={};
+        if(!meta[date][sid]) meta[date][sid]={status:"",time:"",markedBy:""};
+        meta[date][sid].note=noteMap[date][sid];
+      });
+    });
     state.attendance=att; state.attendanceMeta=meta;
     saveLocal(); renderAll();
     /* Backfill: Sheet-e na thaka settings/attendance auto Sheet-e pathano
@@ -1310,8 +1371,8 @@ function schoolHeaderHTML(){
 /* ================= DASHBOARD ================= */
 function renderDashboard(){
   var today=state.attendance[todayStr()]||{};
-  var present=Object.keys(today).filter(function(k){ return today[k]==="Present" && studentById(k); }).length;
-  var absentMarked=Object.keys(today).filter(function(k){ return today[k]==="Absent" && studentById(k); }).length;
+  var present=activeStudents().filter(function(x){ return today[x.id]==="Present"; }).length;
+  var absentMarked=activeStudents().length-present;
   var month=todayStr().slice(0,7);
   var feeMonth=state.fees.filter(function(f){ return f.month===month; })
     .reduce(function(a,f){ return a+(Number(f.amount)||0); },0);
@@ -1322,7 +1383,7 @@ function renderDashboard(){
     '<div class="grid g4">'+
     stat(activeStudents().length,"Total Students")+stat(state.teachers.length,"Total Teachers")+
     stat(state.classes.length,"Classes")+stat(present,"Present Today")+
-    stat(absentMarked,"Absent Marked Today")+stat("৳ "+feeMonth.toLocaleString(),"Fee Collected ("+month+")")+
+    stat(absentMarked,"Absent Today")+stat("৳ "+feeMonth.toLocaleString(),"Fee Collected ("+month+")")+
     stat(state.students.filter(function(s){return s.status==="Left";}).length,"Left (waiting Year Update)")+
     stat(state.archive.length,"Archived Students")+"</div>"+
     '<div class="card" style="margin-top:16px"><h3>Quick Actions</h3><div class="btnrow">'+
@@ -1707,16 +1768,17 @@ function attDay(){ if(!state.attendance[ui.attDate]) state.attendance[ui.attDate
 function renderAttendance(){
   var list=classStudents(state.students,ui.attClass);
   var day=attDay();
-  var present=list.filter(function(s){return day[s.id]==="Present";}).length;
-  var absent=list.filter(function(s){return day[s.id]==="Absent";}).length;
+  var activeList=list.filter(function(s){return s.status!=="Left";});
+  var present=activeList.filter(function(s){return day[s.id]==="Present";}).length;
+  var absent=activeList.length-present;
   $("page-attendance").innerHTML='<h2 class="page-title">Daily Attendance</h2>'+
-  '<p class="sub">Teacher mobile diye ID card-er QR scan korun — <b>Present Scan</b> ba <b>Absent Scan</b> mode beche nin. Prottek mark <b>online save</b> hobe + sob device-e live dekhabe.</p>'+
+  '<p class="sub">Teacher mobile diye ID card-er QR scan korun — <b>Present Scan</b> ba <b>Absent Scan</b> mode beche nin. <b>Scan/mark kora = Present, scan na kora = Absent.</b> Prottek mark <b>online save</b> hobe + sob device-e live dekhabe.</p>'+
   '<div class="card"><div class="grid g2">'+
   '<div class="field"><label>Class</label><select onchange="ui.attClass=this.value;renderAttendance()">'+classOptions(ui.attClass)+"</select></div>"+
   '<div class="field"><label>Date</label><input type="date" value="'+ui.attDate+'" onchange="ui.attDate=this.value;renderAttendance()"></div></div>'+
   '<div class="grid g3"><div class="stat"><div class="n">'+present+'</div><div class="l">Present</div></div>'+
   '<div class="stat"><div class="n">'+absent+'</div><div class="l">Absent</div></div>'+
-  '<div class="stat"><div class="n">'+(list.length-present-absent)+'</div><div class="l">Not Marked</div></div></div>'+
+  '<div class="stat"><div class="n">'+activeList.length+'</div><div class="l">Total Students</div></div></div>'+
   '<div style="display:flex;gap:8px;margin:14px 0 4px">'+
   '<button class="modebtn'+(ui.attMode==="Present"?" on-present":"")+'" onclick="setAttMode(\'Present\')">✅ Present Scan</button>'+
   '<button class="modebtn'+(ui.attMode==="Absent"?" on-absent":"")+'" onclick="setAttMode(\'Absent\')">❌ Absent Scan</button></div>'+
@@ -1731,20 +1793,25 @@ function renderAttendance(){
   '<div class="field" style="margin-top:14px"><label>Camera kaj na korle Student ID likhe '+ui.attMode+' korun</label>'+
   '<div style="display:flex;gap:8px"><input id="manualId" placeholder="STU-..." style="flex:1">'+
   '<button class="btn" onclick="markById(val(\'manualId\'))">'+ui.attMode+'</button></div></div></div>'+
-  '<div class="card"><h3>'+esc(ui.attClass)+" — "+esc(ui.attDate)+'</h3><div class="tablewrap"><table><tr><th>Roll</th><th>Name</th><th>Status</th><th>Mark</th></tr>'+
+  dailyReportHTML()+
+  '<div class="card"><h3>'+esc(ui.attClass)+" — "+esc(ui.attDate)+'</h3><div class="tablewrap"><table><tr><th>Roll</th><th>Name</th><th>Status</th><th>Note</th><th>Mark</th></tr>'+
   (list.length?list.map(function(s){
     var st=day[s.id]||"";
     return "<tr><td><b>"+esc(s.roll)+"</b></td><td>"+esc(s.name)+
       (s.status==="Left"?' <span class="badge red">Left</span>':"")+"</td><td>"+
-      (st==="Present"?'<span class="badge green">Present</span>':st==="Absent"?'<span class="badge red">Absent</span>':'<span class="badge">Not Marked</span>')+
-      '</td><td><div class="btnrow" style="margin:0">'+
+      (s.status==="Left"?'<span class="badge red">Left</span>':st==="Present"?'<span class="badge green">Present</span>':st==="Absent"?'<span class="badge red">Absent</span>':'<span class="badge red">Absent</span> <span class="muted">(scan hoi nai)</span>')+
+      '</td><td><input value="'+esc(attNoteOf(state.attendanceMeta,ui.attDate,s.id))+'" placeholder="Note likhun — osustho, chuti, deri..." '+
+      (s.status==="Left"?"disabled ":"")+'onchange="saveAttNote(\''+s.id+'\',this)" style="min-width:170px;padding:7px 9px;font-size:13px"></td>'+
+      '<td><div class="btnrow" style="margin:0">'+
       '<button class="btn small" onclick="setAttendance(\''+s.id+'\',\'Present\')">Present</button>'+
       '<button class="btn small red" onclick="setAttendance(\''+s.id+'\',\'Absent\')">Absent</button></div></td></tr>';
-  }).join(""):'<tr><td colspan="4" class="muted">No students in this class.</td></tr>')+"</table></div>"+
-  '<h3 style="margin-top:16px">Absent List</h3>'+
-  (list.filter(function(s){return day[s.id]==="Absent";}).length?
-    list.filter(function(s){return day[s.id]==="Absent";}).map(function(s){
-      return '<div class="classrow"><span class="nm">'+esc(s.roll)+". "+esc(s.name)+'</span>'+
+  }).join(""):'<tr><td colspan="5" class="muted">No students in this class.</td></tr>')+"</table></div>"+
+  '<h3 style="margin-top:16px">Absent List ('+absent+') — scan hoi nai shoho</h3>'+
+  (activeList.filter(function(s){return day[s.id]!=="Present";}).length?
+    activeList.filter(function(s){return day[s.id]!=="Present";}).map(function(s){
+      var nt=attNoteOf(state.attendanceMeta,ui.attDate,s.id);
+      return '<div class="classrow"><span class="nm">'+esc(s.roll)+". "+esc(s.name)+
+      (nt?' <span class="muted">— 📝 '+esc(nt)+'</span>':"")+'</span>'+
       '<a class="btn small gold" target="_blank" rel="noopener" href="'+absentWaLink(s,ui.attDate)+'">💬 WhatsApp Guardian</a>'+
       '<a class="btn small light" href="tel:'+esc(s.guardianPhone)+'">📞 Call</a></div>';
     }).join("")
@@ -1789,10 +1856,62 @@ function setAttMode(mode){
   if(scanning) stopScan();
   renderAttendance();
 }
-function attendanceRecord(date, student, status, markedBy, timeISO){
+function attendanceRecord(date, student, status, markedBy, timeISO, note){
   return {id:date+"_"+student.id, date:date, studentId:student.id,
           studentName:student.name, className:student.className, roll:student.roll,
-          status:status, time:timeISO, markedBy:markedBy||"Class Teacher"};
+          status:status, time:timeISO, markedBy:markedBy||"Class Teacher", note:note||""};
+}
+function fmtAttTime(iso){
+  if(!iso) return "";
+  var d=new Date(iso); if(isNaN(d)) return "";
+  return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+}
+/* Per-student note: status bodlay na, online save hoi.
+   Live sync + record backup — status thakle attendance record-e,
+   status na thakleo note save thake. Fail hole queue + red message. */
+function saveAttNote(studentId, inputEl){
+  var s=studentById(studentId); if(!s) return;
+  var note=inputEl?inputEl.value:"";
+  if(!state.attendanceMeta) state.attendanceMeta={};
+  applyAttNote(state.attendanceMeta, ui.attDate, studentId, note);
+  saveLocal();
+  var fbPromise=syncFirebasePart("attendanceDay");
+  var st=(state.attendance[ui.attDate]||{})[studentId];
+  var meta=(state.attendanceMeta[ui.attDate]||{})[studentId]||{};
+  var sheetPromise;
+  if(st){
+    sheetPromise=sheetUpsert("Attendance",
+      attendanceRecord(ui.attDate,s,st,meta.markedBy,meta.time||"",meta.note));
+  }else{
+    sheetPromise=sheetUpsert("Settings",{id:"attendanceMeta_"+ui.attDate,
+      updatedAt:new Date().toISOString(), data:state.attendanceMeta[ui.attDate]});
+  }
+  toast(s.name+" — note save hocche…");
+  Promise.all([fbPromise,sheetPromise]).then(function(res){
+    if(res[0]||res[1]) toast(s.name+" — note online save hoyeche ✅");
+    else { toast("SAVE HOI NAI ❌ — note online save hoi nai, queue-te ache",true); renderBanner(); }
+  });
+}
+/* Daily Class-wise Report: kun class-e koto jon present */
+function dailyReportHTML(){
+  var sum=dailyClassSummary(state.students, state.classes, state.attendance[ui.attDate]||{});
+  var opts='<option value="All"'+(ui.attReportClass==="All"?" selected":"")+'>All Classes</option>'+
+    state.classes.map(function(c){
+      return '<option value="'+esc(c)+'"'+(ui.attReportClass===c?" selected":"")+">"+esc(c)+"</option>";
+    }).join("");
+  return '<div class="card" style="border:2px solid var(--gold)"><h3>📋 Daily Class-wise Attendance Report — '+esc(ui.attDate)+'</h3>'+
+  '<p class="muted"><b>Scan/mark kora = Present, scan na kora = Absent.</b> Kun class-e koto jon present ekhanei dekhun, print-o ekhan thekei din.</p>'+
+  '<div class="grid g2"><div class="field"><label>Report Class</label>'+
+  '<select onchange="ui.attReportClass=this.value;renderAttendance()">'+opts+'</select></div>'+
+  '<div class="field"><label>&nbsp;</label><button class="btn gold" onclick="printAttendance()">🖨 Print / PDF Report</button></div></div>'+
+  '<div class="tablewrap"><table><tr><th>Class</th><th>Total Students</th><th>Present</th><th>Absent</th><th>Present %</th></tr>'+
+  sum.rows.map(function(r){
+    return "<tr><td><b>"+esc(r.className)+"</b></td><td>"+r.total+"</td><td><b>"+r.present+"</b></td><td>"+r.absent+"</td><td><b>"+r.pct+"%</b></td></tr>";
+  }).join("")+
+  '<tr style="font-weight:800"><td>Grand Total</td><td>'+sum.grand.total+'</td><td>'+sum.grand.present+'</td><td>'+sum.grand.absent+'</td><td>'+sum.grand.pct+'%</td></tr>'+
+  "</table></div>"+
+  (sum.grand.left?'<p class="muted">Left student '+sum.grand.left+' jon total-e dhora hoi nai.</p>':"")+
+  "</div>";
 }
 function setAttendance(studentId, status, silent){
   var s=studentById(studentId);
@@ -1807,11 +1926,12 @@ function setAttendance(studentId, status, silent){
   if(!state.attendanceMeta) state.attendanceMeta={};
   if(!state.attendanceMeta[ui.attDate]) state.attendanceMeta[ui.attDate]={};
   var nowISO=new Date().toISOString();
-  state.attendanceMeta[ui.attDate][studentId]={status:status,time:nowISO,markedBy:ui.attMarkedBy||"Class Teacher"};
+  var oldNote=attNoteOf(state.attendanceMeta,ui.attDate,studentId);
+  state.attendanceMeta[ui.attDate][studentId]={status:status,time:nowISO,markedBy:ui.attMarkedBy||"Class Teacher",note:oldNote};
   saveLocal(); syncFirebasePart("attendanceDay");
   /* SOB SHEET A SAVE: attendance Google Sheet-er Attendance tab-e upsert
      (id = date_studentId, tai ek dine abar mark korle ek row-i update hobe) */
-  var rec=attendanceRecord(ui.attDate,s,status,ui.attMarkedBy,nowISO);
+  var rec=attendanceRecord(ui.attDate,s,status,ui.attMarkedBy,nowISO,oldNote);
   var savePromise=sheetUpsert("Attendance",rec);
   if(!silent){
     renderAttendance();
@@ -1908,14 +2028,32 @@ function stopScan(){
   scanning=false;
 }
 function printAttendance(){
-  var list=classStudents(state.students,ui.attClass), day=attDay();
-  printHTML(schoolHeaderHTML()+'<div class="p-title">Attendance Report — '+esc(ui.attClass)+" • "+esc(ui.attDate)+"</div>"+
-    '<table class="p-table"><tr><th>Roll</th><th>Name</th><th>ID</th><th>Status</th></tr>'+
-    list.map(function(s){return "<tr><td>"+esc(s.roll)+"</td><td>"+esc(s.name)+"</td><td>"+esc(s.id)+"</td><td>"+
-      esc(day[s.id]||"Not Marked")+"</td></tr>";}).join("")+"</table>"+
-    "<p>Present: "+list.filter(function(s){return day[s.id]==="Present";}).length+
-    " &nbsp; Absent: "+list.filter(function(s){return day[s.id]==="Absent";}).length+
-    " &nbsp; Total: "+list.length+"</p>");
+  var day=state.attendance[ui.attDate]||{};
+  var sum=dailyClassSummary(state.students, state.classes, day);
+  var classes=ui.attReportClass==="All"?state.classes:[ui.attReportClass];
+  var html=schoolHeaderHTML()+
+    '<div class="p-title">Daily Class-wise Attendance Report — '+esc(ui.attDate)+"</div>"+
+    "<p>Scan/mark kora = Present, scan na kora = Absent.</p>"+
+    '<table class="p-table"><tr><th>Class</th><th>Total Students</th><th>Present</th><th>Absent</th><th>Present %</th></tr>'+
+    sum.rows.map(function(r){
+      return "<tr><td>"+esc(r.className)+"</td><td>"+r.total+"</td><td>"+r.present+"</td><td>"+r.absent+"</td><td>"+r.pct+"%</td></tr>";
+    }).join("")+
+    '<tr><td><b>Grand Total</b></td><td><b>'+sum.grand.total+'</b></td><td><b>'+sum.grand.present+'</b></td><td><b>'+sum.grand.absent+'</b></td><td><b>'+sum.grand.pct+'%</b></td></tr></table>'+
+    (sum.grand.left?"<p>Left student "+sum.grand.left+" jon total-e dhora hoi nai.</p>":"");
+  classes.forEach(function(c){
+    var list=classStudents(activeStudents(),c);
+    var row=sum.rows.filter(function(r){return r.className===c;})[0]||{total:0,present:0,absent:0};
+    html+='<div class="p-title" style="font-size:15px">'+esc(c)+" — Present "+row.present+" / "+row.total+" • Absent "+row.absent+"</div>"+
+      '<table class="p-table"><tr><th>Roll</th><th>Name</th><th>Student ID</th><th>Status</th><th>Note</th></tr>'+
+      (list.length?list.map(function(s){
+        var st=day[s.id]==="Present"?"Present":"Absent";
+        var m=((state.attendanceMeta||{})[ui.attDate]||{})[s.id]||{};
+        var stTxt=st==="Present"?"Present"+(m.time?" ("+fmtAttTime(m.time)+")":""):"Absent";
+        return "<tr><td>"+esc(s.roll)+"</td><td>"+esc(s.name)+"</td><td>"+esc(s.id)+"</td><td>"+esc(stTxt)+"</td><td>"+esc(m.note||"")+"</td></tr>";
+      }).join(""):'<tr><td colspan="5">No students in this class.</td></tr>')+"</table>";
+  });
+  html+='<div class="sigrow" style="margin-top:18mm"><div>Class Teacher</div><div>Head Teacher</div></div>';
+  printHTML(html);
 }
 
 /* ================= EXAMS + ADMIT CARD ================= */
@@ -2664,6 +2802,14 @@ function openStudentProfile(id){
   (pays.length?'<div class="tablewrap"><table style="min-width:0"><tr><th>Month</th><th>Amount</th><th>Date</th><th>Receipt</th></tr>'+
     pays.slice(0,8).map(function(f){return "<tr><td>"+esc(f.month)+"</td><td>৳ "+Number(f.amount).toLocaleString()+"</td><td>"+esc(f.date)+"</td><td>"+esc(f.receiptNo)+"</td></tr>";}).join("")+"</table></div>"
     :'<p class="muted">No payments yet.</p>')+
+  (function(){
+    var notes=Object.keys(state.attendanceMeta||{}).sort().reverse().filter(function(d){
+      return attNoteOf(state.attendanceMeta,d,s.id);
+    }).slice(0,5);
+    if(!notes.length) return "";
+    return '<h3 style="margin-top:16px">📝 Attendance Notes</h3><div class="tablewrap"><table style="min-width:0"><tr><th>Date</th><th>Note</th></tr>'+
+      notes.map(function(d){return "<tr><td>"+esc(d)+"</td><td>"+esc(attNoteOf(state.attendanceMeta,d,s.id))+"</td></tr>";}).join("")+"</table></div>";
+  })()+
   '<h3 style="margin-top:16px">🏆 Result History</h3>'+
   (results.length?'<div class="tablewrap"><table style="min-width:0"><tr><th>Exam</th><th>Total</th><th>Grade</th><th>GPA</th><th>Position</th></tr>'+
     results.map(function(r){return "<tr><td>"+esc(r.examName)+"</td><td>"+(r.status==="Absent"?"Absent":esc(r.total)+"/"+esc(r.fullTotal))+"</td><td><b>"+esc(r.grade)+"</b></td><td>"+Number(r.gpa||0).toFixed(2)+"</td><td>"+(r.position||"—")+"</td></tr>";}).join("")+"</table></div>"
@@ -2711,9 +2857,9 @@ function dashboardChartsHTML(){
   var counts=state.classes.map(function(c){return {c:c,n:classStudents(activeStudents(),c).length};});
   var max=Math.max(1,Math.max.apply(null,counts.map(function(x){return x.n;})));
   var today=state.attendance[todayStr()]||{};
-  var present=Object.keys(today).filter(function(k){return today[k]==="Present"&&studentById(k);}).length;
-  var absent=Object.keys(today).filter(function(k){return today[k]==="Absent"&&studentById(k);}).length;
-  var marked=present+absent, pct=marked?Math.round(present*100/marked):0;
+  var present=activeStudents().filter(function(x){return today[x.id]==="Present";}).length;
+  var absent=activeStudents().length-present;
+  var marked=activeStudents().length, pct=marked?Math.round(present*100/marked):0;
   var month=todayStr().slice(0,7);
   var collected=state.fees.filter(function(f){return f.month===month;}).reduce(function(a,f){return a+(Number(f.amount)||0);},0);
   var dueTotal=activeStudents().reduce(function(a,s){return a+studentFeeDue(s,month).due;},0);
@@ -2728,7 +2874,7 @@ function dashboardChartsHTML(){
   }).join("")+'</div>'+
   '<div class="card"><h3>✅ Today Present: '+pct+'%</h3>'+
   '<div class="chartbar big"><span style="width:'+pct+'%"></span></div>'+
-  '<p class="muted">'+present+' present • '+absent+' absent • '+Math.max(0,activeStudents().length-marked)+' not marked</p>'+
+  '<p class="muted">'+present+' present • '+absent+' absent (scan hoi nai = absent) • mot '+marked+' student</p>'+
   '<h3 style="margin-top:16px">💰 Fee This Month ('+month+')</h3>'+
   '<div class="chartrow"><span class="chartlabel">Collected</span><span class="chartbar"><span style="width:'+Math.round(collected*100/feeMax)+'%"></span></span><b>৳'+collected.toLocaleString()+'</b></div>'+
   '<div class="chartrow"><span class="chartlabel">Due</span><span class="chartbar red"><span style="width:'+Math.round(dueTotal*100/feeMax)+'%"></span></span><b>৳'+dueTotal.toLocaleString()+'</b></div>'+
