@@ -256,10 +256,15 @@ function deleteStudentLogic(students, studentId){
  Left -> Archive(reason Left), removed. Missing final entry (active) -> error, nothing changes.
 */
 function yearUpdateLogic(students, classes, finalMap, year){
-  var missing = students.filter(function(s){
-    return s.status !== "Left" && !(finalMap && finalMap[s.id] && finalMap[s.id].status);
+  var active = students.filter(function(s){ return s.status !== "Left"; });
+  if(!active.length) return {error:"Student nai — Year Update hobe na. Age admission kore sob student-er final result update korun."};
+  var missing = active.filter(function(s){
+    var f = finalMap && finalMap[s.id];
+    if(!f || !f.status) return true;
+    if((f.status === "Pass" || f.status === "Fail") && (f.total === null || f.total === undefined || f.total === "")) return true;
+    return false;
   });
-  if(missing.length) return {error:"Final result missing for " + missing.length + " student(s)", missing:missing.map(function(s){return s.id;})};
+  if(missing.length) return {error:"Sob student-er final result update hoi nai — " + missing.length + " student baki. Result sob update dilei Year Update hobe.", missing:missing.map(function(s){return s.id;})};
   var incoming = {}, repeaters = {}, archive = [];
   classes.forEach(function(c){ incoming[c] = []; repeaters[c] = []; });
   students.forEach(function(s){
@@ -1324,7 +1329,10 @@ function printResultCards(singleId){
 function renderFinal(){
   var list=classStudents(state.students,ui.finalClass);
   var classExams=state.exams.filter(function(e){return e.className===ui.finalClass;});
-  var missing=state.students.filter(function(s){return s.status!=="Left"&&!(state.finalResults[s.id]&&state.finalResults[s.id].status);}).length;
+  var activeStudentsFinal=state.students.filter(function(s){return s.status!=="Left";});
+  var missingList=activeStudentsFinal.filter(function(s){var f=state.finalResults[s.id];return !(f&&f.status&&!((f.status==="Pass"||f.status==="Fail")&&(f.total===null||f.total===undefined||f.total==="")));});
+  var missing=missingList.length;
+  var missingByClass=state.classes.map(function(c){var n=missingList.filter(function(s){return s.className===c;}).length;return n?esc(c)+": "+n+" jon":"";}).filter(Boolean).join(" • ");
   $("page-final").innerHTML='<h2 class="page-title">Final Result & Year Update</h2>'+
   '<p class="sub">Proti class-er final total + Pass/Fail/Absent din. Pass student-ra total onujayi notun roll peye porer class-e uthbe. Fail/Absent same class-e thakbe, roll hobe sobar seshe. Last class Pass → Archive (year onujayi).</p>'+
   '<div class="card"><div class="grid g2">'+
@@ -1346,11 +1354,12 @@ function renderFinal(){
   }).join(""):'<tr><td colspan="5" class="muted">No students in this class.</td></tr>')+"</table></div>"+
   '<div class="btnrow"><button class="btn gold" onclick="saveFinal()">💾 Save Final Result ('+esc(ui.finalClass)+")</button></div></div>"+
   '<div class="card" style="border:2px solid var(--gold)"><h3>🎯 Year Update — Academic Year '+esc(state.settings.academicYear)+" → "+esc(nextAcademicYear(state.settings.academicYear))+"</h3>"+
-  (missing?'<div class="banner warn"><b>'+missing+' student-er final result baki ache.</b> Sob class-er result save na kore Year Update hobe na.</div>'
-          :'<div class="banner ok">Sob student-er final result ready. Year Update kora jabe.</div>')+
-  "<p class='muted'>Year Update-er age auto backup (JSON) download hobe. Pass → porer class-e merit roll, Fail/Absent → same class-e seshe roll, last class Pass → Archive, Left → remove/archive, prothom class khali hobe (sudu repeaters thakbe).</p>"+
+  (!activeStudentsFinal.length?'<div class="banner warn"><b>Student nai — Year Update hobe na.</b> Age admission kore sob student-er final result update korun.</div>'
+    :missing?'<div class="banner warn"><b>'+missing+' student-er final result baki ache</b> ('+missingByClass+'). <b>Result sob update dilei Year Update hobe</b> — ekhon button bondho ache.</div>'
+          :'<div class="banner ok">Sob student-er final result ready. Year Update kora jabe — password lagbe.</div>')+
+  "<p class='muted'>Year Update-e <b>password lagbe</b>. Year Update-er age auto backup (JSON) download hobe. Pass → porer class-e merit roll, Fail/Absent → same class-e seshe roll, last class Pass → Archive, Left → remove/archive, prothom class khali hobe (sudu repeaters thakbe).</p>"+
   '<div class="btnrow"><button class="btn light" onclick="previewYearUpdate()">👀 Preview Year Update</button>'+
-  '<button class="btn red" onclick="doYearUpdate()">🎯 YEAR UPDATE korun</button></div>'+
+  '<button class="btn red" onclick="doYearUpdate()" '+((missing||!activeStudentsFinal.length)?'disabled style="opacity:.45;cursor:not-allowed"':"")+'>🎯 YEAR UPDATE korun</button></div>'+
   '<div id="yearPreview" style="margin-top:12px"></div></div>';
 }
 function finalPreviewText(s){
@@ -1368,6 +1377,13 @@ function finalPreviewText(s){
   return '<span class="badge green">'+esc(state.classes[idx+1])+" — New Roll "+pos+"</span>";
 }
 function saveFinal(){
+  var bad=null;
+  classStudents(state.students,ui.finalClass).forEach(function(s){
+    if(s.status==="Left"||bad) return;
+    var st=val("fin-status-"+s.id);
+    if((st==="Pass"||st==="Fail")&&val("fin-total-"+s.id)==="") bad=s;
+  });
+  if(bad){ toast(bad.name+" — Pass/Fail hole Total Marks dite hobe",true); return; }
   classStudents(state.students,ui.finalClass).forEach(function(s){
     if(s.status==="Left") return;
     var status=val("fin-status-"+s.id);
@@ -1399,9 +1415,11 @@ function previewYearUpdate(){
     (res.archive.map(function(a){return esc(a.name)+" ("+esc(a.className)+", "+esc(a.reason)+")";}).join(" &nbsp;•&nbsp; ")||"—")+"</p>";
 }
 function doYearUpdate(){
-  if(!requirePin("Year Update")) return;
   var res=yearUpdateLogic(state.students,state.classes,state.finalResults,state.settings.academicYear);
   if(res.error){ toast(res.error,true); previewYearUpdate(); return; }
+  var pw=prompt("Year Update password din:");
+  if(pw===null) return;
+  if(pw.trim().toUpperCase()!=="SSMANAGEMENT"){ toast("Password vul — Year Update hoi nai",true); return; }
   exportBackup("before-year-update");
   if(!confirm("YEAR UPDATE confirm korun?\n\n• Pass student-ra porer class-e uthbe (merit roll)\n• Fail/Absent same class-e seshe roll pabe\n• Last class Pass + Left student-ra Archive-e jabe\n• Academic Year "+state.settings.academicYear+" → "+nextAcademicYear(state.settings.academicYear)+"\n\nBackup download hoyeche. Eta ferano jabe na.")) return;
   state.students=res.students;
