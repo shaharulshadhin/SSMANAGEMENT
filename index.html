@@ -257,34 +257,31 @@ body.dark #bottomnav button.active{color:#1a1405;background:var(--gold)}
  .id-logo-ph{width:9.4mm;height:9.4mm;flex:0 0 9.4mm;border-radius:1.6mm;background:#c9a227;color:#064e39;
    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11pt}
  .id-school{flex:1;min-width:0}
- .id-school-name{font-weight:800;line-height:1.12;letter-spacing:.2px;overflow:hidden;
-   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
- .id-school-addr{font-size:6.3pt;line-height:1.2;color:#d9eee3;margin-top:.5mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .id-school-name{font-weight:800;line-height:1.12;letter-spacing:.2px;overflow:hidden;white-space:nowrap}
+ .id-school-addr{line-height:1.2;color:#d9eee3;margin-top:.5mm;white-space:nowrap;overflow:hidden}
  .id-year{flex:0 0 auto;background:#c9a227;color:#241b02;font-weight:800;font-size:7.5pt;
    border-radius:2mm;padding:1mm 1.8mm;text-align:center;line-height:1.15}
  .id-goldline{height:.8mm;flex:0 0 .8mm;background:linear-gradient(90deg,#c9a227,#f3d97a,#c9a227)}
- .id-body{flex:1;display:flex;gap:2.2mm;padding:1.6mm 2.4mm 1mm;min-height:0;overflow:hidden}
- .id-photo{width:19mm;height:24mm;flex:0 0 19mm;object-fit:cover;border:.4mm solid #064e39;border-radius:1.4mm;background:#eef4f0}
- .id-photo-ph{width:19mm;height:24mm;flex:0 0 19mm;border:.4mm solid #064e39;border-radius:1.4mm;
+ .id-body{flex:1;display:flex;gap:1.6mm;padding:1.6mm 1.8mm 1mm;min-height:0;overflow:hidden}
+ .id-photo{width:16mm;height:22mm;flex:0 0 16mm;object-fit:cover;border:.4mm solid #064e39;border-radius:1.4mm;background:#eef4f0}
+ .id-photo-ph{width:16mm;height:22mm;flex:0 0 16mm;border:.4mm solid #064e39;border-radius:1.4mm;
    background:linear-gradient(165deg,#0f6b4f,#064e39);color:#fff;display:flex;flex-direction:column;
    align-items:center;justify-content:center;gap:1mm}
  .id-photo-ph .ini{font-size:17pt;font-weight:800;color:#f3d97a;line-height:1}
  .id-photo-ph .cap{font-size:11pt;line-height:1}
  .id-info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden}
  .id-label{font-size:5.6pt;font-weight:700;letter-spacing:.7px;color:#0f6b4f;text-transform:uppercase;line-height:1.15}
- .id-name{font-weight:800;color:#064e39;line-height:1.12;overflow:hidden;word-break:break-word;
-   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin-bottom:.9mm}
+ .id-name{font-weight:800;color:#064e39;line-height:1.15;overflow:hidden;white-space:nowrap;margin-bottom:1mm}
  .id-row{display:flex;gap:2mm;margin-bottom:.75mm;min-width:0}
  .id-cell{min-width:0;overflow:hidden}
- .id-val{font-size:7.8pt;font-weight:700;line-height:1.18;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- .id-val.wrap{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
- .id-val.mobile{font-size:8.6pt;color:#064e39;letter-spacing:.3px}
- .id-line{display:flex;align-items:baseline;gap:1.6mm;margin-bottom:.85mm;min-width:0}
- .id-line .id-label{flex:0 0 15.5mm;font-size:5.2pt}
+ .id-val{font-size:8pt;font-weight:700;line-height:1.18;white-space:nowrap;overflow:hidden}
+  .id-val.mobile{font-size:8.6pt;color:#064e39;letter-spacing:.3px}
+ .id-line{display:flex;align-items:baseline;gap:1.4mm;margin-bottom:.8mm;min-width:0}
+ .id-line .id-label{flex:0 0 11mm;font-size:5.2pt}
  .id-line .id-val{flex:1;min-width:0}
- .id-qr{flex:0 0 19mm;text-align:center;overflow:hidden}
+ .id-qr{flex:0 0 16mm;text-align:center;overflow:hidden}
  .id-qrbox{display:inline-block;background:#fff;padding:.7mm;border:.3mm solid #c9dacf;border-radius:1.2mm;line-height:0}
- .id-qrbox img,.id-qrbox canvas{width:16.5mm!important;height:16.5mm!important}
+ .id-qrbox img,.id-qrbox canvas{width:13.5mm!important;height:13.5mm!important}
  .id-qrcap{font-size:5.8pt;font-weight:700;color:#064e39;margin-top:.7mm;line-height:1.15}
  .id-foot{height:4.2mm;flex:0 0 4.2mm;background:linear-gradient(90deg,#064e39,#006a4e 60%,#064e39);
    color:#fff;display:flex;align-items:center;justify-content:center;gap:2mm;
@@ -301,7 +298,7 @@ body.dark #bottomnav button.active{color:#1a1405;background:var(--gold)}
  .id-back-right .id-qrbox img,.id-back-right .id-qrbox canvas{width:14.5mm!important;height:14.5mm!important}
  .id-sig{margin-top:2.2mm;border-top:.3mm solid #333;padding-top:.6mm;font-size:6.4pt;font-weight:700;color:#064e39}
  /* single print page + A4 bulk sheet */
- .id-single-page{height:262mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7mm;page-break-after:always;break-after:page}
+ .id-single-page{display:flex;flex-direction:row;align-items:flex-start;justify-content:center;gap:6mm;padding-top:10mm;page-break-after:always;break-after:page}
  .id-single-page:last-child{page-break-after:auto;break-after:auto}
  .id-side-label{font-size:9pt;font-weight:800;letter-spacing:2px;color:#064e39;text-align:center;margin-bottom:2mm}
  .id-cut{outline:.25mm dashed #b9cec2;outline-offset:1.2mm}
@@ -770,25 +767,25 @@ function createStudentFromPending(p, students, archiveCount, year, today, randSu
   delete student.submittedAt; delete student.source;
   return student;
 }
-/* Bulk ID card A4: proti page-e 8 card (2 column x 4 row).
-   Back page-e column mirror — duplex flip-on-long-edge-e front-er pichone
-   thik oi student-er-i back porbe. Khali jayga null. */
+/* Bulk ID card A4: proti row-te ek student-er FRONT (baame) + BACK (daane)
+   pasapasi, proti A4 page-e 4 student. Alada front/back page nai. */
 function bulkIdPages(students){
   var pages=[];
-  for(var i=0;i<(students||[]).length;i+=8){
-    var front=students.slice(i,i+8);
-    while(front.length<8) front.push(null);
-    var back=[];
-    for(var r=0;r<4;r++){ back.push(front[r*2+1]); back.push(front[r*2]); }
-    pages.push({front:front, back:back});
-  }
+  for(var i=0;i<(students||[]).length;i+=4) pages.push(students.slice(i,i+4));
   return pages;
+}
+/* Class theke shakha alada: "Class 10 (MANOBIK)" -> Class 10 + SHAKHA MANOBIK */
+function parseClassShakha(className, section){
+  var c=String(className||"").trim(), shakha=String(section||"").trim();
+  var m=c.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+  if(m){ c=m[1].trim(); if(!shakha) shakha=m[2].trim(); }
+  return {className:c, shakha:shakha};
 }
 /* ID card lekha auto-fit: lomba naam-e font chhoto, card-er baire jabe na. */
 function fitFontPt(text, basePt, minPt, charsAtBase){
   var len=String(text||"").length;
   if(len<=charsAtBase) return basePt;
-  var pt=basePt*Math.sqrt(charsAtBase/len);
+  var pt=basePt*charsAtBase/len;
   return Math.max(minPt, Math.round(pt*10)/10);
 }
 function initialsOf(name){
@@ -1497,8 +1494,8 @@ function idHeadHTML(back){
     (set.logo?'<img class="id-logo" src="'+set.logo+'">'
              :'<div class="id-logo-ph">'+esc(initialsOf(name))+'</div>')+
     '<div class="id-school"><div class="id-school-name" style="font-size:'+
-      fitFontPt(name,10.5,7,30)+'pt">'+esc(name)+'</div>'+
-    (set.address?'<div class="id-school-addr">'+esc(set.address)+'</div>':"")+'</div>'+
+      fitFontPt(name,10,6.8,26)+'pt">'+esc(name)+'</div>'+
+    (set.address?'<div class="id-school-addr" style="font-size:'+fitFontPt(set.address,6.3,4.8,42)+'pt">'+esc(set.address)+'</div>':"")+'</div>'+
     '<div class="id-year">'+esc(set.academicYear)+'<br><span style="font-size:5.8pt;letter-spacing:.6px">'+
       (back?"ID CARD":"STUDENT")+'</span></div></div>'+
     '<div class="id-goldline"></div>';
@@ -1509,24 +1506,27 @@ function idFootHTML(){
     '<span class="gold">• '+esc(set.academicYear)+'</span> <span class="dot">●</span></div>';
 }
 function idCardFrontHTML(s, qrKey){
-  var classTxt=s.className+(s.section?" ("+s.section+")":"");
+  var cs=parseClassShakha(s.className, s.section);
+  var rollTxt=String(s.roll)+(s.blood?"  •  Blood "+s.blood:"");
+  function line(label, val, base, min, chars, extra){
+    return '<div class="id-line"><span class="id-label">'+label+'</span>'+
+      '<span class="id-val'+(extra?" "+extra:"")+'" style="font-size:'+
+      fitFontPt(val,base,min,chars)+'pt">'+esc(val)+'</span></div>';
+  }
   return '<div class="idcard front">'+idHeadHTML(false)+
     '<div class="id-body">'+
     (s.photo?'<img class="id-photo" src="'+s.photo+'">'
             :'<div class="id-photo-ph"><div class="cap">🎓</div><div class="ini">'+esc(initialsOf(s.name))+'</div></div>')+
     '<div class="id-info">'+
       '<div class="id-label">Student Name</div>'+
-      '<div class="id-name" style="font-size:'+fitFontPt(s.name,10,7.4,22)+'pt">'+esc(s.name)+'</div>'+
-      '<div class="id-line"><span class="id-label">Class</span>'+
-        '<span class="id-val" style="font-size:'+fitFontPt(classTxt,7.8,6.2,17)+'pt">'+esc(classTxt)+
-        ' &nbsp;•&nbsp; Roll <b>'+esc(s.roll)+'</b>'+
-        (s.blood?' &nbsp;•&nbsp; <span style="color:#b3261e">'+esc(s.blood)+'</span>':"")+'</span></div>'+
-      '<div class="id-line"><span class="id-label">Student ID</span>'+
-        '<span class="id-val" style="font-size:'+fitFontPt(s.id,7.8,6.2,20)+'pt">'+esc(s.id)+'</span></div>'+
-      '<div class="id-line"><span class="id-label">Guardian</span>'+
-        '<span class="id-val wrap" style="font-size:'+fitFontPt(s.guardianName,7.8,6.4,26)+'pt">'+esc(s.guardianName)+'</span></div>'+
-      '<div class="id-line" style="margin-bottom:0"><span class="id-label">Guardian Mobile</span>'+
-        '<span class="id-val mobile">'+esc(s.guardianPhone)+'</span></div>'+
+      '<div class="id-name" style="font-size:'+fitFontPt(s.name,10,6.5,20)+'pt">'+esc(s.name)+'</div>'+
+      line("Class", cs.className, 8.4, 6, 16)+
+      (cs.shakha?line("Shakha", cs.shakha, 8.4, 6, 16):"")+
+      line("Roll", rollTxt, 8.4, 6, 16)+
+      line("ID", s.id, 8.4, 6, 16)+
+      line("Guardian", s.guardianName, 8.4, 6, 18)+
+      '<div class="id-line" style="margin-bottom:0"><span class="id-label">Mobile</span>'+
+        '<span class="id-val mobile" style="font-size:'+fitFontPt(s.guardianPhone,8.8,6.4,15)+'pt">'+esc(s.guardianPhone)+'</span></div>'+
     '</div>'+
     '<div class="id-qr"><span class="id-qrbox" data-qr="'+qrKey+'"></span>'+
       '<div class="id-qrcap">Scan for<br>Attendance</div></div>'+
@@ -1542,7 +1542,7 @@ function idCardBackHTML(s, qrKey){
       '<div class="id-return"><b>'+esc(set.schoolName||"School")+'</b>'+
         (contact?"<br>"+esc(contact):"")+'</div>'+
       '<div class="id-label" style="margin-top:1.2mm">Guardian Contact</div>'+
-      '<div class="id-return">'+esc(s.guardianName)+' — <b>'+esc(s.guardianPhone)+'</b></div>'+
+      '<div class="id-return" style="white-space:nowrap;font-size:'+fitFontPt(s.guardianName+" — "+s.guardianPhone,7,5.4,30)+'pt">'+esc(s.guardianName)+' — <b>'+esc(s.guardianPhone)+'</b></div>'+
       '<ul class="id-rules">'+
         '<li>কার্ডটি সবসময় সঙ্গে রাখুন।</li>'+
         '<li>হারিয়ে গেলে অফিসে জানান।</li>'+
@@ -1552,32 +1552,35 @@ function idCardBackHTML(s, qrKey){
     '<div class="id-back-right">'+
       '<span class="id-qrbox" data-qr="'+qrKey+'"></span>'+
       '<div class="id-qrcap">'+esc(s.id)+'</div>'+
-      '<div style="font-size:6.8pt;font-weight:700;margin-top:.6mm">'+esc(s.className)+' • Roll '+esc(s.roll)+'</div>'+
+      (function(){var cs=parseClassShakha(s.className,s.section);
+        var t=cs.className+(cs.shakha?" • "+cs.shakha:"")+" • Roll "+s.roll;
+        return '<div style="white-space:nowrap;overflow:hidden;font-weight:700;margin-top:.6mm;font-size:'+fitFontPt(t,6.8,5.2,20)+'pt">'+esc(t)+'</div>';})()+
       '<div class="id-sig">Head Teacher</div>'+
     '</div></div>'+idFootHTML()+'</div>';
 }
 function markIdPrinted(list){
   list.forEach(function(s){ if(!s.idPrinted){ s.idPrinted=true; persist("Students",s); } });
 }
-/* Single: front page, tarpor back page (center-e, cut guide shoho).
+/* Single: ek A4 page-e FRONT baame + BACK daane pasapasi.
    mode "front" hole sudhu front. */
 function printIdCardSingle(id, mode){
   var s=studentById(id); if(!s){ toast("Student pawa jai nai",true); return; }
   var jobs=[{key:"idf0",text:s.id,size:76}];
   var html='<div class="id-single-page"><div><div class="id-side-label">— FRONT —</div>'+
-    '<div class="id-cut">'+idCardFrontHTML(s,"idf0")+'</div></div></div>';
+    '<div class="id-cut">'+idCardFrontHTML(s,"idf0")+'</div></div>';
   if(mode!=="front"){
     jobs.push({key:"idb0",text:s.id,size:64});
-    html+='<div class="id-single-page"><div><div class="id-side-label">— BACK —</div>'+
-      '<div class="id-cut">'+idCardBackHTML(s,"idb0")+'</div></div></div>';
+    html+='<div><div class="id-side-label">— BACK —</div>'+
+      '<div class="id-cut">'+idCardBackHTML(s,"idb0")+'</div></div>';
   }
+  html+='</div>';
   markIdPrinted([s]);
   printHTML(html,jobs);
   toast("ID card ready — print/PDF theke download korun");
   setTimeout(function(){ if(ui.page==="students") renderStudents(); },600);
 }
-/* Bulk A4: proti page-e 8 card (2x4) front, porer page-e mirror back —
-   duplex flip-on-long-edge dile front-er pichone thik back porbe. */
+/* Bulk A4: proti row-te ek student-er FRONT (baame) + BACK (daane) pasapasi,
+   proti A4 page-e 4 student. */
 function printBulkIdCards(className){
   var list=(className==="All"||!className)
     ? activeStudents().slice().sort(function(a,b){
@@ -1588,26 +1591,22 @@ function printBulkIdCards(className){
   var pages=bulkIdPages(list);
   if(!confirm("🖨 Bulk ID Cards (A4) — Print / PDF Download\n\n"+
       "Student: "+list.length+" jon ("+(className||"All Classes")+")\n"+
-      "Proti A4 page-e 8-ta card. Front page: "+pages.length+"-ta, Back page: "+pages.length+"-ta, mot "+(pages.length*2)+" page.\n\n"+
-      "Duplex print-e 'Flip on long edge' select korun — front-er pichone thik back porbe.\nPrint korben?")) return;
+      "Proti A4 page-e 4 student — FRONT baame, BACK daane pasapasi. Mot "+pages.length+" page.\n\nPrint korben?")) return;
   var jobs=[], html="";
   pages.forEach(function(pg,pi){
-    ["front","back"].forEach(function(side){
-      html+='<div class="id-a4-page"><div class="id-a4-label">Student ID Cards — '+
-        (side==="front"?"FRONT":"BACK")+' • Page '+(pi+1)+'/'+pages.length+
-        (className&&className!=="All"?" • "+esc(className):"")+'</div>';
-      pg[side].forEach(function(st,si){
-        if(!st){ html+='<div class="id-slot-empty"></div>'; return; }
-        var key="id"+side.charAt(0)+pi+"_"+si;
-        jobs.push({key:key,text:st.id,size:side==="front"?76:64});
-        html+=(side==="front"?idCardFrontHTML(st,key):idCardBackHTML(st,key));
-      });
-      html+='</div>';
+    html+='<div class="id-a4-page"><div class="id-a4-label">Student ID Cards — FRONT | BACK • Page '+
+      (pi+1)+'/'+pages.length+(className&&className!=="All"?" • "+esc(className):"")+'</div>';
+    pg.forEach(function(st,si){
+      var kf="idf"+pi+"_"+si, kb="idb"+pi+"_"+si;
+      jobs.push({key:kf,text:st.id,size:76});
+      jobs.push({key:kb,text:st.id,size:64});
+      html+=idCardFrontHTML(st,kf)+idCardBackHTML(st,kb);
     });
+    html+='</div>';
   });
   markIdPrinted(list);
   printHTML(html,jobs);
-  toast(list.length+" ID card ready ("+pages.length+" front + "+pages.length+" back page) — print/PDF download korun");
+  toast(list.length+" ID card ready ("+pages.length+" A4 page, front+back pasapasi) — print/PDF download korun");
   setTimeout(function(){ if(ui.page==="students") renderStudents(); },600);
 }
 function printIdCards(className, singleId){
