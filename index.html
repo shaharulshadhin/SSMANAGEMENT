@@ -308,44 +308,51 @@ body.dark #bottomnav button.active{color:#1a1405;background:var(--gold)}
  .id-a4-page:last-child{page-break-after:auto;break-after:auto}
  .id-a4-label{position:absolute;top:1mm;left:0;right:0;text-align:center;font-size:8pt;font-weight:700;color:#64736b}
  .id-slot-empty{width:86mm;height:54mm;border:.25mm dashed #d5e2da;border-radius:3mm}
- /* ===== VERTICAL (LOMBA) ID CARD 54mm x 86mm ===== */
+ /* ===== VERTICAL (LOMBA) ID CARD 54mm x 86mm =====
+    Height budget: head 12.4 + goldline .8 + body ~63 + footer 4.2 = ~80.4mm < 86mm */
  .idcard.vertical{width:54mm;height:86mm}
- .v-head{flex:0 0 auto;background:linear-gradient(160deg,#006a4e,#064e39 70%,#043d2c);color:#fff;
-   text-align:center;padding:2.2mm 2.4mm 1.8mm;overflow:hidden}
- .v-logo{width:10mm;height:10mm;object-fit:contain;background:#fff;border-radius:2mm;padding:.6mm}
- .v-logo-ph{width:10mm;height:10mm;margin:0 auto;border-radius:2mm;background:#c9a227;color:#064e39;
-   display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12pt}
- .v-school-name{font-weight:800;line-height:1.15;letter-spacing:.2px;white-space:nowrap;overflow:hidden;margin-top:1.2mm}
- .v-school-addr{line-height:1.2;color:#d9eee3;white-space:nowrap;overflow:hidden;margin-top:.4mm}
- .v-year{display:inline-block;background:#c9a227;color:#241b02;font-weight:800;font-size:6.6pt;
-   border-radius:2mm;padding:.7mm 2.4mm;margin-top:1.2mm;letter-spacing:.6px}
- .v-body{flex:1;display:flex;flex-direction:column;align-items:center;padding:2.2mm 3mm 1.4mm;min-height:0;overflow:hidden}
- .v-photo{width:25mm;height:30mm;object-fit:cover;border:.5mm solid #064e39;border-radius:2mm;background:#eef4f0}
- .v-photo-ph{width:25mm;height:30mm;border:.5mm solid #064e39;border-radius:2mm;
+ .v-head{flex:0 0 auto;display:flex;align-items:center;gap:2mm;background:linear-gradient(160deg,#006a4e,#064e39 70%,#043d2c);color:#fff;
+   text-align:left;padding:1.6mm 2.2mm;overflow:hidden}
+ .v-logo{width:8.5mm;height:8.5mm;flex:0 0 8.5mm;object-fit:contain;background:#fff;border-radius:1.6mm;padding:.5mm}
+ .v-logo-ph{width:8.5mm;height:8.5mm;flex:0 0 8.5mm;border-radius:1.6mm;background:#c9a227;color:#064e39;
+   display:flex;align-items:center;justify-content:center;font-weight:800;font-size:10pt}
+ .v-head-txt{flex:1;min-width:0}
+ .v-school-name{font-weight:800;line-height:1.12;letter-spacing:.1px;white-space:nowrap;overflow:hidden}
+ .v-school-addr{line-height:1.15;color:#d9eee3;white-space:nowrap;overflow:hidden;margin-top:.3mm}
+ .v-year{display:inline-block;background:#c9a227;color:#241b02;font-weight:800;font-size:6pt;
+   border-radius:2mm;padding:.45mm 1.8mm;margin-top:.7mm;letter-spacing:.5px;line-height:1.15}
+ .v-body{flex:1;display:flex;flex-direction:column;align-items:center;padding:1.4mm 2.6mm .8mm;min-height:0;overflow:hidden}
+ .v-photo{width:18mm;height:20.5mm;flex:0 0 auto;object-fit:cover;border:.45mm solid #064e39;border-radius:1.8mm;background:#eef4f0}
+ .v-photo-ph{width:18mm;height:20.5mm;flex:0 0 auto;border:.45mm solid #064e39;border-radius:1.8mm;
    background:linear-gradient(165deg,#0f6b4f,#064e39);color:#fff;display:flex;flex-direction:column;
-   align-items:center;justify-content:center;gap:1.4mm}
- .v-photo-ph .ini{font-size:24pt;font-weight:800;color:#f3d97a;line-height:1}
- .v-photo-ph .cap{font-size:15pt;line-height:1}
- .v-name{font-weight:800;color:#064e39;line-height:1.15;white-space:nowrap;overflow:hidden;
-   text-align:center;max-width:48mm;margin-top:1.8mm}
- .v-lines{width:100%;margin-top:1.6mm}
- .v-lines .id-line{margin-bottom:1.05mm}
- .v-lines .id-label{flex:0 0 13mm}
- .v-qr{text-align:center;margin-top:auto;overflow:hidden}
- .v-qr .id-qrbox img,.v-qr .id-qrbox canvas{width:15.5mm!important;height:15.5mm!important}
+   align-items:center;justify-content:center;gap:1mm}
+ .v-photo-ph .ini{font-size:19pt;font-weight:800;color:#f3d97a;line-height:1}
+ .v-photo-ph .cap{font-size:12pt;line-height:1}
+ .v-name{font-weight:800;color:#064e39;line-height:1.12;white-space:nowrap;overflow:hidden;
+   text-align:center;max-width:48mm;margin-top:1mm}
+ .v-lines{width:100%;margin-top:.9mm}
+ .v-lines .id-line{margin-bottom:.55mm}
+ .v-lines .id-label{flex:0 0 12.5mm}
+ .v-qr{text-align:center;margin-top:1mm;overflow:hidden;flex:0 0 auto}
+ .v-qr .id-qrbox{padding:.5mm}
+ .v-qr .id-qrbox img,.v-qr .id-qrbox canvas{width:12.5mm!important;height:12.5mm!important}
+ .v-qr .id-qrcap{margin-top:.4mm;font-size:5.4pt}
  .v-back-body{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;
-   padding:2.4mm 3.4mm 1.6mm;min-height:0;overflow:hidden}
- .v-back-body .id-return{font-size:7.2pt}
- .v-back-body .id-rules{text-align:left;font-size:6.8pt;margin-top:2mm}
- .v-back-qr{text-align:center;margin-top:auto;overflow:hidden}
- .v-back-qr .id-qrbox img,.v-back-qr .id-qrbox canvas{width:16mm!important;height:16mm!important}
- .v-sig{margin-top:3mm;border-top:.3mm solid #333;padding-top:.8mm;font-size:6.6pt;font-weight:700;color:#064e39;width:34mm}
+   padding:1.8mm 3mm 1mm;min-height:0;overflow:hidden}
+ .v-back-body .id-return{font-size:6.8pt;line-height:1.25}
+ .v-back-body .id-rules{text-align:left;font-size:6.4pt;line-height:1.3;margin-top:1.4mm}
+ .v-back-qr{text-align:center;margin-top:1.6mm;overflow:hidden;flex:0 0 auto}
+ .v-back-qr .id-qrbox{padding:.5mm}
+ .v-back-qr .id-qrbox img,.v-back-qr .id-qrbox canvas{width:12.5mm!important;height:12.5mm!important}
+ .v-back-qr .id-qrcap{margin-top:.4mm;font-size:5.4pt}
+ .v-sig{margin-top:2mm;border-top:.3mm solid #333;padding-top:.6mm;font-size:6.4pt;font-weight:700;color:#064e39;width:32mm}
  /* ===== TEACHER PREMIUM ID CARD ===== */
  .idcard.teacher{border:.7mm solid #c9a227;box-shadow:inset 0 0 0 .35mm #f3d97a}
  .idcard.teacher .id-head,.idcard.teacher .v-head{background:linear-gradient(120deg,#043d2c,#064e39 45%,#8a6d14 130%)}
  .idcard.teacher .id-foot{background:linear-gradient(90deg,#043d2c,#8a6d14 55%,#043d2c)}
  .idcard.teacher .id-photo,.idcard.teacher .v-photo{border:.55mm solid #c9a227}
  .idcard.teacher .id-photo-ph,.idcard.teacher .v-photo-ph{border:.55mm solid #c9a227;background:linear-gradient(165deg,#8a6d14,#064e39)}
+ .idcard.vertical .t-ribbon{font-size:5.8pt;padding:.5mm 2.2mm;margin-top:.8mm}
  .t-ribbon{display:inline-block;background:linear-gradient(90deg,#b8912a,#f3d97a,#b8912a);color:#241b02;
    font-weight:800;font-size:6.4pt;letter-spacing:2.2px;border-radius:2mm;padding:.7mm 3mm}
  .idcard.teacher .id-name,.idcard.teacher .v-name{color:#043d2c}
@@ -441,8 +448,8 @@ body.dark #bottomnav button.active{color:#1a1405;background:var(--gold)}
       </div>
       <div id="teacherGateForm" class="gateform" style="display:none">
         <div class="field"><label>School Code • স্কুল কোড</label><input id="tg-code" placeholder="SCHOOL CODE" autocomplete="off" autocapitalize="characters"></div>
-        <div class="field"><label>Teacher ID / Mobile • শিক্ষকের আইডি / মোবাইল</label><input id="tg-id" placeholder="TCH-... ba 01XXXXXXXXX" autocomplete="off"></div>
-        <div class="field"><label>Teacher PIN • পিন</label><input id="tg-pin" type="password" inputmode="numeric" placeholder="Admin-er deya PIN" autocomplete="off"
+        <div class="field"><label>Teacher ID / Mobile • শিক্ষকের আইডি / মোবাইল</label><input id="tg-id" placeholder="TCH-... or 01XXXXXXXXX" autocomplete="off"></div>
+        <div class="field"><label>Teacher PIN • পিন</label><input id="tg-pin" type="password" inputmode="numeric" placeholder="PIN given by Admin" autocomplete="off"
           onkeydown="if(event.key==='Enter')submitTeacherGate()"></div>
         <button class="btn gold" id="tgBtn" onclick="submitTeacherGate()">👩‍🏫 Teacher Login</button>
         <p class="gatehint">শিক্ষক শুধু হাজিরা, শিক্ষার্থীর প্রোফাইল ও নিজের বিষয়ের রেজাল্ট দেখতে পারবেন</p>
@@ -609,7 +616,7 @@ function deleteStudentLogic(students, studentId){
 function yearUpdateLogic(students, classes, finalMap, year){
   var active = students.filter(function(s){ return s.status !== "Left"; });
   var lastClass = (classes||[])[(classes||[]).length-1];
-  if(!active.length) return {error:"Student nai — Year Update hobe na. Age admission kore final result update korun (Class 10 / last class-er result lagbe na)."};
+  if(!active.length) return {error:"No students — Year Update cannot run. First add admissions and update final results (Class 10 / last class result is not needed)."};
   /* Last class (Class 10)-er result lagbe na — result charai Year Update hobe. */
   var missing = active.filter(function(s){
     if(s.className === lastClass) return false;
@@ -618,7 +625,7 @@ function yearUpdateLogic(students, classes, finalMap, year){
     if((f.status === "Pass" || f.status === "Fail") && (f.total === null || f.total === undefined || f.total === "")) return true;
     return false;
   });
-  if(missing.length) return {error:lastClass + " chara sob class-er final result update hoi nai — " + missing.length + " student baki. Baki result update dilei Year Update hobe (" + lastClass + "-er result lagbe na).", missing:missing.map(function(s){return s.id;})};
+  if(missing.length) return {error:"Final results are not updated for all classes except " + lastClass + " — " + missing.length + " student(s) remaining. Update the remaining results and Year Update will run (" + lastClass + " result is not needed).", missing:missing.map(function(s){return s.id;})};
   var incoming = {}, repeaters = {}, archive = [];
   classes.forEach(function(c){ incoming[c] = []; repeaters[c] = []; });
   students.forEach(function(s){
@@ -1110,8 +1117,8 @@ function validateDirectMarks(subject, students, entries){
   var check=validateSubjectSheet({exam:{},subject:subject,students:students,
     entries:mapped,markerOk:true,headerOk:true});
   check.errors=check.errors.map(function(m){
-    return m.replace("sheet-e nai — sob student-er mark dite hobe","list-e nai — sob student-er mark dite hobe")
-            .replace("mark khali — mark din ba Absent hole A likhun","mark khali — box-e mark likhun ba Absent tick din");
+    return m.replace("not in the sheet — marks must be given for every student","not in the list — marks must be given for every student")
+            .replace("mark is empty — enter a mark or write A if Absent","mark is empty — type the mark in the box or tick Absent");
   });
   var badIds={};
   (entries||[]).forEach(function(e){
@@ -1131,35 +1138,35 @@ function validateDirectMarks(subject, students, entries){
 function validateSubjectSheet(opts){
   var errors=[], marks={};
   var exam=opts.exam, subject=opts.subject, students=opts.students||[], entries=opts.entries||[];
-  if(!opts.markerOk) errors.push("Sheet format vul — ei exam/class/subject-er template file upload korun (title mile nai).");
-  if(!opts.headerOk) errors.push("Sheet format vul — 'Student ID' ar 'Mark' column pawa jai nai.");
+  if(!opts.markerOk) errors.push("Wrong sheet format — upload the template file for this exam/class/subject (title does not match).");
+  if(!opts.headerOk) errors.push("Wrong sheet format — 'Student ID' and 'Mark' columns were not found.");
   var byId={}; students.forEach(function(st){byId[st.id]=st;});
   var seen={};
   entries.forEach(function(e){
     var id=String(e.id||"").trim();
-    if(!id){ errors.push("Row "+e.row+": Student ID khali."); return; }
-    if(seen[id]){ errors.push("Row "+e.row+": Student ID "+id+" duplicate (2 bar ache)."); return; }
+    if(!id){ errors.push("Row "+e.row+": Student ID is empty."); return; }
+    if(seen[id]){ errors.push("Row "+e.row+": Student ID "+id+" is duplicate (appears 2 times)."); return; }
     seen[id]=1;
     var st=byId[id];
-    if(!st){ errors.push("Row "+e.row+": Student ID "+id+" ei class-e nai (extra/vul ID)."); return; }
+    if(!st){ errors.push("Row "+e.row+": Student ID "+id+" is not in this class (extra/wrong ID)."); return; }
     var v=e.mark;
     if(v===""||v===null||v===undefined){
-      errors.push("Row "+e.row+": Roll "+st.roll+" ("+st.name+") mark khali — mark din ba Absent hole A likhun."); return;
+      errors.push("Row "+e.row+": Roll "+st.roll+" ("+st.name+") mark is empty — enter a mark or write A if Absent."); return;
     }
     if(typeof v==="string" && v.trim().toUpperCase()==="A"){ marks[id]="A"; return; }
     if(typeof v==="string" && v.trim().toUpperCase()==="AB"){
-      errors.push("Row "+e.row+": Roll "+st.roll+" Absent hole sudhu A likhun, '"+v+"' na."); return;
+      errors.push("Row "+e.row+": Roll "+st.roll+" if Absent, write only A, not '"+v+"'."); return;
     }
     var n=Number(v);
-    if(isNaN(n)){ errors.push("Row "+e.row+": Roll "+st.roll+" ("+st.name+") mark '"+v+"' number na — vul result."); return; }
-    if(n<0){ errors.push("Row "+e.row+": Roll "+st.roll+" mark "+n+" negative hobe na."); return; }
+    if(isNaN(n)){ errors.push("Row "+e.row+": Roll "+st.roll+" ("+st.name+") mark '"+v+"' is not a number — invalid result."); return; }
+    if(n<0){ errors.push("Row "+e.row+": Roll "+st.roll+" mark "+n+" cannot be negative."); return; }
     if(n>Number(subject.full)){
-      errors.push("Row "+e.row+": Roll "+st.roll+" ("+st.name+") mark "+n+", full marks "+subject.full+"-er beshi — vul result."); return;
+      errors.push("Row "+e.row+": Roll "+st.roll+" ("+st.name+") mark "+n+", more than full marks "+subject.full+" — invalid result."); return;
     }
     marks[id]=n;
   });
   students.forEach(function(st){
-    if(!seen[st.id]) errors.push("Roll "+st.roll+" ("+st.name+", "+st.id+") sheet-e nai — sob student-er mark dite hobe.");
+    if(!seen[st.id]) errors.push("Roll "+st.roll+" ("+st.name+", "+st.id+") not in the sheet — marks must be given for every student.");
   });
   return {ok:errors.length===0, errors:errors, marks:marks};
 }
@@ -1343,7 +1350,7 @@ function syncGuardianData(manual){
   if(!licence) return Promise.resolve(false);
   if(!pullDone && !manual) return Promise.resolve(false); /* data load howar age snapshot muche felbe na */
   return resolveScopeId().then(function(scopeId){
-    if(!scopeId){ if(manual) toast("Connection hoi nai — abar try korun",true); return false; }
+    if(!scopeId){ if(manual) toast("Connection failed — please try again",true); return false; }
     var month=todayStr().slice(0,7), obj={};
     (state.students||[]).filter(function(st){return st.status!=="Left";}).forEach(function(st){
       obj[st.id]=buildGuardianSnapshot(st,{month:month,attendance:state.attendance,
@@ -1352,7 +1359,7 @@ function syncGuardianData(manual){
         updatedAt:new Date().toISOString()});
     });
     return fbPut("guardianData",obj).then(function(ok){
-      if(manual) toast(ok?"Guardian data update hoyeche ✅":"Guardian data update hoi nai ❌",!ok);
+      if(manual) toast(ok?"Guardian data updated ✅":"Guardian data could not be updated ❌",!ok);
       return ok;
     });
   });
@@ -1472,7 +1479,7 @@ function flushPendingSheet(){
   });
   return chain.then(function(){
     flushingSheet=false;
-    if(allOk && !pendingSheet.length) toast("Baki save gula hoye geche ✅");
+    if(allOk && !pendingSheet.length) toast("All pending saves are complete ✅");
     renderBanner();
     return allOk;
   });
@@ -1490,12 +1497,12 @@ function renderBanner(){
   if(isTeacher()){
     b.innerHTML='<div class="banner ok">🟢 <b>Connected</b> — 👩‍🏫 '+esc(session.teacherName)+' (Teacher)</div>';
   } else if(!config.sheetUrl){
-    b.innerHTML='<div class="banner warn"><b>🔴 Not connected</b> — internet connection check korun. '+
-      'Go to <a href="#" onclick="goPage(\'settings\');return false">Settings → Setup</a> theke connection check korun.</div>';
+    b.innerHTML='<div class="banner warn"><b>🔴 Not connected</b> — please check your internet connection. '+
+      'Go to <a href="#" onclick="goPage(\'settings\');return false">Settings → Setup</a> to check the connection.</div>';
   } else if(pendingSheet.length){
-    b.innerHTML='<div class="banner err"><b>⚠️ '+pendingSheet.length+'-ta save baki ache</b> — internet check korun, '+
-      'Connection ele auto save hoye jabe. '+
-      '<a href="#" onclick="flushPendingSheet();return false">Ekhon retry korun</a></div>';
+    b.innerHTML='<div class="banner err"><b>⚠️ '+pendingSheet.length+' save(s) pending</b> — please check your internet, '+
+      'they will save automatically when the connection returns. '+
+      '<a href="#" onclick="flushPendingSheet();return false">Retry now</a></div>';
   } else {
     b.innerHTML='<div class="banner ok">🟢 <b>Connected</b></div>';
   }
@@ -1747,7 +1754,7 @@ function openDrawer(){ $("drawer").style.display="block"; }
 function closeDrawer(){ $("drawer").style.display="none"; }
 function goPage(page){
   if(roleAllowedPages(session.role).indexOf(page)===-1){
-    toast("Teacher login-e ei page nai — sudhu Hajira, Students ar nijer subject-er Result.",true);
+    toast("This page is not available in Teacher login — only Attendance, Students and your own subject Result.",true);
     page="dashboard";
   }
   if(page==="settings" && (state.settings.adminPinHash || (licence && licence.passwordHash)) && !ui.pinUnlocked){
@@ -1873,13 +1880,13 @@ function renderTeacherDashboard(){
     '<div class="grid g4">'+stat(activeStudents().length,"Total Students")+stat(state.classes.length,"Classes")+
     stat(present,"Present Today")+stat(activeStudents().length-present,"Absent Today")+"</div>"+
     '<div class="card" style="margin-top:16px"><h3>Quick Actions</h3><div class="btnrow">'+
-    '<button class="btn gold" onclick="goPage(\'attendance\')">✅ Hajira Nin (Scan / Naam Daka)</button>'+
+    '<button class="btn gold" onclick="goPage(\'attendance\')">✅ Take Attendance (Scan / Roll Call)</button>'+
     '<button class="btn light" onclick="goPage(\'students\')">🎓 Students</button>'+
-    '<button class="btn" onclick="goPage(\'resultsheet\')">🏆 Amar Subject-er Result</button></div>'+
-    '<p class="muted">Teacher sudhu hajira, student profile ar nijer subject-er result update korte parbe.</p></div>'+
-    '<div class="card"><h3>⏳ Amar Subject Result Baki</h3>'+
+    '<button class="btn" onclick="goPage(\'resultsheet\')">🏆 My Subject Result</button></div>'+
+    '<p class="muted">A teacher can only update attendance, student profiles and the result of their own subject.</p></div>'+
+    '<div class="card"><h3>⏳ My Pending Subject Results</h3>'+
     (myPending.length?myPending.map(function(x){return '<div class="notice"><b>'+esc(x)+'</b> — Pending</div>';}).join("")
-      :'<p class="muted">Apnar kuno subject result baki nai. ✅</p>')+"</div>"+
+      :'<p class="muted">You have no pending subject results. ✅</p>')+"</div>"+
     dashboardChartsHTML();
 }
 /* ================= ADMISSION ================= */
@@ -1890,11 +1897,11 @@ function renderAdmission(editStudent){
   ui.editingStudentId=s.id||"";
   var el=$("page-admission");
   el.innerHTML='<h2 class="page-title">'+(s.id?"Edit Student":"Admission Form")+'</h2>'+
-  '<p class="sub">'+(s.id?"Student-er tothyo change kore Save korun.":
-    "Form submit korle age <b>Pending list</b>-e jabe. <b>Approve</b> dilei student school-e add hobe, roll class-er seshe auto bosbe.")+'</p>'+
+  '<p class="sub">'+(s.id?"Change the student information and Save.":
+    "After submitting, the form will first go to the <b>Pending list</b>. The student will be added to the school only after <b>Approve</b>, and the roll will be set automatically at the end of the class.")+'</p>'+
   '<div class="card"><h3>Student Information</h3><div class="grid g2">'+
   field("Full Name *","ad-name",s.name)+
-  '<div class="field"><label>Class *'+(isTeacher()&&s.id?" (Teacher change korte parbe na)":"")+'</label><select id="ad-class"'+(isTeacher()&&s.id?" disabled":"")+'>'+classOptions(s.className||state.classes[0])+"</select></div>"+
+  '<div class="field"><label>Class *'+(isTeacher()&&s.id?" (Teacher cannot change)":"")+'</label><select id="ad-class"'+(isTeacher()&&s.id?" disabled":"")+'>'+classOptions(s.className||state.classes[0])+"</select></div>"+
   field("Section","ad-section",s.section)+
   '<div class="field"><label>Gender</label><select id="ad-gender">'+
     ["Male","Female","Other"].map(function(g){return '<option'+(s.gender===g?" selected":"")+">"+g+"</option>";}).join("")+"</select></div>"+
@@ -1911,7 +1918,7 @@ function renderAdmission(editStudent){
   field("Occupation","ad-occupation",s.occupation)+field("Guardian Mobile Number *","ad-gphone",s.guardianPhone,"tel")+
   field("Email","ad-gemail",s.guardianEmail,"email")+
   '</div><div class="btnrow"><button class="btn gold" onclick="submitAdmission()">'+
-  (s.id?"💾 Save Changes":"📝 Submit Admission (Pending-e Jabe)")+"</button>"+
+  (s.id?"💾 Save Changes":"📝 Submit Admission (Goes to Pending)")+"</button>"+
   (s.id?'<button class="btn light" onclick="renderAdmission()">Cancel Edit</button>':"")+"</div></div>";
   if(!s.id) el.innerHTML=pendingAdmissionsHTML()+el.innerHTML;
   function field(label,id,value,type){
@@ -1925,7 +1932,7 @@ function admissionPhotoPicked(input){
   });
 }
 function submitAdmission(){
-  if(isTeacher() && !ui.editingStudentId){ toast("Teacher notun admission korte parbe na",true); return; }
+  if(isTeacher() && !ui.editingStudentId){ toast("Teachers cannot create a new admission",true); return; }
   var name=val("ad-name"), className=val("ad-class"), gname=val("ad-gname"), gphone=val("ad-gphone");
   if(!name||!className||!gname||!gphone){ toast("Name, Class, Guardian name & mobile are required",true); return; }
   var editing=ui.editingStudentId?studentById(ui.editingStudentId):null;
@@ -1959,15 +1966,15 @@ function submitAdmission(){
   ensureStateParts();
   var dup=admissionDuplicateCheck(state.pendingAdmissions, state.students, rec);
   if((dup.pending||dup.active) && !confirm(
-      "⚠️ Eki naam, class ar guardian mobile diye "+
-      (dup.pending?"Pending list-e already ekta admission ache":"school-e already ekjon student ache")+
-      ".\nTobu ki Pending list-e pathaben?")) return;
+      "⚠️ With the same name, class and guardian mobile, "+
+      (dup.pending?"an admission already exists in the Pending list":"a student already exists in the school")+
+      ".\nDo you still want to send it to the Pending list?")) return;
   var pending=Object.assign({id:uid("PEN"), source:"Office", submittedAt:new Date().toISOString()}, rec);
   state.pendingAdmissions.push(pending);
   saveLocal(); syncFirebasePart("pendingAdmissions");
   ui.editingStudentId=""; admissionPhoto="";
   renderAdmission(); renderNav();
-  toast("✅ Pending list-e geche, Approve dile student add hobe");
+  toast("✅ Sent to the Pending list — the student will be added after Approve");
   var pc=$("pendingCard");
   if(pc) pc.scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -1983,13 +1990,13 @@ function renderStudents(){
     var ca=state.classes.indexOf(a.className), cb=state.classes.indexOf(b.className);
     return ca!==cb?ca-cb:(Number(a.roll)||0)-(Number(b.roll)||0);
   });
-  $("page-students").innerHTML='<h2 class="page-title">Students</h2><p class="sub">'+list.length+' student(s) shown. ID card print korle delete bondho — Left mark korte hobe, Year Update-e remove hobe.</p>'+
+  $("page-students").innerHTML='<h2 class="page-title">Students</h2><p class="sub">'+list.length+' student(s) shown. Once an ID card is printed, delete is blocked — mark as Left instead; the student will be removed at Year Update.</p>'+
   '<div class="card"><div class="grid g2">'+
   '<div class="field"><label>Class</label><select onchange="ui.studentClass=this.value;renderStudents()">'+classOptions(ui.studentClass,true)+"</select></div>"+
   '<div class="field"><label>Search (name / ID / guardian mobile)</label><input value="'+esc(ui.studentSearch)+'" oninput="ui.studentSearch=this.value;renderStudents();var i=document.querySelector(\'#page-students input\');i.focus();i.setSelectionRange(i.value.length,i.value.length)"></div>'+
   '</div><div class="btnrow">'+(isTeacher()?"":'<button class="btn" onclick="goPage(\'admission\')">📝 New Admission</button>')+
-  (isTeacher()?"":'<button class="btn gold" onclick="printBulkIdCards(\''+esc(ui.studentClass)+'\')">🖨 Bulk ID Cards (A4) — '+idStyleLabel()+' — Print / PDF ('+esc(ui.studentClass)+')</button>'+
-  '<span class="muted">Proti A4 page-e '+(idCardStyle()==="vertical"?"3":"4")+' student, FRONT baame BACK daane pasapasi</span>')+'</div>'+
+  (isTeacher()?"":'<button class="btn gold" onclick="printBulkIdCards(\''+esc(ui.studentClass)+'\')">🖨 Bulk ID</button>'+
+  '<span class="muted">Per A4 page: '+(idCardStyle()==="vertical"?"3":"4")+' students, FRONT on the left and BACK on the right, side by side</span>')+'</div>'+
   (isTeacher()?"":'<div style="margin-top:12px">'+idStyleSelectorHTML()+'</div>')+'</div>'+
   '<div class="card"><div class="tablewrap"><table><tr><th>Photo</th><th>Roll</th><th>Name / ID</th><th>Class</th><th>Guardian</th><th>Status</th><th>Actions</th></tr>'+
   (list.length?list.map(function(s){
@@ -2001,12 +2008,12 @@ function renderStudents(){
     (s.idPrinted?' <span class="badge gold">ID Printed</span>':"")+"</td>"+
     '<td><div class="btnrow" style="margin:0">'+
     '<button class="btn small light" onclick="editStudent(\''+s.id+'\')">Edit</button>'+
-    (isTeacher()?"":'<button class="btn small" onclick="printIdCardSingle(\''+s.id+'\',\'both\')">🪪 ID Card '+idStyleLabel()+' (Front+Back)</button>'+
+    (isTeacher()?"":'<button class="btn small" onclick="printIdCardSingle(\''+s.id+'\',\'both\')">🪪 ID Print</button>'+
     '<button class="btn small light" onclick="printIdCardSingle(\''+s.id+'\',\'front\')">Front Only</button>'+
     (s.status!=="Left"?'<button class="btn small gold" onclick="markLeft(\''+s.id+'\')">Left</button>':"")+
     '<button class="btn small red" onclick="deleteStudent(\''+s.id+'\')">Delete</button>')+
     "</div></td></tr>";
-  }).join(""):'<tr><td colspan="7" class="muted">No students found. Admission form theke student add korun.</td></tr>')+
+  }).join(""):'<tr><td colspan="7" class="muted">No students found. Add a student from the Admission form.</td></tr>')+
   "</table></div></div>";
 }
 function editStudent(id){
@@ -2016,18 +2023,18 @@ function editStudent(id){
   renderNav(); renderAdmission(s); window.scrollTo(0,0);
 }
 function markLeft(id){
-  if(isTeacher()){ toast("Teacher Left/Delete korte parbe na",true); return; }
+  if(isTeacher()){ toast("Teachers cannot mark Left or Delete",true); return; }
   var s=studentById(id); if(!s) return;
-  if(!confirm(s.name+" ke Left mark korben? Roll reserved thakbe, QR scan-e Left dekhabe. Year Update-e remove/archive hobe.")) return;
+  if(!confirm("Mark "+s.name+" as Left? The roll will stay reserved and QR scan will show Left. The student will be removed/archived at Year Update.")) return;
   s.status="Left"; persist("Students",s); renderStudents(); toast(s.name+" marked Left");
 }
 function deleteStudent(id){
-  if(isTeacher()){ toast("Teacher Delete korte parbe na",true); return; }
+  if(isTeacher()){ toast("Teachers cannot Delete",true); return; }
   var s=studentById(id); if(!s) return;
   if(!requirePin("Delete student")) return;
   var res=deleteStudentLogic(state.students,id);
   if(res.error){ toast(res.error,true); return; }
-  if(!confirm("Delete "+s.name+" ("+s.className+", Roll "+s.roll+")? Class-er roll auto thik hoye jabe.")) return;
+  if(!confirm("Delete "+s.name+" ("+s.className+", Roll "+s.roll+")? Class rolls will be adjusted automatically.")) return;
   state.students=res.students; saveLocal();
   sheetDelete("Students",id);
   classStudents(state.students,s.className).forEach(function(x){ sheetUpsert("Students",x); });
@@ -2039,7 +2046,7 @@ function idCardStyle(){
   catch(e){ return "landscape"; }
 }
 function idStyleLabel(style){
-  return (style||idCardStyle())==="vertical"?"↕ Lomba Vertical (54×86)":"↔ Landscape (86×54)";
+  return (style||idCardStyle())==="vertical"?"↕ Vertical (54×86)":"↔ Landscape (86×54)";
 }
 function setIdCardStyle(style){
   try{ localStorage.setItem("schoolIdCardStyle", style==="vertical"?"vertical":"landscape"); }catch(e){}
@@ -2051,10 +2058,10 @@ function setIdCardStyle(style){
 }
 function idStyleSelectorHTML(){
   var cur=idCardStyle();
-  return '<div class="field" style="margin:0"><label>ID Card Style — jei style-e print korben select korun</label>'+
+  return '<div class="field" style="margin:0"><label>ID Card Style</label>'+
   '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
   '<button type="button" class="modebtn'+(cur==="landscape"?" on-present":"")+'" style="flex:1;min-width:170px" onclick="setIdCardStyle(\'landscape\')">↔ Landscape (86×54)</button>'+
-  '<button type="button" class="modebtn'+(cur==="vertical"?" on-present":"")+'" style="flex:1;min-width:170px" onclick="setIdCardStyle(\'vertical\')">↕ Lomba Vertical (54×86)</button>'+
+  '<button type="button" class="modebtn'+(cur==="vertical"?" on-present":"")+'" style="flex:1;min-width:170px" onclick="setIdCardStyle(\'vertical\')">↕ Vertical (54×86)</button>'+
   '</div></div>';
 }
 /* ===== Professional ID card: FRONT + BACK, 86mm x 54mm ===== */
@@ -2137,9 +2144,9 @@ function vHeadHTML(back, role){
   return '<div class="v-head">'+
     (set.logo?'<img class="v-logo" src="'+set.logo+'">'
              :'<div class="v-logo-ph">'+esc(initialsOf(name))+'</div>')+
-    '<div class="v-school-name" style="font-size:'+fitFontPt(name,9.6,5.8,21)+'pt">'+esc(name)+'</div>'+
-    (set.address?'<div class="v-school-addr" style="font-size:'+fitFontPt(set.address,6,4.6,30)+'pt">'+esc(set.address)+'</div>':"")+
-    '<div><span class="v-year">'+esc(set.academicYear)+' • '+(back?"ID CARD":(role||"STUDENT"))+'</span></div></div>'+
+    '<div class="v-head-txt"><div class="v-school-name" style="font-size:'+fitFontPt(name,8.6,5.4,20)+'pt">'+esc(name)+'</div>'+
+    (set.address?'<div class="v-school-addr" style="font-size:'+fitFontPt(set.address,5.6,4.4,28)+'pt">'+esc(set.address)+'</div>':"")+
+    '<span class="v-year">'+esc(set.academicYear)+' • '+(back?"ID CARD":(role||"STUDENT"))+'</span></div></div>'+
     '<div class="id-goldline"></div>';
 }
 function idCardFrontVerticalHTML(s, qrKey){
@@ -2153,7 +2160,7 @@ function idCardFrontVerticalHTML(s, qrKey){
     '<div class="v-body">'+
     (s.photo?'<img class="v-photo" src="'+s.photo+'">'
             :'<div class="v-photo-ph"><div class="cap">🎓</div><div class="ini">'+esc(initialsOf(s.name))+'</div></div>')+
-    '<div class="v-name" style="font-size:'+fitFontPt(s.name,10.4,6,20)+'pt">'+esc(s.name)+'</div>'+
+    '<div class="v-name" style="font-size:'+fitFontPt(s.name,9.6,5.8,20)+'pt">'+esc(s.name)+'</div>'+
     '<div class="v-lines">'+
       line("Class", cs.className, 8.6, 6, 15)+
       (cs.shakha?line("Section", cs.shakha, 8.6, 6, 15):"")+
@@ -2177,11 +2184,11 @@ function idCardBackVerticalHTML(s, qrKey){
       '<div class="id-label">If found, please return to</div>'+
       '<div class="id-return" style="margin-top:1mm"><b>'+esc(set.schoolName||"School")+'</b>'+
         (contact?"<br>"+esc(contact):"")+'</div>'+
-      '<div class="id-label" style="margin-top:2.4mm">Guardian Contact</div>'+
+      '<div class="id-label" style="margin-top:1.6mm">Guardian Contact</div>'+
       '<div class="id-return" style="white-space:nowrap;overflow:hidden;max-width:47mm;font-size:'+
         fitFontPt(s.guardianName+" — "+s.guardianPhone,7.4,5.4,26)+'pt">'+
         esc(s.guardianName)+' — <b>'+esc(s.guardianPhone)+'</b></div>'+
-      (s.blood?'<div class="id-return" style="margin-top:1.4mm">Blood Group: <b>'+esc(s.blood)+'</b></div>':"")+
+      (s.blood?'<div class="id-return" style="margin-top:.9mm">Blood Group: <b>'+esc(s.blood)+'</b></div>':"")+
       '<ul class="id-rules">'+
         '<li>কার্ডটি সবসময় সঙ্গে রাখুন।</li>'+
         '<li>হারিয়ে গেলে অফিসে জানান।</li>'+
@@ -2206,7 +2213,7 @@ function markIdPrinted(list){
 /* Single: ek A4 page-e FRONT baame + BACK daane pasapasi.
    mode "front" hole sudhu front. */
 function printIdCardSingle(id, mode){
-  var s=studentById(id); if(!s){ toast("Student pawa jai nai",true); return; }
+  var s=studentById(id); if(!s){ toast("Student not found",true); return; }
   var jobs=[{key:"idf0",text:s.id,size:76}];
   var html='<div class="id-single-page"><div><div class="id-side-label">— FRONT —</div>'+
     '<div class="id-cut">'+idFrontHTML(s,"idf0")+'</div></div>';
@@ -2218,7 +2225,7 @@ function printIdCardSingle(id, mode){
   html+='</div>';
   markIdPrinted([s]);
   printHTML(html,jobs);
-  toast("ID card ready — print/PDF theke download korun");
+  toast("ID card ready — download it from print/PDF");
   setTimeout(function(){ if(ui.page==="students") renderStudents(); },600);
 }
 /* Bulk A4: proti row-te ek student-er FRONT (baame) + BACK (daane) pasapasi,
@@ -2235,8 +2242,8 @@ function printBulkIdCards(className){
   var pages=bulkIdPages(list, style);
   if(!confirm("🖨 Bulk ID Cards (A4) — Print / PDF Download\n\n"+
       "Style: "+idStyleLabel(style)+"\n"+
-      "Student: "+list.length+" jon ("+(className||"All Classes")+")\n"+
-      "Proti A4 page-e "+perPage+" student — FRONT baame, BACK daane pasapasi. Mot "+pages.length+" page.\n\nPrint korben?")) return;
+      "Students: "+list.length+" ("+(className||"All Classes")+")\n"+
+      "Per A4 page: "+perPage+" students — FRONT on the left, BACK on the right, side by side. Total "+pages.length+" page(s).\n\nPrint now?")) return;
   var jobs=[], html="";
   pages.forEach(function(pg,pi){
     html+='<div class="id-a4-page'+(style==="vertical"?" vertical":"")+'"><div class="id-a4-label">Student ID Cards — FRONT | BACK • '+idStyleLabel(style)+' • Page '+
@@ -2251,7 +2258,7 @@ function printBulkIdCards(className){
   });
   markIdPrinted(list);
   printHTML(html,jobs);
-  toast(list.length+" ID card ready ("+pages.length+" A4 page, front+back pasapasi) — print/PDF download korun");
+  toast(list.length+" ID cards ready ("+pages.length+" A4 pages, front+back side by side) — download from print/PDF");
   setTimeout(function(){ if(ui.page==="students") renderStudents(); },600);
 }
 function printIdCards(className, singleId){
@@ -2273,8 +2280,8 @@ function teacherFrontHTML(t, qrKey){
     '<div class="v-body">'+
     (t.photo?'<img class="v-photo" src="'+t.photo+'">'
             :'<div class="v-photo-ph"><div class="cap">👩‍🏫</div><div class="ini">'+esc(initialsOf(t.name))+'</div></div>')+
-    '<div style="margin-top:1.6mm"><span class="t-ribbon">★ TEACHER ★</span></div>'+
-    '<div class="v-name" style="font-size:'+fitFontPt(t.name,10.4,6,20)+'pt">'+esc(t.name)+'</div>'+
+    '<div><span class="t-ribbon">★ TEACHER ★</span></div>'+
+    '<div class="v-name" style="font-size:'+fitFontPt(t.name,9.6,5.8,20)+'pt">'+esc(t.name)+'</div>'+
     '<div class="v-lines">'+
       line("Designation",desig,8.6,6,16)+
       (t.subject?line("Subject",t.subject,8.6,6,16):"")+
@@ -2308,10 +2315,10 @@ function teacherBackHTML(t, qrKey){
     '<div class="v-back-body">'+
       '<div class="id-label">If found, please return to</div>'+
       '<div class="id-return" style="margin-top:1mm"><b>'+esc(set.schoolName||"School")+'</b>'+(contact?"<br>"+esc(contact):"")+'</div>'+
-      '<div class="id-label" style="margin-top:2.4mm">Teacher Contact</div>'+
+      '<div class="id-label" style="margin-top:1.6mm">Teacher Contact</div>'+
       '<div class="id-return" style="white-space:nowrap;overflow:hidden;max-width:47mm;font-size:'+fitFontPt(t.name+" — "+(t.phone||""),7.4,5.4,26)+'pt">'+esc(t.name)+(t.phone?' — <b>'+esc(t.phone)+'</b>':"")+'</div>'+
       (t.qualification?'<div class="id-return" style="margin-top:1.2mm">Qualification: <b>'+esc(t.qualification)+'</b></div>':"")+
-      (t.blood?'<div class="id-return" style="margin-top:1mm">Blood Group: <b>'+esc(t.blood)+'</b></div>':"")+rules+
+      (t.blood?'<div class="id-return" style="margin-top:.7mm">Blood Group: <b>'+esc(t.blood)+'</b></div>':"")+rules+
       '<div class="v-back-qr"><span class="id-qrbox" data-qr="'+qrKey+'"></span><div class="id-qrcap">'+esc(teacherDisplayId(t))+'</div></div>'+
       '<div class="v-sig">Head Teacher</div>'+
     '</div>'+idFootHTML("TEACHER")+'</div>';
@@ -2331,17 +2338,17 @@ function teacherBackHTML(t, qrKey){
 }
 function printTeacherIdSingle(id){
   var t=state.teachers.find(function(x){return x.id===id;});
-  if(!t){ toast("Teacher pawa jai nai",true); return; }
+  if(!t){ toast("Teacher not found",true); return; }
   var html='<div class="id-single-page"><div><div class="id-side-label">— FRONT —</div><div class="id-cut">'+teacherFrontHTML(t,"tchf0")+'</div></div>'+
     '<div><div class="id-side-label">— BACK —</div><div class="id-cut">'+teacherBackHTML(t,"tchb0")+'</div></div></div>';
   printHTML(html,[{key:"tchf0",text:teacherDisplayId(t),size:76},{key:"tchb0",text:teacherDisplayId(t),size:64}]);
-  toast(t.name+" — Premium Teacher ID ready, print/PDF download korun");
+  toast(t.name+" — Premium Teacher ID ready, download from print/PDF");
 }
 function printBulkTeacherIdCards(){
   var list=state.teachers.slice();
   if(!list.length){ toast("No teachers to print",true); return; }
   var style=idCardStyle(), perPage=(style==="vertical")?3:4, pages=bulkIdPages(list,style);
-  if(!confirm("🖨 Bulk Teacher Premium ID Cards (A4)\n\nStyle: "+idStyleLabel(style)+"\nTeacher: "+list.length+" jon\nProti A4 page-e "+perPage+" teacher — FRONT baame, BACK daane. Mot "+pages.length+" page.\n\nPrint korben?")) return;
+  if(!confirm("🖨 Bulk Teacher Premium ID Cards (A4)\n\nStyle: "+idStyleLabel(style)+"\nTeachers: "+list.length+"\nPer A4 page: "+perPage+" teachers — FRONT on the left, BACK on the right. Total "+pages.length+" page(s).\n\nPrint now?")) return;
   var jobs=[],html="";
   pages.forEach(function(pg,pi){
     html+='<div class="id-a4-page'+(style==="vertical"?" vertical":"")+'"><div class="id-a4-label">Teacher Premium ID Cards — FRONT | BACK • '+idStyleLabel(style)+' • Page '+(pi+1)+'/'+pages.length+'</div>';
@@ -2354,7 +2361,7 @@ function printBulkTeacherIdCards(){
     html+='</div>';
   });
   printHTML(html,jobs);
-  toast(list.length+" Teacher ID card ready ("+pages.length+" A4 page) — print/PDF download korun");
+  toast(list.length+" Teacher ID cards ready ("+pages.length+" A4 pages) — download from print/PDF");
 }
 
 /* ================= TEACHERS ================= */
@@ -2368,22 +2375,22 @@ function renderTeachers(){
   '<div class="field"><label>Subject</label><input id="tc-subject" value="'+esc(editing?editing.subject:"")+'"></div>'+
   '<div class="field"><label>Mobile</label><input id="tc-phone" type="tel" value="'+esc(editing?editing.phone:"")+'"></div>'+
   '<div class="field"><label>Qualification</label><input id="tc-qual" value="'+esc(editing?editing.qualification:"")+'"></div>'+
-  '<div class="field"><label>Designation (ID card-e dekhabe)</label><input id="tc-desig" placeholder="Assistant Teacher / Head Teacher" value="'+esc(editing?(editing.designation||""):"")+'"></div>'+
-  '<div class="field"><label>Blood Group (ID card back-e)</label><input id="tc-blood" placeholder="B+" value="'+esc(editing?(editing.blood||""):"")+'"></div>'+
-  '<div class="field"><label>🔐 Teacher Login PIN '+(editing&&editing.pinHash?"(PIN set ache — bodlate chaile notun PIN likhun)":"(teacher login-er jonno)")+'</label><input id="tc-pin" type="password" inputmode="numeric" placeholder="Jemon 1234" autocomplete="off"></div>'+
+  '<div class="field"><label>Designation (shown on ID card)</label><input id="tc-desig" placeholder="Assistant Teacher / Head Teacher" value="'+esc(editing?(editing.designation||""):"")+'"></div>'+
+  '<div class="field"><label>Blood Group (on ID card back)</label><input id="tc-blood" placeholder="B+" value="'+esc(editing?(editing.blood||""):"")+'"></div>'+
+  '<div class="field"><label>🔐 Teacher Login PIN '+(editing&&editing.pinHash?"(PIN is set — type a new PIN to change it)":"(for teacher login)")+'</label><input id="tc-pin" type="password" inputmode="numeric" placeholder="e.g. 1234" autocomplete="off"></div>'+
   '</div><div class="field"><label>Photo</label><img class="photoprev" id="tc-photo-prev" src="'+teacherPhoto+'" alt="" onerror="this.style.visibility=\'hidden\'" onload="this.style.visibility=\'visible\'">'+
   '<input type="file" accept="image/*" style="margin-top:8px" onchange="teacherPhotoPicked(this)"></div>'+
   '<div class="btnrow"><button class="btn gold" onclick="saveTeacher()">'+(editing?"💾 Save Changes":"➕ Add Teacher")+"</button>"+
   (editing?'<button class="btn light" onclick="ui.editingTeacherId=\'\';renderTeachers()">Cancel</button>':"")+"</div></div>"+
   '<div class="card" style="border:2px solid var(--gold)"><h3>🪪 Teacher Premium ID Card</h3>'+
-  '<p class="muted" style="margin-top:0">Premium gold style-e teacher ID — single ba sob teacher ekbare bulk print/PDF. Style select korun:</p>'+
+  '<p class="muted" style="margin-top:0">Premium gold-style teacher ID — print/PDF a single teacher or all teachers at once in bulk. Select a style:</p>'+
   idStyleSelectorHTML()+
   '<div class="btnrow"><button class="btn gold" onclick="printBulkTeacherIdCards()">🖨 Bulk Teacher ID Cards (A4) — '+idStyleLabel()+' — Print / PDF</button></div></div>'+
-  '<div class="card"><p class="muted">👩‍🏫 Teacher login: <b>School Code + Teacher ID/Mobile + PIN</b>. PIN ekhane set kore teacher-ke din, licence key diben na.</p><div class="tablewrap"><table><tr><th>Photo</th><th>Name / Teacher ID</th><th>Subject</th><th>Mobile</th><th>Login PIN</th><th>Actions</th></tr>'+
+  '<div class="card"><p class="muted">👩‍🏫 Teacher login: <b>School Code + Teacher ID/Mobile + PIN</b>. Set the PIN here and give it to the teacher; never give the licence key.</p><div class="tablewrap"><table><tr><th>Photo</th><th>Name / Teacher ID</th><th>Subject</th><th>Mobile</th><th>Login PIN</th><th>Actions</th></tr>'+
   (state.teachers.length?state.teachers.map(function(t){
     return "<tr><td>"+(t.photo?'<img class="avatar" src="'+t.photo+'">':'<div class="avatar"></div>')+"</td><td><b>"+esc(t.name)+
     "</b><br><span class='muted'>"+esc(t.id)+"</span></td><td>"+esc(t.subject)+"</td><td>"+esc(t.phone)+"</td><td>"+
-    (t.pinHash?'<span class="badge green">PIN set ✅</span>':'<span class="badge red">PIN nai</span>')+"</td>"+
+    (t.pinHash?'<span class="badge green">PIN set ✅</span>':'<span class="badge red">No PIN</span>')+"</td>"+
     '<td><div class="btnrow" style="margin:0"><button class="btn small gold" onclick="printTeacherIdSingle(\''+t.id+'\')">🪪 Premium ID</button>'+
     '<button class="btn small light" onclick="ui.editingTeacherId=\''+t.id+'\';renderTeachers()">Edit</button>'+
     '<button class="btn small red" onclick="deleteTeacher(\''+t.id+'\')">Delete</button></div></td></tr>';
@@ -2403,12 +2410,12 @@ function saveTeacher(){
          qualification:val("tc-qual"),designation:val("tc-desig"),blood:val("tc-blood"),photo:teacherPhoto});
   var newPin=val("tc-pin");
   if(newPin){
-    if(newPin.length<4){ toast("Teacher PIN kompokkhe 4 digit din",true); return; }
+    if(newPin.length<4){ toast("Teacher PIN must be at least 4 digits",true); return; }
     t.pinHash=teacherPinHashValue(t.id,newPin);
   }
   if(ui.editingTeacherId) state.teachers=state.teachers.map(function(x){return x.id===t.id?t:x;});
   else state.teachers.push(t);
-  ui.editingTeacherId=""; persist("Teachers",t); syncPortalData(); renderTeachers(); toast("Teacher saved: "+name+(t.pinHash?" • Login PIN set ache":" • PIN set korun teacher login-er jonno"));
+  ui.editingTeacherId=""; persist("Teachers",t); syncPortalData(); renderTeachers(); toast("Teacher saved: "+name+(t.pinHash?" • Login PIN is set":" • Set a PIN for teacher login"));
 }
 function deleteTeacher(id){
   if(!requirePin("Delete teacher")) return;
@@ -2421,7 +2428,7 @@ function deleteTeacher(id){
 function renderRoutine(){
   var rows=state.routine.filter(function(r){return r.className===ui.routineClass;});
   var days=["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday","Friday"];
-  $("page-routine").innerHTML='<h2 class="page-title">Class Routine</h2><p class="sub">School start: '+esc(state.settings.startTime||"— (Settings-e set korun)")+"</p>"+
+  $("page-routine").innerHTML='<h2 class="page-title">Class Routine</h2><p class="sub">School start: '+esc(state.settings.startTime||"— (set it in Settings)")+"</p>"+
   '<div class="card"><div class="grid g3">'+
   '<div class="field"><label>Class</label><select onchange="ui.routineClass=this.value;renderRoutine()">'+classOptions(ui.routineClass)+"</select></div>"+
   '<div class="field"><label>Day</label><select id="rt-day">'+days.map(function(d){return "<option>"+d+"</option>";}).join("")+"</select></div>"+
@@ -2468,46 +2475,46 @@ function renderAttendance(){
   var present=activeList.filter(function(s){return day[s.id]==="Present";}).length;
   var absent=activeList.length-present;
   $("page-attendance").innerHTML='<h2 class="page-title">Daily Attendance</h2>'+
-  '<div class="card"><h3>📋 Hajira — Teacher o Class beche nin</h3>'+
+  '<div class="card"><h3>📋 Attendance — Select Teacher and Class</h3>'+
   '<div class="grid g3">'+
-  '<div class="field"><label>👩‍🏫 Teacher-er Naam</label>'+
+  '<div class="field"><label>👩‍🏫 Teacher Name</label>'+
   (isTeacher()
     ? '<input value="'+esc(session.teacherName)+' (Teacher)" disabled>'
-    : '<select onchange="setAttTeacher(this.value)"><option value="">Teacher select korun</option>'+
+    : '<select onchange="setAttTeacher(this.value)"><option value="">Select a teacher</option>'+
       state.teachers.map(function(t){return '<option value="'+esc(t.id)+'"'+(ui.attMarkedById===t.id?" selected":"")+">"+esc(t.name)+"</option>";}).join("")+
       '</select>')+'</div>'+
   '<div class="field"><label>🏫 Class</label><select onchange="ui.attClass=this.value;renderAttendance()">'+classOptions(ui.attClass)+"</select></div>"+
   '<div class="field"><label>📅 Date</label><input type="date" value="'+ui.attDate+'" onchange="ui.attDate=this.value;renderAttendance()"></div></div>'+
   (ui.attMarkedBy
-    ? '<p class="muted" style="margin:4px 0 0">✅ <b>'+esc(ui.attMarkedBy)+'</b> — '+esc(ui.attClass)+' class-er student list niche chole esheche. Naam deke ba scan kore Present din.</p>'
-    : '<p class="muted" style="margin:4px 0 0">👆 Age teacher-er naam select korun, tarpor class beche nin — student list niche chole ashbe.</p>')+
+    ? '<p class="muted" style="margin:4px 0 0">✅ <b>'+esc(ui.attMarkedBy)+'</b> — '+esc(ui.attClass)+' class student list is shown below. Call the roll or scan to mark Present.</p>'
+    : '<p class="muted" style="margin:4px 0 0">👆 First select the teacher name, then choose the class — the student list will appear below.</p>')+
   '<div class="grid g3" style="margin-top:12px"><div class="stat"><div class="n">'+present+'</div><div class="l">✅ Present</div></div>'+
   '<div class="stat"><div class="n">'+absent+'</div><div class="l">❌ Absent</div></div>'+
   '<div class="stat"><div class="n">'+activeList.length+'</div><div class="l">Total Students</div></div></div>'+
-  '<p class="muted" style="text-align:center;margin:12px 0 8px">Scan ba list theke ✅ Present chap din. <b>Scan na kora = Absent.</b></p>'+
+  '<p class="muted" style="text-align:center;margin:12px 0 8px">Scan, or tap ✅ Present from the list. <b>Not scanned = Absent.</b></p>'+
   '<div id="scanResult" class="bigscan"></div><div id="qr-reader"></div>'+
   '<div class="btnrow" style="justify-content:center;margin:0">'+
   '<button class="btn gold" id="scanBtn" style="padding:14px 26px;font-size:17px" onclick="toggleScan()">📷 Start QR Scan</button></div>'+
-  '<div class="field" style="margin-top:12px"><label>Camera kaj na korle Student ID likhe Present korun</label>'+
+  '<div class="field" style="margin-top:12px"><label>If the camera does not work, type the Student ID to mark Present</label>'+
   '<div style="display:flex;gap:8px"><input id="manualId" placeholder="STU-..." style="flex:1;min-width:0">'+
   '<button class="btn" onclick="markById(val(\'manualId\'))">Present</button></div></div></div>'+
-  '<div class="card"><h3>🧑‍🎓 Naam Daka List — '+esc(ui.attClass)+" • "+esc(ui.attDate)+'</h3><p class="muted" style="margin-top:0">Naam-e click korle profile khulbe. Naam deke ✅ Present chap din.</p>'+'<div class="tablewrap"><table><tr><th>Roll</th><th>Name</th><th>Status</th><th>Note</th><th>Mark</th></tr>'+
+  '<div class="card"><h3>🧑‍🎓 Roll Call List — '+esc(ui.attClass)+" • "+esc(ui.attDate)+'</h3><p class="muted" style="margin-top:0">Click a name to open the profile. Call the roll and tap ✅ Present.</p>'+'<div class="tablewrap"><table><tr><th>Roll</th><th>Name</th><th>Status</th><th>Note</th><th>Mark</th></tr>'+
   (list.length?list.map(function(s){
     var st=day[s.id]||"";
     return "<tr><td><b>"+esc(s.roll)+"</b></td><td><button class='namebtn' onclick=\"openStudentProfile('"+s.id+"')\">"+esc(s.name)+"</button>"+
       (s.status==="Left"?' <span class="badge red">Left</span>':"")+"</td><td>"+
-      (s.status==="Left"?'<span class="badge red">Left</span>':st==="Present"?'<span class="badge green">Present</span>':st==="Absent"?'<span class="badge red">Absent</span>':'<span class="badge red">Absent</span> <span class="muted">(scan hoi nai)</span>')+
-      '</td><td><input value="'+esc(attNoteOf(state.attendanceMeta,ui.attDate,s.id))+'" placeholder="Note likhun — osustho, chuti, deri..." '+
+      (s.status==="Left"?'<span class="badge red">Left</span>':st==="Present"?'<span class="badge green">Present</span>':st==="Absent"?'<span class="badge red">Absent</span>':'<span class="badge red">Absent</span> <span class="muted">(not scanned)</span>')+
+      '</td><td><input value="'+esc(attNoteOf(state.attendanceMeta,ui.attDate,s.id))+'" placeholder="Write a note — sick, on leave, late..." '+
       (s.status==="Left"?"disabled ":"")+'onchange="saveAttNote(\''+s.id+'\',this)" style="min-width:130px;width:100%;padding:8px 9px;font-size:13px"></td>'+
       '<td><div class="btnrow" style="margin:0">'+
       (st==="Present"
         ? (canUndoAttendance(((state.attendanceMeta||{})[ui.attDate]||{})[s.id],session.role,session.teacherId)
             ? '<button class="btn small light" onclick="setAttendance(\''+s.id+'\',\'Absent\')">↩ Undo</button>'
-            : '<span class="muted" style="font-size:12px">Onno teacher Present diyechen — Absent kora jabe na</span>')
+            : '<span class="muted" style="font-size:12px">Marked Present by another teacher — cannot be made Absent</span>')
         : '<button class="btn" style="padding:11px 16px;font-size:15px;white-space:nowrap" onclick="setAttendance(\''+s.id+'\',\'Present\')">✅ Present</button>')+
       '</div></td></tr>';
   }).join(""):'<tr><td colspan="6" class="muted">No students in this class.</td></tr>')+"</table></div>"+
-  '<h3 style="margin-top:16px">Absent List ('+absent+') — scan hoi nai shoho</h3>'+
+  '<h3 style="margin-top:16px">Absent List ('+absent+') — including not scanned</h3>'+
   (activeList.filter(function(s){return day[s.id]!=="Present";}).length?
     activeList.filter(function(s){return day[s.id]!=="Present";}).map(function(s){
       var nt=attNoteOf(state.attendanceMeta,ui.attDate,s.id);
@@ -2533,7 +2540,7 @@ function searchHajiraHistory(){
   ui.histMatches=matches.map(function(s){return s.id;});
   if(matches.length===1){ ui.histStudentId=matches[0].id; ui.histMatches=[]; }
   renderAttendance();
-  if(!matches.length) toast("Student pawa jai nai — ID/naam/mobile check korun",true);
+  if(!matches.length) toast("Student not found — check the ID/name/mobile",true);
 }
 function pickHajiraStudent(id){
   var s=studentById(id); ui.histStudentId=id; ui.histQuery=s?s.id:id; ui.histMatches=[];
@@ -2553,21 +2560,21 @@ function hajiraHistoryData(){
 }
 function hajiraHistoryHTML(){
   var d=hajiraHistoryData();
-  var html='<div class="card" id="hajiraHistoryCard" style="border:2px solid var(--gold)"><h3>🔍 Student Hajira History (Student ID diye)</h3>'+
-  '<p class="muted" style="margin-top:0">Student ID, naam ba guardian mobile likhe search korun — <b>ke kobe Absent koreche</b> date shoho dekhabe. Niyom: class-e hajira newa dine scan/mark Present na hole <b>Absent</b>.</p>'+
-  '<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="hist-q" placeholder="Student ID / Naam / Guardian Mobile" value="'+esc(ui.histQuery)+'" style="flex:1;min-width:200px" onkeydown="if(event.key===\'Enter\')searchHajiraHistory()">'+
+  var html='<div class="card" id="hajiraHistoryCard" style="border:2px solid var(--gold)"><h3>🔍 Student Attendance History (by Student ID)</h3>'+
+  '<p class="muted" style="margin-top:0">Search by Student ID, name or guardian mobile — it will show <b>who was Absent and when</b>, with dates. Rule: on a day attendance was taken for the class, not scanned/marked Present means <b>Absent</b>.</p>'+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="hist-q" placeholder="Student ID / Name / Guardian Mobile" value="'+esc(ui.histQuery)+'" style="flex:1;min-width:200px" onkeydown="if(event.key===\'Enter\')searchHajiraHistory()">'+
   '<button class="btn gold" onclick="searchHajiraHistory()">🔍 Search</button></div>'+
   '<div class="grid g2" style="margin-top:10px">'+
-  '<div class="field"><label>From Date (khali = sob)</label><input type="date" value="'+esc(ui.histFrom)+'" onchange="ui.histFrom=this.value;renderAttendance()"></div>'+
-  '<div class="field"><label>To Date (khali = sob)</label><input type="date" value="'+esc(ui.histTo)+'" onchange="ui.histTo=this.value;renderAttendance()"></div></div>';
+  '<div class="field"><label>From Date (empty = all)</label><input type="date" value="'+esc(ui.histFrom)+'" onchange="ui.histFrom=this.value;renderAttendance()"></div>'+
+  '<div class="field"><label>To Date (empty = all)</label><input type="date" value="'+esc(ui.histTo)+'" onchange="ui.histTo=this.value;renderAttendance()"></div></div>';
   if(ui.histMatches.length){
-    html+='<p class="muted">Student beche nin:</p><div class="btnrow">'+ui.histMatches.map(function(id){
+    html+='<p class="muted">Select a student:</p><div class="btnrow">'+ui.histMatches.map(function(id){
       var s=studentById(id); if(!s) return "";
       return '<button class="btn small light" onclick="pickHajiraStudent(\''+s.id+'\')">'+esc(s.name)+' • '+esc(s.className)+' Roll '+esc(s.roll)+' • '+esc(s.id)+'</button>';
     }).join("")+'</div>';
   }
   if(!d){
-    return html+'<p class="muted">Age student search korun, tarpor hajira list + download button ashbe.</p></div>';
+    return html+'<p class="muted">Search for a student first, then the attendance list and download buttons will appear.</p></div>';
   }
   var s=d.student,h=d.history;
   var rows=h.rows.filter(function(r){return ui.histFilter==="All"||r.status===ui.histFilter;});
@@ -2581,7 +2588,7 @@ function hajiraHistoryHTML(){
     '<div class="stat"><div class="n">'+h.pct+'%</div><div class="l">Present %</div></div></div>'+
   '<div class="btnrow">'+
     ["All","Absent","Present"].map(function(f){
-      return '<button class="btn small '+(ui.histFilter===f?"gold":"light")+'" onclick="ui.histFilter=\''+f+'\';renderAttendance()">'+(f==="All"?"Sob Din":f==="Absent"?"❌ Sudhu Absent":"✅ Sudhu Present")+'</button>';
+      return '<button class="btn small '+(ui.histFilter===f?"gold":"light")+'" onclick="ui.histFilter=\''+f+'\';renderAttendance()">'+(f==="All"?"All Days":f==="Absent"?"❌ Absent Only":"✅ Present Only")+'</button>';
     }).join("")+
     '<button class="btn" onclick="printHajiraHistory()">🖨 Print / PDF Download</button>'+
     '<button class="btn light" onclick="downloadHajiraHistoryCsv()">⬇ Excel / CSV Download</button></div>'+
@@ -2590,21 +2597,21 @@ function hajiraHistoryHTML(){
     return '<tr class="'+(r.status==="Absent"?"hist-absent":"hist-present")+'"><td><b>'+esc(r.date)+'</b></td><td>'+
       (r.status==="Present"?'✅ Present'+(r.time?' <span class="muted">('+esc(fmtAttTime(r.time))+')</span>':""):'❌ Absent')+
       '</td><td>'+esc(r.note||"—")+'</td><td>'+esc(r.markedBy||"—")+'</td></tr>';
-  }).join(""):'<tr><td colspan="4" class="muted">Ei range-e hajira record nai.</td></tr>')+
+  }).join(""):'<tr><td colspan="4" class="muted">No attendance records in this range.</td></tr>')+
   '</table></div></div>';
   return html;
 }
 function printHajiraHistory(){
-  var d=hajiraHistoryData(); if(!d){ toast("Age student search korun",true); return; }
+  var d=hajiraHistoryData(); if(!d){ toast("Search for a student first",true); return; }
   var s=d.student,h=d.history;
   var rows=h.rows.filter(function(r){return ui.histFilter==="All"||r.status===ui.histFilter;});
   printHTML(schoolHeaderHTML()+
-    '<div class="p-title">Student Hajira History — '+esc(s.name)+'</div>'+
+    '<div class="p-title">Student Attendance History — '+esc(s.name)+'</div>'+
     '<p><b>Class:</b> '+esc(s.className)+(s.section?" ("+esc(s.section)+")":"")+' &nbsp; <b>Roll:</b> '+esc(s.roll)+
     ' &nbsp; <b>Student ID:</b> '+esc(s.id)+' &nbsp; <b>Guardian Mobile:</b> '+esc(s.guardianPhone)+'</p>'+
     '<p><b>School Days:</b> '+h.total+' &nbsp; <b>Present:</b> '+h.present+' &nbsp; <b>Absent:</b> '+h.absent+
     ' &nbsp; <b>Present %:</b> '+h.pct+'%'+((ui.histFrom||ui.histTo)?' &nbsp; <b>Range:</b> '+esc(ui.histFrom||"Start")+" to "+esc(ui.histTo||"Today"):"")+'</p>'+
-    '<p>Scan/mark kora = Present, class-e hajira newa dine scan na kora = Absent.</p>'+
+    '<p>Scanned/marked = Present; not scanned on a day attendance was taken for the class = Absent.</p>'+
     '<table class="p-table"><tr><th>Date</th><th>Status</th><th>Time</th><th>Note</th><th>Marked By</th></tr>'+
     rows.map(function(r){
       return '<tr'+(r.status==="Absent"?' style="background:#fdeceb"':"")+'><td>'+esc(r.date)+'</td><td><b>'+esc(r.status)+'</b></td><td>'+
@@ -2613,7 +2620,7 @@ function printHajiraHistory(){
     '<div class="sigrow"><div>Class Teacher</div><div>Head Teacher</div></div>');
 }
 function downloadHajiraHistoryCsv(){
-  var d=hajiraHistoryData(); if(!d){ toast("Age student search korun",true); return; }
+  var d=hajiraHistoryData(); if(!d){ toast("Search for a student first",true); return; }
   var s=d.student,h=d.history;
   function cell(v){ return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'; }
   var lines=[["Student Name","Student ID","Class","Roll","Date","Status","Time","Note","Marked By"].map(cell).join(",")];
@@ -2624,10 +2631,10 @@ function downloadHajiraHistoryCsv(){
   var blob=new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});
   var a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
-  a.download="Hajira-History-"+s.id+".csv";
+  a.download="Attendance-History-"+s.id+".csv";
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
-  toast("Hajira history download hocche — Excel-e khulbe");
+  toast("Attendance history is downloading — it will open in Excel");
 }
 function monthlyAttendanceRows(list){
   var dates=Object.keys(state.attendance||{}).filter(function(d){return d.slice(0,7)===ui.attMonth;}).sort();
@@ -2645,11 +2652,11 @@ function monthlyAttendanceRows(list){
 function monthlyAttendanceHTML(list){
   var m=monthlyAttendanceRows(list);
   return '<div class="card"><h3>📅 Monthly Attendance Report — '+esc(ui.attClass)+'</h3>'+
-  '<p class="muted">Proti diner Present/Absent online save thake. Month beche nile oi maser hisab dekhabe.</p>'+
+  '<p class="muted">Each day\'s Present/Absent is saved online. Select a month to see that month\'s summary.</p>'+
   '<div class="grid g2"><div class="field"><label>Month</label><input type="month" value="'+esc(ui.attMonth)+'" onchange="ui.attMonth=this.value;renderAttendance()"></div>'+
   '<div class="field"><label>&nbsp;</label><button class="btn light" onclick="printMonthlyAttendance()">🖨 Print Monthly Report</button></div></div>'+
-  '<p><b>'+esc(ui.attMonth)+'</b> — attendance newa hoyeche <b>'+m.dates.length+' din</b></p>'+
-  '<div class="tablewrap"><table><tr><th>Roll</th><th>Name</th><th>Present (din)</th><th>Absent (din)</th><th>Present %</th></tr>'+
+  '<p><b>'+esc(ui.attMonth)+'</b> — attendance taken on <b>'+m.dates.length+' day(s)</b></p>'+
+  '<div class="tablewrap"><table><tr><th>Roll</th><th>Name</th><th>Present (days)</th><th>Absent (days)</th><th>Present %</th></tr>'+
   (m.rows.length?m.rows.map(function(r){
     return "<tr><td><b>"+esc(r.student.roll)+"</b></td><td>"+esc(r.student.name)+"</td><td>"+r.present+"</td><td>"+r.absent+"</td><td><b>"+r.pct+"%</b></td></tr>";
   }).join(""):'<tr><td colspan="5" class="muted">No students in this class.</td></tr>')+"</table></div></div>";
@@ -2658,8 +2665,8 @@ function printMonthlyAttendance(){
   var list=classStudents(state.students,ui.attClass);
   var m=monthlyAttendanceRows(list);
   printHTML(schoolHeaderHTML()+'<div class="p-title">Monthly Attendance Report — '+esc(ui.attClass)+" • "+esc(ui.attMonth)+"</div>"+
-    "<p>Attendance newa hoyeche: "+m.dates.length+" din</p>"+
-    '<table class="p-table"><tr><th>Roll</th><th>Name</th><th>ID</th><th>Present (din)</th><th>Absent (din)</th><th>Present %</th></tr>'+
+    "<p>Attendance taken on: "+m.dates.length+" day(s)</p>"+
+    '<table class="p-table"><tr><th>Roll</th><th>Name</th><th>ID</th><th>Present (days)</th><th>Absent (days)</th><th>Present %</th></tr>'+
     m.rows.map(function(r){return "<tr><td>"+esc(r.student.roll)+"</td><td>"+esc(r.student.name)+"</td><td>"+esc(r.student.id)+"</td><td>"+r.present+"</td><td>"+r.absent+"</td><td>"+r.pct+"%</td></tr>";}).join("")+"</table>");
 }
 function setAttTeacher(teacherId){
@@ -2702,10 +2709,10 @@ function saveAttNote(studentId, inputEl){
     sheetPromise=sheetUpsert("Settings",{id:"attendanceMeta_"+ui.attDate,
       updatedAt:new Date().toISOString(), data:state.attendanceMeta[ui.attDate]});
   }
-  toast(s.name+" — note save hocche…");
+  toast(s.name+" — saving note…");
   Promise.all([fbPromise,isTeacher()?Promise.resolve(false):sheetPromise]).then(function(res){
-    if(res[0]||res[1]) toast(s.name+" — note online save hoyeche ✅");
-    else { toast("SAVE HOI NAI ❌ — note online save hoi nai, queue-te ache",true); renderBanner(); }
+    if(res[0]||res[1]) toast(s.name+" — note saved online ✅");
+    else { toast("NOT SAVED ❌ — the note could not be saved online; it is in the queue",true); renderBanner(); }
   });
 }
 /* Daily Class-wise Report: kun class-e koto jon present */
@@ -2716,7 +2723,7 @@ function dailyReportHTML(){
       return '<option value="'+esc(c)+'"'+(ui.attReportClass===c?" selected":"")+">"+esc(c)+"</option>";
     }).join("");
   return '<div class="card" style="border:2px solid var(--gold)"><h3>📋 Daily Class-wise Attendance Report — '+esc(ui.attDate)+'</h3>'+
-  '<p class="muted"><b>Scan/mark kora = Present, scan na kora = Absent.</b> Kun class-e koto jon present ekhanei dekhun, print-o ekhan thekei din.</p>'+
+  '<p class="muted"><b>Scanned/marked = Present, not scanned = Absent.</b> See how many are present in each class here, and print from here too.</p>'+
   '<div class="grid g2"><div class="field"><label>Report Class</label>'+
   '<select onchange="ui.attReportClass=this.value;renderAttendance()">'+opts+'</select></div>'+
   '<div class="field"><label>&nbsp;</label><button class="btn gold" onclick="printAttendance()">🖨 Print / PDF Report</button></div></div>'+
@@ -2726,7 +2733,7 @@ function dailyReportHTML(){
   }).join("")+
   '<tr style="font-weight:800"><td>Grand Total</td><td>'+sum.grand.total+'</td><td>'+sum.grand.present+'</td><td>'+sum.grand.absent+'</td><td>'+sum.grand.pct+'%</td></tr>'+
   "</table></div>"+
-  (sum.grand.left?'<p class="muted">Left student '+sum.grand.left+' jon total-e dhora hoi nai.</p>':"")+
+  (sum.grand.left?'<p class="muted">Left student(s): '+sum.grand.left+' — not counted in the total.</p>':"")+
   "</div>";
 }
 function setAttendance(studentId, status, silent){
@@ -2735,12 +2742,12 @@ function setAttendance(studentId, status, silent){
   var curMeta=((state.attendanceMeta||{})[ui.attDate]||{})[studentId]||{};
   if(status==="Absent" && attDay()[studentId]==="Present" &&
      !canUndoAttendance(curMeta,session.role,session.teacherId)){
-    toast("❌ Onno teacher Present diyechen — apni Absent korte parben na. Admin parbe.",true);
-    showScanResult(false,s.name,"Onno teacher Present diyechen — Absent kora jabe na");
+    toast("❌ Marked Present by another teacher — you cannot make this Absent. Admin can.",true);
+    showScanResult(false,s.name,"Marked Present by another teacher — cannot be made Absent");
     return Promise.resolve(false);
   }
   if(s.status==="Left"){
-    showScanResult(false, s.name, s.className+" Roll "+s.roll+" — LEFT student (blocked, kichu save hoi nai)");
+    showScanResult(false, s.name, s.className+" Roll "+s.roll+" — LEFT student (blocked, nothing was saved)");
     beep(false);
     if(!silent) toast("Left student — blocked",true);
     return Promise.resolve(false);
@@ -2762,8 +2769,8 @@ function setAttendance(studentId, status, silent){
   if(!silent){
     renderAttendance();
     savePromise.then(function(ok){
-      if(ok) toast(s.name+" — "+status+" • Online save hoyeche ✅");
-      else { toast("SAVE HOI NAI ❌ — "+s.name+" "+status+" online save hoi nai, queue-te ache",true); renderBanner(); }
+      if(ok) toast(s.name+" — "+status+" • Saved online ✅");
+      else { toast("NOT SAVED ❌ — "+s.name+" "+status+" could not be saved online; it is in the queue",true); renderBanner(); }
     });
   }
   return savePromise;
@@ -2772,13 +2779,13 @@ function showScanResult(ok, name, detail, studentId, status, saveState){
   var el=$("scanResult"); if(!el) return;
   el.className="bigscan "+(ok?(status==="Absent"?"absent":"ok"):"bad"); el.style.display="block";
   var saveHtml="";
-  if(saveState==="saving") saveHtml='<div class="save">⏳ Online save hocche…</div>';
-  else if(saveState==="saved") saveHtml='<div class="save">Online save hoyeche ✅</div>';
-  else if(saveState==="failed") saveHtml='<div class="save">SAVE HOI NAI ❌ — queue-te ache, connection ele auto save hobe</div>';
+  if(saveState==="saving") saveHtml='<div class="save">⏳ Saving online…</div>';
+  else if(saveState==="saved") saveHtml='<div class="save">Saved online ✅</div>';
+  else if(saveState==="failed") saveHtml='<div class="save">NOT SAVED ❌ — in the queue; it will save automatically when the connection returns</div>';
   var flipHtml="";
   if(ok && studentId){
     if(status==="Present" && canUndoAttendance(((state.attendanceMeta||{})[ui.attDate]||{})[studentId],session.role,session.teacherId))
-      flipHtml='<button class="flip" onclick="flipAttendance(\''+studentId+'\')">↩ Vul hole Undo korun (Absent hobe)</button>';
+      flipHtml='<button class="flip" onclick="flipAttendance(\''+studentId+'\')">↩ Undo if wrong (will become Absent)</button>';
   }
   el.innerHTML='<div class="nm">'+(ok?(status==="Absent"?"❌ ":"✅ "):"⛔ ")+esc(name)+'</div><div class="dt">'+esc(detail)+"</div>"+saveHtml+flipHtml;
 }
@@ -2800,9 +2807,9 @@ function beep(ok){
 function markStudent(studentId, status){
   var s=studentById(studentId);
   if(!s) return;
-  if(s.status==="Left"){ showScanResult(false,s.name,s.className+" Roll "+s.roll+" — LEFT (blocked, kichu save hoi nai)"); beep(false); return; }
+  if(s.status==="Left"){ showScanResult(false,s.name,s.className+" Roll "+s.roll+" — LEFT (blocked, nothing was saved)"); beep(false); return; }
   var already=attDay()[s.id]===status;
-  var detail=s.className+" • Roll "+s.roll+" • "+ui.attDate+(already?" • Age thekei "+status:" • "+status+" ✓")+" • 👩‍🏫 "+(isTeacher()?session.teacherName:(ui.attMarkedBy||"Class Teacher"));
+  var detail=s.className+" • Roll "+s.roll+" • "+ui.attDate+(already?" • Already "+status:" • "+status+" ✓")+" • 👩‍🏫 "+(isTeacher()?session.teacherName:(ui.attMarkedBy||"Class Teacher"));
   showScanResult(true,s.name,detail,s.id,status,"saving");
   beep(status==="Present");
   setAttendance(s.id,status,true).then(function(ok){
@@ -2825,14 +2832,14 @@ function markById(rawId){
         state.students.find(function(x){ return x.id.toLowerCase()===id.toLowerCase(); });
   if(!s){
     var tch=state.teachers.find(function(x){ return String(x.id).toLowerCase()===id.toLowerCase(); });
-    if(tch){ showScanResult(true,"👩‍🏫 "+tch.name,"Teacher ID Card • "+(tch.designation||"Teacher")+(tch.subject?" • "+tch.subject:"")+" — student hajira mark hoi nai"); beep(true); return; }
+    if(tch){ showScanResult(true,"👩‍🏫 "+tch.name,"Teacher ID Card • "+(tch.designation||"Teacher")+(tch.subject?" • "+tch.subject:"")+" — student attendance was not marked"); beep(true); return; }
     showScanResult(false,"Not Found","ID: "+id); beep(false); return;
   }
   markStudent(s.id, "Present");
 }
 function toggleScan(){ scanning?stopScan():startScan(); }
 function startScan(){
-  if(typeof Html5Qrcode==="undefined"){ toast("QR scanner load hoi nai — internet check korun, ba ID likhe Present korun",true); return; }
+  if(typeof Html5Qrcode==="undefined"){ toast("QR scanner did not load — check your internet, or type the ID to mark Present",true); return; }
   qrScanner=new Html5Qrcode("qr-reader");
   scanning=true;
   var btn=$("scanBtn"); if(btn) btn.textContent="⏹ Stop Scan";
@@ -2847,7 +2854,7 @@ function startScan(){
     function(){}
   ).catch(function(err){
     scanning=false;
-    toast("Camera open hoi nai — permission din, ba ID likhe Present korun",true);
+    toast("Camera could not open — allow permission, or type the ID to mark Present",true);
     var b=$("scanBtn"); if(b) b.textContent="📷 Start QR Scan";
   });
 }
@@ -2863,13 +2870,13 @@ function printAttendance(){
   var classes=ui.attReportClass==="All"?state.classes:[ui.attReportClass];
   var html=schoolHeaderHTML()+
     '<div class="p-title">Daily Class-wise Attendance Report — '+esc(ui.attDate)+"</div>"+
-    "<p>Scan/mark kora = Present, scan na kora = Absent.</p>"+
+    "<p>Scanned/marked = Present, not scanned = Absent.</p>"+
     '<table class="p-table"><tr><th>Class</th><th>Total Students</th><th>Present</th><th>Absent</th><th>Present %</th></tr>'+
     sum.rows.map(function(r){
       return "<tr><td>"+esc(r.className)+"</td><td>"+r.total+"</td><td>"+r.present+"</td><td>"+r.absent+"</td><td>"+r.pct+"%</td></tr>";
     }).join("")+
     '<tr><td><b>Grand Total</b></td><td><b>'+sum.grand.total+'</b></td><td><b>'+sum.grand.present+'</b></td><td><b>'+sum.grand.absent+'</b></td><td><b>'+sum.grand.pct+'%</b></td></tr></table>'+
-    (sum.grand.left?"<p>Left student "+sum.grand.left+" jon total-e dhora hoi nai.</p>":"");
+    (sum.grand.left?"<p>Left student(s): "+sum.grand.left+" — not counted in the total.</p>":"");
   classes.forEach(function(c){
     var list=classStudents(activeStudents(),c);
     var row=sum.rows.filter(function(r){return r.className===c;})[0]||{total:0,present:0,absent:0};
@@ -2902,10 +2909,10 @@ function subjectRowHTML(name, full, teacherId, checked){
   var tid=teacherId||defaultSubjectTeacherId(name,state.teachers);
   var dis=checked?"":" disabled";
   return '<div class="subj-row" style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;padding:8px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;'+(checked?"":"opacity:.55")+'">'+
-    '<label style="display:flex;align-items:center;gap:6px;font-weight:800;min-width:150px;flex:1"><input type="checkbox" class="subj-include" style="width:20px;height:20px"'+(checked?" checked":"")+' onchange="toggleSubjectRow(this)"> Porikkha hobe</label>'+
+    '<label style="display:flex;align-items:center;gap:6px;font-weight:800;min-width:150px;flex:1"><input type="checkbox" class="subj-include" style="width:20px;height:20px"'+(checked?" checked":"")+' onchange="toggleSubjectRow(this)"> Exam will be held</label>'+
     '<div class="field" style="flex:2;min-width:140px;margin:0"><label>Subject</label><input class="subj-name" value="'+esc(name)+'"'+dis+'></div>'+
     '<div class="field" style="flex:0 0 100px;margin:0"><label>Full Marks</label><input class="subj-full" type="number" min="1" value="'+esc(full||100)+'"'+dis+'></div>'+
-    '<div class="field" style="flex:2;min-width:160px;margin:0"><label>👩‍🏫 Subject Teacher</label><select class="subj-teacher"'+dis+'><option value="">— Teacher select korun —</option>'+
+    '<div class="field" style="flex:2;min-width:160px;margin:0"><label>👩‍🏫 Subject Teacher</label><select class="subj-teacher"'+dis+'><option value="">— Select a teacher —</option>'+
     state.teachers.map(function(t){
       return '<option value="'+esc(t.id)+'"'+(t.id===tid?" selected":"")+">"+esc(t.name)+(t.subject?" ("+esc(t.subject)+")":"")+"</option>";
     }).join("")+'</select></div></div>';
@@ -2940,18 +2947,18 @@ function readSubjects(containerId){
 }
 function renderExams(){
   var editing=ui.editingExamId?state.exams.find(function(e){return e.id===ui.editingExamId;}):null;
-  $("page-exams").innerHTML='<h2 class="page-title">Exams & Admit Cards</h2><p class="sub">Exam banan, tarpor class-er sobar ba ekjoner Admit Card print korun.</p>'+
+  $("page-exams").innerHTML='<h2 class="page-title">Exams & Admit Cards</h2><p class="sub">Create an exam, then print Admit Cards for the whole class or for one student.</p>'+
   '<div class="card"><h3>'+(editing?"Edit Exam":"Create Exam")+'</h3>'+
-  '<p class="muted">Exam Type dropdown theke beche nin. <b>Final Exam</b> select korle oi exam-er Result Sheet upload dilei total/status <b>Final & Year Update-e auto boshe jabe</b> — alada kore mark likhte hobe na. 1st/2nd Samoyik ba Saptahik hole naam likhe din.</p><div class="grid g3">'+
+  '<p class="muted">Choose from the Exam Type dropdown. If you select <b>Final Exam</b>, uploading that exam\'s Result Sheet will automatically fill the total/status in <b>Final &amp; Year Update</b> — no need to type marks separately. For 1st/2nd Samoyik or Saptahik, type the name.</p><div class="grid g3">'+
   '<div class="field"><label>Exam Type *</label><select id="ex-type" onchange="onExamTypeChange()">'+
     EXAM_TYPES.map(function(t){
       var cur=editing?examTypeOf(editing):(ui.newExamType||"1st Samoyik");
-      return '<option value="'+t+'"'+(t===cur?" selected":"")+'>'+(t==="Other"?"Other (naam likhun)":t)+"</option>";
+      return '<option value="'+t+'"'+(t===cur?" selected":"")+'>'+(t==="Other"?"Other (type the name)":t)+"</option>";
     }).join("")+"</select></div>"+
   '<div class="field"><label>Exam Name *</label><input id="ex-name" value="'+esc(editing?editing.name:(ui.newExamType==="Final Exam"?"Final Exam":ui.newExamType||""))+'" placeholder="1st Samoyik / Saptahik Exam / Final Exam"></div>'+
   '<div class="field"><label>Class *</label><select id="ex-class">'+classOptions(editing?editing.className:state.classes[0])+"</select></div>"+
   '<div class="field"><label>Exam Date</label><input id="ex-date" type="date" value="'+esc(editing?editing.date:"")+'"></div></div>'+
-  '<p class="muted"><b>Jei subject-e porikkha hobe sudhu sei-gula select korun</b> — select na kora subject result-e dhora hobe na, pending-o dekhabe na, Year Update-o atkabe na.</p>'+
+  '<p class="muted"><b>Select only the subjects in which the exam will be held</b> — a subject that is not selected will not count in the result, will not show as pending, and will not block Year Update.</p>'+
   '<div id="ex-subjects">'+subjectRowsHTML(editing?editing.subjects:null)+"</div>"+
   '<div class="btnrow"><button class="btn light" onclick="addSubjectRow(\'ex-subjects\')">➕ Custom Subject Add</button>'+
   '<button class="btn gold" onclick="saveExam()">'+(editing?"💾 Save Exam":"✅ Create Exam")+"</button>"+
@@ -2981,8 +2988,8 @@ function onExamTypeChange(){
 function saveExam(){
   var type=val("ex-type")||"Other";
   var name=val("ex-name")||(type!=="Other"?type:""), subjects=readSubjects("ex-subjects");
-  if(!name){ toast("Exam name required — Other hole naam likhun",true); return; }
-  if(!subjects.length){ toast("Kom pokkhe 1-ta subject select korun — jei subject-e porikkha hobe",true); return; }
+  if(!name){ toast("Exam name required — for Other, type the name",true); return; }
+  if(!subjects.length){ toast("Select at least 1 subject — the subjects in which the exam will be held",true); return; }
   var oldExam=ui.editingExamId?state.exams.find(function(e){return e.id===ui.editingExamId;}):null;
   var exam={id:ui.editingExamId||uid("EXM"),name:name,examType:type,isFinal:type==="Final Exam",
             className:val("ex-class"),date:val("ex-date"),subjects:subjects,
@@ -3001,7 +3008,7 @@ function saveExam(){
     }
   }
   saveLocal(); syncFirebasePart("exams"); renderExams();
-  toast(fed?("Final Exam sheet theke "+fed+" student-er result Year Update-e boshe geche")
+  toast(fed?("Results of "+fed+" students from the Final Exam sheet have been filled into Year Update")
            :("Exam saved: "+name+(exam.isFinal?" (Final Exam)":"")));
 }
 function deleteExam(id){
@@ -3058,13 +3065,13 @@ function saveMarkDraftFromDom(){
     localStorage.setItem(markDraftKey(exam.id,ui.directSubject),
       JSON.stringify({marks:marks,savedAt:new Date().toISOString()}));
     var hint=$("draftHint");
-    if(hint) hint.textContent="💾 Draft save ache — page reload holeo mark hariye jabe na.";
+    if(hint) hint.textContent="💾 Draft saved — marks will not be lost even if the page reloads.";
   }catch(e){}
 }
 function onDirectAbsentChange(cb){
   var inp=document.querySelector('.direct-mark[data-sid="'+cb.getAttribute("data-sid")+'"]');
   if(inp){ inp.disabled=cb.checked; if(cb.checked) inp.value=""; }
-  saveMarkDraftFromDom();
+  saveMarkDraftFromDom(); updatePublishGate();
 }
 function openMySubject(examId, subjectName){
   ui.resultExamId=examId; ui.directSubject=subjectName;
@@ -3076,19 +3083,19 @@ function openMySubject(examId, subjectName){
 function mySubjectsHTML(){
   if(!isTeacher()) return "";
   var mine=mySubjectsForTeacher(state.exams,session.teacherId,state.teachers,state.routine);
-  return '<div class="card" style="border:2px solid var(--gold)"><h3>📚 Amar Subject (Routine onujayi)</h3>'+
-  '<p class="muted" style="margin-top:0">Routine-e apnar jei subject, sudhu seigulai ekhane dekhabe. '+
-  'Subject-e chap dile student list ashbe — <b>box-e mark likhe Publish</b> korun, sheet download lagbe na.</p>'+
+  return '<div class="card" style="border:2px solid var(--gold)"><h3>📚 My Subjects (from the Routine)</h3>'+
+  '<p class="muted" style="margin-top:0">Only your subjects from the Routine are shown here. '+
+  'Tap a subject to see the student list — <b>type marks in the boxes and Publish</b>; no sheet download is needed.</p>'+
   (mine.length? '<div class="grid g3">'+mine.map(function(m){
     return '<button class="btn light" style="text-align:left;height:auto;padding:12px" '+
       'onclick="openMySubject(\''+esc(m.examId)+'\',\''+esc(m.subject)+'\')">'+
       '<b>'+esc(m.subject)+'</b> ('+esc(m.full)+')<br><span class="muted">'+
       esc(m.examName)+' • '+esc(m.className)+(m.isFinal?" • 🎯 Final":"")+'</span><br>'+
       (m.status==="Published"?'<span class="badge green">✅ Published 🔒</span>'
-                             :'<span class="badge gold">⏳ Pending — mark likhun</span>')+
+                             :'<span class="badge gold">⏳ Pending — enter marks</span>')+
       '</button>';
   }).join("")+'</div>'
-  : '<p class="muted">Apnar kuno subject pawa jai nai. Admin-ke bolun <b>Routine-e apnar naam-e class+subject</b> bosate, ba exam-e Subject Teacher select korte.</p>')+
+  : '<p class="muted">No subject was found for you. Ask Admin to add <b>class+subject in your name in the Routine</b>, or to select you as Subject Teacher in the exam.</p>')+
   '</div>';
 }
 function directEntryHTML(exam){
@@ -3096,7 +3103,7 @@ function directEntryHTML(exam){
   var rows=subjectPublishRows(exam,state.teachers,state.routine);
   var mine=isTeacher()?rows.filter(function(r){return r.teacherIds.indexOf(session.teacherId)!==-1;}):rows;
   if(!mine.length) return isTeacher()
-    ? '<div class="card"><h3>✍️ Direct Mark Entry</h3><p class="muted">Ei exam-e apnar kuno subject nai.</p></div>' : "";
+    ? '<div class="card"><h3>✍️ Direct Mark Entry</h3><p class="muted">You have no subject in this exam.</p></div>' : "";
   if(!ui.directSubject || !mine.some(function(r){return r.subject===ui.directSubject;}))
     ui.directSubject=mine[0].subject;
   var sub=exam.subjects.find(function(x){return x.name===ui.directSubject;});
@@ -3107,9 +3114,9 @@ function directEntryHTML(exam){
   var draftMarks=(draft&&draft.marks)||{};
   var html='<div class="card" id="directEntryCard" style="border:2px solid var(--green2,#0f6b4f)">'+
   '<h3>✍️ Direct Mark Entry — '+esc(exam.className)+' • '+esc(sub.name)+' (Full: '+esc(sub.full)+')</h3>'+
-  '<p class="muted" style="margin-top:0">Sheet download lagbe na. Student list-e <b>box-e mark likhun</b>, '+
-  'Absent hole <b>Absent tick</b> din, tarpor <b>✅ Publish Result</b> chap din. '+
-  'Vul thakle publish hobe na, kun student-er vul bole dibe.</p>'+
+  '<p class="muted" style="margin-top:0">No sheet download is needed. In the student list, <b>type the mark in the box</b>, '+
+  'if Absent, <b>tick Absent</b>, then tap <b>✅ Publish Result</b>. '+
+  'If there is a mistake it will not publish, and it will tell you which student\'s entry is wrong.</p>'+
   '<div class="field"><label>Subject</label><select onchange="ui.directSubject=this.value;ui.subjectErrors=[];ui.directErrorIds={};renderResultSheet()">'+
   mine.map(function(r){
     return '<option value="'+esc(r.subject)+'"'+(r.subject===ui.directSubject?" selected":"")+'>'+
@@ -3117,9 +3124,9 @@ function directEntryHTML(exam){
   }).join("")+'</select></div>'+
   (published
     ? '<div class="banner ok">🔒 <b>Published</b> — '+esc(rec.publishedBy||"")+' • '+
-      esc(String(rec.publishedAt||"").slice(0,10))+'. Box bondho ache. Edit sudhu Admin Unlock korle hobe; '+
-      'delete Admin ba je upload diyechen tini parben (niche Subject Board-e button ache).</div>'
-    : '<p class="muted" id="draftHint">'+(draft?"💾 Draft save ache — ager lekha mark bosano ache.":"Mark likhle draft auto save hobe.")+'</p>')+
+      esc(String(rec.publishedAt||"").slice(0,10))+'. The boxes are locked. Editing is possible only if Admin unlocks; '+
+      'delete can be done by Admin or by the person who uploaded (button in the Subject Board below).</div>'
+    : '<p class="muted" id="draftHint">'+(draft?"💾 Draft saved — your previously typed marks are filled in.":"As you type marks, the draft will save automatically.")+'</p>')+
   '<div class="tablewrap"><table><tr><th>Roll</th><th>Name</th><th>Student ID</th><th>Mark / '+esc(sub.full)+'</th><th>Absent</th></tr>'+
   (students.length?students.map(function(st){
     var pubVal=published?(rec.marks?rec.marks[st.id]:""):"";
@@ -3130,16 +3137,44 @@ function directEntryHTML(exam){
     return '<tr><td><b>'+esc(st.roll)+'</b></td><td>'+esc(st.name)+'</td><td>'+esc(st.id)+'</td>'+
       '<td><input class="direct-mark" data-sid="'+esc(st.id)+'" type="number" min="0" max="'+esc(sub.full)+'" step="any" '+
       'value="'+esc(markVal)+'" placeholder="Mark" '+(published||isAbs?"disabled ":"")+
-      'oninput="saveMarkDraftFromDom()" style="max-width:110px'+(bad?';border:2px solid #c62828;background:#fdecea;color:#7a1710':'')+'"></td>'+
+      'oninput="saveMarkDraftFromDom();updatePublishGate()" style="max-width:110px'+(bad?';border:2px solid #c62828;background:#fdecea;color:#7a1710':'')+'"></td>'+
       '<td><label style="display:flex;gap:6px;align-items:center"><input class="direct-absent" data-sid="'+esc(st.id)+
       '" type="checkbox" '+(isAbs?"checked ":"")+(published?"disabled ":"")+
       'onchange="onDirectAbsentChange(this)" style="width:auto"> Absent</label></td></tr>';
-  }).join(""):'<tr><td colspan="5" class="muted">Ei class-e student nai.</td></tr>')+
+  }).join(""):'<tr><td colspan="5" class="muted">No students in this class.</td></tr>')+
   '</table></div>'+
-  (published?"":'<div class="btnrow"><button class="btn gold" style="font-size:16px;padding:12px 22px" '+
-    'onclick="publishDirectMarks()">✅ Publish Result — '+esc(sub.name)+'</button></div>')+
+  (published?"":(function(){
+    var done0=students.filter(function(st){var d=draftMarks[st.id]||{};return d.absent||String(d.mark||"").trim()!=="";}).length;
+    var ready0=students.length>0&&done0===students.length;
+    return '<p class="muted" id="directProgress">'+(ready0
+      ? '✅ <b>All '+students.length+' students done</b> — now you can Publish.'
+      : '⏳ <b>'+done0+'/'+students.length+' students done, '+(students.length-done0)+' remaining</b> — Publish will appear when all marks are entered.')+'</p>'+
+    '<div class="btnrow"><button class="btn gold" id="publishDirectBtn" '+(ready0?"":"disabled ")+
+    'style="font-size:16px;padding:12px 22px;opacity:'+(ready0?"1":".45")+'" '+
+    'onclick="publishDirectMarks()">✅ Publish Result — '+esc(sub.name)+'</button></div>';
+  })())+
   '</div>';
   return html;
+}
+function directEntryProgress(){
+  var marks=document.querySelectorAll('.direct-mark'), done=0;
+  marks.forEach(function(inp){
+    var abs=document.querySelector('.direct-absent[data-sid="'+inp.getAttribute("data-sid")+'"]');
+    if((abs&&abs.checked) || String(inp.value||"").trim()!=="") done++;
+  });
+  return {done:done,total:marks.length,left:marks.length-done};
+}
+function updatePublishGate(){
+  var btn=$("publishDirectBtn"), prog=$("directProgress");
+  if(!btn) return;
+  var pr=directEntryProgress();
+  var ready=pr.total>0 && pr.left===0;
+  btn.disabled=!ready;
+  btn.style.opacity=ready?"1":".45";
+  btn.style.cursor=ready?"pointer":"not-allowed";
+  if(prog) prog.innerHTML=ready
+    ? '✅ <b>All '+pr.total+' students done</b> — now you can Publish.'
+    : '⏳ <b>'+pr.done+'/'+pr.total+' students done, '+pr.left+' remaining</b> — Publish will appear when all marks are entered.';
 }
 function publishDirectMarks(){
   var exam=state.exams.find(function(e){return e.id===ui.resultExamId;});
@@ -3149,8 +3184,8 @@ function publishDirectMarks(){
   if(!canUploadSubject(session.role,session.teacherId,exam,sub,state.teachers,state.routine)){
     var rec=(exam.subjectResults||{})[sub.name];
     toast(rec&&rec.status==="Published"
-      ? "🔒 "+sub.name+" Published/lock — edit sudhu Admin parbe"
-      : "Eta apnar subject na — onno teacher-er subject update hobe na",true);
+      ? "🔒 "+sub.name+" is Published/locked — only Admin can edit"
+      : "This is not your subject — another teacher's subject cannot be updated",true);
     return;
   }
   var students=classStudents(activeStudents(),exam.className);
@@ -3160,13 +3195,15 @@ function publishDirectMarks(){
     return {id:st.id,mark:inp?inp.value.trim():"",absent:!!(abs&&abs.checked)};
   });
   saveMarkDraftFromDom();
+  var incomplete=entries.filter(function(e){return !e.absent&&e.mark==="";}).length;
+  if(incomplete){ toast("⏳ "+incomplete+" students remaining — enter all marks first, then Publish.",true); updatePublishGate(); return; }
   var check=validateDirectMarks(sub,students,entries);
   if(!check.ok){
     ui.subjectErrors=check.errors; ui.directErrorIds=check.badIds||{}; ui.subjectMsg="";
     renderResultSheet();
     var el=$("directEntryCard");
     if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
-    toast("❌ Vul ache — Publish hoi nai. Laal box gula thik korun.",true);
+    toast("❌ There are mistakes — not Published. Fix the red boxes.",true);
     return;
   }
   if(!exam.subjectResults) exam.subjectResults={};
@@ -3178,9 +3215,9 @@ function publishDirectMarks(){
   ui.subjectErrors=[]; ui.directErrorIds={};
   var ready=publishCombinedIfReady(exam);
   var pending=pendingSubjects(exam,state.teachers,state.routine);
-  ui.subjectMsg=sub.name+" Published 🔒 hoyeche."+(ready&&ready.allPublished
-    ? " Sob subject Published — Final Result Sheet ready!"
-    : " Partial Result Sheet dekhacche. Baki subject: "+pending.join(", "));
+  ui.subjectMsg=sub.name+" is Published 🔒."+(ready&&ready.allPublished
+    ? " All subjects Published — Final Result Sheet is ready!"
+    : " Partial Result Sheet is showing. Remaining subjects: "+pending.join(", "));
   saveLocal(); syncFirebasePart("exams");
   renderResultSheet();
   toast("✅ "+ui.subjectMsg);
@@ -3190,39 +3227,39 @@ function subjectBoardHTML(exam){
   if(!exam) return "";
   var rows=subjectPublishRows(exam,state.teachers,state.routine);
   var pending=rows.filter(function(r){return r.status!=="Published";});
-  var html='<div class="card" style="border:2px solid var(--gold)"><h3>📚 Subject-wise Result — Kun Subject Baki?</h3>'+
-  '<p class="muted" style="margin-top:0">Je jei subject-er teacher, se sudhu <b>sei subject-er sheet download</b> kore mark upload dibe. '+
-  'Upor-e <b>Direct Mark Entry</b>-te box-e mark likhei Publish kora jabe, Excel sheet optional. '+
-  'Publish hole subject <b>Published 🔒 lock</b> hoye jabe — Admin chara kew edit korte parbe na. '+
-  '<b>Jei koita subject Published hobe, sei koita diyei Result Sheet show hobe</b> — baki subject-er opekkha na.</p>'+
+  var html='<div class="card" style="border:2px solid var(--gold)"><h3>📚 Subject-wise Result — Which Subjects Are Remaining?</h3>'+
+  '<p class="muted" style="margin-top:0">Each subject teacher will download <b>only that subject\'s sheet</b> and upload the marks. '+
+  'Above, in <b>Direct Mark Entry</b>, marks can be typed in the boxes and Published; the Excel sheet is optional. '+
+  'Once Published, the subject becomes <b>Published 🔒 locked</b> — nobody except Admin can edit it. '+
+  '<b>The Result Sheet will show with however many subjects are Published</b> — no need to wait for the remaining subjects.</p>'+
   (pending.length
-    ? '<div class="banner warn">⏳ <b>Baki subject ('+pending.length+'):</b> '+esc(pending.map(function(r){return r.subject;}).join(", "))+
+    ? '<div class="banner warn">⏳ <b>Remaining subjects ('+pending.length+'):</b> '+esc(pending.map(function(r){return r.subject;}).join(", "))+
       (rows.some(function(r){return r.status==="Published";})
-        ? ' — <b>Partial Result Sheet niche dekhacche</b>, baki gula Published hole auto update hobe.</div>'
-        : ' — ekta subject Published holei Result Sheet dekhabe.</div>')
-    : '<div class="banner ok">✅ <b>Sob subject Published — Final Result Sheet</b></div>')+
+        ? ' — <b>the Partial Result Sheet is showing below</b>; it will update automatically when the rest are Published.</div>'
+        : ' — the Result Sheet will show as soon as one subject is Published.</div>')
+    : '<div class="banner ok">✅ <b>All subjects Published — Final Result Sheet</b></div>')+
   (ui.subjectMsg?'<div class="banner ok">✅ '+esc(ui.subjectMsg)+'</div>':"")+
   (ui.subjectErrors&&ui.subjectErrors.length
-    ? '<div class="banner err"><b>❌ Sheet update hoi nai — vul gula thik kore abar upload korun:</b><br>'+
+    ? '<div class="banner err"><b>❌ Sheet was not updated — fix the mistakes and upload again:</b><br>'+
       ui.subjectErrors.map(function(e){return "• "+esc(e);}).join("<br>")+'</div>' : "")+
   '<div class="tablewrap"><table><tr><th>Subject</th><th>Subject Teacher</th><th>Status</th><th>Published</th><th>Sheet</th></tr>'+
   rows.map(function(r){
     var sub=exam.subjects.find(function(x){return x.name===r.subject;});
     var mine=!isTeacher() || r.teacherIds.indexOf(session.teacherId)!==-1;
     var canUp=canUploadSubject(session.role,session.teacherId,exam,sub,state.teachers,state.routine);
-    return "<tr><td><b>"+esc(r.subject)+"</b> ("+esc(r.full)+")</td><td>"+esc(r.teacherName||"— Routine/Teacher select hoi nai")+(r.source?' <span class="muted">('+esc(r.source)+')</span>':"")+"</td><td>"+
+    return "<tr><td><b>"+esc(r.subject)+"</b> ("+esc(r.full)+")</td><td>"+esc(r.teacherName||"— Routine/Teacher not selected")+(r.source?' <span class="muted">('+esc(r.source)+')</span>':"")+"</td><td>"+
       (r.status==="Published"?'<span class="badge green">✅ Published 🔒</span>':'<span class="badge gold">⏳ Pending</span>')+
       "</td><td>"+(r.status==="Published"?esc(r.publishedBy||"")+"<br><span class='muted'>"+esc(String(r.publishedAt||"").slice(0,10))+"</span>":"—")+"</td>"+
       '<td><div class="btnrow" style="margin:0">'+
-      (mine?'<button class="btn small light" onclick="openMySubject(\''+esc(exam.id)+'\',\''+esc(r.subject)+'\')">✍️ Mark Likhi</button>'+
+      (mine?'<button class="btn small light" onclick="openMySubject(\''+esc(exam.id)+'\',\''+esc(r.subject)+'\')">✍️ Enter Marks</button>'+
       '<button class="btn small light" onclick="downloadSubjectTemplate(\''+esc(r.subject)+'\')">⬇ Excel (optional)</button>':"")+
       (canUp?'<label class="btn small light" style="margin:0">⬆ Excel Upload (optional)<input type="file" accept=".xlsx,.xls" style="display:none" onchange="uploadSubjectExcel(this,\''+esc(r.subject)+'\')"></label>':"")+
       (r.status==="Published"&&!isTeacher()
         ? '<button class="btn small red" onclick="adminUnlockSubject(\''+esc(r.subject)+'\')">🔓 Admin Unlock / Edit</button>' : "")+
       (r.status==="Published"&&(!isTeacher()||r.publishedById===session.teacherId)
-        ? '<button class="btn small red" onclick="adminDeleteSubjectSheet(\''+esc(r.subject)+'\')">🗑 Sheet Delete</button>' : "")+
-      (isTeacher()&&!mine?'<span class="muted" style="font-size:12px">Onno teacher-er subject</span>':"")+
-      (r.status==="Published"&&isTeacher()&&mine?'<span class="muted" style="font-size:12px">🔒 Lock — edit Admin parbe</span>':"")+
+        ? '<button class="btn small red" onclick="adminDeleteSubjectSheet(\''+esc(r.subject)+'\')">🗑 Delete Sheet</button>' : "")+
+      (isTeacher()&&!mine?'<span class="muted" style="font-size:12px">Another teacher\'s subject</span>':"")+
+      (r.status==="Published"&&isTeacher()&&mine?'<span class="muted" style="font-size:12px">🔒 Locked — Admin can edit</span>':"")+
       "</div></td></tr>";
   }).join("")+"</table></div></div>";
   return html;
@@ -3248,25 +3285,25 @@ function renderResultSheet(){
   var pubInfo=exam?resultPublishInfo(exam):{publishedCount:0,partial:false};
   var canPrint=legacySaved || pubInfo.publishedCount>0;
   $("page-resultsheet").innerHTML='<h2 class="page-title">Result Sheet</h2>'+
-  '<p class="sub">Exam select korun → <b>Direct Mark Entry</b>-te student list-e box-e mark likhe Publish korun. Sheet download lagbe na (Excel optional). '+
-  '<b>Jei koita subject Published, sei koita diyei</b> Grade/GPA/Position soho Result Sheet dekhabe — baki subject-er opekkha na. Sheet-e vul thakle update hobe na, vul bole dibe.'+
-  (isFinalExam(exam)?' <b>🎯 Final Exam — sob subject Published hole total/status Year Update-e auto bosbe.</b>':"")+'</p>'+
+  '<p class="sub">Select an exam → in <b>Direct Mark Entry</b>, type marks in the boxes in the student list and Publish. No sheet download is needed (Excel is optional). '+
+  '<b>With however many subjects are Published</b>, the Result Sheet will show with Grade/GPA/Position — no need to wait for the remaining subjects. If the sheet has a mistake it will not update, and it will point out the mistake.'+
+  (isFinalExam(exam)?' <b>🎯 Final Exam — when all subjects are Published, total/status will fill into Year Update automatically.</b>':"")+'</p>'+
   (ui.finalFeedMsg?'<div class="banner ok">✅ '+esc(ui.finalFeedMsg)+"</div>":"")+
   '<div class="card"><div class="field"><label>Exam</label>'+
   '<select onchange="ui.resultExamId=this.value;ui.directSubject=\'\';ui.lastResults=[];ui.subjectErrors=[];ui.directErrorIds={};ui.subjectMsg=\'\';renderResultSheet()">'+
   (visibleExams.length?visibleExams.map(function(e){
     return '<option value="'+e.id+'"'+(e.id===ui.resultExamId?" selected":"")+">"+esc(e.name)+" — "+esc(e.className)+(examTypeBadge(e)?" ("+esc(examTypeBadge(e))+")":"")+"</option>";
-  }).join(""):'<option value="">'+(isTeacher()?"Apnar subject-er kuno exam nai":"No exam yet — Exams page-e banan")+'</option>')+"</select></div>"+
+  }).join(""):'<option value="">'+(isTeacher()?"No exam for your subject":"No exam yet — create one on the Exams page")+'</option>')+"</select></div>"+
   (exam?'<p class="muted">'+(examTypeBadge(exam)?'<span class="badge '+(isFinalExam(exam)?"gold":"green")+'">'+esc(examTypeBadge(exam))+"</span> ":"")+
     'Class: '+esc(exam.className)+" &nbsp;•&nbsp; Students: "+classStudents(activeStudents(),exam.className).length+"</p>":"")+
-  (isTeacher()?"":'<div class="btnrow"><button class="btn light" onclick="ui.newExamType=\'Final Exam\';ui.editingExamId=\'\';goPage(\'exams\')">➕ Notun Final Exam banan</button></div>'+
-  '<p class="muted"><b>Admin:</b> chaile pura class-er ek sheet-eo upload dite paren (sob subject ekbare Published hobe).</p>'+
-  '<div class="btnrow"><button class="btn gold" onclick="downloadResultTemplate()">⬇ Pura Class Excel Template (Admin)</button>'+
-  '<label class="btn" style="margin:0">⬆ Pura Class Excel Upload (Admin)<input type="file" accept=".xlsx,.xls" style="display:none" onchange="uploadResultExcel(this)"></label></div>')+
+  (isTeacher()?"":'<div class="btnrow"><button class="btn light" onclick="ui.newExamType=\'Final Exam\';ui.editingExamId=\'\';goPage(\'exams\')">➕ Create New Final Exam</button></div>'+
+  '<p class="muted"><b>Admin:</b> if you wish, you can also upload one sheet for the whole class (all subjects will be Published at once).</p>'+
+  '<div class="btnrow"><button class="btn gold" onclick="downloadResultTemplate()">⬇ Whole Class Excel Template (Admin)</button>'+
+  '<label class="btn" style="margin:0">⬆ Whole Class Excel Upload (Admin)<input type="file" accept=".xlsx,.xls" style="display:none" onchange="uploadResultExcel(this)"></label></div>')+
   (canPrint&&saved.length?'<div class="btnrow"><button class="btn light" onclick="printResultCards()">🖨 Print All Result Cards</button>'+
   '<button class="btn gold" onclick="printMeritList()">🏆 Merit List Print</button>'+
   '<button class="btn" onclick="printTabulation()">📋 Tabulation Sheet Print</button></div>'
-   :(exam?'<p class="muted">🖨 Result Card / Merit / Tabulation — <b>ekta subject Published holei</b> ekhane ashbe. Baki: <b>'+
+   :(exam?'<p class="muted">🖨 Result Card / Merit / Tabulation — will appear here <b>as soon as one subject is Published</b>. Remaining: <b>'+
       esc(pendingSubjects(exam,state.teachers,state.routine).join(", ")||"—")+'</b></p>':""))+
   "</div>"+mySubjectsHTML()+directEntryHTML(exam)+subjectBoardHTML(exam)+
   '<div id="resultOut">'+(canPrint?resultSummaryHTML(saved,exam):"")+"</div>";
@@ -3288,10 +3325,10 @@ function resultSummaryHTML(records, exam){
       (r.status==="Pass"?'<span class="badge green">Pass</span>':r.status==="Fail"?'<span class="badge red">Fail</span>':'<span class="badge gold">Absent</span>')+
       '</td><td><button class="btn small light" onclick="printResultCards(\''+r.studentId+'\')">Result Card</button></td></tr>';
   }).join("")+"</table></div>"+
-  '<p class="muted">Fail/Absent student-der position hobe na.'+
-  (isFinalExam(exam)&&info.allPublished?' <b>🎯 Final Exam — ei result Final & Year Update-e auto boshe geche, alada mark likhte hobe na.</b>'
-    :isFinalExam(exam)?' <b>🎯 Final Exam — Partial sheet dekhacche, Year Update-e bosbe sob subject Published hole.</b>'
-                    :' Eta Final Exam na, tai Year Update-e bosbe na.')+"</p></div>";
+  '<p class="muted">Fail/Absent students will not get a position.'+
+  (isFinalExam(exam)&&info.allPublished?' <b>🎯 Final Exam — this result has been filled into Final &amp; Year Update automatically; no need to type marks separately.</b>'
+    :isFinalExam(exam)?' <b>🎯 Final Exam — Partial sheet is showing; it will fill into Year Update when all subjects are Published.</b>'
+                    :' This is not a Final Exam, so it will not fill into Year Update.')+"</p></div>";
 }
 
 /* ===== Subject-wise sheet: download / strict upload / publish lock ===== */
@@ -3301,17 +3338,17 @@ function downloadSubjectTemplate(subjectName){
   var sub=exam.subjects.find(function(x){return x.name===subjectName;});
   if(!sub) return;
   if(isTeacher() && subjectOwnerIds(exam,sub,state.teachers,state.routine).indexOf(session.teacherId)===-1){
-    toast("Eta apnar subject na — onno teacher-er subject sheet download hobe na",true); return;
+    toast("This is not your subject — another teacher's subject sheet cannot be downloaded",true); return;
   }
-  if(typeof ExcelJS==="undefined"){ toast("Excel library load hoi nai — internet check korun",true); return; }
+  if(typeof ExcelJS==="undefined"){ toast("Excel library did not load — check your internet",true); return; }
   var students=classStudents(activeStudents(),exam.className);
-  if(!students.length){ toast("Ei class-e student nai",true); return; }
+  if(!students.length){ toast("No students in this class",true); return; }
   var wb=new ExcelJS.Workbook(); var ws=wb.addWorksheet("Marks");
   var headers=["Student ID","Student Name","Roll","Mark ("+sub.full+")"];
   ws.mergeCells(1,1,1,headers.length);
   var title=ws.getCell(1,1);
   title.value="SUBJECT SHEET | ExamID:"+exam.id+" | "+exam.name+" | Class:"+exam.className+
-    " | Subject:"+sub.name+" | Full:"+sub.full+" | Sudu Mark ghor puron korun (Absent = A)";
+    " | Subject:"+sub.name+" | Full:"+sub.full+" | Fill in only the Mark column (Absent = A)";
   title.font={bold:true,size:11,color:{argb:"FF0B3D2E"}};
   headers.forEach(function(h,i){
     var c=ws.getCell(2,i+1); c.value=h;
@@ -3333,8 +3370,8 @@ function downloadSubjectTemplate(subjectName){
     var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
     a.download=(exam.name+"_"+exam.className+"_"+sub.name+"_Marks").replace(/[^A-Za-z0-9]+/g,"_")+".xlsx";
     a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
-    toast(sub.name+" subject sheet download hoyeche — sudu holud Mark ghor edit hobe");
-  }).catch(function(){ toast("Excel banano jai nai",true); });
+    toast(sub.name+" subject sheet downloaded — only the yellow Mark column can be edited");
+  }).catch(function(){ toast("Excel file could not be created",true); });
 }
 function publishCombinedIfReady(exam){
   var info=resultPublishInfo(exam);
@@ -3352,25 +3389,25 @@ function publishCombinedIfReady(exam){
     state.finalResults=applied.finalMap;
     var miss=finalMissingByClass(state.students,state.classes,state.finalResults);
     var missTxt=miss.rows.filter(function(r){return r.missing;})
-      .map(function(r){return r.className+": "+r.missing+" jon baki";}).join(" • ");
-    ui.finalFeedMsg="Final Exam sob subject Published — "+applied.count+
-      " student-er result Year Update-e boshe geche"+(miss.total?(" — ekhono baki: "+missTxt):" — sob class ready!");
+      .map(function(r){return r.className+": "+r.missing+" remaining";}).join(" • ");
+    ui.finalFeedMsg="Final Exam: all subjects Published — results of "+applied.count+
+      " students have been filled into Year Update"+(miss.total?(" — still remaining: "+missTxt):" — all classes are ready!");
     syncFirebasePart("finalResults");
   } else if(isFinalExam(exam) && info.partial){
-    ui.finalFeedMsg="Partial Result Sheet dekhacche ("+info.publishedCount+"/"+info.totalSubjects+
-      " subject) — Year Update-e bosbe sob subject Published hole. Baki: "+info.pending.join(", ");
+    ui.finalFeedMsg="Partial Result Sheet is showing ("+info.publishedCount+"/"+info.totalSubjects+
+      " subjects) — it will fill into Year Update when all subjects are Published. Remaining: "+info.pending.join(", ");
   }
   return info;
 }
 function partialResultBannerHTML(exam){
   var info=resultPublishInfo(exam);
   if(info.allPublished)
-    return '<div class="banner ok">✅ <b>Sob subject Published — Final Result Sheet</b></div>';
+    return '<div class="banner ok">✅ <b>All subjects Published — Final Result Sheet</b></div>';
   if(info.partial)
     return '<div class="banner warn">🟡 <b>Partial Result — '+info.publishedCount+"/"+info.totalSubjects+
-      ' subject published, baki: '+esc(info.pending.join(", "))+
-      '.</b> Total/GPA/Position sudhu published subject diye hisab.'+
-      (isFinalExam(exam)?' <b>Year Update-e bosbe sob subject Published hole.</b>':"")+"</div>";
+      ' subjects published, remaining: '+esc(info.pending.join(", "))+
+      '.</b> Total/GPA/Position are calculated from the published subjects only.'+
+      (isFinalExam(exam)?' <b>It will fill into Year Update when all subjects are Published.</b>':"")+"</div>";
   return "";
 }
 function uploadSubjectExcel(input, subjectName){
@@ -3381,11 +3418,11 @@ function uploadSubjectExcel(input, subjectName){
   if(!canUploadSubject(session.role,session.teacherId,exam,sub,state.teachers,state.routine)){
     var rec=(exam.subjectResults||{})[subjectName];
     toast(rec&&rec.status==="Published"
-      ? "🔒 "+subjectName+" Published/lock — edit sudhu Admin parbe"
-      : "Eta apnar subject na — onno teacher-er subject update hobe na",true);
+      ? "🔒 "+subjectName+" is Published/locked — only Admin can edit"
+      : "This is not your subject — another teacher's subject cannot be updated",true);
     input.value=""; return;
   }
-  if(typeof XLSX==="undefined"){ toast("Excel reader load hoi nai — internet check korun",true); return; }
+  if(typeof XLSX==="undefined"){ toast("Excel reader did not load — check your internet",true); return; }
   var reader=new FileReader();
   reader.onload=function(){
     try{
@@ -3420,7 +3457,7 @@ function uploadSubjectExcel(input, subjectName){
       if(!check.ok){
         ui.subjectErrors=check.errors; ui.subjectMsg="";
         renderResultSheet();
-        toast("❌ Sheet vul — update hoi nai. Vul gula niche dekhun.",true);
+        toast("❌ Sheet has mistakes — not updated. See the mistakes below.",true);
         return;
       }
       if(!exam.subjectResults) exam.subjectResults={};
@@ -3431,16 +3468,16 @@ function uploadSubjectExcel(input, subjectName){
       ui.subjectErrors=[];
       var ready=publishCombinedIfReady(exam);
       var pending=pendingSubjects(exam,state.teachers,state.routine);
-      ui.subjectMsg=sub.name+" Published 🔒 hoyeche."+(ready&&ready.allPublished
-        ? " Sob subject Published — Final Result Sheet ready!"
-        : " Partial Result Sheet dekhacche. Baki subject: "+pending.join(", "));
+      ui.subjectMsg=sub.name+" is Published 🔒."+(ready&&ready.allPublished
+        ? " All subjects Published — Final Result Sheet is ready!"
+        : " Partial Result Sheet is showing. Remaining subjects: "+pending.join(", "));
       saveLocal(); syncFirebasePart("exams");
       renderResultSheet();
       toast("✅ "+ui.subjectMsg);
     }catch(err){
-      ui.subjectErrors=["Excel pora jai nai — template file-tai upload korun. Vul: "+(err&&err.message||"format")];
+      ui.subjectErrors=["Excel file could not be read — upload the template file itself. Error: "+(err&&err.message||"format")];
       renderResultSheet();
-      toast("❌ Sheet format vul — update hoi nai",true);
+      toast("❌ Wrong sheet format — not updated",true);
     }
   };
   reader.readAsArrayBuffer(input.files[0]);
@@ -3450,16 +3487,16 @@ function adminDeleteSubjectSheet(subjectName){
   var exam=state.exams.find(function(e){return e.id===ui.resultExamId;});
   var rec=exam&&exam.subjectResults?exam.subjectResults[subjectName]:null;
   if(isTeacher() && (!rec || rec.publishedById!==session.teacherId)){
-    toast("Sheet delete sudhu Admin ba je teacher upload diyechen tini parben",true); return;
+    toast("Only Admin or the teacher who uploaded can delete the sheet",true); return;
   }
-  if(!confirm(subjectName+" subject-er upload kora sheet/result DELETE korben? Subject abar Pending hoye jabe, combined Result Sheet baki subject diye update hobe, notun kore upload dite parben.")) return;
+  if(!confirm("DELETE the uploaded sheet/result for "+subjectName+"? The subject will become Pending again, the combined Result Sheet will update with the remaining subjects, and you can upload again.")) return;
   adminUnlockSubject(subjectName,true,true);
 }
 function adminUnlockSubject(subjectName,skipConfirm,forceDelete){
-  if(isTeacher()&&!forceDelete){ toast("Unlock sudhu Admin parbe",true); return; }
+  if(isTeacher()&&!forceDelete){ toast("Only Admin can unlock",true); return; }
   var exam=state.exams.find(function(e){return e.id===ui.resultExamId;});
   if(!exam||!exam.subjectResults||!exam.subjectResults[subjectName]) return;
-  if(!skipConfirm && !confirm(subjectName+" subject unlock korben? Combined Result Sheet muche jabe, teacher abar sheet upload dite parbe.")) return;
+  if(!skipConfirm && !confirm("Unlock the "+subjectName+" subject? The combined Result Sheet will be cleared and the teacher can upload the sheet again.")) return;
   delete exam.subjectResults[subjectName];
   state.results=state.results.filter(function(r){return r.examId!==exam.id;});
   publishCombinedIfReady(exam); /* baki published subject diye partial sheet abar hobe */
@@ -3469,7 +3506,7 @@ function adminUnlockSubject(subjectName,skipConfirm,forceDelete){
     });
     syncFirebasePart("finalResults");
   }
-  ui.subjectMsg=subjectName+(forceDelete?" sheet delete hoyeche — notun kore upload dite parben.":" Admin unlock koreche — teacher abar mark upload dite parbe.");
+  ui.subjectMsg=subjectName+(forceDelete?" sheet deleted — you can upload again.":" unlocked by Admin — the teacher can upload marks again.");
   ui.subjectErrors=[];
   saveLocal(); syncFirebasePart("exams"); syncPortalData();
   renderResultSheet();
@@ -3477,16 +3514,16 @@ function adminUnlockSubject(subjectName,skipConfirm,forceDelete){
 }
 function downloadResultTemplate(){
   var exam=state.exams.find(function(e){return e.id===ui.resultExamId;});
-  if(!exam){ toast("Age Exams page-e exam banan",true); return; }
-  if(typeof ExcelJS==="undefined"){ toast("Excel library load hoi nai — internet check korun",true); return; }
+  if(!exam){ toast("First create an exam on the Exams page",true); return; }
+  if(typeof ExcelJS==="undefined"){ toast("Excel library did not load — check your internet",true); return; }
   var students=classStudents(activeStudents(),exam.className);
-  if(!students.length){ toast("Ei class-e student nai",true); return; }
+  if(!students.length){ toast("No students in this class",true); return; }
   var wb=new ExcelJS.Workbook();
   var ws=wb.addWorksheet("Marks");
   var headers=["Student ID","Student Name","Roll"].concat(exam.subjects.map(function(s){return s.name+" ("+s.full+")";}));
   ws.mergeCells(1,1,1,headers.length);
   var title=ws.getCell(1,1);
-  title.value=(state.settings.schoolName||"School")+" — "+exam.name+" — "+exam.className+" — Sudu mark-er ghor puron korun (Absent = A)";
+  title.value=(state.settings.schoolName||"School")+" — "+exam.name+" — "+exam.className+" — Fill in only the mark columns (Absent = A)";
   title.font={bold:true,size:12,color:{argb:"FF0B3D2E"}};
   headers.forEach(function(h,i){
     var c=ws.getCell(2,i+1); c.value=h;
@@ -3512,14 +3549,14 @@ function downloadResultTemplate(){
     a.href=URL.createObjectURL(blob);
     a.download=(exam.name+"_"+exam.className+"_Marks").replace(/[^A-Za-z0-9]+/g,"_")+".xlsx";
     a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
-    toast("Template download hoyeche — sudu holud mark-er ghor edit hobe");
-  }).catch(function(){ toast("Excel banano jai nai",true); });
+    toast("Template downloaded — only the yellow mark columns can be edited");
+  }).catch(function(){ toast("Excel file could not be created",true); });
 }
 function uploadResultExcel(input){
-  if(isTeacher()){ toast("Pura class sheet sudhu Admin upload dite parbe — teacher nijer subject sheet din",true); input.value=""; return; }
+  if(isTeacher()){ toast("Only Admin can upload the whole-class sheet — teachers, please submit your own subject sheet",true); input.value=""; return; }
   var exam=state.exams.find(function(e){return e.id===ui.resultExamId;});
   if(!exam||!input.files[0]) return;
-  if(typeof XLSX==="undefined"){ toast("Excel reader load hoi nai — internet check korun",true); return; }
+  if(typeof XLSX==="undefined"){ toast("Excel reader did not load — check your internet",true); return; }
   var reader=new FileReader();
   reader.onload=function(){
     try{
@@ -3532,13 +3569,13 @@ function uploadResultExcel(input){
           if(String(cell).trim().toLowerCase()==="student id"){ headerIdx=i; idCol=j; }
         });
       });
-      if(headerIdx===-1){ toast("Excel-e 'Student ID' column pawa jai nai — template file-tai upload korun",true); return; }
+      if(headerIdx===-1){ toast("'Student ID' column was not found in the Excel file — upload the template file itself",true); return; }
       var header=rows[headerIdx].map(function(h){return String(h).trim();});
       exam.subjects.forEach(function(sub){
         var col=header.findIndex(function(h){ return h.replace(/\s*\(\d+\)\s*$/,"")===sub.name; });
         subjCols.push(col);
       });
-      if(subjCols.indexOf(-1)!==-1){ toast("Subject column mile nai — ei exam-er template upload korun",true); return; }
+      if(subjCols.indexOf(-1)!==-1){ toast("Subject columns do not match — upload this exam's template",true); return; }
       var classList=classStudents(activeStudents(),exam.className);
       var allErrors=[], subjectMarks={};
       exam.subjects.forEach(function(sub,si){
@@ -3557,7 +3594,7 @@ function uploadResultExcel(input){
       if(allErrors.length){
         ui.subjectErrors=allErrors; ui.subjectMsg="";
         renderResultSheet();
-        toast("❌ Sheet vul — update hoi nai. Vul gula niche dekhun.",true);
+        toast("❌ Sheet has mistakes — not updated. See the mistakes below.",true);
         return;
       }
       ui.subjectErrors=[];
@@ -3588,17 +3625,17 @@ function uploadResultExcel(input){
         state.finalResults=applied.finalMap;
         var miss=finalMissingByClass(state.students,state.classes,state.finalResults);
         var missTxt=miss.rows.filter(function(r){return r.missing;})
-          .map(function(r){return r.className+": "+r.missing+" jon baki";}).join(" • ");
-        feedMsg="Final Exam sheet theke "+applied.count+" student-er result Year Update-e boshe geche"+
-          (miss.total?(" — ekhono baki: "+missTxt):" — sob class-er result ready!");
+          .map(function(r){return r.className+": "+r.missing+" remaining";}).join(" • ");
+        feedMsg="Results of "+applied.count+" students from the Final Exam sheet have been filled into Year Update"+
+          (miss.total?(" — still remaining: "+missTxt):" — results of all classes are ready!");
         ui.finalFeedMsg=feedMsg;
         syncFirebasePart("finalResults");
       } else ui.finalFeedMsg="";
       saveLocal(); syncFirebasePart("exams");
       records.forEach(function(r){ sheetUpsert("Results",r); });
       renderResultSheet();
-      toast(feedMsg||(records.length+" student-er result ready — Grade/GPA/Position hisab hoye geche"));
-    }catch(err){ toast("Excel pora jai nai — template file check korun",true); }
+      toast(feedMsg||("Results of "+records.length+" students are ready — Grade/GPA/Position calculated"));
+    }catch(err){ toast("Excel file could not be read — check the template file",true); }
   };
   reader.readAsArrayBuffer(input.files[0]);
   input.value="";
@@ -3609,7 +3646,7 @@ function resultPrintGate(){
   var saved=state.results.filter(function(r){return r.examId===exam.id;});
   var legacy=saved.length && !(exam.subjectResults&&Object.keys(exam.subjectResults).length);
   if(resultPublishInfo(exam).publishedCount>0||legacy) return true;
-  toast("⏳ Ekta subject-o Published hoi nai — age ekta subject-er mark Publish korun",true);
+  toast("⏳ No subject is Published yet — first Publish the marks of one subject",true);
   return false;
 }
 function printResultCards(singleId){
@@ -3617,7 +3654,7 @@ function printResultCards(singleId){
   var exam=state.exams.find(function(e){return e.id===ui.resultExamId;});
   var records=state.results.filter(function(r){return r.examId===ui.resultExamId;});
   if(singleId) records=records.filter(function(r){return r.studentId===singleId;});
-  if(!exam||!records.length){ toast("Result nai — age Excel upload korun",true); return; }
+  if(!exam||!records.length){ toast("No result yet — first upload the Excel file",true); return; }
   records=records.slice().sort(function(a,b){return (Number(a.roll)||0)-(Number(b.roll)||0);});
   printHTML(records.map(function(r){
     var s=studentById(r.studentId)||{};
@@ -3647,38 +3684,38 @@ function renderFinal(){
   /* Class 10 / last class-er result lagbe na — missing hisabe dhora hobe na. */
   var missingList=activeStudentsFinal.filter(function(s){if(s.className===lastClassFinal)return false;var f=state.finalResults[s.id];return !(f&&f.status&&!((f.status==="Pass"||f.status==="Fail")&&(f.total===null||f.total===undefined||f.total==="")));});
   var missing=missingList.length;
-  var missingByClass=state.classes.map(function(c){var n=missingList.filter(function(s){return s.className===c;}).length;return n?esc(c)+": "+n+" jon":"";}).filter(Boolean).join(" • ");
+  var missingByClass=state.classes.map(function(c){var n=missingList.filter(function(s){return s.className===c;}).length;return n?esc(c)+": "+n+" student(s)":"";}).filter(Boolean).join(" • ");
   $("page-final").innerHTML='<h2 class="page-title">Final Result & Year Update</h2>'+
-  '<p class="sub"><b>🎯 Final Exam Result Sheet upload dilei total/status ekhane auto boshe jabe — alada kore mark likhte hobe na.</b> Niche manual likha sudhu fallback. Pass student-ra total onujayi notun roll peye porer class-e uthbe. Fail/Absent same class-e thakbe, roll hobe sobar seshe. Last class ("+esc(lastClassFinal)+")-er <b>result lagbe na</b> — result charai Year Update hobe, student-ra Board List-e year diye save thakbe.</p>'+
+  '<p class="sub"><b>🎯 Uploading the Final Exam Result Sheet will automatically fill the total/status here — no need to type marks separately.</b> Manual entry below is only a fallback. Pass students will move to the next class with a new roll by total. Fail/Absent will stay in the same class, with rolls at the very end. Last class ("+esc(lastClassFinal)+") <b>result is not needed</b> — Year Update will run without it, and the students will be saved in the Board List by year.</p>'+
   (ui.finalFeedMsg?'<div class="banner ok">✅ '+esc(ui.finalFeedMsg)+"</div>":"")+
   '<div class="btnrow"><button class="btn gold" onclick="goFinalResultSheet()">⬆ Final Exam Result Sheet Upload</button></div>'+
   '<div class="card"><div class="grid g2">'+
   '<div class="field"><label>Class</label><select onchange="ui.finalClass=this.value;renderFinal()">'+classOptions(ui.finalClass)+"</select></div>"+
-  '<div class="field"><label>Final Exam sheet theke abar load korun (optional)</label><div style="display:flex;gap:8px">'+
+  '<div class="field"><label>Load again from the Final Exam sheet (optional)</label><div style="display:flex;gap:8px">'+
   '<select id="final-exam" style="flex:1">'+(classExams.length?classExams.map(function(e){
-      return '<option value="'+e.id+'">🎯 '+esc(e.name)+"</option>";}).join(""):'<option value="">Ei class-er Final Exam nai — dropdown-e Final Exam select kore banan</option>')+"</select>"+
+      return '<option value="'+e.id+'">🎯 '+esc(e.name)+"</option>";}).join(""):'<option value="">No Final Exam for this class — select Final Exam in the dropdown and create one</option>')+"</select>"+
   '<button class="btn light" onclick="loadFinalFromExam()">Load</button></div></div></div>'+
   '<div class="tablewrap"><table><tr><th>Roll</th><th>Name</th><th>Total Marks</th><th>Status</th><th>Source</th><th>New Roll Preview</th></tr>'+
   (list.length?list.map(function(s){
     var f=state.finalResults[s.id]||{};
     return "<tr><td><b>"+esc(s.roll)+"</b></td><td><button class='namebtn' onclick=\"openStudentProfile('"+s.id+"')\">"+esc(s.name)+"</button>"+
-      (s.status==="Left"?' <span class="badge red">Left — Year Update-e remove</span>':"")+"</td>"+
-      '<td><input type="number" min="0" style="max-width:130px" id="fin-total-'+s.id+'" value="'+(f.total!=null?esc(f.total):"")+'" placeholder="'+(isLastClassFinal?"Lagbe na":"")+'" '+((s.status==="Left"||isLastClassFinal)?"disabled":"")+'></td>'+
+      (s.status==="Left"?' <span class="badge red">Left — removed at Year Update</span>':"")+"</td>"+
+      '<td><input type="number" min="0" style="max-width:130px" id="fin-total-'+s.id+'" value="'+(f.total!=null?esc(f.total):"")+'" placeholder="'+(isLastClassFinal?"Not needed":"")+'" '+((s.status==="Left"||isLastClassFinal)?"disabled":"")+'></td>'+
       '<td><select id="fin-status-'+s.id+'" style="max-width:140px" '+((s.status==="Left"||isLastClassFinal)?"disabled":"")+">"+
       '<option value="">— Select —</option>'+
       ["Pass","Fail","Absent"].map(function(st){return '<option'+(f.status===st?" selected":"")+">"+st+"</option>";}).join("")+
-      '</select></td><td>'+(f.source?'<span class="badge '+(f.source==="Final Exam sheet"?"gold":"green")+'">'+esc(f.source==="Final Exam sheet"?"🎯 Final Exam sheet":"✍ Manually likha")+"</span>":'<span class="muted">—</span>')+
+      '</select></td><td>'+(f.source?'<span class="badge '+(f.source==="Final Exam sheet"?"gold":"green")+'">'+esc(f.source==="Final Exam sheet"?"🎯 Final Exam sheet":"✍ Entered manually")+"</span>":'<span class="muted">—</span>')+
       '</td><td id="fin-preview-'+s.id+'">'+finalPreviewText(s)+"</td></tr>";
   }).join(""):'<tr><td colspan="6" class="muted">No students in this class.</td></tr>')+"</table></div>"+
-  (isLastClassFinal?'<p class="muted">🎓 '+esc(lastClassFinal)+'-er result save korte hobe na.</p>'
+  (isLastClassFinal?'<p class="muted">🎓 '+esc(lastClassFinal)+' result does not need to be saved.</p>'
     :'<div class="btnrow"><button class="btn gold" onclick="saveFinal()">💾 Save Final Result ('+esc(ui.finalClass)+")</button></div>")+"</div>"+
   '<div class="card" style="border:2px solid var(--gold)"><h3>🎯 Year Update — Academic Year '+esc(state.settings.academicYear)+" → "+esc(nextAcademicYear(state.settings.academicYear))+"</h3>"+
-  (!activeStudentsFinal.length?'<div class="banner warn"><b>Student nai — Year Update hobe na.</b> Age admission korun.</div>'
-    :missing?'<div class="banner warn"><b>'+missing+' student-er final result baki ache</b> ('+missingByClass+'). <b>'+esc(lastClassFinal)+' chara baki sob result update dilei Year Update hobe</b> — ekhon button bondho ache. '+esc(lastClassFinal)+'-er result lagbe na.</div>'
-          :'<div class="banner ok">Year Update ready — '+esc(lastClassFinal)+'-er result lagbe na, baki class-er result ready. Password lagbe.</div>')+
-  "<p class='muted'>Year Update-e <b>password lagbe</b>. Year Update-er age auto backup (JSON) download hobe. Pass → porer class-e merit roll, Fail/Absent → same class-e seshe roll, last class ("+esc(lastClassFinal)+") sobai result charai Board List/Archive-e year diye jabe, Left → remove/archive, prothom class khali hobe (sudu repeaters thakbe).</p>"+
+  (!activeStudentsFinal.length?'<div class="banner warn"><b>No students — Year Update cannot run.</b> First add admissions.</div>'
+    :missing?'<div class="banner warn"><b>'+missing+' student(s) still missing final results</b> ('+missingByClass+'). <b>Except '+esc(lastClassFinal)+', update all the remaining results and Year Update will run</b> — the button is disabled for now. '+esc(lastClassFinal)+' result is not needed.</div>'
+          :'<div class="banner ok">Year Update is ready — '+esc(lastClassFinal)+' result is not needed, and the other classes\' results are ready. A password is required.</div>')+
+  "<p class='muted'>Year Update requires a <b>password</b>. An automatic backup (JSON) will download before Year Update. Pass → merit roll in the next class, Fail/Absent → roll at the end of the same class, last class ("+esc(lastClassFinal)+") all go to the Board List/Archive by year without a result, Left → remove/archive, and the first class becomes empty (only repeaters remain).</p>"+
   '<div class="btnrow"><button class="btn light" onclick="previewYearUpdate()">👀 Preview Year Update</button>'+
-  '<button class="btn red" onclick="doYearUpdate()" '+((missing||!activeStudentsFinal.length)?'disabled style="opacity:.45;cursor:not-allowed"':"")+'>🎯 YEAR UPDATE korun</button></div>'+
+  '<button class="btn red" onclick="doYearUpdate()" '+((missing||!activeStudentsFinal.length)?'disabled style="opacity:.45;cursor:not-allowed"':"")+'>🎯 Run YEAR UPDATE</button></div>'+
   '<div id="yearPreview" style="margin-top:12px"></div></div>'+boardListHTML();
 }
 function goFinalResultSheet(){
@@ -3686,7 +3723,7 @@ function goFinalResultSheet(){
   if(finals.length) ui.resultExamId=finals[finals.length-1].id;
   else ui.newExamType="Final Exam";
   goPage(finals.length?"resultsheet":"exams");
-  if(!finals.length) toast("Age Exam Type dropdown theke Final Exam select kore exam banan, tarpor sheet upload korun");
+  if(!finals.length) toast("First select Final Exam from the Exam Type dropdown and create the exam, then upload the sheet");
 }
 function boardYears(){
   var years={};
@@ -3717,12 +3754,12 @@ function boardRows(){
 function boardListHTML(){
   var lastClass=state.classes[state.classes.length-1]||"Class 10";
   var b=boardRows();
-  return '<div class="card" style="border:2px solid var(--gold)"><h3>🎓 '+esc(lastClass)+' Board List (Year onujayi)</h3>'+
-  '<p class="muted">'+esc(lastClass)+' student-ra <b>result charai</b> Year Update-er por <b>year diye alada Board List-e save</b> thakbe.'+
-  (b.preview?' <b>Preview:</b> Year Update-e Board List-e jabe, result lagbe na.':"")+"</p>"+
+  return '<div class="card" style="border:2px solid var(--gold)"><h3>🎓 '+esc(lastClass)+' Board List (by Year)</h3>'+
+  '<p class="muted">'+esc(lastClass)+' students will be <b>saved in a separate Board List by year</b> after Year Update, <b>without a result</b>.'+
+  (b.preview?' <b>Preview:</b> will go to the Board List at Year Update; no result is needed.':"")+"</p>"+
   '<div class="grid g2"><div class="field"><label>Year</label><select onchange="ui.boardYear=this.value;renderFinal()">'+
     boardYears().map(function(y){return '<option value="'+esc(y)+'"'+(y===b.year?" selected":"")+">"+esc(y)+"</option>";}).join("")+"</select></div>"+
-  '<div class="field"><label>Search (Naam / ID / Guardian Mobile)</label><input value="'+esc(ui.boardSearch)+'" placeholder="Search..." onchange="ui.boardSearch=this.value;renderFinal()"></div></div>'+
+  '<div class="field"><label>Search (Name / ID / Guardian Mobile)</label><input value="'+esc(ui.boardSearch)+'" placeholder="Search..." onchange="ui.boardSearch=this.value;renderFinal()"></div></div>'+
   '<div class="btnrow"><button class="btn gold" onclick="printBoardList()">🖨 Print / PDF Board List</button>'+
   '<button class="btn light" onclick="downloadBoardCSV()">⬇ Excel/CSV Download</button></div>'+
   '<div class="tablewrap"><table><tr><th>Roll</th><th>Name</th><th>Student ID</th><th>Guardian Mobile</th><th>Total</th><th>Grade</th><th>Status</th></tr>'+
@@ -3730,14 +3767,14 @@ function boardListHTML(){
     return "<tr><td><b>"+esc(a.roll)+"</b></td><td>"+esc(a.name)+"</td><td>"+esc(a.studentId)+"</td><td>"+esc(a.guardianPhone||"—")+
       "</td><td>"+(a.status==="Absent"?"Absent":esc(a.total!=null?a.total:"—"))+"</td><td><b>"+esc(a.grade||"—")+"</b></td><td>"+
       (a.status==="Board / Completed"?'<span class="badge green">Board / Completed</span>':a.status==="Pass"?'<span class="badge green">Pass</span>':a.status==="Fail"?'<span class="badge red">Fail</span>':'<span class="badge gold">'+esc(a.status||"—")+'</span>')+"</td></tr>";
-  }).join(""):'<tr><td colspan="7" class="muted">Ei year-e Board List khali — Year Update dile '+esc(lastClass)+' student-ra result charai ekhane year diye save hobe.</td></tr>')+
+  }).join(""):'<tr><td colspan="7" class="muted">The Board List is empty for this year — after Year Update, '+esc(lastClass)+' students will be saved here by year, without a result.</td></tr>')+
   "</table></div></div>";
 }
 function printBoardList(){
   var b=boardRows(), lastClass=state.classes[state.classes.length-1]||"Class 10";
-  if(!b.rows.length){ toast("Board List khali",true); return; }
+  if(!b.rows.length){ toast("Board List is empty",true); return; }
   printHTML(schoolHeaderHTML()+'<div class="p-title">'+esc(lastClass)+' Board List — '+esc(b.year)+
-    (b.preview?" (Preview — Year Update-e Board List-e jabe, result lagbe na)":"")+"</div>"+
+    (b.preview?" (Preview — will go to the Board List at Year Update; no result is needed)":"")+"</div>"+
     '<table class="p-table"><tr><th>Roll</th><th>Name</th><th>Student ID</th><th>Guardian Mobile</th><th>Total</th><th>Grade</th><th>Status</th></tr>'+
     b.rows.map(function(a){return "<tr><td>"+esc(a.roll)+"</td><td>"+esc(a.name)+"</td><td>"+esc(a.studentId)+"</td><td>"+
       esc(a.guardianPhone||"—")+"</td><td>"+(a.status==="Absent"?"Absent":esc(a.total!=null?a.total:"—"))+"</td><td>"+
@@ -3746,7 +3783,7 @@ function printBoardList(){
 }
 function downloadBoardCSV(){
   var b=boardRows();
-  if(!b.rows.length){ toast("Board List khali",true); return; }
+  if(!b.rows.length){ toast("Board List is empty",true); return; }
   var lines=[["Year","Class","Roll","Name","Student ID","Guardian Mobile","Total","Grade","Status"].join(",")];
   b.rows.forEach(function(a){
     lines.push([b.year,a.className,a.roll,'"'+String(a.name||"").replace(/"/g,'""')+'"',a.studentId,
@@ -3762,10 +3799,10 @@ function finalPreviewText(s){
   var f=state.finalResults[s.id];
   if(s.status==="Left") return '<span class="badge red">Remove/Archive</span>';
   if(s.className===state.classes[state.classes.length-1])
-    return '<span class="badge green">🎓 Board List-e jabe — result lagbe na</span>';
+    return '<span class="badge green">🎓 Will go to the Board List — no result needed</span>';
   if(!f||!f.status) return '<span class="muted">—</span>';
-  if(f.status==="Fail") return '<span class="badge red">Fail — same class, seshe roll</span>';
-  if(f.status==="Absent") return '<span class="badge gold">Absent — same class, seshe roll</span>';
+  if(f.status==="Fail") return '<span class="badge red">Fail — same class, roll at the end</span>';
+  if(f.status==="Absent") return '<span class="badge gold">Absent — same class, roll at the end</span>';
   var idx=state.classes.indexOf(s.className);
   if(idx===state.classes.length-1) return '<span class="badge green">Passed Out → Archive '+esc(state.settings.academicYear)+"</span>";
   var passList=classStudents(state.students,s.className).filter(function(x){
@@ -3776,7 +3813,7 @@ function finalPreviewText(s){
 }
 function saveFinal(){
   if(ui.finalClass===state.classes[state.classes.length-1]){
-    toast(ui.finalClass+"-er result lagbe na — Year Update-e Board List-e jabe"); return;
+    toast(ui.finalClass+" result is not needed — students will go to the Board List at Year Update"); return;
   }
   var bad=null;
   classStudents(state.students,ui.finalClass).forEach(function(s){
@@ -3784,7 +3821,7 @@ function saveFinal(){
     var st=val("fin-status-"+s.id);
     if((st==="Pass"||st==="Fail")&&val("fin-total-"+s.id)==="") bad=s;
   });
-  if(bad){ toast(bad.name+" — Pass/Fail hole Total Marks dite hobe",true); return; }
+  if(bad){ toast(bad.name+" — Total Marks must be given for Pass/Fail",true); return; }
   classStudents(state.students,ui.finalClass).forEach(function(s){
     if(s.status==="Left") return;
     var status=val("fin-status-"+s.id);
@@ -3795,17 +3832,17 @@ function saveFinal(){
   toast("Final result saved — "+ui.finalClass);
 }
 function loadFinalFromExam(){
-  var examId=val("final-exam"); if(!examId){ toast("Exam select korun",true); return; }
+  var examId=val("final-exam"); if(!examId){ toast("Select an exam",true); return; }
   var records=state.results.filter(function(r){return r.examId===examId;});
-  if(!records.length){ toast("Ei exam-er result upload kora nai — Result Sheet page theke upload korun",true); return; }
+  if(!records.length){ toast("This exam's result has not been uploaded — upload it from the Result Sheet page",true); return; }
   var exam=state.exams.find(function(e){return e.id===examId;});
   if(exam && !resultPublishInfo(exam).allPublished){
     var inf=resultPublishInfo(exam);
-    toast("Partial result diye Year Update hobe na — sob subject Published lagbe. Baki: "+inf.pending.join(", "),true); return;
+    toast("Year Update cannot run with a partial result — all subjects must be Published. Remaining: "+inf.pending.join(", "),true); return;
   }
   var applied=applyFinalSheet(state.finalResults,exam,records);
   state.finalResults=applied.finalMap;
-  ui.finalFeedMsg="Final Exam sheet theke "+applied.count+" student-er result Year Update-e boshe geche";
+  ui.finalFeedMsg="Results of "+applied.count+" students from the Final Exam sheet have been filled into Year Update";
   saveLocal(); syncFirebasePart("finalResults"); renderFinal();
   toast(ui.finalFeedMsg);
 }
@@ -3816,21 +3853,21 @@ function previewYearUpdate(){
   box.innerHTML=state.classes.map(function(c){
     var list=classStudents(res.students,c);
     return "<h4>"+esc(c)+" ("+list.length+")</h4><p>"+
-      (list.map(function(s){return esc(s.roll)+". "+esc(s.name);}).join(" &nbsp;•&nbsp; ")||'<span class="muted">Khali — new admission-er jonno ready</span>')+"</p>";
+      (list.map(function(s){return esc(s.roll)+". "+esc(s.name);}).join(" &nbsp;•&nbsp; ")||'<span class="muted">Empty — ready for new admissions</span>')+"</p>";
   }).join("")+"<h4>Archive ("+res.archive.length+")</h4><p>"+
     (res.archive.map(function(a){return esc(a.name)+" ("+esc(a.className)+", "+esc(a.reason)+")";}).join(" &nbsp;•&nbsp; ")||"—")+"</p>";
 }
 function doYearUpdate(){
   var res=yearUpdateLogic(state.students,state.classes,state.finalResults,state.settings.academicYear);
   if(res.error){ toast(res.error,true); previewYearUpdate(); return; }
-  var pw=prompt("Year Update password din:");
+  var pw=prompt("Enter the Year Update password:");
   if(pw===null) return;
   if(pw.trim().toUpperCase()!=="SSMANAGEMENT" &&
      !(licence && licence.passwordHash && pinHash(pw)===licence.passwordHash)){
-    toast("Password vul — Year Update hoi nai",true); return;
+    toast("Wrong password — Year Update did not run",true); return;
   }
   exportBackup("before-year-update");
-  if(!confirm("YEAR UPDATE confirm korun?\n\n• Pass student-ra porer class-e uthbe (merit roll)\n• Fail/Absent same class-e seshe roll pabe\n• Last class (Class 10) sobai result charai Board List-e year diye jabe, Left student-ra Archive-e jabe\n• Academic Year "+state.settings.academicYear+" → "+nextAcademicYear(state.settings.academicYear)+"\n\nBackup download hoyeche. Eta ferano jabe na.")) return;
+  if(!confirm("Confirm YEAR UPDATE?\n\n• Pass students will move to the next class (merit roll)\n• Fail/Absent will get rolls at the end of the same class\n• Last class (Class 10): everyone will go to the Board List by year without a result; Left students will go to the Archive\n• Academic Year "+state.settings.academicYear+" → "+nextAcademicYear(state.settings.academicYear)+"\n\nThe backup has been downloaded. This cannot be undone.")) return;
   state.students=res.students;
   state.archive=state.archive.concat(res.archive);
   state.settings.academicYear=nextAcademicYear(state.settings.academicYear);
@@ -3840,7 +3877,7 @@ function doYearUpdate(){
   sheetReplaceAll("Archive",state.archive);
   syncFirebasePart("settings"); syncFirebasePart("finalResults");
   renderFinal();
-  toast("🎉 Year Update complete! Notun Academic Year: "+state.settings.academicYear);
+  toast("🎉 Year Update complete! New Academic Year: "+state.settings.academicYear);
 }
 
 /* ================= FEES ================= */
@@ -3858,7 +3895,7 @@ function renderFees(){
     var fee=Number(state.settings.feeByClass[s.className]||0);
     return fee>0 && feePaid(s.id,ui.feeMonth)<fee;
   }).length;
-  $("page-fees").innerHTML='<h2 class="page-title">Monthly Fees</h2><p class="sub">Class onujayi monthly fee Settings-e set korun. Payment nile A4 receipt print hobe QR soho.</p>'+
+  $("page-fees").innerHTML='<h2 class="page-title">Monthly Fees</h2><p class="sub">Set the monthly fee by class in Settings. When you collect a payment, an A4 receipt will print with a QR code.</p>'+
   '<div class="card"><div class="grid g2">'+
   '<div class="field"><label>Month</label><input type="month" value="'+ui.feeMonth+'" onchange="ui.feeMonth=this.value;renderFees()"></div>'+
   '<div class="field"><label>Class</label><select onchange="ui.feeClass=this.value;renderFees()">'+classOptions(ui.feeClass,true)+"</select></div></div>"+
@@ -3880,7 +3917,7 @@ function renderFees(){
       return "<tr><td>"+esc(f.receiptNo)+"</td><td>"+esc(f.studentName)+"</td><td>"+esc(f.className)+" / "+esc(f.roll)+
         "</td><td>৳ "+Number(f.amount).toLocaleString()+"</td><td>"+esc(f.date)+"</td><td>"+esc(f.method)+
         '</td><td><button class="btn small light" onclick="printReceipt(\''+f.id+'\')">Receipt</button></td></tr>';
-    }).join(""):'<tr><td colspan="7" class="muted">Ei month-e payment nai.</td></tr>')+"</table></div></div>";
+    }).join(""):'<tr><td colspan="7" class="muted">No payments this month.</td></tr>')+"</table></div></div>";
 }
 function collectFee(studentId){
   var s=studentById(studentId); if(!s) return;
@@ -3895,7 +3932,7 @@ function collectFee(studentId){
 }
 function saveFee(studentId){
   var s=studentById(studentId); var amount=Number(val("fee-amount"))||0;
-  if(!s||amount<=0){ toast("Sothik amount din",true); return; }
+  if(!s||amount<=0){ toast("Enter a valid amount",true); return; }
   var fee={id:uid("FEE"),receiptNo:"RCP-"+Date.now().toString().slice(-8),studentId:s.id,studentName:s.name,
     className:s.className,roll:s.roll,month:ui.feeMonth,amount:amount,date:todayStr(),method:val("fee-method")};
   state.fees.push(fee); persist("Fees",fee); closeModal(); renderFees();
@@ -3919,7 +3956,7 @@ function printReceipt(feeId){
 
 /* ================= NOTICES ================= */
 function renderNotices(){
-  $("page-notices").innerHTML='<h2 class="page-title">Notice Board</h2><p class="sub">Notice sob device-e live dekhabe.</p>'+
+  $("page-notices").innerHTML='<h2 class="page-title">Notice Board</h2><p class="sub">Notices will show live on all devices.</p>'+
   '<div class="card"><h3>New Notice</h3>'+
   '<div class="field"><label>Title</label><input id="nt-title"></div>'+
   '<div class="field"><label>Details</label><textarea id="nt-body"></textarea></div>'+
@@ -3944,7 +3981,7 @@ function deleteNotice(id){
 var logoData="";
 function renderSettings(){
   var s=state.settings; logoData=s.logo||"";
-  $("page-settings").innerHTML='<h2 class="page-title">Settings</h2><p class="sub">School profile, class list, fee, connection setup ar backup — sob ekhane.</p>'+
+  $("page-settings").innerHTML='<h2 class="page-title">Settings</h2><p class="sub">School profile, class list, fees, connection setup and backup — everything is here.</p>'+
   '<div class="card"><h3>🏫 School Profile</h3><div class="grid g2">'+
   '<div class="field"><label>School / Institution Name</label><input id="st-name" value="'+esc(s.schoolName)+'"></div>'+
   '<div class="field"><label>Address</label><input id="st-address" value="'+esc(s.address)+'"></div>'+
@@ -3969,19 +4006,19 @@ function renderSettings(){
     return '<div class="field"><label>'+esc(c)+'</label><input type="number" min="0" id="fee-'+esc(c)+'" value="'+Number(s.feeByClass[c]||0)+'"></div>';
   }).join("")+'</div><button class="btn gold" onclick="saveFees()">💾 Save Fees</button></div>'+
   '<div class="card" style="border:2px solid var(--gold)"><h3>🏫 School Code & Guardian Access</h3>'+
-  '<p class="muted">Guardian-ke <b>School Code + Student ID + tar nijer mobile number</b> diben. '+
-  '<b>⚠️ Licence Key guardian-ke kokhono diben na</b> — licence key sudhu admin-er kache thakbe, key pele se sob dekhte parbe.</p>'+
+  '<p class="muted">Give the guardian the <b>School Code + Student ID + their own mobile number</b>. '+
+  '<b>⚠️ Never give the Licence Key to a guardian</b> — the licence key stays only with Admin; anyone who gets the key can see everything.</p>'+
   '<div class="grid g2"><div class="field"><label>School Code</label>'+
   '<input id="st-schoolcode" value="'+esc(s.schoolCode||"")+'" placeholder="'+esc(suggestSchoolCode(s.schoolName)||"e.g. RUHS")+'" style="text-transform:uppercase"></div>'+
-  '<div class="field"><label>Admission Link (guardian-er jonno)</label>'+
-  '<input readonly value="'+esc(admissionLink()||"Age School Code save korun")+'"></div></div>'+
+  '<div class="field"><label>Admission Link (for guardians)</label>'+
+  '<input readonly value="'+esc(admissionLink()||"Save the School Code first")+'"></div></div>'+
   '<div class="btnrow"><button class="btn gold" onclick="saveSchoolCodeFromSettings()">💾 Save School Code</button>'+
   '<button class="btn light" onclick="copyAdmissionLink()">📋 Copy Admission Link</button>'+
   '<button class="btn light" onclick="syncGuardianData(true)">🔄 Guardian Data Update</button></div>'+
-  '<p class="muted">Guardian login-e lagbe: <b>School Code</b> ('+esc(normalizeSchoolCode(s.schoolCode)||"ekhono set hoi nai")+') + <b>Student ID</b> + <b>Guardian Mobile</b>. '+
-  'Guardian sudhu nijer sontan-er attendance, result ar fee dekhte parbe.</p></div>'+
+  '<p class="muted">Guardian login needs: <b>School Code</b> ('+esc(normalizeSchoolCode(s.schoolCode)||"not set yet")+') + <b>Student ID</b> + <b>Guardian Mobile</b>. '+
+  'A guardian can see only their own child\'s attendance, results and fees.</p></div>'+
   '<div class="card"><h3>🔐 Admin PIN & Backup</h3>'+
-  '<p class="muted">PIN set korle Settings, Delete ar Year Update-e PIN lagbe. '+(s.adminPinHash?"<b>PIN set kora ache.</b>":"PIN set kora nai.")+'</p>'+
+  '<p class="muted">If a PIN is set, the PIN will be required for Settings, Delete and Year Update. '+(s.adminPinHash?"<b>PIN is set.</b>":"PIN is not set.")+'</p>'+
   '<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="new-pin" type="password" inputmode="numeric" placeholder="New PIN (4-8 digit)" style="max-width:220px">'+
   '<button class="btn light" onclick="setPin()">Set PIN</button>'+
   (s.adminPinHash?'<button class="btn light" onclick="removePin()">Remove PIN</button>':"")+"</div>"+
@@ -3989,7 +4026,7 @@ function renderSettings(){
   '<label class="btn light" style="margin:0">⬆ Import Backup<input type="file" accept=".json" style="display:none" onchange="importBackup(this)"></label>'+
   '<button class="btn gold" onclick="installApp()">📲 App Download / Install</button>'+
   '<button class="btn red" onclick="logoutLicence()">🔑 Logout Licence</button></div>'+
-  '<p class="muted">Archive-e ache '+state.archive.length+' student (passed out / left, year onujayi save kora ache).</p></div>';
+  '<p class="muted">The Archive has '+state.archive.length+' student(s) (passed out / left, saved by year).</p></div>';
 }
 function logoPicked(input){
   if(!input.files[0]) return;
@@ -4005,17 +4042,17 @@ function saveProfile(){
 }
 function saveSchoolCodeFromSettings(){
   var code=normalizeSchoolCode(val("st-schoolcode"))||suggestSchoolCode(state.settings.schoolName);
-  if(!code){ toast("School Code din (e.g. RUHS)",true); return; }
+  if(!code){ toast("Enter a School Code (e.g. RUHS)",true); return; }
   saveSchoolCodeValue(code).then(function(ok){ if(ok) renderSettings(); });
 }
 function addClass(){
   var name=val("new-class"); if(!name) return;
-  if(state.classes.indexOf(name)!==-1){ toast("Ei class age thekei ache",true); return; }
+  if(state.classes.indexOf(name)!==-1){ toast("This class already exists",true); return; }
   state.classes.push(name); saveLocal(); syncFirebasePart("classes"); renderSettings(); toast("Class added: "+name);
 }
 function removeClass(i){
   var c=state.classes[i];
-  if(state.students.some(function(s){return s.className===c;})){ toast(c+"-e student ache — age student soran",true); return; }
+  if(state.students.some(function(s){return s.className===c;})){ toast(c+" has students — move the students first",true); return; }
   if(!confirm("Remove class "+c+"?")) return;
   state.classes.splice(i,1); saveLocal(); syncFirebasePart("classes"); renderSettings();
 }
@@ -4035,31 +4072,31 @@ function saveConfig(){
   config.sheetUrl=val("cfg-sheet")||DEFAULT_SHEET; config.firebaseUrl=val("cfg-firebase")||DEFAULT_FIREBASE;
   saveLocal(); renderBanner();
   toast("Connecting…");
-  pullRemote().then(function(){ toast("Connected — data load hoyeche"); renderSettings(); });
+  pullRemote().then(function(){ toast("Connected — data loaded"); renderSettings(); });
 }
 function testConnections(){
   var box=$("connResult"); box.innerHTML='<p class="muted">Testing…</p>';
   var sheetUrl=val("cfg-sheet"), fb=(val("cfg-firebase")||"").replace(/\/+$/,"");
   var jobs=[];
   jobs.push(sheetUrl?fetch(sheetUrl+"?action=ping").then(function(r){return r.json();})
-    .then(function(j){return "Data Server: "+(j&&j.ok?"✅ Connected":"❌ Response thik nai");})
-    .catch(function(){return "Data Server: ❌ Connect hoi nai";})
-    :Promise.resolve("Data Server: ⚠️ Link dewa nai"));
+    .then(function(j){return "Data Server: "+(j&&j.ok?"✅ Connected":"❌ Response is not correct");})
+    .catch(function(){return "Data Server: ❌ Could not connect";})
+    :Promise.resolve("Data Server: ⚠️ No link given"));
   jobs.push(fb?fetch(fb+"/"+fbRoot()+"/settings.json").then(function(r){return "Live Sync: "+(r.ok?"✅ Connected":"❌ Problem ("+r.status+")");})
-    .catch(function(){return "Live Sync: ❌ Connect hoi nai";})
-    :Promise.resolve("Live Sync: ⚠️ Link dewa nai"));
+    .catch(function(){return "Live Sync: ❌ Could not connect";})
+    :Promise.resolve("Live Sync: ⚠️ No link given"));
   Promise.all(jobs).then(function(lines){
     box.innerHTML='<div class="banner ok">'+lines.map(esc).join("<br>")+"</div>";
   });
 }
 function setPin(){
   var pin=val("new-pin");
-  if(pin.length<4){ toast("PIN kompokkhe 4 digit din",true); return; }
+  if(pin.length<4){ toast("PIN must be at least 4 digits",true); return; }
   state.settings.adminPinHash=pinHash(pin); ui.pinUnlocked=true;
-  saveLocal(); syncFirebasePart("settings"); renderSettings(); toast("Admin PIN set hoyeche");
+  saveLocal(); syncFirebasePart("settings"); renderSettings(); toast("Admin PIN set");
 }
 function removePin(){
-  state.settings.adminPinHash=""; saveLocal(); syncFirebasePart("settings"); renderSettings(); toast("PIN remove hoyeche");
+  state.settings.adminPinHash=""; saveLocal(); syncFirebasePart("settings"); renderSettings(); toast("PIN removed");
 }
 function exportBackup(tag){
   var blob=new Blob([JSON.stringify({state:state,exportedAt:new Date().toISOString()},null,2)],{type:"application/json"});
@@ -4076,7 +4113,7 @@ function importBackup(input){
     try{
       var data=JSON.parse(reader.result);
       if(!data.state) throw new Error("bad");
-      if(!confirm("Backup import korle ekhonkar data replace hoye jabe. Confirm?")) return;
+      if(!confirm("Importing a backup will replace the current data. Confirm?")) return;
       state=data.state; ensureStateParts(); saveLocal();
       syncFirebasePart("settings"); syncFirebasePart("classes"); syncFirebasePart("routine");
       syncFirebasePart("notices"); syncFirebasePart("exams"); syncFirebasePart("finalResults");
@@ -4095,7 +4132,7 @@ function importBackup(input){
       });
       sheetReplaceAll("Attendance",attRecords);
       renderAll(); toast("Backup import complete");
-    }catch(e){ toast("Backup file thik nai",true); }
+    }catch(e){ toast("Backup file is not valid",true); }
   };
   reader.readAsText(input.files[0]);
   input.value="";
@@ -4128,7 +4165,107 @@ var TEXT_BN={
  "Print Report":"রিপোর্ট প্রিন্ট","Students by Class":"ক্লাস অনুযায়ী শিক্ষার্থী",
  "Pending Admissions":"অপেক্ষমাণ ভর্তি","Holiday Calendar & Events":"ছুটির ক্যালেন্ডার ও অনুষ্ঠান",
  "Teacher Attendance":"শিক্ষক হাজিরা","Teacher Salary":"শিক্ষক বেতন",
- "Exam Seat Plan":"পরীক্ষার আসন পরিকল্পনা","Upcoming Holidays & Events":"আসন্ন ছুটি ও অনুষ্ঠান"
+ "Exam Seat Plan":"পরীক্ষার আসন পরিকল্পনা","Upcoming Holidays & Events":"আসন্ন ছুটি ও অনুষ্ঠান",
+ "Class":"ক্লাস","Month":"মাস","Date":"তারিখ","Day":"দিন","Period":"পিরিয়ড","Subject":"বিষয়","Exam":"পরীক্ষা",
+ "Year":"বছর","Name":"নাম","Gender":"লিঙ্গ","Address":"ঠিকানা","Phone":"ফোন","Email":"ইমেইল","Section":"শাখা",
+ "Roll":"রোল","Status":"অবস্থা","Note":"নোট","Mark":"নম্বর","Amount (৳)":"পরিমাণ (৳)","Method":"মাধ্যম",
+ "Absent Today":"আজ অনুপস্থিত","Archived Students":"আর্কাইভের শিক্ষার্থী","Left (waiting Year Update)":"Left (Year Update-এর অপেক্ষায়)",
+ "Fee Collected":"বেতন আদায়","👩‍🏫 Teacher Dashboard":"👩‍🏫 শিক্ষক ড্যাশবোর্ড",
+ "📝 New Admission":"📝 নতুন ভর্তি","✅ Take Attendance (QR Scan)":"✅ হাজিরা নিন (QR স্ক্যান)",
+ "🎓 Students & ID Cards":"🎓 শিক্ষার্থী ও আইডি কার্ড","💰 Collect Fee":"💰 বেতন নিন",
+ "📲 App Download / Install":"📲 অ্যাপ ডাউনলোড / ইনস্টল","📢 Notice Board":"📢 নোটিশ বোর্ড",
+ "No notices yet. Add from Notices page.":"এখনো কোনো নোটিশ নেই। নোটিশ পেজ থেকে যোগ করুন।",
+ "✅ Take Attendance (Scan / Roll Call)":"✅ হাজিরা নিন (স্ক্যান / নাম ডাকা)","🎓 Students":"🎓 শিক্ষার্থী",
+ "🏆 My Subject Result":"🏆 আমার বিষয়ের রেজাল্ট",
+ "A teacher can only update attendance, student profiles and the result of their own subject.":"শিক্ষক শুধু হাজিরা, শিক্ষার্থীর প্রোফাইল ও নিজের বিষয়ের রেজাল্ট আপডেট করতে পারবেন।",
+ "⏳ My Pending Subject Results":"⏳ আমার বাকি বিষয়ের রেজাল্ট",
+ "You have no pending subject results. ✅":"আপনার কোনো বিষয়ের রেজাল্ট বাকি নেই। ✅",
+ "Change the student information and Save.":"শিক্ষার্থীর তথ্য পরিবর্তন করে সেভ করুন।",
+ "After submitting, the form will first go to the Pending list. The student will be added to the school only after Approve, and the roll will be set automatically at the end of the class.":"সাবমিট করলে ফরমটি প্রথমে অপেক্ষমাণ তালিকায় যাবে। Approve দিলেই শিক্ষার্থী স্কুলে যোগ হবে এবং রোল ক্লাসের শেষে নিজে নিজে বসে যাবে।",
+ "💾 Save Changes":"💾 পরিবর্তন সেভ করুন","📝 Submit Admission (Goes to Pending)":"📝 ভর্তি সাবমিট করুন (অপেক্ষমাণে যাবে)",
+ "Class *":"ক্লাস *","Class * (Teacher cannot change)":"ক্লাস * (শিক্ষক পরিবর্তন করতে পারবেন না)",
+ "No students found. Add a student from the Admission form.":"কোনো শিক্ষার্থী পাওয়া যায়নি। ভর্তি ফরম থেকে শিক্ষার্থী যোগ করুন।",
+ "Add Teacher":"শিক্ষক যোগ করুন","Edit Teacher":"শিক্ষক এডিট","🪪 Teacher Premium ID Card":"🪪 শিক্ষক প্রিমিয়াম আইডি কার্ড",
+ "Premium gold-style teacher ID — print/PDF a single teacher or all teachers at once in bulk. Select a style:":"প্রিমিয়াম গোল্ড স্টাইলের শিক্ষক আইডি — একজন বা সব শিক্ষককে একবারে বাল্ক প্রিন্ট/PDF করুন। স্টাইল বেছে নিন:",
+ "Designation (shown on ID card)":"পদবি (আইডি কার্ডে দেখাবে)","Blood Group (on ID card back)":"রক্তের গ্রুপ (আইডি কার্ডের পেছনে)",
+ "🔐 Teacher Login PIN (for teacher login)":"🔐 শিক্ষক লগইন পিন (শিক্ষক লগইনের জন্য)",
+ "🔐 Teacher Login PIN (PIN is set — type a new PIN to change it)":"🔐 শিক্ষক লগইন পিন (পিন সেট আছে — বদলাতে নতুন পিন লিখুন)",
+ "No teachers yet.":"এখনো কোনো শিক্ষক নেই।","No routine for this class yet.":"এই ক্লাসের এখনো কোনো রুটিন নেই।",
+ "📋 Attendance — Select Teacher and Class":"📋 হাজিরা — শিক্ষক ও ক্লাস বেছে নিন","👩‍🏫 Teacher Name":"👩‍🏫 শিক্ষকের নাম",
+ "🏫 Class":"🏫 ক্লাস","📅 Date":"📅 তারিখ",
+ "👆 First select the teacher name, then choose the class — the student list will appear below.":"👆 প্রথমে শিক্ষকের নাম বেছে নিন, তারপর ক্লাস বেছে নিন — শিক্ষার্থীর তালিকা নিচে আসবে।",
+ "Scan, or tap ✅ Present from the list. Not scanned = Absent.":"স্ক্যান করুন, অথবা তালিকা থেকে ✅ উপস্থিত চাপ দিন। স্ক্যান না করা = অনুপস্থিত।",
+ "📷 Start QR Scan":"📷 QR স্ক্যান শুরু করুন",
+ "If the camera does not work, type the Student ID to mark Present":"ক্যামেরা কাজ না করলে শিক্ষার্থীর আইডি লিখে উপস্থিত করুন",
+ "🧑‍🎓 Roll Call List":"🧑‍🎓 নাম ডাকার তালিকা",
+ "Click a name to open the profile. Call the roll and tap ✅ Present.":"নামে ক্লিক করলে প্রোফাইল খুলবে। নাম ডেকে ✅ উপস্থিত চাপ দিন।",
+ "(not scanned)":"(স্ক্যান হয়নি)","Marked Present by another teacher — cannot be made Absent":"অন্য শিক্ষক উপস্থিত দিয়েছেন — অনুপস্থিত করা যাবে না",
+ "🔍 Student Attendance History (by Student ID)":"🔍 শিক্ষার্থীর হাজিরার ইতিহাস (শিক্ষার্থীর আইডি দিয়ে)",
+ "From Date (empty = all)":"শুরুর তারিখ (খালি = সব)","To Date (empty = all)":"শেষের তারিখ (খালি = সব)",
+ "Select a student:":"শিক্ষার্থী বেছে নিন:",
+ "Search for a student first, then the attendance list and download buttons will appear.":"আগে শিক্ষার্থী খুঁজুন, তারপর হাজিরার তালিকা ও ডাউনলোড বাটন আসবে।",
+ "All Days":"সব দিন","❌ Absent Only":"❌ শুধু অনুপস্থিত","✅ Present Only":"✅ শুধু উপস্থিত",
+ "No attendance records in this range.":"এই সময়ের মধ্যে হাজিরার কোনো রেকর্ড নেই।",
+ "🖨 Print / PDF Download":"🖨 প্রিন্ট / PDF ডাউনলোড","⬇ Excel / CSV Download":"⬇ Excel / CSV ডাউনলোড",
+ "📅 Monthly Attendance Report":"📅 মাসিক হাজিরা রিপোর্ট",
+ "Each day's Present/Absent is saved online. Select a month to see that month's summary.":"প্রতিদিনের উপস্থিত/অনুপস্থিত অনলাইনে সেভ থাকে। মাস বেছে নিলে সেই মাসের হিসাব দেখাবে।",
+ "🖨 Print Monthly Report":"🖨 মাসিক রিপোর্ট প্রিন্ট",
+ "📋 Daily Class-wise Attendance Report":"📋 দৈনিক ক্লাসভিত্তিক হাজিরা রিপোর্ট",
+ "Scanned/marked = Present, not scanned = Absent. See how many are present in each class here, and print from here too.":"স্ক্যান/মার্ক করা = উপস্থিত, স্ক্যান না করা = অনুপস্থিত। কোন ক্লাসে কতজন উপস্থিত এখানেই দেখুন, প্রিন্টও এখান থেকেই দিন।",
+ "Report Class":"রিপোর্টের ক্লাস","🖨 Print / PDF Report":"🖨 প্রিন্ট / PDF রিপোর্ট",
+ "Create an exam, then print Admit Cards for the whole class or for one student.":"পরীক্ষা তৈরি করুন, তারপর পুরো ক্লাসের বা একজনের এডমিট কার্ড প্রিন্ট করুন।",
+ "Edit Exam":"পরীক্ষা এডিট","Exam Type *":"পরীক্ষার ধরন *","Exam Name *":"পরীক্ষার নাম *","Exam Date":"পরীক্ষার তারিখ",
+ "👩‍🏫 Subject Teacher":"👩‍🏫 বিষয়ের শিক্ষক","Full Marks":"পূর্ণমান","Exam will be held":"পরীক্ষা হবে",
+ "Select only the subjects in which the exam will be held — a subject that is not selected will not count in the result, will not show as pending, and will not block Year Update.":"শুধু যে বিষয়গুলোতে পরীক্ষা হবে সেগুলো বেছে নিন — বেছে না নেওয়া বিষয় রেজাল্টে ধরা হবে না, অপেক্ষমাণও দেখাবে না, Year Update-ও আটকাবে না।",
+ "No exams yet.":"এখনো কোনো পরীক্ষা নেই।","🪑 Exam Seat Plan":"🪑 পরীক্ষার আসন পরিকল্পনা",
+ "Room Name":"রুমের নাম","Seats Per Room":"প্রতি রুমে আসন","🖨 Generate & Print Seat Plan":"🖨 আসন পরিকল্পনা তৈরি ও প্রিন্ট",
+ "📚 My Subjects (from the Routine)":"📚 আমার বিষয় (রুটিন অনুযায়ী)",
+ "Only your subjects from the Routine are shown here. Tap a subject to see the student list — type marks in the boxes and Publish; no sheet download is needed.":"রুটিনে আপনার যে বিষয়গুলো আছে শুধু সেগুলোই এখানে দেখাবে। বিষয়ে চাপ দিলে শিক্ষার্থীর তালিকা আসবে — বক্সে নম্বর লিখে Publish করুন, শীট ডাউনলোড লাগবে না।",
+ "⏳ Pending — enter marks":"⏳ অপেক্ষমাণ — নম্বর লিখুন",
+ "✍️ Direct Mark Entry":"✍️ সরাসরি নম্বর দেওয়া","You have no subject in this exam.":"এই পরীক্ষায় আপনার কোনো বিষয় নেই।",
+ "📚 Subject-wise Result — Which Subjects Are Remaining?":"📚 বিষয়ভিত্তিক রেজাল্ট — কোন বিষয় বাকি?",
+ "✅ All subjects Published — Final Result Sheet":"✅ সব বিষয় Published — ফাইনাল রেজাল্ট শীট",
+ "✍️ Enter Marks":"✍️ নম্বর লিখুন","Another teacher's subject":"অন্য শিক্ষকের বিষয়","🔒 Locked — Admin can edit":"🔒 লক — অ্যাডমিন এডিট করতে পারবেন",
+ "Select an exam → in Direct Mark Entry, type marks in the boxes in the student list and Publish. No sheet download is needed (Excel is optional). With however many subjects are Published, the Result Sheet will show with Grade/GPA/Position — no need to wait for the remaining subjects. If the sheet has a mistake it will not update, and it will point out the mistake.":"পরীক্ষা বেছে নিন → Direct Mark Entry-তে শিক্ষার্থীর তালিকায় বক্সে নম্বর লিখে Publish করুন। শীট ডাউনলোড লাগবে না (Excel ঐচ্ছিক)। যতগুলো বিষয় Published, ততগুলো দিয়েই Grade/GPA/Position-সহ রেজাল্ট শীট দেখাবে — বাকি বিষয়ের অপেক্ষা নয়। শীটে ভুল থাকলে আপডেট হবে না, ভুল দেখিয়ে দেবে।",
+ "➕ Create New Final Exam":"➕ নতুন ফাইনাল পরীক্ষা তৈরি করুন",
+ "⬇ Whole Class Excel Template (Admin)":"⬇ পুরো ক্লাসের Excel টেমপ্লেট (অ্যাডমিন)",
+ "⬆ Whole Class Excel Upload (Admin)":"⬆ পুরো ক্লাসের Excel আপলোড (অ্যাডমিন)",
+ "Class Summary":"ক্লাসের সারসংক্ষেপ","Fail/Absent students will not get a position.":"Fail/Absent শিক্ষার্থীরা অবস্থান পাবে না।",
+ "⬆ Final Exam Result Sheet Upload":"⬆ ফাইনাল পরীক্ষার রেজাল্ট শীট আপলোড",
+ "Load again from the Final Exam sheet (optional)":"ফাইনাল পরীক্ষার শীট থেকে আবার লোড করুন (ঐচ্ছিক)",
+ "🎯 Year Update — Academic Year":"🎯 Year Update — শিক্ষাবর্ষ",
+ "No students — Year Update cannot run. First add admissions.":"কোনো শিক্ষার্থী নেই — Year Update হবে না। আগে ভর্তি করুন।",
+ "👀 Preview Year Update":"👀 Year Update প্রিভিউ","🎯 Run YEAR UPDATE":"🎯 YEAR UPDATE করুন",
+ "Board List (by Year)":"বোর্ড তালিকা (বছর অনুযায়ী)","Search (Name / ID / Guardian Mobile)":"খুঁজুন (নাম / আইডি / অভিভাবকের মোবাইল)",
+ "🖨 Print / PDF Board List":"🖨 বোর্ড তালিকা প্রিন্ট / PDF","⬇ Excel/CSV Download":"⬇ Excel/CSV ডাউনলোড",
+ "Set the monthly fee by class in Settings. When you collect a payment, an A4 receipt will print with a QR code.":"সেটিংসে ক্লাস অনুযায়ী মাসিক বেতন সেট করুন। পেমেন্ট নিলে QR-সহ A4 রসিদ প্রিন্ট হবে।",
+ "Payment History":"পেমেন্টের ইতিহাস","No payments this month.":"এই মাসে কোনো পেমেন্ট নেই।",
+ "Notices will show live on all devices.":"নোটিশ সব ডিভাইসে লাইভ দেখাবে।","Title":"শিরোনাম","Details":"বিস্তারিত",
+ "📢 Publish Notice":"📢 নোটিশ প্রকাশ করুন","No notices yet.":"এখনো কোনো নোটিশ নেই।",
+ "📅 Holiday Calendar & Events":"📅 ছুটির ক্যালেন্ডার ও অনুষ্ঠান","➕ Add":"➕ যোগ করুন",
+ "🖨 Print Holiday List":"🖨 ছুটির তালিকা প্রিন্ট","No holiday/event yet.":"এখনো কোনো ছুটি/অনুষ্ঠান নেই।",
+ "School profile, class list, fees, connection setup and backup — everything is here.":"স্কুল প্রোফাইল, ক্লাসের তালিকা, বেতন, সংযোগ সেটআপ ও ব্যাকআপ — সব এখানে।",
+ "🏫 School Profile":"🏫 স্কুল প্রোফাইল","School / Institution Name":"স্কুল / প্রতিষ্ঠানের নাম",
+ "School Start Time":"স্কুল শুরুর সময়","Academic Year":"শিক্ষাবর্ষ","School Logo":"স্কুলের লোগো",
+ "💾 Save School Profile":"💾 স্কুল প্রোফাইল সেভ করুন","🎓 Classes (order = promotion order)":"🎓 ক্লাস (ক্রম = প্রমোশনের ক্রম)",
+ "➕ Add Class":"➕ ক্লাস যোগ করুন","💰 Monthly Fee by Class (৳)":"💰 ক্লাস অনুযায়ী মাসিক বেতন (৳)","💾 Save Fees":"💾 বেতন সেভ করুন",
+ "🏫 School Code & Guardian Access":"🏫 স্কুল কোড ও অভিভাবকের প্রবেশ",
+ "Give the guardian the School Code + Student ID + their own mobile number. ⚠️ Never give the Licence Key to a guardian — the licence key stays only with Admin; anyone who gets the key can see everything.":"অভিভাবককে School Code + Student ID + তাঁর নিজের মোবাইল নম্বর দিন। ⚠️ Licence Key অভিভাবককে কখনো দেবেন না — লাইসেন্স কী শুধু অ্যাডমিনের কাছে থাকবে, কী পেলে সে সব দেখতে পারবে।",
+ "Admission Link (for guardians)":"ভর্তির লিংক (অভিভাবকের জন্য)","💾 Save School Code":"💾 স্কুল কোড সেভ করুন",
+ "📋 Copy Admission Link":"📋 ভর্তির লিংক কপি করুন","🔄 Guardian Data Update":"🔄 অভিভাবকের তথ্য আপডেট",
+ "🔐 Admin PIN & Backup":"🔐 অ্যাডমিন পিন ও ব্যাকআপ","Set PIN":"পিন সেট করুন","Remove PIN":"পিন সরান",
+ "⬇ Export Backup (JSON)":"⬇ ব্যাকআপ এক্সপোর্ট (JSON)","⬆ Import Backup":"⬆ ব্যাকআপ ইমপোর্ট",
+ "🔑 Logout Licence":"🔑 লাইসেন্স লগআউট","🌐 Online Admission Link":"🌐 অনলাইন ভর্তির লিংক",
+ "Send this link to the guardian — the guardian will fill in and submit the form, and the student will be added as soon as you Approve. The link contains only the School Code, not the licence key.":"এই লিংক অভিভাবককে পাঠান — অভিভাবক নিজে ফরম পূরণ করে পাঠাবেন, আপনি Approve করলেই শিক্ষার্থী যোগ হবে। লিংকে শুধু School Code আছে, লাইসেন্স কী নেই।",
+ "🔄 Refresh Pending":"🔄 অপেক্ষমাণ রিফ্রেশ","📝 Pending Admissions":"📝 অপেক্ষমাণ ভর্তি",
+ "Office and Online — all admissions come here first. The student will be added to the school only after Approve.":"অফিস ও অনলাইন — সব ভর্তি আগে এখানে আসে। Approve দিলেই শিক্ষার্থী স্কুলে যোগ হবে।",
+ "No pending admissions. Admissions from the office form or the online link will appear here.":"কোনো অপেক্ষমাণ ভর্তি নেই। অফিস ফরম বা অনলাইন লিংক থেকে ভর্তি দিলে এখানে আসবে।",
+ "✅ Approve":"✅ অনুমোদন","Reject":"বাতিল","✅ Present":"✅ উপস্থিত","Present":"উপস্থিত","Absent":"অনুপস্থিত",
+ "✅ Teacher Attendance":"✅ শিক্ষক হাজিরা","💰 Teacher Salary":"💰 শিক্ষক বেতন","Save Salary":"বেতন সেভ করুন","Pay":"পরিশোধ",
+ "Salary Payment History":"বেতন পরিশোধের ইতিহাস","No salary payments this month.":"এই মাসে বেতন পরিশোধ নেই।",
+ "📊 Students by Class":"📊 ক্লাস অনুযায়ী শিক্ষার্থী","📅 Upcoming Holidays & Events":"📅 আসন্ন ছুটি ও অনুষ্ঠান",
+ "No upcoming holiday/event. Add one from the Notices page.":"আসন্ন কোনো ছুটি/অনুষ্ঠান নেই। নোটিশ পেজ থেকে যোগ করুন।",
+ "Close":"বন্ধ করুন","Cancel":"বাতিল","Delete":"মুছে ফেলুন","Remove":"সরান","Edit":"এডিট","View":"দেখুন","Logout":"লগআউট"
 };
 var appLang="en", appTheme="light";
 try{ appLang=localStorage.getItem("schoolLang")||"en"; appTheme=localStorage.getItem("schoolTheme")||"light"; }catch(e){}
@@ -4155,15 +4292,15 @@ function toggleLang(){
 }
 function translateChrome(){
   if(appLang!=="bn") return;
-  var nodes=document.querySelectorAll("#main h2.page-title,#main h3,#main label,#main button,#main .stat .l");
+  var nodes=document.querySelectorAll("#main h2.page-title,#main h3,#main label,#main button,#main .stat .l,#main p.sub,#main .banner,#main .muted");
   nodes.forEach(function(n){
     var txt=n.textContent.trim();
-    if(TEXT_BN[txt]) n.textContent=TEXT_BN[txt];
-    else{
-      Object.keys(TEXT_BN).forEach(function(k){
-        if(txt.indexOf(k)===0 && txt.length>k.length) n.textContent=TEXT_BN[k]+txt.slice(k.length);
-      });
-    }
+    if(TEXT_BN[txt]){ n.textContent=TEXT_BN[txt]; return; }
+    /* Paragraph/banner/muted: exact match only, so dynamic text and links inside stay untouched. */
+    if(n.matches("p.sub,.banner,.muted")) return;
+    Object.keys(TEXT_BN).forEach(function(k){
+      if(txt.indexOf(k)===0 && txt.length>k.length) n.textContent=TEXT_BN[k]+txt.slice(k.length);
+    });
   });
 }
 function ensureStateParts(){
@@ -4181,14 +4318,14 @@ function waLink(phone,msg){
 }
 function schoolDisplayName(){ return state.settings.schoolName||"School"; }
 function absentWaLink(s,date){
-  var msg="Assalamu Alaikum, "+schoolDisplayName()+" theke bolchi. Apnar sontan "+s.name+
-    " ("+s.className+", Roll "+s.roll+") ajke ("+date+") school-e ABSENT chilo. Karon janaben please.";
+  var msg="আসসালামু আলাইকুম, "+schoolDisplayName()+" থেকে বলছি। আপনার সন্তান "+s.name+
+    " ("+s.className+", রোল "+s.roll+") আজ ("+date+") স্কুলে অনুপস্থিত (ABSENT) ছিল। অনুগ্রহ করে কারণ জানাবেন।";
   return waLink(s.guardianPhone,msg);
 }
 function feeWaLink(s,month,due){
-  var msg="Assalamu Alaikum, "+schoolDisplayName()+" theke bolchi. "+s.name+
-    " ("+s.className+", Roll "+s.roll+")-er "+month+" maser fee due ache ৳"+Number(due).toLocaleString()+
-    ". Please porishodh korun.";
+  var msg="আসসালামু আলাইকুম, "+schoolDisplayName()+" থেকে বলছি। "+s.name+
+    " ("+s.className+", রোল "+s.roll+")-এর "+month+" মাসের বেতন বকেয়া আছে ৳"+Number(due).toLocaleString()+
+    "। অনুগ্রহ করে পরিশোধ করুন।";
   return waLink(s.guardianPhone,msg);
 }
 function studentMonthStats(s,month,att){
@@ -4258,10 +4395,10 @@ function openStudentProfile(id){
   '<option>Transfer Certificate</option><option>Character Certificate</option><option>Testimonial</option></select></div>'+
   '<div style="margin-top:16px">'+idStyleSelectorHTML()+'</div>')+
   '<div class="btnrow">'+
-  (isTeacher()?"":'<button class="btn" onclick="printIdCardSingle(\''+s.id+'\',\'both\')">🪪 ID Card Print '+idStyleLabel()+' (Front+Back)</button>'+
+  (isTeacher()?"":'<button class="btn" onclick="printIdCardSingle(\''+s.id+'\',\'both\')">🪪 ID Print</button>'+
   '<button class="btn light" onclick="printIdCardSingle(\''+s.id+'\',\'front\')">Front Only</button>'+
   '<button class="btn gold" onclick="printCertificate(\''+s.id+'\')">📜 Certificate Print</button>')+
-  '<button class="btn light" onclick="openHajiraHistory(\''+s.id+'\')">🔍 Hajira History</button>'+
+  '<button class="btn light" onclick="openHajiraHistory(\''+s.id+'\')">🔍 Attendance History</button>'+
   '<button class="btn light" onclick="closeModal();editStudent(\''+s.id+'\')">✏️ Edit</button>'+
   '<button class="btn light" onclick="closeModal()">Close</button></div>');
 }
@@ -4316,7 +4453,7 @@ function dashboardChartsHTML(){
   }).join("")+'</div>'+
   '<div class="card"><h3>✅ Today Present: '+pct+'%</h3>'+
   '<div class="chartbar big"><span style="width:'+pct+'%"></span></div>'+
-  '<p class="muted">'+present+' present • '+absent+' absent (scan hoi nai = absent) • mot '+marked+' student</p>'+
+  '<p class="muted">'+present+' present • '+absent+' absent (not scanned = absent) • total '+marked+' student</p>'+
   (isTeacher()?"":'<h3 style="margin-top:16px">💰 Fee This Month ('+month+')</h3>'+
   '<div class="chartrow"><span class="chartlabel">Collected</span><span class="chartbar"><span style="width:'+Math.round(collected*100/feeMax)+'%"></span></span><b>৳'+collected.toLocaleString()+'</b></div>'+
   '<div class="chartrow"><span class="chartlabel">Due</span><span class="chartbar red"><span style="width:'+Math.round(dueTotal*100/feeMax)+'%"></span></span><b>৳'+dueTotal.toLocaleString()+'</b></div>'+
@@ -4325,7 +4462,7 @@ function dashboardChartsHTML(){
   '<div class="card"><h3>📅 Upcoming Holidays & Events</h3>'+
   (upcoming.length?upcoming.map(function(h){
     return '<div class="notice"><b>'+esc(h.title)+'</b> <span class="badge gold">'+esc(h.type)+'</span> <small>'+esc(h.date)+'</small></div>';
-  }).join(""):'<p class="muted">No upcoming holiday/event. Notices page theke add korun.</p>')+'</div>';
+  }).join(""):'<p class="muted">No upcoming holiday/event. Add one from the Notices page.</p>')+'</div>';
 }
 /* ---------- Pending online admission (admin side) ---------- */
 function admissionLink(){
@@ -4344,19 +4481,19 @@ function ensureSchoolCode(){
 }
 function saveSchoolCodeValue(code){
   code=normalizeSchoolCode(code);
-  if(code.length<3){ toast("School Code kompokkhe 3 letter/number din",true); return Promise.resolve(false); }
+  if(code.length<3){ toast("School Code must be at least 3 letters/numbers",true); return Promise.resolve(false); }
   return resolveScopeId().then(function(scopeId){
-    if(!scopeId){ toast("Connection hoi nai — internet check kore abar try korun",true); return false; }
+    if(!scopeId){ toast("Connection failed — check your internet and try again",true); return false; }
     return fbGetPath("schoolPublic/"+encodeURIComponent(code)).then(function(existing){
       if(existing && existing.scopeId && existing.scopeId!==scopeId){
-        toast("Ei School Code onno school niye niyeche — onno code din",true);
+        toast("This School Code is already taken by another school — enter a different code",true);
         return false;
       }
       state.settings.schoolCode=code;
       saveLocal(); syncFirebasePart("settings");
       return publishSchoolPublic().then(function(ok){
-        if(ok) toast("School Code save hoyeche ✅ Code: "+code);
-        else toast("School Code save hoi nai ❌ internet check korun",true);
+        if(ok) toast("School Code saved ✅ Code: "+code);
+        else toast("School Code could not be saved ❌ check your internet",true);
         return ok;
       });
     });
@@ -4364,12 +4501,12 @@ function saveSchoolCodeValue(code){
 }
 function copyAdmissionLink(){
   ensureSchoolCode().then(function(code){
-    if(!code){ toast("Age Settings-e School Code set korun",true); goPage("settings"); return; }
+    if(!code){ toast("First set the School Code in Settings",true); goPage("settings"); return; }
     var link=admissionLink();
     if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(link).then(function(){toast("Admission link copy hoyeche ✅ School Code: "+code+" — guardian-ke pathan");})
-      .catch(function(){prompt("Admission link copy korun (School Code: "+code+"):",link);});
-    }else prompt("Admission link copy korun (School Code: "+code+"):",link);
+      navigator.clipboard.writeText(link).then(function(){toast("Admission link copied ✅ School Code: "+code+" — send it to the guardian");})
+      .catch(function(){prompt("Copy the admission link (School Code: "+code+"):",link);});
+    }else prompt("Copy the admission link (School Code: "+code+"):",link);
     if(ui.page==="admission") renderAdmission();
   });
 }
@@ -4377,12 +4514,12 @@ function pendingAdmissionsHTML(){
   ensureStateParts();
   var list=state.pendingAdmissions.slice().sort(function(a,b){return (a.submittedAt||"")<(b.submittedAt||"")?1:-1;});
   return '<div class="card" id="pendingCard" style="border:2px solid var(--gold)"><h3>🌐 Online Admission Link</h3>'+
-  '<p class="muted">Ei link guardian-ke pathan — guardian nije form puron kore pathabe, apni Approve korlei student hoye jabe. Link-e sudhu <b>School Code</b> ache, licence key nai.</p>'+
-  '<div style="display:flex;gap:8px;flex-wrap:wrap"><input readonly value="'+esc(admissionLink()||"Age School Code set korun — Copy chap dile auto baniye dibe")+'" style="flex:1;min-width:220px">'+
+  '<p class="muted">Send this link to the guardian — the guardian will fill in and submit the form, and the student will be added as soon as you Approve. The link contains only the <b>School Code</b>, not the licence key.</p>'+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap"><input readonly value="'+esc(admissionLink()||"Set the School Code first — tapping Copy will create it automatically")+'" style="flex:1;min-width:220px">'+
   '<button class="btn gold" onclick="copyAdmissionLink()">📋 Copy Admission Link</button>'+
   '<button class="btn light" onclick="refreshPending(true)">🔄 Refresh Pending</button></div>'+
   '<h3 style="margin-top:18px">📝 Pending Admissions <span class="badge gold">'+list.length+' pending</span></h3>'+
-  '<p class="muted">Office ar Online — sob admission age ekhane ashe. <b>Approve</b> dilei student school-e add hobe.</p>'+
+  '<p class="muted">Office and Online — all admissions come here first. The student will be added to the school only after <b>Approve</b>.</p>'+
   (list.length?'<div class="tablewrap"><table><tr><th>Photo</th><th>Name / Class</th><th>Guardian</th><th>Source</th><th>Date</th><th>Action</th></tr>'+
     list.map(function(p){
       return "<tr><td>"+(p.photo?'<img class="avatar" src="'+p.photo+'">':'<div class="avatar"></div>')+"</td>"+
@@ -4393,10 +4530,10 @@ function pendingAdmissionsHTML(){
       '<td><div class="btnrow" style="margin:0">'+
       '<button class="btn small" onclick="approvePending(\''+p.id+'\')">✅ Approve</button>'+
       '<button class="btn small red" onclick="rejectPending(\''+p.id+'\')">Reject</button>'+
-      '<a class="btn small gold" target="_blank" rel="noopener" href="'+waLink(p.guardianPhone,"Assalamu Alaikum, "+schoolDisplayName()+" theke bolchi. "+p.name+"-er admission form peyechi.")+'">💬 WhatsApp</a>'+
+      '<a class="btn small gold" target="_blank" rel="noopener" href="'+waLink(p.guardianPhone,"আসসালামু আলাইকুম, "+schoolDisplayName()+" থেকে বলছি। "+p.name+"-এর ভর্তির ফরম পেয়েছি।")+'">💬 WhatsApp</a>'+
       "</div></td></tr>";
     }).join("")+"</table></div>"
-    :'<p class="muted">Pending admission nai. Office form ba online link theke admission dile ekhane ashbe.</p>')+'</div>';
+    :'<p class="muted">No pending admissions. Admissions from the office form or the online link will appear here.</p>')+'</div>';
 }
 function refreshPending(showToast){
   if(!licence) return Promise.resolve(false);
@@ -4411,16 +4548,16 @@ function refreshPending(showToast){
         state.pendingAdmissions=Object.keys(byId).map(function(k){return byId[k];});
         saveLocal();
         if(ui.page==="admission") renderAdmission();
-        if(showToast) toast("Pending admission: "+state.pendingAdmissions.length+"-ta");
+        if(showToast) toast("Pending admissions: "+state.pendingAdmissions.length);
       }
       return true;
-    }).catch(function(){ if(showToast) toast("Refresh hoi nai — internet check korun",true); return false; });
+    }).catch(function(){ if(showToast) toast("Refresh failed — check your internet",true); return false; });
 }
 function approvePending(id){
   refreshPending(false).then(function(){
     var p=(state.pendingAdmissions||[]).find(function(x){return x.id===id;});
-    if(!p){ toast("Pending admission pawa jai nai — Refresh korun",true); return; }
-    if(!confirm(p.name+" ("+p.className+")-ke Approve kore student banaben?")) return;
+    if(!p){ toast("Pending admission not found — please Refresh",true); return; }
+    if(!confirm("Approve "+p.name+" ("+p.className+") and add as a student?")) return;
     var student=createStudentFromPending(p, state.students, state.archive.length,
       state.settings.academicYear, todayStr(), Math.random().toString(36).slice(2,5).toUpperCase());
     state.students.push(student);
@@ -4434,7 +4571,7 @@ function approvePending(id){
 function rejectPending(id){
   var p=(state.pendingAdmissions||[]).find(function(x){return x.id===id;});
   if(!p) return;
-  if(!confirm(p.name+"-er admission Reject korben?")) return;
+  if(!confirm("Reject the admission of "+p.name+"?")) return;
   state.pendingAdmissions=state.pendingAdmissions.filter(function(x){return x.id!==id;});
   saveLocal(); syncFirebasePart("pendingAdmissions"); renderAdmission(); renderNav();
   toast("Admission rejected: "+p.name);
@@ -4459,8 +4596,8 @@ function startPublicAdmission(codeParam){
   publicFbGet("schoolPublic/"+encodeURIComponent(publicCode)).then(function(pub){
     if(!pub || !pub.scopeId){
       $("publicAdmission").innerHTML='<div style="max-width:560px;margin:60px auto;padding:18px;text-align:center">'+
-        '<div style="font-size:64px">⚠️</div><h1 style="color:var(--green)">Link Thik Nai</h1>'+
-        '<p class="muted">Ei admission link-ta kaj korche na. School theke notun link nin.</p></div>';
+        '<div style="font-size:64px">⚠️</div><h1 style="color:var(--green)">Invalid Link</h1>'+
+        '<p class="muted">This admission link is not working. Please get a new link from the school.</p></div>';
       return;
     }
     publicScopeId=String(pub.scopeId);
@@ -4480,7 +4617,7 @@ function renderPublicAdmission(){
   '<div style="max-width:760px;margin:0 auto;padding:18px 12px 40px">'+
   '<div style="text-align:center;margin-bottom:14px"><div style="font-size:52px">🏫</div>'+
   '<h1 style="color:var(--green);margin:4px 0">'+esc(publicSchoolName||"School Admission")+'</h1>'+
-  '<p class="muted">Online Admission Form — form puron kore Submit korun, school theke jogajog kora hobe.</p></div>'+
+  '<p class="muted">Online Admission Form — fill in the form and Submit; the school will contact you.</p></div>'+
   '<div class="card"><h3>Student Information</h3><div class="grid g2">'+
   f("Full Name *","pa-name")+
   '<div class="field"><label>Class *</label><select id="pa-class">'+
@@ -4512,7 +4649,7 @@ function submitPublicAdmission(){
   var name=val("pa-name"),gname=val("pa-gname"),gphone=val("pa-gphone");
   var msg=$("paMsg");
   if(!name||!gname||!gphone){
-    msg.innerHTML='<div class="banner err">Name, Guardian Name ar Guardian Mobile Number ditei hobe.</div>'; return;
+    msg.innerHTML='<div class="banner err">Name, Guardian Name and Guardian Mobile Number are required.</div>'; return;
   }
   var id=uid("PEN");
   var rec={id:id,name:name,className:val("pa-class"),section:val("pa-section"),gender:val("pa-gender"),
@@ -4520,19 +4657,19 @@ function submitPublicAdmission(){
     address:val("pa-address"),photo:publicPhoto,guardianName:gname,relation:val("pa-relation"),
     occupation:val("pa-occupation"),guardianPhone:gphone,guardianEmail:val("pa-gemail"),
     source:"Online",submittedAt:new Date().toISOString()};
-  var btn=$("paBtn"); btn.disabled=true; btn.textContent="⏳ Submit hocche…";
+  var btn=$("paBtn"); btn.disabled=true; btn.textContent="⏳ Submitting…";
   var url=DEFAULT_FIREBASE.replace(/\/+$/,"")+"/schoolAppByLicence/"+publicScopeId+"/pendingAdmissions/"+encodeURIComponent(id)+".json";
   fetch(url,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(rec)})
     .then(function(r){
       if(!r.ok) throw new Error("save failed");
       $("publicAdmission").innerHTML='<div style="max-width:560px;margin:60px auto;padding:18px;text-align:center">'+
-      '<div style="font-size:70px">✅</div><h1 style="color:var(--green)">Admission Form Submit Hoyeche!</h1>'+
-      '<p class="muted">'+esc(name)+' ('+esc(rec.className)+')-er form school-e pouche geche. '+
-      'School theke guardian mobile-e jogajog kora hobe. Dhonnobad!</p></div>';
+      '<div style="font-size:70px">✅</div><h1 style="color:var(--green)">Admission Form Submitted!</h1>'+
+      '<p class="muted">'+esc(name)+' ('+esc(rec.className)+') form has reached the school. '+
+      'The school will contact the guardian mobile number. Thank you!</p></div>';
     })
     .catch(function(){
       btn.disabled=false; btn.textContent="✅ Submit Admission Form";
-      msg.innerHTML='<div class="banner err">Submit hoi nai — internet check kore abar try korun.</div>';
+      msg.innerHTML='<div class="banner err">Could not submit — check your internet and try again.</div>';
     });
 }
 /* ---------- Guardian view ---------- */
@@ -4555,7 +4692,7 @@ function guardianViewHTML(ctx){
   return '<div style="max-width:680px;margin:0 auto;padding:18px 12px 40px">'+
   '<div style="text-align:center"><div style="font-size:44px">👨‍👩‍👧</div>'+
   '<h1 style="color:var(--green);margin:4px 0">'+esc(ctx.schoolName||(snap&&snap.schoolName)||"School")+'</h1>'+
-  '<p class="muted">Guardian View — sudhu apnar sontan-er tothyo</p></div>'+
+  '<p class="muted">Guardian View — only your child\'s information</p></div>'+
   '<div class="card" style="text-align:center">'+
   (s.photo?'<img src="'+s.photo+'" style="width:110px;height:132px;object-fit:cover;border-radius:12px;border:3px solid var(--gold)">':'<div style="font-size:64px">🎓</div>')+
   '<h3 style="font-size:22px;margin:8px 0 2px">'+esc(s.name)+'</h3>'+
@@ -4569,11 +4706,11 @@ function guardianViewHTML(ctx){
   '<div class="card"><h3>🏆 Latest Results</h3>'+
   (results.length?'<div class="tablewrap"><table style="min-width:0"><tr><th>Exam</th><th>Total</th><th>Grade</th><th>GPA</th><th>Position</th></tr>'+
     results.slice(0,6).map(function(r){return "<tr><td>"+esc(r.examName)+"</td><td>"+(r.status==="Absent"?"Absent":esc(r.total)+"/"+esc(r.fullTotal))+"</td><td><b>"+esc(r.grade)+"</b></td><td>"+Number(r.gpa||0).toFixed(2)+"</td><td>"+(r.position||"—")+"</td></tr>";}).join("")+"</table></div>"
-    :'<p class="muted">Ekhono result nai.</p>')+'</div>'+
+    :'<p class="muted">No results yet.</p>')+'</div>'+
   '<div class="card"><h3>💰 Fee Payment History</h3>'+
   (pays.length?'<div class="tablewrap"><table style="min-width:0"><tr><th>Month</th><th>Amount</th><th>Date</th><th>Receipt</th></tr>'+
     pays.slice(0,8).map(function(f){return "<tr><td>"+esc(f.month)+"</td><td>৳ "+Number(f.amount).toLocaleString()+"</td><td>"+esc(f.date)+"</td><td>"+esc(f.receiptNo)+"</td></tr>";}).join("")+"</table></div>"
-    :'<p class="muted">Payment history nai.</p>')+
+    :'<p class="muted">No payment history.</p>')+
   '<div class="btnrow"><button class="btn red" onclick="closeGuardianView()">Logout</button></div></div></div>';
 }
 function showGuardianView(ctx){
@@ -4619,19 +4756,19 @@ function submitGuardianGate(){
   var code=normalizeSchoolCode(val("gg-code")), sid=val("gg-id"), mobile=val("gg-mobile");
   var err=$("gateError");
   function fail(m){ err.textContent=m; err.style.display="block"; }
-  if(!code||!sid||!mobile){ fail("School Code, Student ID ar Guardian Mobile — 3-tai din."); return; }
+  if(!code||!sid||!mobile){ fail("Enter all three: School Code, Student ID and Guardian Mobile."); return; }
   var btn=$("ggBtn"); btn.disabled=true; btn.textContent="⏳ Checking…";
   fetchGuardianSnapshot(code,sid).then(function(res){
     btn.disabled=false; btn.textContent="👨‍👩‍👧 Guardian Login";
     if(!res.snapshot || !guardianSnapshotMatch(res.snapshot,mobile)){
-      fail("Student ID ba Guardian Mobile mile nai — abar check korun."); return;
+      fail("Student ID or Guardian Mobile does not match — please check again."); return;
     }
     err.style.display="none";
     showGuardianView({snapshot:res.snapshot,schoolName:res.schoolName});
   }).catch(function(e){
     btn.disabled=false; btn.textContent="👨‍👩‍👧 Guardian Login";
-    if(e&&e.message==="code") fail("School Code thik nai — school theke sothik code nin.");
-    else fail("Internet connection check korun.");
+    if(e&&e.message==="code") fail("School Code is not correct — get the correct code from the school.");
+    else fail("Please check your internet connection.");
   });
 }
 
@@ -4641,7 +4778,7 @@ function submitTeacherGate(){
   var code=normalizeSchoolCode(val("tg-code")), idOrMobile=val("tg-id"), pin=val("tg-pin");
   var err=$("gateError");
   function fail(m){ err.textContent=m; err.style.display="block"; }
-  if(!code||!idOrMobile||!pin){ fail("School Code, Teacher ID/Mobile ar PIN — 3-tai din."); return; }
+  if(!code||!idOrMobile||!pin){ fail("Enter all three: School Code, Teacher ID/Mobile and PIN."); return; }
   var btn=$("tgBtn"); btn.disabled=true; btn.textContent="⏳ Checking…";
   publicFbGet("schoolPublic/"+encodeURIComponent(code)).then(function(pub){
     if(!pub || !pub.scopeId) throw new Error("code");
@@ -4651,15 +4788,15 @@ function submitTeacherGate(){
       var teachers=(root&&root.portal&&root.portal.teachers)||[];
       var teacher=findTeacherForLogin(teachers,idOrMobile);
       if(!teacher || !teacherPinVerify(teacher,pin)){
-        fail("Teacher ID/Mobile ba PIN mile nai — Admin-er kach theke sothik PIN nin."); return;
+        fail("Teacher ID/Mobile or PIN does not match — get the correct PIN from Admin."); return;
       }
       err.style.display="none";
       enterTeacherApp(code,scopeId,teacher,root);
     });
   }).catch(function(e){
     btn.disabled=false; btn.textContent="👩‍🏫 Teacher Login";
-    if(e&&e.message==="code") fail("School Code thik nai — school theke sothik code nin.");
-    else fail("Internet connection check korun.");
+    if(e&&e.message==="code") fail("School Code is not correct — get the correct code from the school.");
+    else fail("Please check your internet connection.");
   });
 }
 function enterTeacherApp(code,scopeId,teacher,root){
@@ -4694,7 +4831,7 @@ function restoreTeacherSession(){
       var teacher=teachers.find(function(t){return t.id===saved.teacherId;});
       if(!teacher || !teacher.pinHash){
         try{localStorage.removeItem("schoolTeacherSession");}catch(e){}
-        showGate("Teacher login abar korun."); return;
+        showGate("Please log in again as Teacher."); return;
       }
       enterTeacherApp(saved.code,saved.scopeId,teacher,root);
     }).catch(function(){ showGate(""); });
@@ -4702,10 +4839,10 @@ function restoreTeacherSession(){
   }catch(e){ return false; }
 }
 function openGuardianInApp(){
-  if(isTeacher()){ toast("Teacher login-e Guardian View nai",true); return; }
+  if(isTeacher()){ toast("Guardian View is not available in Teacher login",true); return; }
   var code=normalizeSchoolCode(state.settings.schoolCode);
   showModal('<h3>👨‍👩‍👧 Guardian View</h3>'+
-  '<p class="muted">School Code, Student ID ar Guardian Mobile dile sudhu oi student-er tothyo dekhabe. Licence key lagbe na.</p>'+
+  '<p class="muted">Enter the School Code, Student ID and Guardian Mobile to see only that student\'s information. No licence key is needed.</p>'+
   '<div class="field"><label>School Code</label><input id="gv-code" value="'+esc(code)+'" placeholder="SCHOOL CODE" style="text-transform:uppercase"></div>'+
   '<div class="field"><label>Student ID</label><input id="gv-id" placeholder="STU-..."></div>'+
   '<div class="field"><label>Guardian Mobile</label><input id="gv-mobile" type="tel"></div>'+
@@ -4716,21 +4853,21 @@ function openGuardianInApp(){
 function submitGuardianInApp(){
   var code=normalizeSchoolCode(val("gv-code")), sid=val("gv-id"), mobile=val("gv-mobile");
   function fail(m){ $("gvErr").innerHTML='<div class="banner err">'+esc(m)+'</div>'; }
-  if(!code||!sid||!mobile){ fail("School Code, Student ID ar Guardian Mobile — 3-tai din."); return; }
+  if(!code||!sid||!mobile){ fail("Enter all three: School Code, Student ID and Guardian Mobile."); return; }
   var btn=$("gvBtn"); btn.disabled=true; btn.textContent="⏳ Checking…";
   /* Age nijer school-er snapshot fresh kore neya, tarpor code diye pora */
   syncGuardianData(false).then(function(){ return fetchGuardianSnapshot(code,sid); })
   .then(function(res){
     btn.disabled=false; btn.textContent="View";
     if(!res.snapshot || !guardianSnapshotMatch(res.snapshot,mobile)){
-      fail("Student ID ba Guardian Mobile mile nai."); return;
+      fail("Student ID or Guardian Mobile does not match."); return;
     }
     closeModal();
     showGuardianView({snapshot:res.snapshot,schoolName:res.schoolName});
   }).catch(function(e){
     btn.disabled=false; btn.textContent="View";
-    if(e&&e.message==="code") fail("School Code thik nai.");
-    else fail("Internet connection check korun.");
+    if(e&&e.message==="code") fail("School Code is not correct.");
+    else fail("Please check your internet connection.");
   });
 }
 /* ---------- Teacher attendance + salary ---------- */
@@ -4785,7 +4922,7 @@ function teacherSalaryHTML(){
       return "<tr><td>"+esc(p.receiptNo)+"</td><td>"+esc(p.teacherName)+"</td><td>৳ "+Number(p.amount).toLocaleString()+
       "</td><td>"+esc(p.date)+"</td><td>"+esc(p.method)+"</td>"+
       '<td><button class="btn small light" onclick="printSalarySlip(\''+p.id+'\')">Salary Slip</button></td></tr>';
-    }).join("")+"</table></div>":'<p class="muted">Ei month-e salary payment nai.</p>')+'</div>';
+    }).join("")+"</table></div>":'<p class="muted">No salary payments this month.</p>')+'</div>';
 }
 function saveTeacherSalary(teacherId){
   ensureStateParts();
@@ -4811,7 +4948,7 @@ function saveTeacherPayment(teacherId){
   ensureStateParts();
   var t=state.teachers.find(function(x){return x.id===teacherId;});
   var amount=Number(val("tsal-amount"))||0;
-  if(!t||amount<=0){ toast("Sothik amount din",true); return; }
+  if(!t||amount<=0){ toast("Enter a valid amount",true); return; }
   var pay={id:uid("SAL"),receiptNo:"SAL-"+Date.now().toString().slice(-8),teacherId:t.id,teacherName:t.name,
     month:ui.tSalMonth||todayStr().slice(0,7),amount:amount,date:todayStr(),method:val("tsal-method")};
   state.teacherSalary.payments.push(pay);
@@ -4840,14 +4977,14 @@ function seatPlanHTML(){
   }).join(""):'<option value="">No exam yet</option>')+"</select></div>"+
   '<div class="field"><label>Room Name</label><input id="seat-room" value="Room"></div>'+
   '<div class="field"><label>Seats Per Room</label><input id="seat-per" type="number" min="1" value="30"></div></div>'+
-  '<label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="seat-shuffle" style="width:auto"> Shuffle seats (roll order ulta-palta)</label>'+
+  '<label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="seat-shuffle" style="width:auto"> Shuffle seats (mix up the roll order)</label>'+
   '<div class="btnrow"><button class="btn gold" onclick="printSeatPlan()">🖨 Generate & Print Seat Plan</button></div></div>';
 }
 function printSeatPlan(){
   var exam=state.exams.find(function(e){return e.id===ui.seatExamId;});
-  if(!exam){ toast("Age exam banan",true); return; }
+  if(!exam){ toast("First create an exam",true); return; }
   var list=classStudents(activeStudents(),exam.className).slice();
-  if(!list.length){ toast("Ei class-e student nai",true); return; }
+  if(!list.length){ toast("No students in this class",true); return; }
   var shuffleEl=$("seat-shuffle");
   if(shuffleEl&&shuffleEl.checked){
     for(var i=list.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var tmp=list[i]; list[i]=list[j]; list[j]=tmp; }
@@ -4866,7 +5003,7 @@ function printMeritList(){
   if(!resultPrintGate()) return;
   var exam=state.exams.find(function(e){return e.id===ui.resultExamId;});
   var records=meritOrder(state.results.filter(function(r){return r.examId===ui.resultExamId;}));
-  if(!exam||!records.length){ toast("Merit list-er jonno age result upload korun",true); return; }
+  if(!exam||!records.length){ toast("Upload the result first for the merit list",true); return; }
   printHTML(schoolHeaderHTML()+'<div class="p-title">MERIT LIST — '+esc(exam.name)+' ('+esc(exam.className)+')</div>'+partialResultBannerHTML(exam)+
     '<table class="p-table"><tr><th>Position</th><th>Roll</th><th>Student Name</th><th>Total</th><th>%</th><th>GPA</th><th>Grade</th></tr>'+
     records.map(function(r){
@@ -4881,7 +5018,7 @@ function printTabulation(){
   var exam=state.exams.find(function(e){return e.id===ui.resultExamId;});
   var records=state.results.filter(function(r){return r.examId===ui.resultExamId;})
     .slice().sort(function(a,b){return (Number(a.roll)||0)-(Number(b.roll)||0);});
-  if(!exam||!records.length){ toast("Tabulation-er jonno age result upload korun",true); return; }
+  if(!exam||!records.length){ toast("Upload the result first for the tabulation sheet",true); return; }
   printHTML(schoolHeaderHTML()+'<div class="p-title">TABULATION SHEET — '+esc(exam.name)+' ('+esc(exam.className)+')</div>'+partialResultBannerHTML(exam)+
     '<table class="p-table" style="font-size:11px"><tr><th>Roll</th><th>Name</th>'+
     exam.subjects.map(function(s){return "<th>"+esc(s.name)+"<br>("+esc(s.full)+")</th>";}).join("")+
@@ -4915,7 +5052,7 @@ function holidaysHTML(){
 function addHoliday(){
   ensureStateParts();
   var title=val("hol-title"), date=val("hol-date");
-  if(!title||!date){ toast("Date ar Title din",true); return; }
+  if(!title||!date){ toast("Enter the Date and Title",true); return; }
   state.holidays.push({id:uid("HOL"),date:date,title:title,type:val("hol-type")});
   saveLocal(); syncFirebasePart("holidays"); renderNotices(); toast("Added: "+title);
 }
@@ -4935,7 +5072,7 @@ function printHolidays(){
 
 /* ================= INSTALL + INIT ================= */
 window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); deferredInstall=e; });
-window.addEventListener("appinstalled",function(){ deferredInstall=null; toast("App install hoye geche ✅"); });
+window.addEventListener("appinstalled",function(){ deferredInstall=null; toast("App installed ✅"); });
 window.addEventListener("online",function(){ flushPendingSheet(); });
 if("serviceWorker" in navigator){
   window.addEventListener("load",function(){
@@ -4947,11 +5084,11 @@ function installApp(){
     deferredInstall.prompt();
     deferredInstall.userChoice.then(function(){ deferredInstall=null; });
   } else {
-    showModal("<h3>📲 App Install korun</h3>"+
-      "<p><b>Android (Chrome):</b> browser-er ⋮ menu → <b>Install app</b> / <b>Add to Home screen</b></p>"+
+    showModal("<h3>📲 Install the App</h3>"+
+      "<p><b>Android (Chrome):</b> browser ⋮ menu → <b>Install app</b> / <b>Add to Home screen</b></p>"+
       "<p><b>iPhone (Safari):</b> Share button ⬆ → <b>Add to Home Screen</b></p>"+
-      "<p><b>Computer (Chrome):</b> address bar-er dan pashe install icon ⬇</p>"+
-      '<div class="btnrow"><button class="btn gold" onclick="closeModal()">Bujhlam</button></div>');
+      "<p><b>Computer (Chrome):</b> install icon ⬇ on the right side of the address bar</p>"+
+      '<div class="btnrow"><button class="btn gold" onclick="closeModal()">Got it</button></div>');
   }
 }
 /* ================= LICENCE GATE (SFBD style) ================= */
@@ -4985,11 +5122,11 @@ function lockLicence(msg){
 }
 function logoutLicence(){
   if(isTeacher()){
-    if(!confirm("Teacher logout korben?")) return;
+    if(!confirm("Log out as Teacher?")) return;
     try{localStorage.removeItem("schoolTeacherSession");}catch(e){}
     location.reload(); return;
   }
-  if(!confirm("Licence logout korben? Abar login korte licence key lagbe.")) return;
+  if(!confirm("Log out of the licence? You will need the licence key to log in again.")) return;
   licence=null; saveLicence();
   location.reload();
 }
@@ -5007,7 +5144,7 @@ function fetchLicence(key){
 }
 function verifyLicenceFromGate(){
   var key=normalizeLicenceKey(val("gateKey"));
-  if(!key){ showGate("Licence key din."); return; }
+  if(!key){ showGate("Enter the licence key."); return; }
   var btn=$("gateBtn"); btn.disabled=true; btn.textContent="⏳ Checking…";
   fetchLicence(key).then(function(j){
     btn.disabled=false; btn.textContent="🔑 Verify & Login";
@@ -5017,7 +5154,7 @@ function verifyLicenceFromGate(){
     }
     var lic=licenceFromResponse(key,j);
     if(licenceGateDecision(lic)==="expired"){
-      showGate("Licence expired ("+lic.expiry+"). Renew kore abar login korun.");
+      showGate("Licence expired ("+lic.expiry+"). Please renew and log in again.");
       return;
     }
     var switched=!licence || licence.key!==key;
@@ -5027,7 +5164,7 @@ function verifyLicenceFromGate(){
     enterApp(switched, true);
   }).catch(function(){
     btn.disabled=false; btn.textContent="🔑 Verify & Login";
-    showGate("Internet connection check korun — licence verify hoi nai.");
+    showGate("Please check your internet connection — the licence could not be verified.");
   });
 }
 function verifyLicenceBackground(){
@@ -5036,12 +5173,12 @@ function verifyLicenceBackground(){
   fetchLicence(key).then(function(j){
     if(!licence || licence.key!==key) return;
     if(!j || j.status!=="SUCCESS"){
-      lockLicence((j&&j.message)||"Licence invalid — abar login korun.");
+      lockLicence((j&&j.message)||"Licence invalid — please log in again.");
       return;
     }
     var lic=licenceFromResponse(key,j);
     if(licenceGateDecision(lic)==="expired"){
-      lockLicence("Licence expired ("+lic.expiry+"). Renew kore abar login korun.");
+      lockLicence("Licence expired ("+lic.expiry+"). Please renew and log in again.");
       return;
     }
     var sheetChanged=lic.scriptUrl!==licence.scriptUrl;
@@ -5088,7 +5225,7 @@ if(licenceGateDecision(licence)==="enter"){
 } else if(licenceGateDecision(licence)==="expired"){
   var expiredKey=licence.key, expiredDate=licence.expiry;
   licence=null; saveLicence();
-  showGate("Licence expired ("+expiredDate+"). Renew kore abar login korun.");
+  showGate("Licence expired ("+expiredDate+"). Please renew and log in again.");
   $("gateKey").value=expiredKey;
 } else if(!restoreTeacherSession()) {
   showGate("");
