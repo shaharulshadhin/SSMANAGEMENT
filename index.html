@@ -496,6 +496,37 @@ body.dark ::placeholder{color:#7d9487}
  .stat:hover,.btn:hover,.navbtn:hover{transform:none}
 }
 
+/* --- Mode change shohoje khuje pawa: header dropdown + compact sidebar --- */
+.modeSelect{width:auto;max-width:178px;padding:7px 28px 7px 11px;border-radius:999px;
+ border:1.5px solid var(--gold2);background:#fff8dc;color:#173b2c;font-size:13px;font-weight:800;
+ cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.modeSelect:disabled{opacity:.85;cursor:default}
+body.dark .modeSelect{background:#f3d97a;color:#173b2c}
+#sidebar{padding-bottom:8px}
+#sidebar .brand{padding:10px 6px 8px;margin-bottom:7px}
+#sidebar .brand img{width:44px;height:44px;border-width:2px}
+#sidebar .brand h1{font-size:14.5px;margin:5px 0 1px;line-height:1.25}
+#sidebar .brand p{font-size:11.5px}
+#sidebar .licbadge{margin-top:4px;padding:2px 9px;font-size:11px}
+.navbtn{padding:6px 10px;margin:1px 0;border-radius:9px;font-size:13.5px;line-height:1.35;width:100%;text-align:left;background:none;border:0;cursor:pointer;font-family:inherit}
+#drawer .panel{padding-top:10px}
+#drawer .brand{padding-bottom:8px!important;margin-bottom:7px!important}
+#drawer .brand img{width:44px!important;height:44px!important}
+@keyframes instFlash{0%,100%{box-shadow:0 0 0 0 rgba(201,162,39,0)}30%,70%{box-shadow:0 0 0 6px rgba(201,162,39,.55)}}
+.inst-flash{animation:instFlash .9s ease 2}
+@media(max-width:860px){
+ #topbar{gap:7px;padding:8px 10px}
+ #topbar img{width:36px;height:36px}
+ #topLicBadge{display:none!important}
+ #topbar .installbtn{display:none}
+ #topbar .modeSelect{max-width:132px;padding:6px 24px 6px 9px;font-size:12.5px}
+ #topbar .iconbtn{padding:6px 8px}
+}
+@media(max-width:430px){
+ #topbar .t span{display:none}
+ #topbar .modeSelect{max-width:116px}
+}
+
 /* ===== PRINT ===== */
 @media print{
  @page{margin:10mm}
@@ -743,6 +774,9 @@ body.dark ::placeholder{color:#7d9487}
   <button class="iconbtn" onclick="openDrawer()" aria-label="Menu">☰</button>
   <img id="topLogo" alt="">
   <div class="t"><b id="topSchool">School Management</b><span id="topSub">Management System</span></div>
+  <select class="modeSelect" id="topModeSelect" aria-label="Institution Mode" title="Mode Change" onchange="setInstitutionType(this.value)">
+    <option value="school">🏫 School</option><option value="madrasa">🕌 Madrasa</option><option value="qawmi">🌙 Qawmi Mohila</option>
+  </select>
   <span class="licbadge" id="topLicBadge" style="display:none"></span>
   <button class="iconbtn" id="themeBtnTop" onclick="toggleTheme()" style="font-size:13px">🌙 Dark</button>
   <button class="iconbtn" id="langBtnTop" onclick="toggleLang()" style="font-size:13px">বাংলা</button>
@@ -768,6 +802,9 @@ body.dark ::placeholder{color:#7d9487}
       <img id="headLogo" alt="">
       <div class="dh-t"><div class="dh-name" id="headSchool">School Management</div><div class="dh-slogan" id="headSlogan">শিক্ষাই জাতির মেরুদণ্ড</div></div>
       <div class="dh-actions">
+        <select class="modeSelect" id="headModeSelect" aria-label="Institution Mode" title="Mode Change — School / Madrasa / Qawmi Mohila" onchange="setInstitutionType(this.value)">
+          <option value="school">🏫 School</option><option value="madrasa">🕌 Madrasa</option><option value="qawmi">🌙 Qawmi Mohila</option>
+        </select>
         <span class="licbadge" id="headYear" style="display:none"></span>
         <span class="licbadge" id="headLicBadge" style="display:none"></span>
         <button class="dh-btn" onclick="installApp()">📲 App Download</button>
@@ -1638,7 +1675,28 @@ function setShowIdPhoto(on){
   toast(on?"🪪 ID card-e photo dekhabe":"🌙 ID card-e photo dekhabe na — 🌙 design ashbe");
 }
 function sloganOf(set){ set=set||state.settings; return (set&&set.slogan)||defaultSlogan(); }
+function renderModeSelects(){
+  var adminOnly=!isTeacher() && !demoMode;
+  ["headModeSelect","topModeSelect"].forEach(function(id){
+    var el=$(id); if(!el) return;
+    el.value=instType();
+    el.disabled=!adminOnly;
+    el.title=adminOnly?"Mode Change — School / Madrasa / Qawmi Mohila":"Institution Mode";
+  });
+  var st=$("st-insttype"); if(st) st.value=instType();
+}
+function goModeSettings(){
+  goPage("settings");
+  if(ui.page!=="settings") return;
+  setTimeout(function(){
+    var card=$("instTypeCard"); if(!card) return;
+    card.scrollIntoView({behavior:"smooth",block:"start"});
+    card.classList.remove("inst-flash"); void card.offsetWidth; card.classList.add("inst-flash");
+    setTimeout(function(){ card.classList.remove("inst-flash"); },2000);
+  },60);
+}
 function setInstitutionType(type){
+  if(isTeacher() || demoMode){ renderModeSelects(); return; }
   type=(type==="madrasa"||type==="qawmi")?type:"school";
   var old=instType();
   state.settings.institutionType=type;
@@ -2222,7 +2280,7 @@ function renderNav(){
   document.title=name+" — Management System";
   var logo=state.settings.logo||"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0f6b4f"/><text x="50" y="64" font-size="42" text-anchor="middle" fill="#c9a227" font-family="Arial" font-weight="bold">S</text></svg>');
   $("sideLogo").src=logo; $("topLogo").src=logo; $("drawerLogo").src=logo; var hl=$("headLogo"); if(hl) hl.src=logo;
-  renderLicenceBadge();
+  renderLicenceBadge(); renderModeSelects();
 }
 function renderLicenceBadge(){
   if(demoMode){
@@ -2365,6 +2423,7 @@ function renderDashboard(){
     '<button class="btn light" onclick="goPage(\'fees\')">💰 Collect Fee</button>'+
     '<button class="btn light" onclick="goPage(\'noticecenter\')">📲 WhatsApp Notice</button>'+
     '<button class="btn light" onclick="goPage(\'homework\')">📚 Homework</button>'+
+    '<button class="btn light" onclick="goModeSettings()">⚙️ Mode Change</button>'+
     '<button class="btn gold" onclick="installApp()">📲 App Download / Install</button></div></div>'+
     '<div class="card"><h3>📢 Notice Board</h3>'+
     (state.notices.length? state.notices.slice().reverse().slice(0,5).map(function(n){
@@ -4720,7 +4779,7 @@ var logoData="";
 function renderSettings(){
   var s=state.settings; logoData=s.logo||"";
   $("page-settings").innerHTML='<h2 class="page-title">Settings</h2><p class="sub">'+instWord()+' profile, class list, fees, connection setup and backup — everything is here.</p>'+
-  '<div class="card" style="border:2px solid var(--gold)"><h3>'+instIcon()+' Institution Type — প্রতিষ্ঠানের ধরন</h3>'+
+  '<div class="card" id="instTypeCard" style="border:2px solid var(--gold)"><h3>'+instIcon()+' Institution Type — প্রতিষ্ঠানের ধরন</h3>'+
   '<div class="field"><label>Mode select korun — sathe sathe sob jaygay bodle jabe</label>'+
   '<select id="st-insttype" onchange="setInstitutionType(this.value)" style="font-size:16px;font-weight:700">'+
   '<option value="school"'+(instType()==="school"?' selected':'')+'>🏫 School Mode — স্কুল</option>'+
