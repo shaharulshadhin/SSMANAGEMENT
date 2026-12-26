@@ -20,15 +20,25 @@
 :root{--green:#0b3d2e;--green2:#0f6b4f;--gold:#c9a227;--bg:#f4f6f5;--card:#fff;--text:#17231e;--muted:#64736b;--red:#b3261e;--line:#dfe7e2;--radius:14px}
 *{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
 a{color:var(--green2)}button{font-family:inherit;cursor:pointer}
-#app{display:flex;min-height:100vh}
-#sidebar{width:238px;flex:0 0 238px;background:linear-gradient(180deg,var(--green),#082a20);color:#fff;padding:18px 12px;position:sticky;top:0;height:100vh;overflow-y:auto}
-#sidebar .brand{text-align:center;padding:8px 4px 16px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:14px}
-#sidebar .brand img{width:72px;height:72px;object-fit:contain;background:#fff;border-radius:50%;padding:4px}
-#sidebar .brand h1{font-size:17px;margin:8px 0 2px;line-height:1.3}
+#app{display:block;min-height:100vh}
+#sidebar{width:238px;background:linear-gradient(180deg,var(--green),#082a20);color:#fff;padding:12px 12px 14px;position:fixed;left:0;top:0;bottom:0;height:100dvh;overflow-y:auto;z-index:60;scrollbar-width:thin}
+#sidebar .brand{text-align:center;padding:2px 4px 10px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:10px}
+#sidebar .brand img{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
+#sidebar .brand h1{font-size:15px;margin:6px 0 2px;line-height:1.3;overflow-wrap:anywhere}
 #sidebar .brand p{margin:0;font-size:12px;color:#cfe3d9}
-.navbtn{display:block;width:100%;text-align:left;background:transparent;border:0;color:#e8f2ec;padding:11px 12px;border-radius:10px;font-size:15px;margin:2px 0}
+.navbtn{display:block;width:100%;text-align:left;background:transparent;border:0;color:#e8f2ec;padding:8px 11px;border-radius:9px;font-size:14px;line-height:1.35;margin:1px 0}
 .navbtn:hover{background:rgba(255,255,255,.1)}.navbtn.active{background:var(--gold);color:#1d1802;font-weight:700}
-#main{flex:1;min-width:0;padding:18px 18px 90px}
+#main{margin-left:238px;min-width:0;padding:0 18px 90px}
+#deskHeader{position:sticky;top:0;z-index:45;display:flex;align-items:center;gap:14px;margin:0 -18px 14px;padding:10px 18px;background:linear-gradient(120deg,var(--green),#0e5a42 65%,#0b3d2e);color:#fff;border-bottom:3px solid var(--gold);box-shadow:0 3px 12px rgba(11,61,46,.22)}
+#deskHeader img{width:52px;height:52px;flex:0 0 52px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
+#deskHeader .dh-t{flex:1;min-width:0}
+#deskHeader .dh-name{font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden}
+#deskHeader .dh-slogan{font-size:13px;color:#f3d97a;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#deskHeader .dh-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+#deskHeader .dh-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:20px;padding:7px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+#deskHeader .dh-btn:hover{background:rgba(255,255,255,.25)}
+#deskHeader .licbadge{margin-top:0}
+body.dark #deskHeader{background:linear-gradient(120deg,#0a241b,#10382a 65%,#0a241b)}
 #topbar{display:none;align-items:center;gap:10px;background:var(--green);color:#fff;padding:10px 12px;position:sticky;top:0;z-index:40}
 #topbar img{width:38px;height:38px;object-fit:contain;background:#fff;border-radius:50%;padding:2px}
 #topbar .t{flex:1;min-width:0}#topbar .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -181,7 +191,7 @@ body.dark #gateError{background:#3d1512;border-color:#7a2b24;color:#ffb4ab}
 .licbadge{display:inline-block;background:rgba(201,162,39,.18);color:#f3d97a;border:1px solid rgba(201,162,39,.55);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700;margin-top:6px}
 .licbadge.warn{background:rgba(179,38,30,.25);color:#ffb4ab;border-color:rgba(255,180,171,.6)}
 @media(max-width:860px){
- #sidebar{display:none}#topbar{display:flex}#main{padding:14px 12px 96px}
+ #sidebar{display:none}#deskHeader{display:none}#topbar{display:flex}#main{margin-left:0;padding:14px 12px 96px}
  #bottomnav{display:block}.g2,.g3,.g4{grid-template-columns:repeat(2,1fr)}
  h2.page-title{font-size:21px}table{min-width:520px}
 }
@@ -237,7 +247,7 @@ body.dark #bottomnav button.active{color:#1a1405;background:var(--gold)}
 @media print{
  @page{margin:10mm}
  body{background:#fff}
- #app,#topbar,#bottomnav,#drawer,.modal,#toast,#licenceGate{display:none!important}
+ #app,#topbar,#deskHeader,#bottomnav,#drawer,.modal,#toast,#licenceGate{display:none!important}
  #printArea{display:block!important;color:#000;font-family:Arial,sans-serif}
  .p-head{text-align:center;border-bottom:3px double #0b3d2e;padding-bottom:8px;margin-bottom:14px}
  .p-head img{width:64px;height:64px;object-fit:contain}
@@ -496,6 +506,18 @@ body.dark #bottomnav button.active{color:#1a1405;background:var(--gold)}
     <button class="navbtn" id="sideLogoutBtn" onclick="logoutLicence()">🔑 &nbsp;Logout Licence</button>
   </aside>
   <main id="main">
+    <header id="deskHeader">
+      <img id="headLogo" alt="">
+      <div class="dh-t"><div class="dh-name" id="headSchool">School Management</div><div class="dh-slogan" id="headSlogan">শিক্ষাই জাতির মেরুদণ্ড</div></div>
+      <div class="dh-actions">
+        <span class="licbadge" id="headYear" style="display:none"></span>
+        <span class="licbadge" id="headLicBadge" style="display:none"></span>
+        <button class="dh-btn" onclick="installApp()">📲 App Download</button>
+        <button class="dh-btn" id="themeBtnHead" onclick="toggleTheme()">🌙 Dark</button>
+        <button class="dh-btn" id="langBtnHead" onclick="toggleLang()">বাংলা</button>
+        <button class="dh-btn" id="headLogoutBtn" onclick="logoutLicence()">Logout</button>
+      </div>
+    </header>
     <div id="connBanner"></div>
     <section class="page" id="page-dashboard"></section>
     <section class="page" id="page-admission"></section>
@@ -1208,7 +1230,7 @@ var DEFAULT_FIREBASE = "https://school-managment-app-3ed82-default-rtdb.firebase
 var DEFAULT_SHEET = "https://script.google.com/macros/s/AKfycbx_ehm5kuI0t3ShszArUQgOKUP1NM2yDM9PgvdFjSSLg-RqzrElYLJPqPEdW2D7Um6T/exec";
 var DEFAULT_CLASSES = ["Nursery","KG","Class 1","Class 2","Class 3","Class 4","Class 5","Class 6","Class 7","Class 8","Class 9","Class 10"];
 var state = {
-  settings:{schoolName:"",address:"",phone:"",email:"",startTime:"",academicYear:String(new Date().getFullYear()),
+  settings:{schoolName:"",slogan:"শিক্ষাই জাতির মেরুদণ্ড",address:"",phone:"",email:"",startTime:"",academicYear:String(new Date().getFullYear()),
             logo:"",adminPinHash:"",feeByClass:{},schoolCode:""},
   classes:DEFAULT_CLASSES.slice(),
   teachers:[], students:[], fees:[], results:[], archive:[],
@@ -1221,7 +1243,7 @@ var session = {role:"admin", teacherId:"", teacherName:"", schoolCode:""};
 function isTeacher(){ return session.role==="teacher"; } /* {key, scriptUrl, expiry, passwordHash, scopeId} — scopeId licence key na, alada random id */
 var config = {sheetUrl:DEFAULT_SHEET, firebaseUrl:DEFAULT_FIREBASE};
 function freshState(){
-  return {settings:{schoolName:"",address:"",phone:"",email:"",startTime:"",
+  return {settings:{schoolName:"",slogan:"শিক্ষাই জাতির মেরুদণ্ড",address:"",phone:"",email:"",startTime:"",
             academicYear:String(new Date().getFullYear()),logo:"",adminPinHash:"",feeByClass:{},schoolCode:""},
     classes:DEFAULT_CLASSES.slice(), teachers:[], students:[], fees:[], results:[], archive:[],
     routine:[], notices:[], exams:[], attendance:{}, attendanceMeta:{}, finalResults:{},
@@ -1231,7 +1253,7 @@ function storageKey(base){ return licence ? base+"_"+licence.key : base; }
 function ownLicence(){ return !!(licence && licence.scriptUrl===DEFAULT_SHEET); }
 var ui = {page:"dashboard", studentClass:"All", studentSearch:"", attClass:"", attDate:todayStr(), attMonth:todayStr().slice(0,7),
           feeMonth:todayStr().slice(0,7), feeClass:"All", finalClass:"", resultExamId:"", routineClass:"",
-          pinUnlocked:false, editingStudentId:"", editingTeacherId:"", editingExamId:"", lastResults:[],
+          pinUnlocked:false, editingStudentId:"", editingTeacherId:"", teacherFormOpen:false, editingExamId:"", lastResults:[],
           attMode:"Present", attMarkedBy:"", attMarkedById:"", subjectErrors:[], subjectMsg:"", directSubject:"", directErrorIds:{}, attReportClass:"All", histQuery:"", histStudentId:"", histFrom:"", histTo:"", histFilter:"All", histMatches:[], newExamType:"", finalFeedMsg:"", boardYear:"", boardSearch:"", tAttDate:todayStr(), tSalMonth:todayStr().slice(0,7), seatExamId:""};
 var deferredInstall = null, qrScanner = null, scanning = false;
 
@@ -1725,16 +1747,25 @@ function renderNav(){
   ["sideLogoutBtn","drawerLogoutBtn"].forEach(function(id){
     var el=$(id); if(el) el.innerHTML=isTeacher()?"🚪 &nbsp;Logout (Teacher)":"🔑 &nbsp;Logout Licence";
   });
+  var headLogout=$("headLogoutBtn"); if(headLogout) headLogout.textContent=isTeacher()?"Logout (Teacher)":"Logout";
   $("sideSchool").textContent=name; $("topSchool").textContent=name; $("drawerSchool").textContent=name;
+  var headName=$("headSchool");
+  if(headName){ headName.textContent=name;
+    headName.style.fontSize=(name.length<=24?24:name.length<=34?20:name.length<=46?17:15)+"px"; }
+  var headSlogan=$("headSlogan");
+  if(headSlogan) headSlogan.textContent=state.settings.slogan||"শিক্ষাই জাতির মেরুদণ্ড";
+  var headYear=$("headYear");
+  if(headYear){ var ytxt=state.settings.academicYear?("Academic Year "+state.settings.academicYear):"";
+    headYear.textContent=ytxt; headYear.style.display=ytxt?"inline-block":"none"; }
   $("sideSub").textContent=sub; $("topSub").textContent=sub;
   document.title=name+" — Management System";
   var logo=state.settings.logo||"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0f6b4f"/><text x="50" y="64" font-size="42" text-anchor="middle" fill="#c9a227" font-family="Arial" font-weight="bold">S</text></svg>');
-  $("sideLogo").src=logo; $("topLogo").src=logo; $("drawerLogo").src=logo;
+  $("sideLogo").src=logo; $("topLogo").src=logo; $("drawerLogo").src=logo; var hl=$("headLogo"); if(hl) hl.src=logo;
   renderLicenceBadge();
 }
 function renderLicenceBadge(){
   if(isTeacher()){
-    ["sideLicBadge","topLicBadge"].forEach(function(id){
+    ["sideLicBadge","topLicBadge","headLicBadge"].forEach(function(id){
       var el=$(id); if(el){ el.textContent="👩‍🏫 Teacher"; el.style.display="inline-block"; el.className="licbadge"; }
     });
     return;
@@ -1743,7 +1774,7 @@ function renderLicenceBadge(){
   var txt="";
   if(licence && days!==null) txt="🔑 Licence: "+days+"d Left";
   else if(licence) txt="🔑 Licence Active";
-  ["sideLicBadge","topLicBadge"].forEach(function(id){
+  ["sideLicBadge","topLicBadge","headLicBadge"].forEach(function(id){
     var el=$(id); if(!el) return;
     el.textContent=txt; el.style.display=txt?"inline-block":"none";
     el.className="licbadge"+((days!==null&&days<=30)?" warn":"");
@@ -2366,11 +2397,19 @@ function printBulkTeacherIdCards(){
 
 /* ================= TEACHERS ================= */
 var teacherPhoto="";
+function toggleTeacherForm(){
+  if(ui.teacherFormOpen||ui.editingTeacherId){ closeTeacherForm(); return; }
+  ui.teacherFormOpen=true; renderTeachers();
+}
+function closeTeacherForm(){ ui.teacherFormOpen=false; ui.editingTeacherId=""; renderTeachers(); }
 function renderTeachers(){
   var editing=ui.editingTeacherId?state.teachers.find(function(t){return t.id===ui.editingTeacherId;}):null;
+  var formOpen=ui.teacherFormOpen||!!editing;
   teacherPhoto=editing?(editing.photo||""):"";
   $("page-teachers").innerHTML='<h2 class="page-title">Teachers</h2><p class="sub">Total teachers: <b>'+state.teachers.length+"</b></p>"+
-  '<div class="card"><h3>'+(editing?"Edit Teacher":"Add Teacher")+'</h3><div class="grid g2">'+
+  '<div class="btnrow" style="margin:0 0 16px"><button class="btn gold" onclick="toggleTeacherForm()">'+
+  (formOpen?"✕ Close":"➕ Add Teacher")+'</button></div>'+
+  (formOpen?'<div class="card"><h3>'+(editing?"Edit Teacher":"Add Teacher")+'</h3><div class="grid g2">'+
   '<div class="field"><label>Name *</label><input id="tc-name" value="'+esc(editing?editing.name:"")+'"></div>'+
   '<div class="field"><label>Subject</label><input id="tc-subject" value="'+esc(editing?editing.subject:"")+'"></div>'+
   '<div class="field"><label>Mobile</label><input id="tc-phone" type="tel" value="'+esc(editing?editing.phone:"")+'"></div>'+
@@ -2381,7 +2420,7 @@ function renderTeachers(){
   '</div><div class="field"><label>Photo</label><img class="photoprev" id="tc-photo-prev" src="'+teacherPhoto+'" alt="" onerror="this.style.visibility=\'hidden\'" onload="this.style.visibility=\'visible\'">'+
   '<input type="file" accept="image/*" style="margin-top:8px" onchange="teacherPhotoPicked(this)"></div>'+
   '<div class="btnrow"><button class="btn gold" onclick="saveTeacher()">'+(editing?"💾 Save Changes":"➕ Add Teacher")+"</button>"+
-  (editing?'<button class="btn light" onclick="ui.editingTeacherId=\'\';renderTeachers()">Cancel</button>':"")+"</div></div>"+
+  '<button class="btn light" onclick="closeTeacherForm()">Cancel</button>'+"</div></div>":"")+
   '<div class="card" style="border:2px solid var(--gold)"><h3>🪪 Teacher Premium ID Card</h3>'+
   '<p class="muted" style="margin-top:0">Premium gold-style teacher ID — print/PDF a single teacher or all teachers at once in bulk. Select a style:</p>'+
   idStyleSelectorHTML()+
@@ -2392,7 +2431,7 @@ function renderTeachers(){
     "</b><br><span class='muted'>"+esc(t.id)+"</span></td><td>"+esc(t.subject)+"</td><td>"+esc(t.phone)+"</td><td>"+
     (t.pinHash?'<span class="badge green">PIN set ✅</span>':'<span class="badge red">No PIN</span>')+"</td>"+
     '<td><div class="btnrow" style="margin:0"><button class="btn small gold" onclick="printTeacherIdSingle(\''+t.id+'\')">🪪 Premium ID</button>'+
-    '<button class="btn small light" onclick="ui.editingTeacherId=\''+t.id+'\';renderTeachers()">Edit</button>'+
+    '<button class="btn small light" onclick="ui.editingTeacherId=\''+t.id+'\';ui.teacherFormOpen=true;renderTeachers();window.scrollTo(0,0)">Edit</button>'+
     '<button class="btn small red" onclick="deleteTeacher(\''+t.id+'\')">Delete</button></div></td></tr>';
   }).join(""):'<tr><td colspan="6" class="muted">No teachers yet.</td></tr>')+"</table></div></div>"+
   teacherAttendanceHTML()+teacherSalaryHTML();
@@ -2415,7 +2454,7 @@ function saveTeacher(){
   }
   if(ui.editingTeacherId) state.teachers=state.teachers.map(function(x){return x.id===t.id?t:x;});
   else state.teachers.push(t);
-  ui.editingTeacherId=""; persist("Teachers",t); syncPortalData(); renderTeachers(); toast("Teacher saved: "+name+(t.pinHash?" • Login PIN is set":" • Set a PIN for teacher login"));
+  ui.editingTeacherId=""; ui.teacherFormOpen=false; persist("Teachers",t); syncPortalData(); renderTeachers(); toast("Teacher saved: "+name+(t.pinHash?" • Login PIN is set":" • Set a PIN for teacher login"));
 }
 function deleteTeacher(id){
   if(!requirePin("Delete teacher")) return;
@@ -3984,6 +4023,7 @@ function renderSettings(){
   $("page-settings").innerHTML='<h2 class="page-title">Settings</h2><p class="sub">School profile, class list, fees, connection setup and backup — everything is here.</p>'+
   '<div class="card"><h3>🏫 School Profile</h3><div class="grid g2">'+
   '<div class="field"><label>School / Institution Name</label><input id="st-name" value="'+esc(s.schoolName)+'"></div>'+
+  '<div class="field"><label>Slogan (shown in the top header)</label><input id="st-slogan" value="'+esc(s.slogan||"শিক্ষাই জাতির মেরুদণ্ড")+'"></div>'+
   '<div class="field"><label>Address</label><input id="st-address" value="'+esc(s.address)+'"></div>'+
   '<div class="field"><label>Phone</label><input id="st-phone" value="'+esc(s.phone)+'"></div>'+
   '<div class="field"><label>Email</label><input id="st-email" value="'+esc(s.email)+'"></div>'+
@@ -4035,7 +4075,7 @@ function logoPicked(input){
   });
 }
 function saveProfile(){
-  Object.assign(state.settings,{schoolName:val("st-name"),address:val("st-address"),phone:val("st-phone"),
+  Object.assign(state.settings,{schoolName:val("st-name"),slogan:val("st-slogan")||"শিক্ষাই জাতির মেরুদণ্ড",address:val("st-address"),phone:val("st-phone"),
     email:val("st-email"),startTime:val("st-start"),academicYear:val("st-year")||state.settings.academicYear,logo:logoData});
   saveLocal(); syncFirebasePart("settings"); publishSchoolPublic(); scheduleGuardianSync();
   renderAll(); toast("School profile saved");
@@ -4273,10 +4313,10 @@ function t(key){ var e=LANG_DICT[key]; return e?(appLang==="bn"?e[1]:e[0]):key; 
 function applyPrefs(){
   document.body.classList.toggle("dark",appTheme==="dark");
   document.documentElement.lang=appLang==="bn"?"bn":"en";
-  ["themeBtnTop","themeBtnSide","themeBtnDrawer","themeBtnGate"].forEach(function(id){
+  ["themeBtnTop","themeBtnSide","themeBtnDrawer","themeBtnGate","themeBtnHead"].forEach(function(id){
     var el=$(id); if(el) el.textContent=appTheme==="dark"?"☀️ Light":"🌙 Dark";
   });
-  ["langBtnTop","langBtnSide","langBtnDrawer","langBtnGate"].forEach(function(id){
+  ["langBtnTop","langBtnSide","langBtnDrawer","langBtnGate","langBtnHead"].forEach(function(id){
     var el=$(id); if(el) el.textContent=appLang==="bn"?"EN":"বাংলা";
   });
 }
