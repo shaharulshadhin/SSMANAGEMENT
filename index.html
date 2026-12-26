@@ -4,7 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>School Management System</title>
-<meta name="theme-color" content="#0b3d2e">
+<meta name="theme-color" content="#006a4e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -243,6 +246,259 @@ body.dark ::placeholder{color:#7d9487}
 body.dark .notice b{color:#ffe9a8}
 body.dark #bottomnav button{color:#a7bcb0}
 body.dark #bottomnav button.active{color:#1a1405;background:var(--gold)}
+/* ===== PROFESSIONAL BANGLADESHI SCHOOL DESIGN (screen only, print untouched) ===== */
+:root{--green:#00573f;--green2:#006a4e;--flag:#006a4e;--flagred:#f42a41;--gold:#c9a227;--gold2:#f3d97a;
+ --bg:#f2f6f3;--card:#fff;--text:#14231c;--muted:#5d7065;--red:#c0272d;--line:#dde8df;--radius:14px;
+ --shadow:0 2px 6px rgba(0,66,47,.06),0 10px 26px rgba(0,66,47,.07)}
+html,body{font-family:"Inter","Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+ font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{background:
+ radial-gradient(720px 300px at 100% -80px,rgba(0,106,78,.09),transparent 65%),
+ radial-gradient(560px 260px at -120px 220px,rgba(201,162,39,.09),transparent 65%),var(--bg)}
+h1,h2,h3,h4,.dh-name,.gatebrand h1{font-family:"Poppins","Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif}
+::selection{background:#bfe3d2}
+*{scrollbar-color:#9fc4b1 transparent}
+
+/* --- Sidebar: deep green gradient + alpana dots + crest --- */
+#sidebar{width:246px;padding:0 12px 16px;color:#fff;
+ background:
+  radial-gradient(rgba(255,255,255,.13) 1.2px,transparent 1.3px) 0 0/26px 26px,
+  radial-gradient(rgba(243,217,122,.14) 1px,transparent 1.1px) 13px 13px/26px 26px,
+  linear-gradient(178deg,#007a57 0%,#006a4e 30%,#04402f 72%,#032e21 100%);
+ box-shadow:4px 0 24px rgba(0,50,36,.22)}
+#sidebar .brand{padding:20px 6px 14px;margin:0 -12px 12px;position:relative;
+ background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0));
+ border-bottom:1px solid rgba(243,217,122,.35)}
+#sidebar .brand::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;
+ background:linear-gradient(90deg,var(--flag) 0 55%,var(--gold) 55% 82%,var(--flagred) 82% 100%)}
+#sidebar .brand img{width:66px;height:66px;padding:4px;background:#fff;border-radius:50%;
+ border:3px solid var(--gold2);box-shadow:0 0 0 4px rgba(255,255,255,.16),0 8px 18px rgba(0,0,0,.3)}
+#sidebar .brand h1{font-size:16.5px;font-weight:700;margin:9px 0 2px;color:#fff;letter-spacing:.2px}
+#sidebar .brand p{font-size:12px;color:var(--gold2);font-weight:600}
+.navbtn{display:flex;align-items:center;gap:4px;padding:9px 12px;margin:2px 0;border-radius:11px;
+ font-size:14px;font-weight:600;color:#dcefe4;transition:background .16s,transform .16s,color .16s}
+.navbtn:hover{background:rgba(255,255,255,.13);color:#fff;transform:translateX(3px)}
+.navbtn.active{background:linear-gradient(120deg,#dcb63a,var(--gold));color:#241b02;font-weight:800;
+ box-shadow:0 6px 16px rgba(201,162,39,.4),inset 3px 0 0 var(--flagred)}
+.navbtn .badge{margin-left:auto}
+#main{margin-left:246px;padding:0 22px 90px;max-width:1460px}
+
+/* --- Pinned header --- */
+#deskHeader{margin:0 -22px 18px;padding:12px 22px;gap:15px;color:#fff;
+ background:
+  radial-gradient(rgba(255,255,255,.12) 1.2px,transparent 1.3px) 0 0/26px 26px,
+  linear-gradient(115deg,#007a57 0%,#006a4e 45%,#04402f 100%);
+ border-bottom:0;box-shadow:0 8px 24px rgba(0,66,47,.28)}
+#deskHeader::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;
+ background:linear-gradient(90deg,var(--flagred) 0 14%,var(--gold) 14% 46%,var(--gold2) 46% 72%,var(--flag) 72% 100%)}
+#deskHeader img{width:56px;height:56px;flex-basis:56px;padding:3px;background:#fff;border-radius:50%;
+ border:3px solid var(--gold2);box-shadow:0 0 0 3px rgba(255,255,255,.18),0 6px 14px rgba(0,0,0,.28)}
+#deskHeader .dh-name{color:#fff;font-weight:700;letter-spacing:.2px;text-shadow:0 2px 8px rgba(0,0,0,.25)}
+#deskHeader .dh-slogan{color:var(--gold2);font-size:13.5px;font-weight:600}
+#deskHeader .dh-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.34);color:#fff;
+ border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;backdrop-filter:blur(4px);transition:background .16s,transform .16s}
+#deskHeader .dh-btn:hover{background:rgba(255,255,255,.3);transform:translateY(-1px)}
+.licbadge{background:rgba(243,217,122,.18);color:var(--gold2);border:1px solid rgba(243,217,122,.6);
+ border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700}
+.licbadge.warn{background:rgba(244,42,65,.24);color:#ffd7dc;border-color:rgba(255,180,190,.65)}
+
+/* --- Page titles --- */
+h2.page-title{font-size:26px;font-weight:700;color:#04402f;margin:4px 0 3px;letter-spacing:.1px}
+h2.page-title::after{content:"";display:block;width:64px;height:4px;border-radius:4px;margin-top:7px;
+ background:linear-gradient(90deg,var(--flag) 0 55%,var(--gold) 55% 82%,var(--flagred) 82% 100%)}
+.sub{color:var(--muted);font-size:14px;margin:8px 0 18px}
+
+/* --- Cards / dashboard stats / notice / charts --- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+ padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h3{color:#04402f;font-size:17.5px;font-weight:700;margin:0 0 13px;
+ padding-bottom:9px;border-bottom:2px solid #e6f0e9;position:relative}
+.card h3::after{content:"";position:absolute;left:0;bottom:-2px;width:46px;height:2px;background:var(--gold)}
+.stat{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);
+ border-top:4px solid var(--flag);border-radius:var(--radius);padding:16px 16px 14px;box-shadow:var(--shadow);
+ transition:transform .16s,box-shadow .16s}
+.stat:hover{transform:translateY(-3px);box-shadow:0 6px 14px rgba(0,66,47,.1),0 16px 32px rgba(0,66,47,.12)}
+.stat .n{font-family:"Poppins","Hind Siliguri",sans-serif;font-size:30px;font-weight:700;color:#04402f;line-height:1.15}
+.stat .l{color:var(--muted);font-size:13px;font-weight:600;margin-top:2px}
+#page-dashboard .grid.g4 .stat{padding-left:70px;min-height:86px}
+#page-dashboard .grid.g4 .stat::before{position:absolute;left:14px;top:50%;transform:translateY(-50%);
+ width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ font-size:21px;background:#e3f2e9;border:2px solid #c4e2d1}
+#page-dashboard .grid.g4 .stat:nth-child(1){border-top-color:var(--flag)}
+#page-dashboard .grid.g4 .stat:nth-child(1)::before{content:"🎓"}
+#page-dashboard .grid.g4 .stat:nth-child(2){border-top-color:var(--gold)}
+#page-dashboard .grid.g4 .stat:nth-child(2)::before{content:"👩‍🏫";background:#faf1d2;border-color:#ecd98f}
+#page-dashboard .grid.g4 .stat:nth-child(3){border-top-color:#1d7fb8}
+#page-dashboard .grid.g4 .stat:nth-child(3)::before{content:"🏫";background:#e1f0f9;border-color:#b5d9ef}
+#page-dashboard .grid.g4 .stat:nth-child(4){border-top-color:#159947}
+#page-dashboard .grid.g4 .stat:nth-child(4)::before{content:"✅";background:#def5e4;border-color:#a9dfba}
+#page-dashboard .grid.g4 .stat:nth-child(5){border-top-color:var(--flagred)}
+#page-dashboard .grid.g4 .stat:nth-child(5)::before{content:"❌";background:#fde8eb;border-color:#f6bcc4}
+#page-dashboard .grid.g4 .stat:nth-child(6){border-top-color:var(--gold)}
+#page-dashboard .grid.g4 .stat:nth-child(6)::before{content:"💰";background:#faf1d2;border-color:#ecd98f}
+#page-dashboard .grid.g4 .stat:nth-child(7){border-top-color:#7a5fb0}
+#page-dashboard .grid.g4 .stat:nth-child(7)::before{content:"🚪";background:#eee8f8;border-color:#d2c4ee}
+#page-dashboard .grid.g4 .stat:nth-child(8){border-top-color:#5d7065}
+#page-dashboard .grid.g4 .stat:nth-child(8)::before{content:"📦";background:#e9efec;border-color:#cbd8d0}
+.notice{border:1px solid #f0e2ae;border-left:5px solid var(--gold);padding:11px 14px;
+ background:linear-gradient(120deg,#fdfaf0,#fff);border-radius:11px;margin-bottom:10px;box-shadow:0 2px 8px rgba(120,90,0,.06)}
+.notice b{color:#04402f}.notice small{color:var(--muted);font-weight:600}
+.chartbar{height:17px;background:#e6f0e9;border-radius:999px}
+.chartbar>span{background:linear-gradient(90deg,#007a57,var(--flag) 55%,var(--gold));border-radius:999px}
+.chartbar.red>span{background:linear-gradient(90deg,var(--flagred),#e5734d)}
+.chartlabel{font-weight:700;color:#33584a}
+
+/* --- Tables --- */
+.tablewrap{border:1px solid var(--line);border-radius:12px;overflow-x:auto;background:var(--card)}
+table{font-size:14px}
+th{background:linear-gradient(180deg,#007a57,#006a4e);color:#fff;font-weight:700;
+ padding:11px 10px;letter-spacing:.2px;border-bottom:3px solid var(--gold)}
+td{padding:10px;border-bottom:1px solid #e8f0ea}
+tbody tr:nth-child(even) td,tr:nth-child(even) td{background:#f5faf6}
+tr:hover td{background:#eaf5ee}
+.namebtn{color:#006a4e;font-weight:800}
+.namebtn:hover{color:#04402f;text-decoration:underline}
+
+/* --- Forms & buttons --- */
+label{font-size:13px;font-weight:700;color:#33584a;margin-bottom:6px}
+input,select,textarea{padding:11px 12px;border:1.5px solid #c9dacf;border-radius:11px;font-size:15px;
+ background:#fbfdfb;color:var(--text);font-family:inherit;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--flag);
+ box-shadow:0 0 0 4px rgba(0,106,78,.15);background:#fff}
+.btn{border-radius:11px;padding:11px 17px;font-size:15px;font-weight:700;color:#fff;
+ background:linear-gradient(135deg,#007a57,#006a4e 60%,#04402f);
+ box-shadow:0 6px 16px rgba(0,106,78,.26);transition:transform .15s,box-shadow .15s,filter .15s}
+.btn:hover{background:linear-gradient(135deg,#008a63,#007a57 60%,#00573f);transform:translateY(-1px);
+ box-shadow:0 9px 20px rgba(0,106,78,.32)}
+.btn:active{transform:translateY(0)}
+.btn.gold{background:linear-gradient(135deg,#dcb63a,var(--gold));color:#241b02;box-shadow:0 6px 16px rgba(201,162,39,.38)}
+.btn.gold:hover{background:linear-gradient(135deg,#e8c54c,#d4af37)}
+.btn.light{background:#e7f2eb;color:#04402f;box-shadow:none;border:1px solid #cfe3d6}
+.btn.light:hover{background:#d9ecdf}
+.btn.red{background:linear-gradient(135deg,#d93a42,#b3261e);color:#fff;box-shadow:0 6px 16px rgba(179,38,30,.3)}
+.btn.red:hover{background:linear-gradient(135deg,#e5484f,#c0272d)}
+.btn.small{padding:7px 11px;font-size:13px;border-radius:9px}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.badge{border-radius:999px;padding:3px 10px;font-weight:700}
+.badge.green{background:#dff2e6;color:#0c5a3c}.badge.gold{background:#f7ecc8;color:#6d5703}
+.badge.red{background:#fde8eb;color:#a51d26}
+.banner{border-radius:12px;padding:12px 15px;font-weight:600}
+.modebtn{border:2px solid var(--line);border-radius:13px;background:#fff;font-weight:800;transition:all .15s}
+.modebtn.on-present{background:linear-gradient(135deg,#007a57,#006a4e);border-color:#006a4e;color:#fff;
+ box-shadow:0 7px 18px rgba(0,106,78,.3)}
+.modebtn.on-absent{background:linear-gradient(135deg,#d93a42,#b3261e);border-color:#b3261e;color:#fff}
+.avatar{border-radius:10px;border:2px solid #cfe3d6}
+.photoprev{border-radius:12px;border:2px solid var(--gold)}
+.modal .box{border-radius:18px;padding:22px;box-shadow:0 26px 60px rgba(0,40,28,.35);border-top:6px solid var(--flag)}
+.modal h3{color:#04402f}
+#toast{background:linear-gradient(135deg,#007a57,#04402f);border:1px solid rgba(243,217,122,.55);
+ border-radius:13px;box-shadow:0 14px 34px rgba(0,40,28,.4);font-weight:700}
+#toast.err{background:linear-gradient(135deg,#d93a42,#8f1d17)}
+.bigscan{border-radius:18px;box-shadow:0 16px 36px rgba(0,66,47,.28)}
+.bigscan.ok{background:linear-gradient(135deg,#007a57,#04402f)}
+.installbtn{background:linear-gradient(135deg,#dcb63a,var(--gold));color:#241b02;border-radius:999px;
+ font-weight:800;box-shadow:0 5px 14px rgba(201,162,39,.4)}
+
+/* --- Mobile topbar / drawer / bottom nav --- */
+#topbar{background:
+  radial-gradient(rgba(255,255,255,.12) 1.2px,transparent 1.3px) 0 0/26px 26px,
+  linear-gradient(115deg,#007a57,#006a4e 55%,#04402f);
+ color:#fff;padding:10px 12px;box-shadow:0 6px 18px rgba(0,66,47,.3);
+ border-bottom:3px solid var(--gold)}
+#topbar img{width:42px;height:42px;padding:2px;background:#fff;border-radius:50%;border:2px solid var(--gold2)}
+#topbar .t b{font-family:"Poppins","Hind Siliguri",sans-serif;font-size:15.5px}
+#topbar .t span{color:var(--gold2);font-weight:600}
+.iconbtn{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px}
+#drawer .panel{background:
+  radial-gradient(rgba(255,255,255,.12) 1.2px,transparent 1.3px) 0 0/26px 26px,
+  linear-gradient(178deg,#007a57,#006a4e 35%,#032e21);color:#fff}
+#bottomnav{background:rgba(255,255,255,.97);border-top:1px solid var(--line);
+ box-shadow:0 -6px 20px rgba(0,66,47,.13)}
+#bottomnav button{font-size:11.5px;font-weight:600;color:var(--muted);border-radius:12px;padding:6px 2px}
+#bottomnav button.active{color:#fff;font-weight:800;background:linear-gradient(135deg,#007a57,#006a4e);
+ box-shadow:0 5px 13px rgba(0,106,78,.35)}
+
+/* --- Login polish (structure unchanged) --- */
+.gatebrand h1{font-weight:700}
+#licenceGate .gatebox h2{font-family:"Poppins","Hind Siliguri",sans-serif;font-weight:700}
+#licenceGate .gateform .btn{background:linear-gradient(135deg,#007a57,#006a4e 60%,#04402f)}
+#licenceGate .gateform .btn.gold{background:linear-gradient(135deg,#dcb63a,var(--gold));color:#241b02}
+
+/* --- Dark mode: deep green-charcoal, sob lekha pora jabe --- */
+body.dark{--bg:#0c1611;--card:#15231b;--text:#ecf5ef;--muted:#b3c9bb;--line:#2a3d33;
+ --shadow:0 2px 6px rgba(0,0,0,.3),0 12px 28px rgba(0,0,0,.32)}
+body.dark{background:
+ radial-gradient(720px 300px at 100% -80px,rgba(0,150,105,.14),transparent 65%),
+ radial-gradient(560px 260px at -120px 220px,rgba(201,162,39,.1),transparent 65%),var(--bg)}
+body.dark h2.page-title{color:#ffe9a8}
+body.dark .card h3{color:#ffe9a8;border-bottom-color:#2a3d33}
+body.dark .card{background:var(--card);border-color:var(--line)}
+body.dark .stat{background:var(--card);border-color:var(--line)}
+body.dark .stat .n{color:#7ee2a8}
+body.dark .stat .l{color:#cfe3d9}
+body.dark #page-dashboard .grid.g4 .stat::before{background:#1d3327;border-color:#355044}
+body.dark .notice{background:linear-gradient(120deg,#24301f,#1b2a20);border-color:#4a3f16;border-left-color:var(--gold)}
+body.dark .notice b{color:#ffe9a8}
+body.dark th{background:linear-gradient(180deg,#0e5a42,#04402f);color:#ffe9a8;border-bottom-color:var(--gold)}
+body.dark td{border-bottom-color:#24382d;color:var(--text)}
+body.dark tr:nth-child(even) td{background:#182a20}
+body.dark tr:hover td{background:#1e3529}
+body.dark .tablewrap{border-color:var(--line);background:var(--card)}
+body.dark label{color:#cfe3d9}
+body.dark input,body.dark select,body.dark textarea{background:#0f1d15;color:var(--text);border-color:#355044}
+body.dark input:focus,body.dark select:focus,body.dark textarea:focus{border-color:#2fbf8f;
+ box-shadow:0 0 0 4px rgba(47,191,143,.18);background:#12241a}
+body.dark .btn{background:linear-gradient(135deg,#0e8a63,#0a6e4c 60%,#064e39);color:#fff}
+body.dark .btn.gold{background:linear-gradient(135deg,#dcb63a,#b8912a);color:#1a1405}
+body.dark .btn.light{background:#24382d;color:#ecf5ef;border-color:#355044}
+body.dark .btn.red{background:linear-gradient(135deg,#d93a42,#8f1d17);color:#fff}
+body.dark .chartlabel{color:#cfe3d9}
+body.dark .chartbar{background:#24382d}
+body.dark .modal .box{background:#15231b;color:var(--text);border-top-color:var(--gold)}
+body.dark .modal h3{color:#ffe9a8}
+body.dark #deskHeader{background:
+  radial-gradient(rgba(255,255,255,.1) 1.2px,transparent 1.3px) 0 0/26px 26px,
+  linear-gradient(115deg,#0a3d2c,#072e21 55%,#041f16)}
+body.dark #sidebar{background:
+  radial-gradient(rgba(255,255,255,.1) 1.2px,transparent 1.3px) 0 0/26px 26px,
+  linear-gradient(178deg,#0a3d2c,#072e21 40%,#031a12)}
+body.dark #topbar{background:linear-gradient(115deg,#0a3d2c,#041f16);color:#ecf5ef}
+body.dark #drawer{background:rgba(0,0,0,.55)}
+body.dark #bottomnav{background:rgba(16,30,22,.98);border-top-color:#2a3d33}
+body.dark #bottomnav button{color:#b3c9bb}
+body.dark #bottomnav button.active{color:#1a1405;background:linear-gradient(135deg,#dcb63a,var(--gold))}
+body.dark .modebtn{background:#15231b;color:#b3c9bb;border-color:#355044}
+body.dark .modebtn.on-present{background:linear-gradient(135deg,#0e8a63,#064e39);color:#eafff2;border-color:#2fbf8f}
+body.dark .modebtn.on-absent{background:linear-gradient(135deg,#d93a42,#8f1d17);color:#fff}
+body.dark .namebtn{color:#7ee2a8}
+body.dark .badge{background:#24382d;color:#dcefe4}
+body.dark .badge.green{background:#14532d;color:#bbf7d0}
+body.dark .badge.gold{background:#4a3a08;color:#fde68a}
+body.dark .badge.red{background:#5b1a14;color:#fecaca}
+body.dark ::placeholder{color:#7d9487}
+
+@media(max-width:860px){
+ #sidebar{display:none}#deskHeader{display:none}#topbar{display:flex}
+ #main{margin-left:0;padding:14px 12px 100px;max-width:none}
+ #bottomnav{display:block}
+ .card{padding:15px;border-radius:14px}
+ h2.page-title{font-size:22px}
+ #page-dashboard .grid.g4 .stat{padding-left:62px;min-height:80px}
+ #page-dashboard .grid.g4 .stat::before{width:38px;height:38px;font-size:18px;left:11px}
+ .stat .n{font-size:25px}
+}
+@media(max-width:430px){
+ #main{padding:12px 10px 100px}
+ .card{padding:13px}
+ #page-dashboard .grid.g4 .stat{padding-left:14px;padding-top:52px;min-height:0}
+ #page-dashboard .grid.g4 .stat::before{top:12px;transform:none;width:34px;height:34px;font-size:16px}
+ .btn{padding:11px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .navbtn,.btn,.stat,#deskHeader .dh-btn{transition:none}
+ .stat:hover,.btn:hover,.navbtn:hover{transform:none}
+}
+
 /* ===== PRINT ===== */
 @media print{
  @page{margin:10mm}
@@ -1487,8 +1743,8 @@ function queueSheet(payload){
 }
 function sheetPost(payload, noQueue){
   if(isTeacher()) return Promise.resolve(false);
-  if(isTeacher()){
-    b.innerHTML='<div class="banner ok">🟢 <b>Connected</b> — 👩‍🏫 '+esc(session.teacherName)+' (Teacher)</div>';
+  if(isTeacher() || config.sheetUrl && !pendingSheet.length){
+    b.innerHTML='';
   } else if(!config.sheetUrl){ if(!noQueue) queueSheet(payload); return Promise.resolve(false); }
   return fetch(config.sheetUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
     .then(function(r){ return r.json().catch(function(){return {};}); })
@@ -1529,8 +1785,8 @@ function sheetGetAll(){
 function connected(){ return !!(config.sheetUrl || fbBase()); }
 function renderBanner(){
   var b=$("connBanner");
-  if(isTeacher()){
-    b.innerHTML='<div class="banner ok">🟢 <b>Connected</b> — 👩‍🏫 '+esc(session.teacherName)+' (Teacher)</div>';
+  if(isTeacher() || config.sheetUrl && !pendingSheet.length){
+    b.innerHTML='';
   } else if(!config.sheetUrl){
     b.innerHTML='<div class="banner warn"><b>🔴 Not connected</b> — please check your internet connection. '+
       'Go to <a href="#" onclick="goPage(\'settings\');return false">Settings → Setup</a> to check the connection.</div>';
@@ -1539,7 +1795,7 @@ function renderBanner(){
       'they will save automatically when the connection returns. '+
       '<a href="#" onclick="flushPendingSheet();return false">Retry now</a></div>';
   } else {
-    b.innerHTML='<div class="banner ok">🟢 <b>Connected</b></div>';
+    b.innerHTML='';
   }
 }
 function pullRemote(){
@@ -2102,11 +2358,11 @@ function setIdCardStyle(style){
 }
 function idStyleSelectorHTML(){
   var cur=idCardStyle();
-  return '<div class="field" style="margin:0"><label>ID Card Style</label>'+
-  '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
-  '<button type="button" class="modebtn'+(cur==="landscape"?" on-present":"")+'" style="flex:1;min-width:170px" onclick="setIdCardStyle(\'landscape\')">↔ Landscape (86×54)</button>'+
-  '<button type="button" class="modebtn'+(cur==="vertical"?" on-present":"")+'" style="flex:1;min-width:170px" onclick="setIdCardStyle(\'vertical\')">↕ Vertical (54×86)</button>'+
-  '</div></div>';
+  return '<span style="display:inline-flex;align-items:center;gap:6px;font-size:13px">🪪 Style '+
+  '<select onchange="setIdCardStyle(this.value)" style="width:auto;padding:6px 8px;font-size:13px">'+
+  '<option value="landscape"'+(cur==="landscape"?" selected":"")+'>↔ Landscape (86×54)</option>'+
+  '<option value="vertical"'+(cur==="vertical"?" selected":"")+'>↕ Vertical (54×86)</option>'+
+  '</select></span>';
 }
 /* ===== Professional ID card: FRONT + BACK, 86mm x 54mm ===== */
 function idHeadHTML(back, role){
@@ -2434,10 +2690,9 @@ function renderTeachers(){
   '<input type="file" accept="image/*" style="margin-top:8px" onchange="teacherPhotoPicked(this)"></div>'+
   '<div class="btnrow"><button class="btn gold" onclick="saveTeacher()">'+(editing?"💾 Save Changes":"➕ Add Teacher")+"</button>"+
   '<button class="btn light" onclick="closeTeacherForm()">Cancel</button>'+"</div></div>":"")+
-  '<div class="card" style="border:2px solid var(--gold)"><h3>🪪 Teacher Premium ID Card</h3>'+
-  '<p class="muted" style="margin-top:0">Premium gold-style teacher ID — print/PDF a single teacher or all teachers at once in bulk. Select a style:</p>'+
+  '<div class="card" style="padding:10px 14px"><div class="btnrow" style="margin:0;align-items:center"><b>🪪 Teacher ID</b>'+
   idStyleSelectorHTML()+
-  '<div class="btnrow"><button class="btn gold" onclick="printBulkTeacherIdCards()">🖨 Bulk Teacher ID Cards (A4) — '+idStyleLabel()+' — Print / PDF</button></div></div>'+
+  '<button class="btn small gold" onclick="printBulkTeacherIdCards()">🖨 Bulk ID Print</button></div></div>'+
   '<div class="card"><p class="muted">👩‍🏫 Teacher login: <b>School Code + Teacher ID/Mobile + PIN</b>. Set the PIN here and give it to the teacher; never give the licence key.</p><div class="tablewrap"><table><tr><th>Photo</th><th>Name / Teacher ID</th><th>Subject</th><th>Mobile</th><th>Login PIN</th><th>Actions</th></tr>'+
   (state.teachers.length?state.teachers.map(function(t){
     return "<tr><td>"+(t.photo?'<img class="avatar" src="'+t.photo+'">':'<div class="avatar"></div>')+"</td><td><b>"+esc(t.name)+
