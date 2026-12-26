@@ -563,14 +563,14 @@ body.dark .modeSelect{background:#f3d97a;color:#173b2c}
  .id-logo-ph{width:8mm;height:8mm;flex:0 0 8mm;border-radius:1.6mm;background:#c9a227;color:#064e39;
    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11pt}
  .id-school{flex:1;min-width:0}
- .id-school-name{font-weight:800;line-height:1.14;letter-spacing:.1px;white-space:normal;overflow:visible;overflow-wrap:break-word}
- .id-school-addr{line-height:1.22;color:#e6f4ec;margin-top:.5mm;white-space:normal;overflow:visible;word-break:break-word}
+ .id-school-name{font-weight:800;line-height:1.14;letter-spacing:0;white-space:nowrap;overflow:hidden}
+ .id-school-addr{line-height:1.15;color:#e6f4ec;margin-top:.5mm;white-space:normal;overflow:visible;word-break:break-word}
  .id-year{flex:0 0 auto;background:#c9a227;color:#241b02;font-weight:800;font-size:7.5pt;
    border-radius:2mm;padding:1mm 1.8mm;text-align:center;line-height:1.15}
  .id-goldline{height:.8mm;flex:0 0 .8mm;background:linear-gradient(90deg,#c9a227,#f3d97a,#c9a227)}
  .id-body{flex:1;display:flex;gap:1.6mm;padding:1.6mm 1.8mm 1mm;min-height:0;overflow:hidden}
- .id-photo{width:15mm;height:21mm;flex:0 0 15mm;object-fit:cover;border:.5mm solid #c9a227;box-shadow:0 0 0 .3mm #064e39;border-radius:1.4mm;background:#eef4f0}
- .id-photo-ph{width:15mm;height:21mm;flex:0 0 15mm;border:.5mm solid #c9a227;box-shadow:0 0 0 .3mm #064e39;border-radius:1.4mm;
+ .id-photo{width:15.5mm;height:23mm;flex:0 0 15.5mm;object-fit:cover;border:.5mm solid #c9a227;box-shadow:0 0 0 .3mm #064e39;border-radius:1.4mm;background:#eef4f0}
+ .id-photo-ph{width:15.5mm;height:23mm;flex:0 0 15.5mm;border:.5mm solid #c9a227;box-shadow:0 0 0 .3mm #064e39;border-radius:1.4mm;
    background:linear-gradient(165deg,#0f6b4f,#064e39);color:#fff;display:flex;flex-direction:column;
    align-items:center;justify-content:center;gap:1mm}
  .id-photo-ph .ini{font-size:17pt;font-weight:800;color:#f3d97a;line-height:1}
@@ -582,7 +582,7 @@ body.dark .modeSelect{background:#f3d97a;color:#173b2c}
  .id-cell{min-width:0;overflow:hidden}
  .id-val{font-size:8pt;font-weight:700;line-height:1.18;white-space:nowrap;overflow:hidden}
   .id-val.mobile{font-size:8.6pt;color:#064e39;letter-spacing:.3px}
- .id-line{display:grid;grid-template-columns:12mm 1fr;align-items:baseline;column-gap:1.6mm;margin-bottom:.85mm;min-width:0}
+ .id-line{display:grid;grid-template-columns:14.5mm 1fr;align-items:baseline;column-gap:1.6mm;margin-bottom:1mm;min-width:0}
  .id-line .id-label{font-size:5.4pt;color:#52705f;letter-spacing:.5px}
  .id-line .id-val{min-width:0;color:#17231e}
  .id-qr{flex:0 0 15mm;text-align:center;overflow:hidden}
@@ -595,16 +595,16 @@ body.dark .modeSelect{background:#f3d97a;color:#173b2c}
  .id-foot .dot{color:#f42a41}
  .id-foot .gold{color:#f3d97a;letter-spacing:.4px}
  /* back */
- .id-back-body{flex:1;display:flex;gap:2.4mm;padding:1.8mm 2.4mm 1.2mm;min-height:0;overflow:hidden}
+ .id-back-body{flex:1;display:flex;gap:2.4mm;padding:1.1mm 2.4mm .6mm;min-height:0;overflow:hidden}
  .id-back-left{flex:1;min-width:0;overflow:hidden}
- .id-return{font-size:7pt;line-height:1.35;color:#2b3a33;overflow:hidden;word-break:break-word}
+ .id-return{font-size:6.8pt;line-height:1.24;color:#2b3a33;overflow:hidden;word-break:break-word}
  .id-return .ret-school{font-weight:800;color:#043d2c;font-size:7.4pt}
  .id-return .ret-line{display:block}
- .id-rules{margin:1.3mm 0 0;padding-left:3.4mm;font-size:6.6pt;line-height:1.4;color:#2b3a33;text-align:left}
- .id-rules li{margin-bottom:.4mm}
+ .id-rules{margin:1mm 0 0;padding-left:3.4mm;font-size:6.4pt;line-height:1.32;color:#2b3a33;text-align:left}
+ .id-rules li{margin-bottom:.15mm}
  .id-back-right{flex:0 0 24mm;text-align:center;overflow:hidden}
- .id-back-right .id-qrbox img,.id-back-right .id-qrbox canvas{width:14.5mm!important;height:14.5mm!important}
- .id-sig{margin-top:6mm;border-top:.3mm solid #333;padding-top:.6mm;font-size:6.4pt;font-weight:700;color:#064e39}
+ .id-back-right .id-qrbox img,.id-back-right .id-qrbox canvas{width:13mm!important;height:13mm!important}
+ .id-sig{margin-top:2.2mm;border-top:.3mm solid #333;padding-top:.6mm;font-size:6.4pt;font-weight:700;color:#064e39}
  /* single print page + A4 bulk sheet */
  .id-single-page{display:flex;flex-direction:row;align-items:flex-start;justify-content:center;gap:6mm;padding-top:10mm;page-break-after:always;break-after:page}
  .id-single-page:last-child{page-break-after:auto;break-after:auto}
@@ -617,19 +617,20 @@ body.dark .modeSelect{background:#f3d97a;color:#173b2c}
  .id-a4-label{position:absolute;top:1mm;left:0;right:0;text-align:center;font-size:8pt;font-weight:700;color:#64736b}
  .id-slot-empty{width:86mm;height:54mm;border:.25mm dashed #d5e2da;border-radius:3mm}
  /* ===== VERTICAL (LOMBA) ID CARD 54mm x 86mm =====
-    Height budget: head 12.4 + goldline .8 + body ~63 + footer 4.2 = ~80.4mm < 86mm */
+    Height budget (front): head ~11.8 + gold .8 + body pad 1.8 + photo 17 + name 4.6
+   + 6 lines ~23.4 + QR block ~15.4 + footer 4.2 + border .9 = ~79.9mm < 86mm */
  .idcard.vertical{width:54mm;height:86mm}
  .v-head{flex:0 0 auto;display:flex;align-items:center;gap:1.6mm;background:linear-gradient(160deg,#006a4e,#064e39 70%,#043d2c);color:#fff;
-   text-align:center;padding:1.5mm 2mm;overflow:hidden}
- .v-logo{width:7.5mm;height:7.5mm;flex:0 0 7.5mm;object-fit:contain;background:#fff;border-radius:1.6mm;padding:.5mm}
- .v-logo-ph{width:7.5mm;height:7.5mm;flex:0 0 7.5mm;border-radius:1.6mm;background:#c9a227;color:#064e39;
+   text-align:center;padding:1.2mm 1.8mm;overflow:hidden}
+ .v-logo{width:7mm;height:7mm;flex:0 0 7mm;object-fit:contain;background:#fff;border-radius:1.6mm;padding:.5mm}
+ .v-logo-ph{width:7mm;height:7mm;flex:0 0 7mm;border-radius:1.6mm;background:#c9a227;color:#064e39;
    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:10pt}
  .v-head-txt{flex:1;min-width:0;text-align:center}
- .v-school-name{font-weight:800;line-height:1.14;letter-spacing:.1px;white-space:normal;overflow:visible;overflow-wrap:break-word;text-align:center}
- .v-school-addr{line-height:1.22;color:#e6f4ec;margin-top:.5mm;white-space:normal;overflow:visible;word-break:break-word;text-align:center}
+ .v-school-name{font-weight:800;line-height:1.14;letter-spacing:0;white-space:nowrap;overflow:hidden;text-align:center}
+ .v-school-addr{line-height:1.15;color:#e6f4ec;margin-top:.5mm;white-space:normal;overflow:visible;word-break:break-word;text-align:center}
  .v-year{display:inline-block;background:#c9a227;color:#241b02;font-weight:800;font-size:6pt;
-   border-radius:2mm;padding:.45mm 1.8mm;margin-top:.7mm;letter-spacing:.5px;line-height:1.15}
- .v-body{flex:1;display:flex;flex-direction:column;align-items:center;padding:1.5mm 2.6mm .8mm;min-height:0;overflow:hidden}
+   border-radius:2mm;padding:.35mm 1.8mm;margin-top:.5mm;letter-spacing:.5px;line-height:1.15}
+ .v-body{flex:1;display:flex;flex-direction:column;align-items:center;padding:1.2mm 2.6mm .6mm;min-height:0;overflow:hidden}
  .v-body>*{flex:0 0 auto}
  .v-photo{width:16.5mm;height:18mm;flex:0 0 auto;object-fit:cover;border:.55mm solid #c9a227;box-shadow:0 0 0 .3mm #064e39;border-radius:1.8mm;background:#eef4f0}
  .v-photo-ph{width:16.5mm;height:18mm;flex:0 0 auto;border:.55mm solid #c9a227;box-shadow:0 0 0 .3mm #064e39;border-radius:1.8mm;
@@ -638,21 +639,21 @@ body.dark .modeSelect{background:#f3d97a;color:#173b2c}
  .v-photo-ph .ini{font-size:19pt;font-weight:800;color:#f3d97a;line-height:1}
  .v-photo-ph .cap{font-size:12pt;line-height:1}
  .v-name{font-weight:800;color:#043d2c;line-height:1.15;white-space:nowrap;overflow:hidden;
-   text-align:center;max-width:48.5mm;width:100%;margin-top:1.1mm;text-transform:uppercase;flex:0 0 auto}
- .v-lines{width:100%;margin-top:1.1mm;flex:0 0 auto}
- .v-lines .id-line{margin-bottom:.6mm}
+   text-align:center;max-width:48.5mm;width:100%;margin-top:.8mm;text-transform:uppercase;flex:0 0 auto}
+ .v-lines{width:100%;margin-top:.8mm;flex:0 0 auto}
+ .v-lines .id-line{margin-bottom:.65mm}
  .v-lines .id-line{grid-template-columns:15mm 1fr}
- .v-qr{text-align:center;margin-top:auto;padding-top:1mm;overflow:hidden;flex:0 0 auto}
+ .v-qr{text-align:center;margin-top:auto;padding-top:.7mm;overflow:hidden;flex:0 0 auto}
  .v-qr .id-qrbox{padding:.5mm}
- .v-qr .id-qrbox img,.v-qr .id-qrbox canvas{width:12mm!important;height:12mm!important}
+ .v-qr .id-qrbox img,.v-qr .id-qrbox canvas{width:12.5mm!important;height:12.5mm!important}
  .v-qr .id-qrcap{margin-top:.4mm;font-size:5.4pt}
  .v-back-body{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;
-   padding:1.8mm 3mm 1mm;min-height:0;overflow:hidden}
+   padding:1.4mm 3mm .8mm;min-height:0;overflow:hidden}
  .v-back-body .id-return{font-size:6.8pt;line-height:1.25}
- .v-back-body .id-rules{text-align:left;font-size:6.6pt;line-height:1.4;margin-top:1.6mm;width:100%}
- .v-back-qr{text-align:center;margin-top:1.8mm;margin-bottom:6mm;overflow:hidden;flex:0 0 auto}
+ .v-back-body .id-rules{text-align:left;font-size:6.6pt;line-height:1.32;margin-top:1.2mm;width:100%}
+ .v-back-qr{text-align:center;margin-top:1.2mm;margin-bottom:1mm;overflow:hidden;flex:0 0 auto}
  .v-back-qr .id-qrbox{padding:.5mm}
- .v-back-qr .id-qrbox img,.v-back-qr .id-qrbox canvas{width:12mm!important;height:12mm!important}
+ .v-back-qr .id-qrbox img,.v-back-qr .id-qrbox canvas{width:12.5mm!important;height:12.5mm!important}
  .v-back-qr .id-qrcap{margin-top:.4mm;font-size:5.4pt}
  .v-sig{margin-top:auto;border-top:.3mm solid #333;padding-top:.7mm;font-size:6.4pt;font-weight:700;color:#064e39;width:32mm}
  /* ===== TEACHER PREMIUM ID CARD ===== */
@@ -661,7 +662,7 @@ body.dark .modeSelect{background:#f3d97a;color:#173b2c}
  .idcard.teacher .id-foot{background:linear-gradient(90deg,#043d2c,#8a6d14 55%,#043d2c)}
  .idcard.teacher .id-photo,.idcard.teacher .v-photo{border:.55mm solid #c9a227}
  .idcard.teacher .id-photo-ph,.idcard.teacher .v-photo-ph{border:.55mm solid #c9a227;background:linear-gradient(165deg,#8a6d14,#064e39)}
- .idcard.vertical .t-ribbon{font-size:6pt;padding:.55mm 2.6mm;margin-top:1.4mm}
+ .idcard.vertical .t-ribbon{font-size:6pt;padding:.45mm 2.6mm;margin-top:1mm}
  .t-ribbon-wrap{text-align:center;flex:0 0 auto}
  .t-ribbon{display:inline-block;background:linear-gradient(90deg,#b8912a,#f3d97a,#b8912a);color:#241b02;
    font-weight:800;font-size:6.4pt;letter-spacing:2.2px;border-radius:2mm;padding:.7mm 3mm}
@@ -1243,20 +1244,13 @@ function splitNameLines(name, nLines){
   rec(0,nLines,[]);
   return best?best.lines:[String(name||"")];
 }
-/* School naam: 1 line-e pora gele 1 line, na hole 2/3 line-e venge boro font-e FULL naam */
+/* School naam: SOB SOMOY 1 LINE — lomba hole font chhoto hobe, wrap/kata hobe na */
 function schoolNameFit(name, widthMm, basePt, oneLineMinPt){
-  var one=fitPtForWidth(name,widthMm,basePt,4.5);
-  if(one>=oneLineMinPt) return {lines:[name],pt:one};
-  var two=splitNameLines(name,2);
-  var twoPt=fitPtForWidth(two.slice().sort(function(a,b){return textEmWidth(b)-textEmWidth(a);})[0],widthMm,basePt,4.5);
-  if(twoPt>=6.2||String(name).trim().split(/\s+/).length<3) return {lines:two,pt:twoPt};
-  var three=splitNameLines(name,3);
-  var threePt=fitPtForWidth(three.slice().sort(function(a,b){return textEmWidth(b)-textEmWidth(a);})[0],widthMm,basePt,4.5);
-  return {lines:three,pt:threePt};
+  return {lines:[String(name||"")], pt:fitPtForWidth(name,widthMm,basePt,3.8)};
 }
 function schoolNameHTML(name, widthMm, basePt, oneLineMinPt){
   var f=schoolNameFit(name,widthMm,basePt,oneLineMinPt);
-  return {html:f.lines.map(esc).join("<br>"), pt:f.pt, lines:f.lines.length};
+  return {html:esc(f.lines[0]), pt:f.pt, lines:1};
 }
 /* Address 2 line-e fit: effective width = width x 1.7 (word-wrap opochoy shoho) */
 function addrFitPt(addr, widthMm, basePt){
@@ -2793,8 +2787,7 @@ function idCardFrontHTML(s, qrKey){
     '<div class="id-info">'+
       '<div class="id-label">'+studentWord()+' Name</div>'+
       '<div class="id-name" style="font-size:'+fitFontPt(s.name,10.2,6.2,19)+'pt">'+esc(s.name)+'</div>'+
-      line("Class", cs.className, 8.4, 6, 14)+
-      (cs.shakha?line("Section", cs.shakha, 8.4, 6, 14):"")+
+      line("Class", cs.className+(cs.shakha?" ("+cs.shakha+")":""), 8.4, 6, 16)+
       line("Roll", rollTxt, 8.4, 6, 14)+
       line("ID", s.id, 8.4, 6, 16)+
       line("Guardian", s.guardianName, 8.4, 5.8, 16)+
@@ -2825,9 +2818,9 @@ function idCardBackHTML(s, qrKey){
       '<span class="id-qrbox" data-qr="'+qrKey+'"></span>'+
       '<div class="id-qrcap">'+esc(s.id)+'</div>'+
       (function(){var cs=parseClassShakha(s.className,s.section);
-        var t=cs.className+(cs.shakha?" • "+cs.shakha:"")+" • Roll "+s.roll;
+        var t=cs.className+(cs.shakha?" ("+cs.shakha+")":"")+" • Roll "+s.roll;
         return '<div style="white-space:nowrap;overflow:hidden;font-weight:700;margin-top:.6mm;font-size:'+fitFontPt(t,6.8,5.2,20)+'pt">'+esc(t)+'</div>';})()+
-      '<div class="id-sig">"+headTitle()+"</div>'+
+      '<div class="id-sig">'+headTitle()+'</div>'+
     '</div></div>'+idFootHTML()+'</div>';
 }
 /* ===== Vertical (lomba) ID card: FRONT + BACK, 54mm x 86mm ===== */
@@ -2855,8 +2848,7 @@ function idCardFrontVerticalHTML(s, qrKey){
     idPhotoHTML(s,"v-photo","v-photo-ph","🎓")+
     '<div class="v-name" style="font-size:'+fitFontPt(s.name,10.4,6,19)+'pt">'+esc(s.name)+'</div>'+
     '<div class="v-lines">'+
-      line("Class", cs.className, 8.6, 6, 15)+
-      (cs.shakha?line("Section", cs.shakha, 8.6, 6, 15):"")+
+      line("Class", cs.className+(cs.shakha?" ("+cs.shakha+")":""), 8.6, 6, 17)+
       line("Roll", String(s.roll), 8.6, 6, 15)+
       line("ID", s.id, 8.6, 6, 17)+
       line("Guardian", s.guardianName, 8.6, 6, 19)+
@@ -2870,7 +2862,7 @@ function idCardFrontVerticalHTML(s, qrKey){
 function idCardBackVerticalHTML(s, qrKey){
   var set=state.settings;
   var cs=parseClassShakha(s.className,s.section);
-  var t=cs.className+(cs.shakha?" • "+cs.shakha:"")+" • Roll "+s.roll;
+  var t=cs.className+(cs.shakha?" ("+cs.shakha+")":"")+" • Roll "+s.roll;
   return '<div class="idcard vertical back">'+vHeadHTML(true)+
     '<div class="v-back-body">'+
       '<div class="id-label">If found, please return to</div>'+
@@ -2889,7 +2881,7 @@ function idCardBackVerticalHTML(s, qrKey){
         '<div class="id-qrcap">'+esc(s.id)+'</div>'+
         '<div style="white-space:nowrap;overflow:hidden;max-width:47mm;font-weight:700;margin-top:.6mm;font-size:'+
           fitFontPt(t,7,5.2,22)+'pt">'+esc(t)+'</div></div>'+
-      '<div class="v-sig">"+headTitle()+"</div>'+
+      '<div class="v-sig">'+headTitle()+'</div>'+
     '</div>'+idFootHTML()+'</div>';
 }
 function idFrontHTML(s, qrKey){
@@ -3008,7 +3000,7 @@ function teacherBackHTML(t, qrKey){
       (t.qualification?'<div class="id-return" style="margin-top:1.2mm">Qualification: <b>'+esc(t.qualification)+'</b></div>':"")+
       (t.blood?'<div class="id-return" style="margin-top:.7mm">Blood Group: <b>'+esc(t.blood)+'</b></div>':"")+rules+
       '<div class="v-back-qr"><span class="id-qrbox" data-qr="'+qrKey+'"></span><div class="id-qrcap">'+esc(teacherDisplayId(t))+'</div></div>'+
-      '<div class="v-sig">"+headTitle()+"</div>'+
+      '<div class="v-sig">'+headTitle()+'</div>'+
     '</div>'+idFootHTML("TEACHER")+'</div>';
   }
   return '<div class="idcard teacher back">'+idHeadHTML(true,"TEACHER")+
@@ -3021,7 +3013,7 @@ function teacherBackHTML(t, qrKey){
       (t.blood?'<div class="id-return" style="margin-top:.8mm">Blood Group: <b>'+esc(t.blood)+'</b></div>':"")+rules+
     '</div><div class="id-back-right">'+
       '<span class="id-qrbox" data-qr="'+qrKey+'"></span><div class="id-qrcap">'+esc(teacherDisplayId(t))+'</div>'+
-      '<div class="id-sig">"+headTitle()+"</div>'+
+      '<div class="id-sig">'+headTitle()+'</div>'+
     '</div></div>'+idFootHTML("TEACHER")+'</div>';
 }
 function printTeacherIdSingle(id){
@@ -3355,7 +3347,7 @@ function printHajiraHistory(){
       return '<tr'+(r.status==="Absent"?' style="background:#fdeceb"':"")+'><td>'+esc(r.date)+'</td><td><b>'+esc(r.status)+'</b></td><td>'+
         esc(r.time?fmtAttTime(r.time):"—")+'</td><td>'+esc(r.note||"—")+'</td><td>'+esc(r.markedBy||"—")+'</td></tr>';
     }).join("")+'</table>'+
-    '<div class="sigrow"><div>Class Teacher</div><div>"+headTitle()+"</div></div>');
+    '<div class="sigrow"><div>Class Teacher</div><div>'+headTitle()+'</div></div>');
 }
 function downloadHajiraHistoryCsv(){
   var d=hajiraHistoryData(); if(!d){ toast("Search for a student first",true); return; }
@@ -3651,7 +3643,7 @@ function printAttendance(){
         return "<tr><td>"+esc(s.roll)+"</td><td>"+esc(s.name)+"</td><td>"+esc(s.id)+"</td><td>"+esc(stTxt)+"</td><td>"+esc(m.note||"")+"</td></tr>";
       }).join(""):'<tr><td colspan="5">No students in this class.</td></tr>')+"</table>";
   });
-  html+='<div class="sigrow" style="margin-top:18mm"><div>Class Teacher</div><div>"+headTitle()+"</div></div>';
+  html+='<div class="sigrow" style="margin-top:18mm"><div>Class Teacher</div><div>'+headTitle()+'</div></div>';
   printHTML(html);
 }
 
@@ -5346,7 +5338,7 @@ function printCertificate(studentId){
     '<tr><th>Class / Roll</th><td>'+esc(s.className)+' / Roll '+esc(s.roll)+'</td><th>Academic Year</th><td>'+esc(state.settings.academicYear)+'</td></tr>'+
     '<tr><th>Guardian</th><td>'+esc(s.guardianName)+'</td><th>Guardian Mobile</th><td>'+esc(s.guardianPhone)+'</td></tr>'+
     '<tr><th>Date of Birth</th><td>'+esc(s.dob||"—")+'</td><th>Admission Date</th><td>'+esc(s.admissionDate||"—")+'</td></tr></table>'+
-    '<div class="sigrow" style="margin-top:26mm"><div>'+classTeacherTitle()+'</div><div>"+headTitle()+"</div></div></div>');
+    '<div class="sigrow" style="margin-top:26mm"><div>'+classTeacherTitle()+'</div><div>'+headTitle()+'</div></div></div>');
 }
 /* ---------- Dashboard charts ---------- */
 function dashboardChartsHTML(){
@@ -5894,7 +5886,7 @@ function printSalarySlip(payId){
     '<tr><th>Teacher Name</th><td><b>'+esc(p.teacherName)+'</b></td><th>Subject</th><td>'+esc(t.subject||"—")+'</td></tr>'+
     '<tr><th>Month</th><td>'+esc(p.month)+'</td><th>Method</th><td>'+esc(p.method)+'</td></tr>'+
     '<tr><th>Amount Paid</th><td colspan="3"><b>৳ '+Number(p.amount).toLocaleString()+'</b></td></tr></table>'+
-    '<div class="sigrow"><div>Received By (Teacher)</div><div>"+headTitle()+"</div></div></div>');
+    '<div class="sigrow"><div>Received By (Teacher)</div><div>'+headTitle()+'</div></div></div>');
 }
 /* ---------- Seat plan / merit / tabulation ---------- */
 function seatPlanHTML(){
@@ -5948,7 +5940,7 @@ function printMeritList(){
       esc(r.total)+"/"+esc(r.fullTotal)+"</td><td>"+esc(r.percentage)+"%</td><td>"+Number(r.gpa||0).toFixed(2)+
       "</td><td><b>"+esc(r.grade)+"</b></td></tr>";
     }).join("")+"</table>"+
-    '<div class="sigrow"><div>Class Teacher</div><div>"+headTitle()+"</div></div>');
+    '<div class="sigrow"><div>Class Teacher</div><div>'+headTitle()+'</div></div>');
 }
 function printTabulation(){
   if(!resultPrintGate()) return;
@@ -5968,7 +5960,7 @@ function printTabulation(){
       "<td><b>"+(r.status==="Absent"?"Absent":esc(r.total))+"</b></td><td>"+Number(r.gpa||0).toFixed(2)+
       "</td><td><b>"+esc(r.grade)+"</b></td><td>"+(r.position||"—")+"</td><td>"+esc(r.status)+"</td></tr>";
     }).join("")+"</table>"+
-    '<div class="sigrow"><div>Class Teacher</div><div>"+headTitle()+"</div></div>');
+    '<div class="sigrow"><div>Class Teacher</div><div>'+headTitle()+'</div></div>');
 }
 /* ---------- Holidays & events ---------- */
 function holidaysHTML(){
