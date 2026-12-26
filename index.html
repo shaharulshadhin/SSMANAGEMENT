@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#006a4e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@400;600;700;800&family=Noto+Sans+Bengali:wght@400;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -15,10 +15,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="School App">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 :root{--green:#0b3d2e;--green2:#0f6b4f;--gold:#c9a227;--bg:#f4f6f5;--card:#fff;--text:#17231e;--muted:#64736b;--red:#b3261e;--line:#dfe7e2;--radius:14px}
 *{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
@@ -518,34 +514,34 @@ body.dark ::placeholder{color:#7d9487}
  .idcard{width:86mm;height:54mm;border:.45mm solid #064e39;border-radius:3mm;overflow:hidden;background:#fff;
    display:flex;flex-direction:column;font-family:Arial,Helvetica,sans-serif;color:#17231e;
    page-break-inside:avoid;break-inside:avoid;position:relative}
- .id-head{height:12.6mm;flex:0 0 12.6mm;display:flex;align-items:center;gap:2mm;padding:1.4mm 2.4mm;
+ .id-head{height:13.4mm;flex:0 0 13.4mm;display:flex;align-items:center;gap:2mm;padding:1.4mm 2.4mm;
    background:linear-gradient(120deg,#006a4e,#064e39 70%,#043d2c);color:#fff;overflow:hidden}
- .id-logo{width:9.4mm;height:9.4mm;flex:0 0 9.4mm;object-fit:contain;background:#fff;border-radius:1.6mm;padding:.5mm}
- .id-logo-ph{width:9.4mm;height:9.4mm;flex:0 0 9.4mm;border-radius:1.6mm;background:#c9a227;color:#064e39;
+ .id-logo{width:9mm;height:9mm;flex:0 0 9mm;object-fit:contain;background:#fff;border-radius:1.6mm;padding:.5mm}
+ .id-logo-ph{width:9mm;height:9mm;flex:0 0 9mm;border-radius:1.6mm;background:#c9a227;color:#064e39;
    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11pt}
  .id-school{flex:1;min-width:0}
  .id-school-name{font-weight:800;line-height:1.12;letter-spacing:.2px;overflow:hidden;white-space:nowrap}
- .id-school-addr{line-height:1.2;color:#d9eee3;margin-top:.5mm;white-space:nowrap;overflow:hidden}
+ .id-school-addr{line-height:1.25;color:#e6f4ec;margin-top:.6mm;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
  .id-year{flex:0 0 auto;background:#c9a227;color:#241b02;font-weight:800;font-size:7.5pt;
    border-radius:2mm;padding:1mm 1.8mm;text-align:center;line-height:1.15}
  .id-goldline{height:.8mm;flex:0 0 .8mm;background:linear-gradient(90deg,#c9a227,#f3d97a,#c9a227)}
  .id-body{flex:1;display:flex;gap:1.6mm;padding:1.6mm 1.8mm 1mm;min-height:0;overflow:hidden}
- .id-photo{width:15mm;height:22mm;flex:0 0 15mm;object-fit:cover;border:.4mm solid #064e39;border-radius:1.4mm;background:#eef4f0}
- .id-photo-ph{width:15mm;height:22mm;flex:0 0 15mm;border:.4mm solid #064e39;border-radius:1.4mm;
+ .id-photo{width:15mm;height:21mm;flex:0 0 15mm;object-fit:cover;border:.5mm solid #c9a227;box-shadow:0 0 0 .3mm #064e39;border-radius:1.4mm;background:#eef4f0}
+ .id-photo-ph{width:15mm;height:21mm;flex:0 0 15mm;border:.5mm solid #c9a227;box-shadow:0 0 0 .3mm #064e39;border-radius:1.4mm;
    background:linear-gradient(165deg,#0f6b4f,#064e39);color:#fff;display:flex;flex-direction:column;
    align-items:center;justify-content:center;gap:1mm}
  .id-photo-ph .ini{font-size:17pt;font-weight:800;color:#f3d97a;line-height:1}
  .id-photo-ph .cap{font-size:11pt;line-height:1}
  .id-info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden}
  .id-label{font-size:5.6pt;font-weight:700;letter-spacing:.7px;color:#0f6b4f;text-transform:uppercase;line-height:1.15}
- .id-name{font-weight:800;color:#064e39;line-height:1.15;overflow:hidden;white-space:nowrap;margin-bottom:1mm}
+ .id-name{font-weight:800;color:#043d2c;line-height:1.15;overflow:hidden;white-space:nowrap;margin-bottom:1.1mm;text-transform:uppercase;flex:0 0 auto}
  .id-row{display:flex;gap:2mm;margin-bottom:.75mm;min-width:0}
  .id-cell{min-width:0;overflow:hidden}
  .id-val{font-size:8pt;font-weight:700;line-height:1.18;white-space:nowrap;overflow:hidden}
   .id-val.mobile{font-size:8.6pt;color:#064e39;letter-spacing:.3px}
- .id-line{display:flex;align-items:baseline;gap:1.4mm;margin-bottom:.8mm;min-width:0}
- .id-line .id-label{flex:0 0 10.5mm;font-size:5.2pt}
- .id-line .id-val{flex:1;min-width:0}
+ .id-line{display:grid;grid-template-columns:12mm 1fr;align-items:baseline;column-gap:1.6mm;margin-bottom:.85mm;min-width:0}
+ .id-line .id-label{font-size:5.4pt;color:#52705f;letter-spacing:.5px}
+ .id-line .id-val{min-width:0;color:#17231e}
  .id-qr{flex:0 0 15mm;text-align:center;overflow:hidden}
  .id-qrbox{display:inline-block;background:#fff;padding:.7mm;border:.3mm solid #c9dacf;border-radius:1.2mm;line-height:0}
  .id-qrbox img,.id-qrbox canvas{width:13.5mm!important;height:13.5mm!important}
@@ -558,12 +554,14 @@ body.dark ::placeholder{color:#7d9487}
  /* back */
  .id-back-body{flex:1;display:flex;gap:2.4mm;padding:1.8mm 2.4mm 1.2mm;min-height:0;overflow:hidden}
  .id-back-left{flex:1;min-width:0;overflow:hidden}
- .id-return{font-size:7pt;line-height:1.3;color:#333;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
- .id-rules{margin:1.1mm 0 0;padding-left:3.2mm;font-size:6.4pt;line-height:1.32;color:#333}
+ .id-return{font-size:7pt;line-height:1.35;color:#2b3a33;overflow:hidden;word-break:break-word}
+ .id-return .ret-school{font-weight:800;color:#043d2c;font-size:7.4pt}
+ .id-return .ret-line{display:block}
+ .id-rules{margin:1.3mm 0 0;padding-left:3.4mm;font-size:6.6pt;line-height:1.4;color:#2b3a33;text-align:left}
  .id-rules li{margin-bottom:.4mm}
  .id-back-right{flex:0 0 24mm;text-align:center;overflow:hidden}
  .id-back-right .id-qrbox img,.id-back-right .id-qrbox canvas{width:14.5mm!important;height:14.5mm!important}
- .id-sig{margin-top:2.2mm;border-top:.3mm solid #333;padding-top:.6mm;font-size:6.4pt;font-weight:700;color:#064e39}
+ .id-sig{margin-top:6mm;border-top:.3mm solid #333;padding-top:.6mm;font-size:6.4pt;font-weight:700;color:#064e39}
  /* single print page + A4 bulk sheet */
  .id-single-page{display:flex;flex-direction:row;align-items:flex-start;justify-content:center;gap:6mm;padding-top:10mm;page-break-after:always;break-after:page}
  .id-single-page:last-child{page-break-after:auto;break-after:auto}
@@ -585,41 +583,43 @@ body.dark ::placeholder{color:#7d9487}
    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:10pt}
  .v-head-txt{flex:1;min-width:0}
  .v-school-name{font-weight:800;line-height:1.12;letter-spacing:.1px;white-space:nowrap;overflow:hidden}
- .v-school-addr{line-height:1.15;color:#d9eee3;white-space:nowrap;overflow:hidden;margin-top:.3mm}
+ .v-school-addr{line-height:1.25;color:#e6f4ec;overflow:hidden;margin-top:.5mm;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
  .v-year{display:inline-block;background:#c9a227;color:#241b02;font-weight:800;font-size:6pt;
    border-radius:2mm;padding:.45mm 1.8mm;margin-top:.7mm;letter-spacing:.5px;line-height:1.15}
- .v-body{flex:1;display:flex;flex-direction:column;align-items:center;padding:1.4mm 2.6mm .8mm;min-height:0;overflow:hidden}
- .v-photo{width:18mm;height:20.5mm;flex:0 0 auto;object-fit:cover;border:.45mm solid #064e39;border-radius:1.8mm;background:#eef4f0}
- .v-photo-ph{width:18mm;height:20.5mm;flex:0 0 auto;border:.45mm solid #064e39;border-radius:1.8mm;
+ .v-body{flex:1;display:flex;flex-direction:column;align-items:center;padding:1.5mm 2.6mm .8mm;min-height:0;overflow:hidden}
+ .v-body>*{flex:0 0 auto}
+ .v-photo{width:16.5mm;height:18mm;flex:0 0 auto;object-fit:cover;border:.55mm solid #c9a227;box-shadow:0 0 0 .3mm #064e39;border-radius:1.8mm;background:#eef4f0}
+ .v-photo-ph{width:16.5mm;height:18mm;flex:0 0 auto;border:.55mm solid #c9a227;box-shadow:0 0 0 .3mm #064e39;border-radius:1.8mm;
    background:linear-gradient(165deg,#0f6b4f,#064e39);color:#fff;display:flex;flex-direction:column;
    align-items:center;justify-content:center;gap:1mm}
  .v-photo-ph .ini{font-size:19pt;font-weight:800;color:#f3d97a;line-height:1}
  .v-photo-ph .cap{font-size:12pt;line-height:1}
- .v-name{font-weight:800;color:#064e39;line-height:1.12;white-space:nowrap;overflow:hidden;
-   text-align:center;max-width:48mm;margin-top:1mm}
- .v-lines{width:100%;margin-top:.9mm}
- .v-lines .id-line{margin-bottom:.55mm}
- .v-lines .id-label{flex:0 0 12.5mm}
- .v-qr{text-align:center;margin-top:1mm;overflow:hidden;flex:0 0 auto}
+ .v-name{font-weight:800;color:#043d2c;line-height:1.15;white-space:nowrap;overflow:hidden;
+   text-align:center;max-width:48.5mm;width:100%;margin-top:1.1mm;text-transform:uppercase;flex:0 0 auto}
+ .v-lines{width:100%;margin-top:1.1mm;flex:0 0 auto}
+ .v-lines .id-line{margin-bottom:.6mm}
+ .v-lines .id-line{grid-template-columns:15mm 1fr}
+ .v-qr{text-align:center;margin-top:auto;padding-top:1mm;overflow:hidden;flex:0 0 auto}
  .v-qr .id-qrbox{padding:.5mm}
- .v-qr .id-qrbox img,.v-qr .id-qrbox canvas{width:12.5mm!important;height:12.5mm!important}
+ .v-qr .id-qrbox img,.v-qr .id-qrbox canvas{width:12mm!important;height:12mm!important}
  .v-qr .id-qrcap{margin-top:.4mm;font-size:5.4pt}
  .v-back-body{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;
    padding:1.8mm 3mm 1mm;min-height:0;overflow:hidden}
  .v-back-body .id-return{font-size:6.8pt;line-height:1.25}
- .v-back-body .id-rules{text-align:left;font-size:6.4pt;line-height:1.3;margin-top:1.4mm}
- .v-back-qr{text-align:center;margin-top:1.6mm;overflow:hidden;flex:0 0 auto}
+ .v-back-body .id-rules{text-align:left;font-size:6.6pt;line-height:1.4;margin-top:1.6mm;width:100%}
+ .v-back-qr{text-align:center;margin-top:1.8mm;margin-bottom:6mm;overflow:hidden;flex:0 0 auto}
  .v-back-qr .id-qrbox{padding:.5mm}
- .v-back-qr .id-qrbox img,.v-back-qr .id-qrbox canvas{width:12.5mm!important;height:12.5mm!important}
+ .v-back-qr .id-qrbox img,.v-back-qr .id-qrbox canvas{width:12mm!important;height:12mm!important}
  .v-back-qr .id-qrcap{margin-top:.4mm;font-size:5.4pt}
- .v-sig{margin-top:2mm;border-top:.3mm solid #333;padding-top:.6mm;font-size:6.4pt;font-weight:700;color:#064e39;width:32mm}
+ .v-sig{margin-top:auto;border-top:.3mm solid #333;padding-top:.7mm;font-size:6.4pt;font-weight:700;color:#064e39;width:32mm}
  /* ===== TEACHER PREMIUM ID CARD ===== */
  .idcard.teacher{border:.7mm solid #c9a227;box-shadow:inset 0 0 0 .35mm #f3d97a}
  .idcard.teacher .id-head,.idcard.teacher .v-head{background:linear-gradient(120deg,#043d2c,#064e39 45%,#8a6d14 130%)}
  .idcard.teacher .id-foot{background:linear-gradient(90deg,#043d2c,#8a6d14 55%,#043d2c)}
  .idcard.teacher .id-photo,.idcard.teacher .v-photo{border:.55mm solid #c9a227}
  .idcard.teacher .id-photo-ph,.idcard.teacher .v-photo-ph{border:.55mm solid #c9a227;background:linear-gradient(165deg,#8a6d14,#064e39)}
- .idcard.vertical .t-ribbon{font-size:5.8pt;padding:.5mm 2.2mm;margin-top:.8mm}
+ .idcard.vertical .t-ribbon{font-size:6pt;padding:.55mm 2.6mm;margin-top:1.4mm}
+ .t-ribbon-wrap{text-align:center;flex:0 0 auto}
  .t-ribbon{display:inline-block;background:linear-gradient(90deg,#b8912a,#f3d97a,#b8912a);color:#241b02;
    font-weight:800;font-size:6.4pt;letter-spacing:2.2px;border-radius:2mm;padding:.7mm 3mm}
  .idcard.teacher .id-name,.idcard.teacher .v-name{color:#043d2c}
@@ -1084,9 +1084,12 @@ function buildGuardianSnapshot(student, ctx){
   return {
     id:student.id, name:student.name, className:student.className,
     section:student.section||"", roll:student.roll, status:student.status||"Active",
-    photo:(student.photo && String(student.photo).length<60000)?student.photo:"",
+    photo:((ctx.institutionType==="qawmi" && ctx.showIdPhoto!==true)?"":
+      ((student.photo && String(student.photo).length<60000)?student.photo:"")),
+    showIdPhoto:ctx.showIdPhoto===true,
     guardianName:student.guardianName||"", guardianMobile:student.guardianPhone||"",
     schoolName:ctx.schoolName||"", academicYear:ctx.academicYear||"",
+    slogan:ctx.slogan||"", institutionType:ctx.institutionType||"school",
     attendanceMonth:month, attendancePresent:present, attendanceAbsent:absent,
     attendancePct:marked?Math.round(present*100/marked):0, recentAttendance:recent,
     feeMonth:month, feeAmount:fee, feePaid:paid, feeDue:Math.max(0,fee-paid),
@@ -1580,7 +1583,7 @@ var DEFAULT_SHEET = "https://script.google.com/macros/s/AKfycbx_ehm5kuI0t3ShszAr
 var DEFAULT_CLASSES = ["Nursery","KG","Class 1","Class 2","Class 3","Class 4","Class 5","Class 6","Class 7","Class 8","Class 9","Class 10"];
 var state = {
   settings:{schoolName:"",slogan:"শিক্ষাই জাতির মেরুদণ্ড",address:"",phone:"",email:"",startTime:"",academicYear:String(new Date().getFullYear()),
-            logo:"",adminPinHash:"",feeByClass:{},schoolCode:"",customSubjects:[]},
+            logo:"",adminPinHash:"",feeByClass:{},schoolCode:"",customSubjects:[],institutionType:"school"},
   classes:DEFAULT_CLASSES.slice(),
   teachers:[], students:[], fees:[], results:[], archive:[],
   routine:[], notices:[], exams:[], attendance:{}, attendanceMeta:{}, finalResults:{},
@@ -1594,15 +1597,75 @@ function isTeacher(){ return session.role==="teacher"; } /* {key, scriptUrl, exp
 var config = {sheetUrl:DEFAULT_SHEET, firebaseUrl:DEFAULT_FIREBASE};
 function freshState(){
   return {settings:{schoolName:"",slogan:"শিক্ষাই জাতির মেরুদণ্ড",address:"",phone:"",email:"",startTime:"",
-            academicYear:String(new Date().getFullYear()),logo:"",adminPinHash:"",feeByClass:{},schoolCode:"",customSubjects:[]},
+            academicYear:String(new Date().getFullYear()),logo:"",adminPinHash:"",feeByClass:{},schoolCode:"",customSubjects:[],institutionType:"school"},
     classes:DEFAULT_CLASSES.slice(), teachers:[], students:[], fees:[], results:[], archive:[],
     routine:[], notices:[], exams:[], attendance:{}, attendanceMeta:{}, finalResults:{},
     pendingAdmissions:[], teacherAttendance:{}, teacherSalary:{salaries:{},payments:[]}, holidays:[], attendanceDays:{},
     homework:[], progressComments:{}};
 }
+
+/* ===== Institution Mode: School / Madrasa (per-licence setting) ===== */
+var SCHOOL_SLOGAN="শিক্ষাই জাতির মেরুদণ্ড";
+var MADRASA_SLOGAN="ইলম অর্জন প্রত্যেক মুসলিমের জন্য ফরজ";
+var QAWMI_SLOGAN="ইলম অর্জন প্রত্যেক মুসলিম নারীর জন্য ফরজ";
+var QAWMI_CLASSES=["নূরানী","নাজেরা","হিফজ","মিজান","নাহবেমীর","হেদায়াতুন নাহু","কাফিয়া","শরহে জামী","মেশকাত","দাওরায়ে হাদীস"];
+var MADRASA_CLASSES=["ইবতেদায়ি ১ম","ইবতেদায়ি ২য়","ইবতেদায়ি ৩য়","ইবতেদায়ি ৪র্থ","ইবতেদায়ি ৫ম",
+  "দাখিল ৬ষ্ঠ","দাখিল ৭ম","দাখিল ৮ম","দাখিল ৯ম","দাখিল ১০ম"];
+function instType(){ var t=state.settings&&state.settings.institutionType;
+  return (t==="madrasa"||t==="qawmi")?t:"school"; }
+function isQawmi(){ return instType()==="qawmi"; }
+function isMadrasa(){ return instType()!=="school"; } /* Alia + Qawmi duitai madrasa */
+function instIcon(){ return isQawmi()?"🌙":(isMadrasa()?"🕌":"🏫"); }
+function instWord(){ return isMadrasa()?"Madrasa":"School"; }
+function instNameLabel(){ return isMadrasa()?"Madrasa Name (মাদ্রাসার নাম)":"School / Institution Name"; }
+function headTitle(){ return isQawmi()?"মুহতামিমা":(isMadrasa()?"Principal (অধ্যক্ষ)":"Head Teacher"); }
+function classTeacherTitle(){ return isQawmi()?"শ্রেণি শিক্ষিকা":"Class Teacher"; }
+function studentWord(){ return isQawmi()?"ছাত্রী":"Student"; }
+function teacherWord(){ return isQawmi()?"শিক্ষিকা":"Teacher"; }
+function defaultSlogan(){ return isQawmi()?QAWMI_SLOGAN:(isMadrasa()?MADRASA_SLOGAN:SCHOOL_SLOGAN); }
+/* ID card photo: Qawmi Mohila mode-e default OFF (porda/privacy), Settings theke ON kora jabe.
+   Onno mode-e default ON. showIdPhoto save thakle setai manbe. */
+function idPhotoShown(){
+  var v=state.settings&&state.settings.showIdPhoto;
+  if(v===true||v===false) return v;
+  return !isQawmi();
+}
+function setShowIdPhoto(on){
+  state.settings.showIdPhoto=!!on;
+  if(demoMode){ renderSettings(); return; }
+  saveLocal(); syncFirebasePart("settings"); scheduleGuardianSync();
+  renderSettings();
+  toast(on?"🪪 ID card-e photo dekhabe":"🌙 ID card-e photo dekhabe na — 🌙 design ashbe");
+}
+function sloganOf(set){ set=set||state.settings; return (set&&set.slogan)||defaultSlogan(); }
+function setInstitutionType(type){
+  type=(type==="madrasa"||type==="qawmi")?type:"school";
+  var old=instType();
+  state.settings.institutionType=type;
+  if(!state.settings.slogan || state.settings.slogan===SCHOOL_SLOGAN ||
+     state.settings.slogan===MADRASA_SLOGAN || state.settings.slogan===QAWMI_SLOGAN)
+    state.settings.slogan=defaultSlogan();
+  if(demoMode){ renderAll(); return; }
+  saveLocal(); syncFirebasePart("settings"); publishSchoolPublic(); scheduleGuardianSync();
+  renderAll();
+  if(old!==type) toast(type==="qawmi"?"🌙 Qawmi Mohila Madrasa Mode চালু হলো":
+    (type==="madrasa"?"🕌 Madrasa Mode চালু হলো":"🏫 School Mode চালু হলো"));
+}
+function applyInstitutionClasses(){
+  var list=isQawmi()?QAWMI_CLASSES:(isMadrasa()?MADRASA_CLASSES:DEFAULT_CLASSES);
+  var orphans=state.students.filter(function(st){ return list.indexOf(st.className)===-1; });
+  if(orphans.length){
+    toast(orphans.length+" student purono class-e ache — age tader class bodle nin, tarpor class list bosan",true);
+    return;
+  }
+  if(!confirm((isQawmi()?"Qawmi":(isMadrasa()?"Madrasa":"School"))+" class list bosaben?\n"+list.join(", ")+"\nPurono class list bodle jabe.")) return;
+  state.classes=list.slice();
+  saveLocal(); syncFirebasePart("classes"); renderSettings();
+  toast("✅ Class list bosano hoyeche");
+}
 function storageKey(base){ return licence ? base+"_"+licence.key : base; }
 function ownLicence(){ return !!(licence && licence.scriptUrl===DEFAULT_SHEET); }
-var ui = {page:"dashboard", studentClass:"All", studentSearch:"", studentStatus:"All", attDayScope:"class", attClass:"", attDate:todayStr(), attMonth:todayStr().slice(0,7),
+var ui = {page:"dashboard", studentClass:"All", studentSearch:"", studentStatus:"All", studentLimit:100, attDayScope:"class", attClass:"", attDate:todayStr(), attMonth:todayStr().slice(0,7),
           feeMonth:todayStr().slice(0,7), feeClass:"All", finalClass:"", resultExamId:"", routineClass:"",
           pinUnlocked:false, editingStudentId:"", editingTeacherId:"", teacherFormOpen:false, editingExamId:"", lastResults:[],
           attMode:"Present", noticeType:"absent", noticeClass:"All", noticeExamId:"", hwClass:"All", hwFilterDate:"", attMarkedBy:"", attMarkedById:"", subjectErrors:[], subjectMsg:"", directSubject:"", directErrorIds:{}, attReportClass:"All", histQuery:"", histStudentId:"", histFrom:"", histTo:"", histFilter:"All", histMatches:[], newExamType:"", finalFeedMsg:"", boardYear:"", boardSearch:"", tAttDate:todayStr(), tSalMonth:todayStr().slice(0,7), seatExamId:""};
@@ -1617,6 +1680,40 @@ function val(id){ var e=$(id); return e ? e.value.trim() : ""; }
 function toast(msg, isErr){
   var t=$("toast"); t.textContent=msg; t.className=isErr?"err":""; t.style.display="block";
   clearTimeout(t._h); t._h=setTimeout(function(){ t.style.display="none"; }, 3400);
+}
+
+/* ===== Speed: heavy library sudhu dorkar hole load hobe =====
+   QR print / scanner / Excel — prothom load-e egula ashbe na,
+   tai login/dashboard druto khulbe. Ekbar load hole cache thakbe. */
+var LIB_URLS={
+  qr:"https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js",
+  scan:"https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js",
+  exceljs:"https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js",
+  xlsx:"https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"
+};
+var LIB_GLOBALS={qr:"QRCode",scan:"Html5Qrcode",exceljs:"ExcelJS",xlsx:"XLSX"};
+var libPromises={};
+function loadLib(name,label){
+  if(typeof window[LIB_GLOBALS[name]]!=="undefined") return Promise.resolve(true);
+  if(libPromises[name]) return libPromises[name];
+  toast((label||"Loading")+"…");
+  libPromises[name]=new Promise(function(resolve,reject){
+    var sc=document.createElement("script");
+    sc.src=LIB_URLS[name]; sc.async=true;
+    sc.onload=function(){ resolve(true); };
+    sc.onerror=function(){
+      delete libPromises[name];
+      toast((label||"Library")+" load holo na — internet check kore abar try korun",true);
+      reject(new Error("lib load failed: "+name));
+    };
+    document.head.appendChild(sc);
+  });
+  return libPromises[name];
+}
+var _debTimers={};
+function debounce(key,fn,ms){
+  clearTimeout(_debTimers[key]);
+  _debTimers[key]=setTimeout(fn,ms||200);
 }
 function saveLocal(){
   if(demoMode) return; /* Demo data kokhono real save-e jabe na */
@@ -1732,6 +1829,7 @@ function syncGuardianData(manual){
       obj[st.id]=buildGuardianSnapshot(st,{month:month,attendance:state.attendance,students:state.students,attendanceDays:state.attendanceDays,holidays:state.holidays,
         fees:state.fees,results:state.results,homework:state.homework,progressComments:state.progressComments,feeByClass:state.settings.feeByClass,
         schoolName:state.settings.schoolName,academicYear:state.settings.academicYear,
+        slogan:sloganOf(),institutionType:instType(),showIdPhoto:idPhotoShown(),
         updatedAt:new Date().toISOString()});
     });
     return fbPut("guardianData",obj).then(function(ok){
@@ -2101,9 +2199,9 @@ function renderNav(){
   $("bottomNavRow").innerHTML=bottom.map(function(p){
     return '<button class="'+(ui.page===p[0]?"active":"")+'" onclick="goPage(\''+p[0]+'\')"><span class="ic">'+p[1]+"</span>"+t(p[2])+"</button>";
   }).join("")+'<button onclick="openDrawer()"><span class="ic">☰</span>'+t("more")+'</button>';
-  var name=state.settings.schoolName||"School Management";
+  var name=state.settings.schoolName||(isMadrasa()?"Madrasa Management":"School Management");
   var sub=isTeacher()?("👩‍🏫 "+session.teacherName+" • Teacher")
-    :(state.settings.academicYear?("Academic Year "+state.settings.academicYear):"Management System");
+    :(instIcon()+" "+(state.settings.academicYear?("Academic Year "+state.settings.academicYear):"Management System"));
   ["sideGuardianBtn","drawerGuardianBtn"].forEach(function(id){
     var el=$(id); if(el) el.style.display=isTeacher()?"none":"block";
   });
@@ -2116,7 +2214,7 @@ function renderNav(){
   if(headName){ headName.textContent=name;
     headName.style.fontSize=(name.length<=24?24:name.length<=34?20:name.length<=46?17:15)+"px"; }
   var headSlogan=$("headSlogan");
-  if(headSlogan) headSlogan.textContent=state.settings.slogan||"শিক্ষাই জাতির মেরুদণ্ড";
+  if(headSlogan) headSlogan.textContent=sloganOf();
   var headYear=$("headYear");
   if(headYear){ var ytxt=state.settings.academicYear?("Academic Year "+state.settings.academicYear):"";
     headYear.textContent=ytxt; headYear.style.display=ytxt?"inline-block":"none"; }
@@ -2204,11 +2302,21 @@ function compressPhoto(file, maxW, maxH, cb){
   reader.readAsDataURL(file);
 }
 function makeQR(el, text, size){
-  if(typeof QRCode==="undefined"){ el.innerHTML='<span class="muted">QR unavailable (no internet)</span>'; return; }
+  if(typeof QRCode==="undefined"){
+    el.innerHTML='<span class="muted">QR…</span>';
+    loadLib("qr","QR code").then(function(){ if(el.isConnected) makeQR(el,text,size); })
+      .catch(function(){ el.innerHTML='<span class="muted">QR unavailable (no internet)</span>'; });
+    return;
+  }
   el.innerHTML="";
   new QRCode(el,{text:String(text),width:size||90,height:size||90,correctLevel:QRCode.CorrectLevel.M});
 }
 function printHTML(html, qrJobs){
+  if(qrJobs && qrJobs.length && typeof QRCode==="undefined"){
+    loadLib("qr","QR code").then(function(){ printHTML(html,qrJobs); })
+      .catch(function(){ printHTML(html,[]); });
+    return;
+  }
   $("printArea").innerHTML=html;
   (qrJobs||[]).forEach(function(job){
     var el=document.querySelector('[data-qr="'+job.key+'"]');
@@ -2219,7 +2327,7 @@ function printHTML(html, qrJobs){
 function schoolHeaderHTML(){
   var s=state.settings;
   return '<div class="p-head">'+(s.logo?'<img src="'+s.logo+'">':"")+
-    "<h1>"+esc(s.schoolName||"School Name")+"</h1>"+
+    "<h1>"+esc(s.schoolName||(instWord()+" Name"))+"</h1>"+
     (s.address?"<p>"+esc(s.address)+"</p>":"")+
     ((s.phone||s.email)?"<p>"+esc([s.phone,s.email].filter(Boolean).join("  |  "))+"</p>":"")+
     "</div>";
@@ -2239,21 +2347,21 @@ function renderDashboard(){
     .reduce(function(a,f){ return a+(Number(f.amount)||0); },0);
   var el=$("page-dashboard");
   el.innerHTML='<h2 class="page-title">Dashboard</h2><p class="sub">'+
-    esc(state.settings.schoolName||"Set your school name in Settings")+
-    (state.settings.startTime?(" &nbsp;•&nbsp; School starts "+esc(state.settings.startTime)):"")+"</p>"+
+    esc(state.settings.schoolName||("Set your "+instWord().toLowerCase()+" name in Settings"))+
+    (state.settings.startTime?(" &nbsp;•&nbsp; "+instWord()+" starts "+esc(state.settings.startTime)):"")+"</p>"+
     '<div class="grid g4">'+
-    stat(activeStudents().length,"Total Students","ui.studentStatus='All';ui.studentClass='All';goPage('students')")+
-    stat(state.teachers.length,"Total Teachers","goPage('teachers')")+
+    stat(activeStudents().length,isQawmi()?"মোট ছাত্রী":"Total Students","ui.studentStatus='All';ui.studentClass='All';goPage('students')")+
+    stat(state.teachers.length,isQawmi()?"মোট শিক্ষিকা":"Total Teachers","goPage('teachers')")+
     stat(state.classes.length,"Classes","goPage('settings')")+
     stat(present,"Present Today","ui.attDate=todayStr();goPage('attendance')")+
     stat(absentMarked,absentLabel,"ui.attDate=todayStr();ui.attFocusAbsent=true;goPage('attendance')")+
     stat("৳ "+feeMonth.toLocaleString(),"Fee Collected ("+month+")","goPage('fees')")+
     stat(state.students.filter(function(s){return s.status==="Left";}).length,"Left (waiting Year Update)","ui.studentStatus='Left';ui.studentClass='All';goPage('students')")+
-    stat(state.archive.length,"Archived Students","goPage('final')")+"</div>"+
+    stat(state.archive.length,isQawmi()?"আর্কাইভের ছাত্রী":"Archived Students","goPage('final')")+"</div>"+
     '<div class="card" style="margin-top:16px"><h3>Quick Actions</h3><div class="btnrow">'+
     '<button class="btn" onclick="goPage(\'admission\')">📝 New Admission</button>'+
     '<button class="btn gold" onclick="goPage(\'attendance\')">✅ Take Attendance (QR Scan)</button>'+
-    '<button class="btn light" onclick="goPage(\'students\')">🎓 Students & ID Cards</button>'+
+    '<button class="btn light" onclick="goPage(\'students\')">'+(isQawmi()?"🌙 ছাত্রী ও আইডি কার্ড":"🎓 Students & ID Cards")+'</button>'+
     '<button class="btn light" onclick="goPage(\'fees\')">💰 Collect Fee</button>'+
     '<button class="btn light" onclick="goPage(\'noticecenter\')">📲 WhatsApp Notice</button>'+
     '<button class="btn light" onclick="goPage(\'homework\')">📚 Homework</button>'+
@@ -2263,7 +2371,7 @@ function renderDashboard(){
       return '<div class="notice"><b>'+esc(n.title)+'</b> <small>'+esc(n.date)+'</small><br>'+esc(n.body)+"</div>";
     }).join("") : '<p class="muted">No notices yet. Add from Notices page.</p>')+"</div>"+
     dashboardChartsHTML()+
-    '<div class="card"><h3>Students by Class</h3><div class="tablewrap"><table><tr><th>Class</th><th>Students</th><th>Monthly Fee</th></tr>'+
+    '<div class="card"><h3>'+(isQawmi()?"ক্লাস অনুযায়ী ছাত্রী":"Students by Class")+'</h3><div class="tablewrap"><table><tr><th>Class</th><th>Students</th><th>Monthly Fee</th></tr>'+
     state.classes.map(function(c){
       return "<tr><td>"+esc(c)+"</td><td>"+classStudents(activeStudents(),c).length+"</td><td>৳ "+
         Number(state.settings.feeByClass[c]||0).toLocaleString()+"</td></tr>";
@@ -2292,7 +2400,7 @@ function renderTeacherDashboard(){
   $("page-dashboard").innerHTML='<h2 class="page-title">👩‍🏫 Teacher Dashboard</h2><p class="sub">'+
     esc(session.teacherName)+' • '+esc(state.settings.schoolName||"School")+'</p>'+
     '<div class="grid g4">'+
-    stat(activeStudents().length,"Total Students","ui.studentStatus='All';goPage('students')")+
+    stat(activeStudents().length,isQawmi()?"মোট ছাত্রী":"Total Students","ui.studentStatus='All';goPage('students')")+
     stat(state.classes.length,"Classes","goPage('attendance')")+
     stat(present,"Present Today","ui.attDate=todayStr();goPage('attendance')")+
     stat(absentTodayCount(state.students,state.classes,state.attendance,todayStr(),state.attendanceDays,state.holidays),
@@ -2316,21 +2424,23 @@ function renderAdmission(editStudent){
   admissionPhoto=s.photo||"";
   ui.editingStudentId=s.id||"";
   var el=$("page-admission");
-  el.innerHTML='<h2 class="page-title">'+(s.id?"Edit Student":"Admission Form")+'</h2>'+
+  el.innerHTML='<h2 class="page-title">'+(isQawmi()?(s.id?"ছাত্রী এডিট":"ভর্তি ফরম"):(s.id?"Edit Student":"Admission Form"))+'</h2>'+
   '<p class="sub">'+(s.id?"Change the student information and Save.":
     "After submitting, the form will first go to the <b>Pending list</b>. The student will be added to the school only after <b>Approve</b>, and the roll will be set automatically at the end of the class.")+'</p>'+
-  '<div class="card"><h3>Student Information</h3><div class="grid g2">'+
+  '<div class="card"><h3>'+(isQawmi()?"ছাত্রীর তথ্য":"Student Information")+'</h3><div class="grid g2">'+
   field("Full Name *","ad-name",s.name)+
   '<div class="field"><label>Class *'+(isTeacher()&&s.id?" (Teacher cannot change)":"")+'</label><select id="ad-class"'+(isTeacher()&&s.id?" disabled":"")+'>'+classOptions(s.className||state.classes[0])+"</select></div>"+
   field("Section","ad-section",s.section)+
   '<div class="field"><label>Gender</label><select id="ad-gender">'+
-    ["Male","Female","Other"].map(function(g){return '<option'+(s.gender===g?" selected":"")+">"+g+"</option>";}).join("")+"</select></div>"+
+    ["Male","Female","Other"].map(function(g){
+      var sel=s.gender?s.gender===g:(isQawmi()&&g==="Female");
+      return '<option'+(sel?" selected":"")+">"+g+"</option>";}).join("")+"</select></div>"+
   '<div class="field"><label>Date of Birth</label><input type="date" id="ad-dob" value="'+esc(s.dob||"")+'"></div>'+
   '<div class="field"><label>Blood Group</label><select id="ad-blood"><option value="">—</option>'+
     ["A+","A-","B+","B-","AB+","AB-","O+","O-"].map(function(g){return '<option'+(s.blood===g?" selected":"")+">"+g+"</option>";}).join("")+"</select></div>"+
   field("Religion","ad-religion",s.religion)+field("Previous School","ad-prev",s.previousSchool)+
   '</div><div class="field"><label>Address</label><textarea id="ad-address">'+esc(s.address||"")+"</textarea></div>"+
-  '<div class="field"><label>Passport-size Photo</label>'+
+  '<div class="field"><label>Passport-size Photo'+(isQawmi()?" (Optional — না দিলেও চলবে)":"")+'</label>'+
   '<img class="photoprev" id="ad-photo-prev" src="'+(admissionPhoto||"")+'" alt="" onerror="this.style.visibility=\'hidden\'" onload="this.style.visibility=\'visible\'">'+
   '<input type="file" accept="image/*" style="margin-top:8px" onchange="admissionPhotoPicked(this)"></div></div>'+
   '<div class="card"><h3>Guardian Information</h3><div class="grid g2">'+
@@ -2412,19 +2522,19 @@ function renderStudents(){
     var ca=state.classes.indexOf(a.className), cb=state.classes.indexOf(b.className);
     return ca!==cb?ca-cb:(Number(a.roll)||0)-(Number(b.roll)||0);
   });
-  $("page-students").innerHTML='<h2 class="page-title">Students</h2><p class="sub">'+list.length+' student(s) shown. Once an ID card is printed, delete is blocked — mark as Left instead; the student will be removed at Year Update.</p>'+
+  $("page-students").innerHTML='<h2 class="page-title">'+(isQawmi()?"🌙 ছাত্রী":"Students")+'</h2><p class="sub">'+list.length+' student(s) shown. Once an ID card is printed, delete is blocked — mark as Left instead; the student will be removed at Year Update.</p>'+
   '<div class="card"><div class="grid g3">'+
-  '<div class="field"><label>Class</label><select onchange="ui.studentClass=this.value;renderStudents()">'+classOptions(ui.studentClass,true)+"</select></div>"+
-  '<div class="field"><label>Status</label><select onchange="ui.studentStatus=this.value;renderStudents()">'+
+  '<div class="field"><label>Class</label><select onchange="ui.studentClass=this.value;ui.studentLimit=100;renderStudents()">'+classOptions(ui.studentClass,true)+"</select></div>"+
+  '<div class="field"><label>Status</label><select onchange="ui.studentStatus=this.value;ui.studentLimit=100;renderStudents()">'+
   ["All","Active","Left"].map(function(x){return '<option value="'+x+'"'+(ui.studentStatus===x?" selected":"")+">"+(x==="All"?"All Students":x)+"</option>";}).join("")+"</select></div>"+
-  '<div class="field"><label>Search (name / ID / guardian mobile)</label><input value="'+esc(ui.studentSearch)+'" oninput="ui.studentSearch=this.value;renderStudents();var i=document.querySelector(\'#page-students input\');i.focus();i.setSelectionRange(i.value.length,i.value.length)"></div>'+
+  '<div class="field"><label>Search (name / ID / guardian mobile)</label><input value="'+esc(ui.studentSearch)+'" oninput="ui.studentSearch=this.value;ui.studentLimit=100;debounce(\'stuSearch\',function(){renderStudents();var i=document.querySelector(\'#page-students input\');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},200)"></div>'+
   '</div><div class="btnrow">'+(isTeacher()?"":'<button class="btn" onclick="goPage(\'admission\')">📝 New Admission</button>')+
   (isTeacher()?"":'<button class="btn gold" onclick="printBulkIdCards(\''+esc(ui.studentClass)+'\')">🖨 Bulk ID</button>'+
   '<span class="muted">Per A4 page: '+(idCardStyle()==="vertical"?"3":"4")+' students, FRONT on the left and BACK on the right, side by side</span>')+'</div>'+
   (isTeacher()?"":'<div style="margin-top:12px">'+idStyleSelectorHTML()+'</div>')+'</div>'+
   '<div class="card"><div class="tablewrap"><table><tr><th>Photo</th><th>Roll</th><th>Name / ID</th><th>Class</th><th>Guardian</th><th>Status</th><th>Actions</th></tr>'+
-  (list.length?list.map(function(s){
-    return "<tr><td>"+(s.photo?'<img class="avatar" src="'+s.photo+'">':'<div class="avatar"></div>')+"</td>"+
+  (list.length?list.slice(0,ui.studentLimit||100).map(function(s){
+    return "<tr><td>"+(s.photo?'<img class="avatar" loading="lazy" decoding="async" src="'+s.photo+'">':'<div class="avatar"></div>')+"</td>"+
     "<td><b>"+esc(s.roll)+"</b></td><td><button class='namebtn' onclick=\"openStudentProfile('"+s.id+"')\">"+esc(s.name)+"</button><br><span class='muted'>"+esc(s.id)+"</span></td>"+
     "<td>"+esc(s.className)+(s.section?" ("+esc(s.section)+")":"")+"</td>"+
     "<td>"+esc(s.guardianName)+"<br><span class='muted'>"+esc(s.guardianPhone)+"</span></td>"+
@@ -2439,7 +2549,11 @@ function renderStudents(){
     '<button class="btn small red" onclick="deleteStudent(\''+s.id+'\')">Delete</button>')+
     "</div></td></tr>";
   }).join(""):'<tr><td colspan="7" class="muted">No students found. Add a student from the Admission form.</td></tr>')+
-  "</table></div></div>";
+  "</table></div>"+
+  (list.length>(ui.studentLimit||100)
+    ? '<div class="btnrow" style="justify-content:center"><button class="btn light" onclick="ui.studentLimit=(ui.studentLimit||100)+200;renderStudents()">⬇ Show more ('+(list.length-(ui.studentLimit||100))+' more)</button></div>'
+    : "")+
+  "</div>";
 }
 function editStudent(id){
   var s=studentById(id); if(!s) return;
@@ -2490,21 +2604,40 @@ function idStyleSelectorHTML(){
   '</select></span>';
 }
 /* ===== Professional ID card: FRONT + BACK, 86mm x 54mm ===== */
+function prettyAddr(a){ return String(a||"").replace(/\s*,\s*/g,", ").replace(/\s+/g," ").trim(); }
+function idReturnHTML(){
+  var set=state.settings;
+  var h='<div class="id-return"><span class="ret-line ret-school">'+esc(set.schoolName||"School")+'</span>';
+  if(set.address) h+='<span class="ret-line">'+esc(prettyAddr(set.address))+'</span>';
+  var cp=[set.phone,set.email].filter(Boolean).join("  •  ");
+  if(cp) h+='<span class="ret-line">'+esc(cp)+'</span>';
+  return h+'</div>';
+}
+/* ID photo: toggle OFF hole photo-r jaygay 🌙 + naam-er prothom okkhor design */
+function idPhotoHTML(person, imgCls, phCls, cap){
+  if(person.photo && idPhotoShown())
+    return '<img class="'+imgCls+'" src="'+person.photo+'">';
+  var first=String(person.name||"").trim().charAt(0).toUpperCase()||"🌙";
+  return '<div class="'+phCls+'"><div class="cap">'+(isQawmi()?"🌙":cap)+'</div>'+
+    '<div class="ini">'+esc(isQawmi()?first:initialsOf(person.name))+'</div></div>';
+}
 function idHeadHTML(back, role){
   var set=state.settings;
-  var name=set.schoolName||"School Name";
+  var name=set.schoolName||(instWord()+" Name");
   return '<div class="id-head">'+
     (set.logo?'<img class="id-logo" src="'+set.logo+'">'
              :'<div class="id-logo-ph">'+esc(initialsOf(name))+'</div>')+
     '<div class="id-school"><div class="id-school-name" style="font-size:'+
-      fitFontPt(name,10,6.2,25)+'pt">'+esc(name)+'</div>'+
-    (set.address?'<div class="id-school-addr" style="font-size:'+fitFontPt(set.address,6.3,4.8,42)+'pt">'+esc(set.address)+'</div>':"")+'</div>'+
+      fitFontPt(name,9.8,6.4,29)+'pt">'+esc(name)+'</div>'+
+    (set.address?'<div class="id-school-addr" style="font-size:'+fitFontPt(set.address,6.2,5.2,64)+'pt">'+esc(prettyAddr(set.address))+'</div>':"")+'</div>'+
     '<div class="id-year">'+esc(set.academicYear)+'<br><span style="font-size:5.8pt;letter-spacing:.6px">'+
-      (back?"ID CARD":(role||"STUDENT"))+'</span></div></div>'+
+      (back?"ID CARD":(isQawmi()?(role==="TEACHER"?"শিক্ষিকা":"ছাত্রী"):(role||"STUDENT")))+'</span></div></div>'+
     '<div class="id-goldline"></div>';
 }
 function idFootHTML(role){
   var set=state.settings;
+  if(isQawmi() && (!role||role==="STUDENT")) role="ছাত্রী";
+  if(isQawmi() && role==="TEACHER") role="শিক্ষিকা";
   return '<div class="id-foot"><span class="dot">●</span> '+(role||"STUDENT")+' ID CARD '+
     '<span class="gold">• '+esc(set.academicYear)+'</span> <span class="dot">●</span></div>';
 }
@@ -2518,11 +2651,10 @@ function idCardFrontHTML(s, qrKey){
   }
   return '<div class="idcard front">'+idHeadHTML(false)+
     '<div class="id-body">'+
-    (s.photo?'<img class="id-photo" src="'+s.photo+'">'
-            :'<div class="id-photo-ph"><div class="cap">🎓</div><div class="ini">'+esc(initialsOf(s.name))+'</div></div>')+
+    idPhotoHTML(s,"id-photo","id-photo-ph","🎓")+
     '<div class="id-info">'+
-      '<div class="id-label">Student Name</div>'+
-      '<div class="id-name" style="font-size:'+fitFontPt(s.name,9.6,6,20)+'pt">'+esc(s.name)+'</div>'+
+      '<div class="id-label">'+studentWord()+' Name</div>'+
+      '<div class="id-name" style="font-size:'+fitFontPt(s.name,10.2,6.2,19)+'pt">'+esc(s.name)+'</div>'+
       line("Class", cs.className, 8.4, 6, 14)+
       (cs.shakha?line("Section", cs.shakha, 8.4, 6, 14):"")+
       line("Roll", rollTxt, 8.4, 6, 14)+
@@ -2537,13 +2669,11 @@ function idCardFrontHTML(s, qrKey){
 }
 function idCardBackHTML(s, qrKey){
   var set=state.settings;
-  var contact=[set.address,set.phone,set.email].filter(Boolean).join(" • ");
   return '<div class="idcard back">'+idHeadHTML(true)+
     '<div class="id-back-body">'+
     '<div class="id-back-left">'+
       '<div class="id-label">If found, please return to</div>'+
-      '<div class="id-return"><b>'+esc(set.schoolName||"School")+'</b>'+
-        (contact?"<br>"+esc(contact):"")+'</div>'+
+      idReturnHTML()+
       '<div class="id-label" style="margin-top:1.2mm">Guardian Contact</div>'+
       '<div class="id-return" style="white-space:nowrap;font-size:'+fitFontPt(s.guardianName+" — "+s.guardianPhone,7,5.4,30)+'pt">'+esc(s.guardianName)+' — <b>'+esc(s.guardianPhone)+'</b></div>'+
       (s.blood?'<div class="id-return" style="margin-top:1mm">Blood Group: <b>'+esc(s.blood)+'</b></div>':"")+
@@ -2559,19 +2689,19 @@ function idCardBackHTML(s, qrKey){
       (function(){var cs=parseClassShakha(s.className,s.section);
         var t=cs.className+(cs.shakha?" • "+cs.shakha:"")+" • Roll "+s.roll;
         return '<div style="white-space:nowrap;overflow:hidden;font-weight:700;margin-top:.6mm;font-size:'+fitFontPt(t,6.8,5.2,20)+'pt">'+esc(t)+'</div>';})()+
-      '<div class="id-sig">Head Teacher</div>'+
+      '<div class="id-sig">"+headTitle()+"</div>'+
     '</div></div>'+idFootHTML()+'</div>';
 }
 /* ===== Vertical (lomba) ID card: FRONT + BACK, 54mm x 86mm ===== */
 function vHeadHTML(back, role){
   var set=state.settings;
-  var name=set.schoolName||"School Name";
+  var name=set.schoolName||(instWord()+" Name");
   return '<div class="v-head">'+
     (set.logo?'<img class="v-logo" src="'+set.logo+'">'
              :'<div class="v-logo-ph">'+esc(initialsOf(name))+'</div>')+
-    '<div class="v-head-txt"><div class="v-school-name" style="font-size:'+fitFontPt(name,8.6,5.4,20)+'pt">'+esc(name)+'</div>'+
-    (set.address?'<div class="v-school-addr" style="font-size:'+fitFontPt(set.address,5.6,4.4,28)+'pt">'+esc(set.address)+'</div>':"")+
-    '<span class="v-year">'+esc(set.academicYear)+' • '+(back?"ID CARD":(role||"STUDENT"))+'</span></div></div>'+
+    '<div class="v-head-txt"><div class="v-school-name" style="font-size:'+fitFontPt(name,8.6,6,24)+'pt">'+esc(name)+'</div>'+
+    (set.address?'<div class="v-school-addr" style="font-size:'+fitFontPt(set.address,5.8,5,52)+'pt">'+esc(prettyAddr(set.address))+'</div>':"")+
+    '<span class="v-year">'+esc(set.academicYear)+' • '+(back?"ID CARD":(isQawmi()?(role==="TEACHER"?"শিক্ষিকা":"ছাত্রী"):(role||"STUDENT")))+'</span></div></div>'+
     '<div class="id-goldline"></div>';
 }
 function idCardFrontVerticalHTML(s, qrKey){
@@ -2583,15 +2713,14 @@ function idCardFrontVerticalHTML(s, qrKey){
   }
   return '<div class="idcard vertical front">'+vHeadHTML(false)+
     '<div class="v-body">'+
-    (s.photo?'<img class="v-photo" src="'+s.photo+'">'
-            :'<div class="v-photo-ph"><div class="cap">🎓</div><div class="ini">'+esc(initialsOf(s.name))+'</div></div>')+
-    '<div class="v-name" style="font-size:'+fitFontPt(s.name,9.6,5.8,20)+'pt">'+esc(s.name)+'</div>'+
+    idPhotoHTML(s,"v-photo","v-photo-ph","🎓")+
+    '<div class="v-name" style="font-size:'+fitFontPt(s.name,10.4,6,19)+'pt">'+esc(s.name)+'</div>'+
     '<div class="v-lines">'+
       line("Class", cs.className, 8.6, 6, 15)+
       (cs.shakha?line("Section", cs.shakha, 8.6, 6, 15):"")+
       line("Roll", String(s.roll), 8.6, 6, 15)+
       line("ID", s.id, 8.6, 6, 17)+
-      line("Guardian", s.guardianName, 8.6, 5.8, 17)+
+      line("Guardian", s.guardianName, 8.6, 6, 19)+
       '<div class="id-line" style="margin-bottom:0"><span class="id-label">Mobile</span>'+
         '<span class="id-val mobile" style="font-size:'+fitFontPt(s.guardianPhone,9,6.4,16)+'pt">'+esc(s.guardianPhone)+'</span></div>'+
     '</div>'+
@@ -2601,14 +2730,12 @@ function idCardFrontVerticalHTML(s, qrKey){
 }
 function idCardBackVerticalHTML(s, qrKey){
   var set=state.settings;
-  var contact=[set.address,set.phone,set.email].filter(Boolean).join(" • ");
   var cs=parseClassShakha(s.className,s.section);
   var t=cs.className+(cs.shakha?" • "+cs.shakha:"")+" • Roll "+s.roll;
   return '<div class="idcard vertical back">'+vHeadHTML(true)+
     '<div class="v-back-body">'+
       '<div class="id-label">If found, please return to</div>'+
-      '<div class="id-return" style="margin-top:1mm"><b>'+esc(set.schoolName||"School")+'</b>'+
-        (contact?"<br>"+esc(contact):"")+'</div>'+
+      '<div style="margin-top:1mm">'+idReturnHTML()+'</div>'+
       '<div class="id-label" style="margin-top:1.6mm">Guardian Contact</div>'+
       '<div class="id-return" style="white-space:nowrap;overflow:hidden;max-width:47mm;font-size:'+
         fitFontPt(s.guardianName+" — "+s.guardianPhone,7.4,5.4,26)+'pt">'+
@@ -2623,7 +2750,7 @@ function idCardBackVerticalHTML(s, qrKey){
         '<div class="id-qrcap">'+esc(s.id)+'</div>'+
         '<div style="white-space:nowrap;overflow:hidden;max-width:47mm;font-weight:700;margin-top:.6mm;font-size:'+
           fitFontPt(t,7,5.2,22)+'pt">'+esc(t)+'</div></div>'+
-      '<div class="v-sig">Head Teacher</div>'+
+      '<div class="v-sig">"+headTitle()+"</div>'+
     '</div>'+idFootHTML()+'</div>';
 }
 function idFrontHTML(s, qrKey){
@@ -2699,16 +2826,15 @@ function teacherFrontHTML(t, qrKey){
     return '<div class="id-line"><span class="id-label">'+label+'</span>'+
       '<span class="id-val'+(extra?" "+extra:"")+'" style="font-size:'+fitFontPt(val,base,min,chars)+'pt">'+esc(val)+'</span></div>';
   }
-  var desig=t.designation||"Teacher";
+  var desig=t.designation||teacherWord();
   if(idCardStyle()==="vertical"){
     return '<div class="idcard vertical teacher front">'+vHeadHTML(false,"TEACHER")+
     '<div class="v-body">'+
-    (t.photo?'<img class="v-photo" src="'+t.photo+'">'
-            :'<div class="v-photo-ph"><div class="cap">👩‍🏫</div><div class="ini">'+esc(initialsOf(t.name))+'</div></div>')+
-    '<div><span class="t-ribbon">★ TEACHER ★</span></div>'+
-    '<div class="v-name" style="font-size:'+fitFontPt(t.name,9.6,5.8,20)+'pt">'+esc(t.name)+'</div>'+
+    idPhotoHTML(t,"v-photo","v-photo-ph","👩‍🏫")+
+    '<div class="t-ribbon-wrap"><span class="t-ribbon">'+(isQawmi()?"★ শিক্ষিকা ★":"★ TEACHER ★")+'</span></div>'+
+    '<div class="v-name" style="font-size:'+fitFontPt(t.name,10.4,6,19)+'pt">'+esc(t.name)+'</div>'+
     '<div class="v-lines">'+
-      line("Designation",desig,8.6,6,16)+
+      line("Designation",desig,8.6,6.2,17)+
       (t.subject?line("Subject",t.subject,8.6,6,16):"")+
       line("ID",teacherDisplayId(t),8.6,6,17)+
       (t.phone?'<div class="id-line" style="margin-bottom:0"><span class="id-label">Mobile</span><span class="id-val mobile" style="font-size:'+fitFontPt(t.phone,9,6.4,16)+'pt">'+esc(t.phone)+'</span></div>':"")+
@@ -2718,11 +2844,10 @@ function teacherFrontHTML(t, qrKey){
   }
   return '<div class="idcard teacher front">'+idHeadHTML(false,"TEACHER")+
     '<div class="id-body">'+
-    (t.photo?'<img class="id-photo" src="'+t.photo+'">'
-            :'<div class="id-photo-ph"><div class="cap">👩‍🏫</div><div class="ini">'+esc(initialsOf(t.name))+'</div></div>')+
+    idPhotoHTML(t,"id-photo","id-photo-ph","👩‍🏫")+
     '<div class="id-info">'+
-      '<div><span class="t-ribbon">★ TEACHER ★</span></div>'+
-      '<div class="id-name" style="margin-top:1mm;font-size:'+fitFontPt(t.name,9.6,6,20)+'pt">'+esc(t.name)+'</div>'+
+      '<div class="t-ribbon-wrap"><span class="t-ribbon">'+(isQawmi()?"★ শিক্ষিকা ★":"★ TEACHER ★")+'</span></div>'+
+      '<div class="id-name" style="margin-top:1mm;font-size:'+fitFontPt(t.name,10.2,6.2,19)+'pt">'+esc(t.name)+'</div>'+
       line("Designation",desig,8.4,6,15)+
       (t.subject?line("Subject",t.subject,8.4,6,15):"")+
       line("ID",teacherDisplayId(t),8.4,6,16)+
@@ -2733,32 +2858,31 @@ function teacherFrontHTML(t, qrKey){
 }
 function teacherBackHTML(t, qrKey){
   var set=state.settings;
-  var contact=[set.address,set.phone,set.email].filter(Boolean).join(" • ");
   var rules='<ul class="id-rules"><li>কার্ডটি সবসময় সঙ্গে রাখুন।</li><li>হারিয়ে গেলে অফিসে জানান।</li><li>অন্যের কার্ড ব্যবহার নিষিদ্ধ।</li></ul>';
   if(idCardStyle()==="vertical"){
     return '<div class="idcard vertical teacher back">'+vHeadHTML(true,"TEACHER")+
     '<div class="v-back-body">'+
       '<div class="id-label">If found, please return to</div>'+
-      '<div class="id-return" style="margin-top:1mm"><b>'+esc(set.schoolName||"School")+'</b>'+(contact?"<br>"+esc(contact):"")+'</div>'+
-      '<div class="id-label" style="margin-top:1.6mm">Teacher Contact</div>'+
+      '<div style="margin-top:1mm">'+idReturnHTML()+'</div>'+
+      '<div class="id-label" style="margin-top:1.6mm">'+teacherWord()+' Contact</div>'+
       '<div class="id-return" style="white-space:nowrap;overflow:hidden;max-width:47mm;font-size:'+fitFontPt(t.name+" — "+(t.phone||""),7.4,5.4,26)+'pt">'+esc(t.name)+(t.phone?' — <b>'+esc(t.phone)+'</b>':"")+'</div>'+
       (t.qualification?'<div class="id-return" style="margin-top:1.2mm">Qualification: <b>'+esc(t.qualification)+'</b></div>':"")+
       (t.blood?'<div class="id-return" style="margin-top:.7mm">Blood Group: <b>'+esc(t.blood)+'</b></div>':"")+rules+
       '<div class="v-back-qr"><span class="id-qrbox" data-qr="'+qrKey+'"></span><div class="id-qrcap">'+esc(teacherDisplayId(t))+'</div></div>'+
-      '<div class="v-sig">Head Teacher</div>'+
+      '<div class="v-sig">"+headTitle()+"</div>'+
     '</div>'+idFootHTML("TEACHER")+'</div>';
   }
   return '<div class="idcard teacher back">'+idHeadHTML(true,"TEACHER")+
     '<div class="id-back-body"><div class="id-back-left">'+
       '<div class="id-label">If found, please return to</div>'+
-      '<div class="id-return"><b>'+esc(set.schoolName||"School")+'</b>'+(contact?"<br>"+esc(contact):"")+'</div>'+
-      '<div class="id-label" style="margin-top:1.2mm">Teacher Contact</div>'+
+      idReturnHTML()+
+      '<div class="id-label" style="margin-top:1.2mm">'+teacherWord()+' Contact</div>'+
       '<div class="id-return" style="white-space:nowrap;overflow:hidden;font-size:'+fitFontPt(t.name+" — "+(t.phone||""),7,5.4,30)+'pt">'+esc(t.name)+(t.phone?' — <b>'+esc(t.phone)+'</b>':"")+'</div>'+
       (t.qualification?'<div class="id-return" style="margin-top:.8mm">Qualification: <b>'+esc(t.qualification)+'</b></div>':"")+
       (t.blood?'<div class="id-return" style="margin-top:.8mm">Blood Group: <b>'+esc(t.blood)+'</b></div>':"")+rules+
     '</div><div class="id-back-right">'+
       '<span class="id-qrbox" data-qr="'+qrKey+'"></span><div class="id-qrcap">'+esc(teacherDisplayId(t))+'</div>'+
-      '<div class="id-sig">Head Teacher</div>'+
+      '<div class="id-sig">"+headTitle()+"</div>'+
     '</div></div>'+idFootHTML("TEACHER")+'</div>';
 }
 function printTeacherIdSingle(id){
@@ -2800,27 +2924,27 @@ function renderTeachers(){
   var editing=ui.editingTeacherId?state.teachers.find(function(t){return t.id===ui.editingTeacherId;}):null;
   var formOpen=ui.teacherFormOpen||!!editing;
   teacherPhoto=editing?(editing.photo||""):"";
-  $("page-teachers").innerHTML='<h2 class="page-title">Teachers</h2><p class="sub">Total teachers: <b>'+state.teachers.length+"</b></p>"+
+  $("page-teachers").innerHTML='<h2 class="page-title">'+(isQawmi()?"শিক্ষিকা":"Teachers")+'</h2><p class="sub">'+(isQawmi()?"মোট শিক্ষিকা: ":"Total teachers: ")+'<b>'+state.teachers.length+"</b></p>"+
   '<div class="btnrow" style="margin:0 0 16px"><button class="btn gold" onclick="toggleTeacherForm()">'+
-  (formOpen?"✕ Close":"➕ Add Teacher")+'</button></div>'+
-  (formOpen?'<div class="card"><h3>'+(editing?"Edit Teacher":"Add Teacher")+'</h3><div class="grid g2">'+
+  (formOpen?"✕ Close":(isQawmi()?"➕ শিক্ষিকা যোগ করুন":"➕ Add Teacher"))+'</button></div>'+
+  (formOpen?'<div class="card"><h3>'+(isQawmi()?(editing?"শিক্ষিকা এডিট":"শিক্ষিকা যোগ করুন"):(editing?"Edit Teacher":"Add Teacher"))+'</h3><div class="grid g2">'+
   '<div class="field"><label>Name *</label><input id="tc-name" value="'+esc(editing?editing.name:"")+'"></div>'+
   '<div class="field"><label>Subject</label><input id="tc-subject" list="subjectSuggestions" value="'+esc(editing?editing.subject:"")+'"></div>'+subjectSuggestionsHTML()+
   '<div class="field"><label>Mobile</label><input id="tc-phone" type="tel" value="'+esc(editing?editing.phone:"")+'"></div>'+
   '<div class="field"><label>Qualification</label><input id="tc-qual" value="'+esc(editing?editing.qualification:"")+'"></div>'+
-  '<div class="field"><label>Designation (shown on ID card)</label><input id="tc-desig" placeholder="Assistant Teacher / Head Teacher" value="'+esc(editing?(editing.designation||""):"")+'"></div>'+
+  '<div class="field"><label>Designation (shown on ID card)</label><input id="tc-desig" placeholder="Assistant Teacher / "+headTitle()+" value="'+esc(editing?(editing.designation||""):"")+'"></div>'+
   '<div class="field"><label>Blood Group (on ID card back)</label><input id="tc-blood" placeholder="B+" value="'+esc(editing?(editing.blood||""):"")+'"></div>'+
   '<div class="field"><label>🔐 Teacher Login PIN '+(editing&&editing.pinHash?"(PIN is set — type a new PIN to change it)":"(for teacher login)")+'</label><input id="tc-pin" type="password" inputmode="numeric" placeholder="e.g. 1234" autocomplete="off"></div>'+
   '</div><div class="field"><label>Photo</label><img class="photoprev" id="tc-photo-prev" src="'+teacherPhoto+'" alt="" onerror="this.style.visibility=\'hidden\'" onload="this.style.visibility=\'visible\'">'+
   '<input type="file" accept="image/*" style="margin-top:8px" onchange="teacherPhotoPicked(this)"></div>'+
-  '<div class="btnrow"><button class="btn gold" onclick="saveTeacher()">'+(editing?"💾 Save Changes":"➕ Add Teacher")+"</button>"+
+  '<div class="btnrow"><button class="btn gold" onclick="saveTeacher()">'+(editing?"💾 Save Changes":(isQawmi()?"➕ শিক্ষিকা যোগ করুন":"➕ Add Teacher"))+"</button>"+
   '<button class="btn light" onclick="closeTeacherForm()">Cancel</button>'+"</div></div>":"")+
-  '<div class="card" style="padding:10px 14px"><div class="btnrow" style="margin:0;align-items:center"><b>🪪 Teacher ID</b>'+
+  '<div class="card" style="padding:10px 14px"><div class="btnrow" style="margin:0;align-items:center"><b>🪪 '+(isQawmi()?"শিক্ষিকা আইডি":"Teacher ID")+'</b>'+
   idStyleSelectorHTML()+
   '<button class="btn small gold" onclick="printBulkTeacherIdCards()">🖨 Bulk ID Print</button></div></div>'+
   '<div class="card"><p class="muted">👩‍🏫 Teacher login: <b>School Code + Teacher ID/Mobile + PIN</b>. Set the PIN here and give it to the teacher; never give the licence key.</p><div class="tablewrap"><table><tr><th>Photo</th><th>Name / Teacher ID</th><th>Subject</th><th>Mobile</th><th>Login PIN</th><th>Actions</th></tr>'+
   (state.teachers.length?state.teachers.map(function(t){
-    return "<tr><td>"+(t.photo?'<img class="avatar" src="'+t.photo+'">':'<div class="avatar"></div>')+"</td><td><b>"+esc(t.name)+
+    return "<tr><td>"+(t.photo?'<img class="avatar" loading="lazy" decoding="async" src="'+t.photo+'">':'<div class="avatar"></div>')+"</td><td><b>"+esc(t.name)+
     "</b><br><span class='muted'>"+esc(t.id)+"</span></td><td>"+esc(t.subject)+"</td><td>"+esc(t.phone)+"</td><td>"+
     (t.pinHash?'<span class="badge green">PIN set ✅</span>':'<span class="badge red">No PIN</span>')+"</td>"+
     '<td><div class="btnrow" style="margin:0"><button class="btn small gold" onclick="printTeacherIdSingle(\''+t.id+'\')">🪪 Premium ID</button>'+
@@ -3092,7 +3216,7 @@ function printHajiraHistory(){
       return '<tr'+(r.status==="Absent"?' style="background:#fdeceb"':"")+'><td>'+esc(r.date)+'</td><td><b>'+esc(r.status)+'</b></td><td>'+
         esc(r.time?fmtAttTime(r.time):"—")+'</td><td>'+esc(r.note||"—")+'</td><td>'+esc(r.markedBy||"—")+'</td></tr>';
     }).join("")+'</table>'+
-    '<div class="sigrow"><div>Class Teacher</div><div>Head Teacher</div></div>');
+    '<div class="sigrow"><div>Class Teacher</div><div>"+headTitle()+"</div></div>');
 }
 function downloadHajiraHistoryCsv(){
   var d=hajiraHistoryData(); if(!d){ toast("Search for a student first",true); return; }
@@ -3334,7 +3458,11 @@ function startScan(){
   if(attDayKind(state.students,state.attendance,ui.attDate,ui.attClass,state.attendanceDays,state.holidays)!=="Taken"){
     toast("Holiday / No Call day — select ✅ Attendance Day first to scan.",true); return;
   }
-  if(typeof Html5Qrcode==="undefined"){ toast("QR scanner did not load — check your internet, or type the ID to mark Present",true); return; }
+  if(typeof Html5Qrcode==="undefined"){
+    loadLib("scan","QR scanner").then(function(){ if(!scanning) startScan(); })
+      .catch(function(){ toast("QR scanner load holo na — internet check korun, ba ID likhe Present din",true); });
+    return;
+  }
   qrScanner=new Html5Qrcode("qr-reader");
   scanning=true;
   var btn=$("scanBtn"); if(btn) btn.textContent="⏹ Stop Scan";
@@ -3384,14 +3512,15 @@ function printAttendance(){
         return "<tr><td>"+esc(s.roll)+"</td><td>"+esc(s.name)+"</td><td>"+esc(s.id)+"</td><td>"+esc(stTxt)+"</td><td>"+esc(m.note||"")+"</td></tr>";
       }).join(""):'<tr><td colspan="5">No students in this class.</td></tr>')+"</table>";
   });
-  html+='<div class="sigrow" style="margin-top:18mm"><div>Class Teacher</div><div>Head Teacher</div></div>';
+  html+='<div class="sigrow" style="margin-top:18mm"><div>Class Teacher</div><div>"+headTitle()+"</div></div>';
   printHTML(html);
 }
 
 /* ================= EXAMS + ADMIT CARD ================= */
 /* Bangladesh curriculum subjects by class (Nursery–Class 10), Bangla book names. */
 function classLevelOf(className){
-  var c=String(className||"").trim().toLowerCase();
+  var c=String(className||"").trim().toLowerCase()
+    .replace(/[০-৯]/g,function(d){ return "০১২৩৪৫৬৭৮৯".indexOf(d); });
   if(/nursery|play|pre/.test(c)) return 0;
   if(c==="kg"||/kindergarten/.test(c)) return 0;
   var m=c.match(/(\d+)/);
@@ -3400,6 +3529,33 @@ function classLevelOf(className){
 function subjectCatalogForClass(className){
   var lv=classLevelOf(className), out=[];
   function add(group,names){ names.forEach(function(n){ out.push({group:group,name:n}); }); }
+  if(isQawmi()){
+    /* Qawmi Mohila kitab class onujayi */
+    var cn=String(className||"");
+    if(/দাওরা/.test(cn)) add("দাওরায়ে হাদীস",["সহীহ বুখারী","সহীহ মুসলিম","সুনান আবু দাউদ","জামে তিরমিজী",
+      "সুনান নাসায়ী","সুনান ইবনে মাজাহ","মুয়াত্তা মালেক","শরহু মাআনিল আসার"]);
+    else if(/মেশকাত/.test(cn)) add("মেশকাত",["মেশকাতুল মাসাবীহ","হেদায়া","জালালাইন (তাফসীর)",
+      "আকাইদ (শরহুল আকাইদ)","উসূলে ফিকহ"]);
+    else if(/কাফিয়া|জামী/.test(cn)) add("",["কাফিয়া","শরহে জামী","ফিকহ (কুদূরী)","উসূলুশ শাশী","বালাগাত","মানতিক","আরবি আদব"]);
+    else if(/মিজান|নাহবেমীর|হেদায়াতুন/.test(cn)) add("",["সরফ (মিজানুস সরফ)","নাহু","আরবি","ফিকহ","বাংলা","English","গণিত"]);
+    else add("",["আল কুরআনুল কারিম","তাজবিদ","দোয়া ও মাসনূন আমল","বাংলা","English","গণিত"]);
+    return out;
+  }
+  if(isMadrasa()){
+    /* Alia madrasa subjects: Ibtedayi 1-5, Dakhil 6-10 */
+    if(lv<=5) add("",["আল কুরআনুল কারিম","আকাইদ ও ফিকহ","আরবি","বাংলা","English","গণিত",
+      "প্রাথমিক বিজ্ঞান","বাংলাদেশ ও বিশ্বপরিচয়","চারু ও কারুকলা"]);
+    else if(lv<=8) add("",["আল কুরআনুল কারিম","আকাইদ ও ফিকহ","আল হাদিস","আরবি ১ম পত্র","আরবি ২য় পত্র",
+      "বাংলা ১ম পত্র","বাংলা ২য় পত্র","English 1st Paper","English 2nd Paper","গণিত","বিজ্ঞান",
+      "বাংলাদেশ ও বিশ্বপরিচয়","তথ্য ও যোগাযোগ প্রযুক্তি","কৃষি শিক্ষা"]);
+    else { add("সাধারণ (Common)",["আল কুরআনুল কারিম","আকাইদ ও ফিকহ","আল হাদিস","আরবি ১ম পত্র","আরবি ২য় পত্র",
+        "বাংলা ১ম পত্র","বাংলা ২য় পত্র","English 1st Paper","English 2nd Paper","গণিত",
+        "তথ্য ও যোগাযোগ প্রযুক্তি","বাংলাদেশ ও বিশ্বপরিচয়"]);
+      add("বিজ্ঞান বিভাগ (Science)",["উচ্চতর গণিত","পদার্থবিজ্ঞান","রসায়ন","জীববিজ্ঞান"]);
+      add("সাধারণ বিভাগ (General)",["ইসলামের ইতিহাস","ভূগোল","পৌরনীতি"]);
+      add("মুজাব্বিদ বিভাগ (Mujabbid)",["তাজবিদ","কিরাত"]); }
+    return out;
+  }
   var religion=["ইসলাম ধর্ম ও নৈতিক শিক্ষা","হিন্দু ধর্ম ও নৈতিক শিক্ষা","বৌদ্ধ ধর্ম ও নৈতিক শিক্ষা","খ্রিষ্টান ধর্ম ও নৈতিক শিক্ষা"];
   if(lv===0) add("",["বাংলা","English","গণিত","ছবি আঁকা","সাধারণ জ্ঞান"]);
   else if(lv<=2) add("",["বাংলা","English","গণিত"]);
@@ -3422,7 +3578,7 @@ function allSubjectSuggestions(){
   var names=[], seen={};
   function add(n){ n=String(n||"").trim(); var k=n.toLowerCase();
     if(n && !seen[k]){ seen[k]=1; names.push(n); } }
-  ["Nursery","Class 1","Class 3","Class 6","Class 9"].forEach(function(c){
+  ["Nursery","Class 1","Class 3","Class 6","Class 9","নূরানী","মিজান","কাফিয়া","মেশকাত","দাওরায়ে হাদীস"].forEach(function(c){
     subjectCatalogForClass(c).forEach(function(x){ add(x.name); }); });
   ((state.settings&&state.settings.customSubjects)||[]).forEach(add);
   (state.routine||[]).forEach(function(r){ add(r.subject); });
@@ -3910,7 +4066,10 @@ function downloadSubjectTemplate(subjectName){
   if(isTeacher() && subjectOwnerIds(exam,sub,state.teachers,state.routine).indexOf(session.teacherId)===-1){
     toast("This is not your subject — another teacher's subject sheet cannot be downloaded",true); return;
   }
-  if(typeof ExcelJS==="undefined"){ toast("Excel library did not load — check your internet",true); return; }
+  if(typeof ExcelJS==="undefined"){
+    loadLib("exceljs","Excel").then(function(){ downloadSubjectTemplate(subjectName); }).catch(function(){});
+    return;
+  }
   var students=classStudents(activeStudents(),exam.className);
   if(!students.length){ toast("No students in this class",true); return; }
   var wb=new ExcelJS.Workbook(); var ws=wb.addWorksheet("Marks");
@@ -3992,7 +4151,10 @@ function uploadSubjectExcel(input, subjectName){
       : "This is not your subject — another teacher's subject cannot be updated",true);
     input.value=""; return;
   }
-  if(typeof XLSX==="undefined"){ toast("Excel reader did not load — check your internet",true); return; }
+  if(typeof XLSX==="undefined"){
+    loadLib("xlsx","Excel reader").then(function(){ uploadSubjectExcel(input,subjectName); }).catch(function(){});
+    return;
+  }
   var reader=new FileReader();
   reader.onload=function(){
     try{
@@ -4085,7 +4247,10 @@ function adminUnlockSubject(subjectName,skipConfirm,forceDelete){
 function downloadResultTemplate(){
   var exam=state.exams.find(function(e){return e.id===ui.resultExamId;});
   if(!exam){ toast("First create an exam on the Exams page",true); return; }
-  if(typeof ExcelJS==="undefined"){ toast("Excel library did not load — check your internet",true); return; }
+  if(typeof ExcelJS==="undefined"){
+    loadLib("exceljs","Excel").then(function(){ downloadResultTemplate(); }).catch(function(){});
+    return;
+  }
   var students=classStudents(activeStudents(),exam.className);
   if(!students.length){ toast("No students in this class",true); return; }
   var wb=new ExcelJS.Workbook();
@@ -4126,7 +4291,10 @@ function uploadResultExcel(input){
   if(isTeacher()){ toast("Only Admin can upload the whole-class sheet — teachers, please submit your own subject sheet",true); input.value=""; return; }
   var exam=state.exams.find(function(e){return e.id===ui.resultExamId;});
   if(!exam||!input.files[0]) return;
-  if(typeof XLSX==="undefined"){ toast("Excel reader did not load — check your internet",true); return; }
+  if(typeof XLSX==="undefined"){
+    loadLib("xlsx","Excel reader").then(function(){ uploadResultExcel(input); }).catch(function(){});
+    return;
+  }
   var reader=new FileReader();
   reader.onload=function(){
     try{
@@ -4551,18 +4719,32 @@ function deleteNotice(id){
 var logoData="";
 function renderSettings(){
   var s=state.settings; logoData=s.logo||"";
-  $("page-settings").innerHTML='<h2 class="page-title">Settings</h2><p class="sub">School profile, class list, fees, connection setup and backup — everything is here.</p>'+
-  '<div class="card"><h3>🏫 School Profile</h3><div class="grid g2">'+
-  '<div class="field"><label>School / Institution Name</label><input id="st-name" value="'+esc(s.schoolName)+'"></div>'+
-  '<div class="field"><label>Slogan (shown in the top header)</label><input id="st-slogan" value="'+esc(s.slogan||"শিক্ষাই জাতির মেরুদণ্ড")+'"></div>'+
+  $("page-settings").innerHTML='<h2 class="page-title">Settings</h2><p class="sub">'+instWord()+' profile, class list, fees, connection setup and backup — everything is here.</p>'+
+  '<div class="card" style="border:2px solid var(--gold)"><h3>'+instIcon()+' Institution Type — প্রতিষ্ঠানের ধরন</h3>'+
+  '<div class="field"><label>Mode select korun — sathe sathe sob jaygay bodle jabe</label>'+
+  '<select id="st-insttype" onchange="setInstitutionType(this.value)" style="font-size:16px;font-weight:700">'+
+  '<option value="school"'+(instType()==="school"?' selected':'')+'>🏫 School Mode — স্কুল</option>'+
+  '<option value="madrasa"'+(instType()==="madrasa"?' selected':'')+'>🕌 Madrasa (Alia) Mode — আলিয়া মাদ্রাসা</option>'+
+  '<option value="qawmi"'+(isQawmi()?' selected':'')+'>🌙 Qawmi Mohila Madrasa — কওমি মহিলা মাদ্রাসা</option></select></div>'+
+  '<p class="muted">'+(isQawmi()?'Qawmi Mohila Mode-e ছাত্রী/শিক্ষিকা/মুহতামিমা label, নূরানী–দাওরায়ে হাদীস class ar kitab subject (মিজান, কাফিয়া, মেশকাত, বুখারী...) ashbe. ID card-e photo default bondho thakbe.':
+    (isMadrasa()?'Madrasa Mode-e Alia madrasa subject (আল কুরআনুল কারিম, আকাইদ ও ফিকহ, আল হাদিস, আরবি...) ar ইবতেদায়ি/দাখিল class suggestion ashbe.':
+    'School Mode-e Nursery–Class 10 school subject ashbe. Madrasa hole upore Madrasa Mode select korun.'))+'</p>'+
+  '<label style="display:flex;align-items:center;gap:8px;font-weight:700;margin-top:10px;cursor:pointer">'+
+  '<input type="checkbox" id="st-idphoto" style="width:20px;height:20px"'+(idPhotoShown()?" checked":"")+
+  ' onchange="setShowIdPhoto(this.checked)"> 🪪 ID card-e photo dekhabe'+
+  (isQawmi()?' <span class="muted" style="font-weight:400">(Qawmi Mohila mode-e default OFF — photo-r jaygay 🌙 design ashbe)</span>':"")+
+  '</label></div>'+
+  '<div class="card"><h3>'+instIcon()+' '+instWord()+' Profile</h3><div class="grid g2">'+
+  '<div class="field"><label>'+instNameLabel()+'</label><input id="st-name" value="'+esc(s.schoolName)+'"></div>'+
+  '<div class="field"><label>Slogan (shown in the top header)</label><input id="st-slogan" value="'+esc(sloganOf(s))+'"></div>'+
   '<div class="field"><label>Address</label><input id="st-address" value="'+esc(s.address)+'"></div>'+
   '<div class="field"><label>Phone</label><input id="st-phone" value="'+esc(s.phone)+'"></div>'+
   '<div class="field"><label>Email</label><input id="st-email" value="'+esc(s.email)+'"></div>'+
-  '<div class="field"><label>School Start Time</label><input id="st-start" value="'+esc(s.startTime)+'" placeholder="8:00 AM"></div>'+
+  '<div class="field"><label>'+instWord()+' Start Time</label><input id="st-start" value="'+esc(s.startTime)+'" placeholder="8:00 AM"></div>'+
   '<div class="field"><label>Academic Year</label><input id="st-year" value="'+esc(s.academicYear)+'"></div></div>'+
-  '<div class="field"><label>School Logo</label><img class="photoprev" id="st-logo-prev" src="'+logoData+'" alt="" onerror="this.style.visibility=\'hidden\'" onload="this.style.visibility=\'visible\'">'+
+  '<div class="field"><label>'+instWord()+' Logo</label><img class="photoprev" id="st-logo-prev" src="'+logoData+'" alt="" onerror="this.style.visibility=\'hidden\'" onload="this.style.visibility=\'visible\'">'+
   '<input type="file" accept="image/*" style="margin-top:8px" onchange="logoPicked(this)"></div>'+
-  '<button class="btn gold" onclick="saveProfile()">💾 Save School Profile</button></div>'+
+  '<button class="btn gold" onclick="saveProfile()">💾 Save '+instWord()+' Profile</button></div>'+
   '<div class="card"><h3>🎓 Classes (order = promotion order)</h3>'+
   state.classes.map(function(c,i){
     return '<div class="classrow"><span class="nm">'+(i+1)+". "+esc(c)+'</span>'+
@@ -4570,13 +4752,14 @@ function renderSettings(){
       '<button class="btn small light" onclick="moveClass('+i+',1)">↓</button>'+
       '<button class="btn small red" onclick="removeClass('+i+')">Remove</button></div>';
   }).join("")+
-  '<div style="display:flex;gap:8px;margin-top:12px"><input id="new-class" placeholder="New class name (e.g. Class 11)" style="flex:1">'+
+  '<div class="btnrow"><button class="btn light" onclick="applyInstitutionClasses()">'+(isQawmi()?'🌙 Qawmi class bosan (নূরানী – দাওরায়ে হাদীস)':(isMadrasa()?'🕌 Madrasa class bosan (ইবতেদায়ি ১ম – দাখিল ১০ম)':'🏫 School class bosan (Nursery – Class 10)'))+'</button></div>'+
+  '<div style="display:flex;gap:8px;margin-top:12px"><input id="new-class" placeholder="New class name (e.g. '+(isQawmi()?'তাখাসসুস':(isMadrasa()?'আলিম ১ম বর্ষ':'Class 11'))+')" style="flex:1">'+
   '<button class="btn" onclick="addClass()">➕ Add Class</button></div></div>'+
   '<div class="card"><h3>💰 Monthly Fee by Class (৳)</h3><div class="grid g3">'+
   state.classes.map(function(c){
     return '<div class="field"><label>'+esc(c)+'</label><input type="number" min="0" id="fee-'+esc(c)+'" value="'+Number(s.feeByClass[c]||0)+'"></div>';
   }).join("")+'</div><button class="btn gold" onclick="saveFees()">💾 Save Fees</button></div>'+
-  '<div class="card" style="border:2px solid var(--gold)"><h3>🏫 School Code & Guardian Access</h3>'+
+  '<div class="card" style="border:2px solid var(--gold)"><h3>'+instIcon()+' School Code & Guardian Access</h3>'+
   '<p class="muted">Give the guardian the <b>School Code + Student ID + their own mobile number</b>. '+
   '<b>⚠️ Never give the Licence Key to a guardian</b> — the licence key stays only with Admin; anyone who gets the key can see everything.</p>'+
   '<div class="grid g2"><div class="field"><label>School Code</label>'+
@@ -4606,10 +4789,13 @@ function logoPicked(input){
   });
 }
 function saveProfile(){
-  Object.assign(state.settings,{schoolName:val("st-name"),slogan:val("st-slogan")||"শিক্ষাই জাতির মেরুদণ্ড",address:val("st-address"),phone:val("st-phone"),
+  if($("st-insttype")){ var it=$("st-insttype").value;
+    state.settings.institutionType=(it==="madrasa"||it==="qawmi")?it:"school"; }
+  if($("st-idphoto")) state.settings.showIdPhoto=!!$("st-idphoto").checked;
+  Object.assign(state.settings,{schoolName:val("st-name"),slogan:val("st-slogan")||defaultSlogan(),address:val("st-address"),phone:val("st-phone"),
     email:val("st-email"),startTime:val("st-start"),academicYear:val("st-year")||state.settings.academicYear,logo:logoData});
   saveLocal(); syncFirebasePart("settings"); publishSchoolPublic(); scheduleGuardianSync();
-  renderAll(); toast("School profile saved");
+  renderAll(); toast(instWord()+" profile saved");
 }
 function saveSchoolCodeFromSettings(){
   var code=normalizeSchoolCode(val("st-schoolcode"))||suggestSchoolCode(state.settings.schoolName);
@@ -4840,11 +5026,21 @@ var TEXT_BN={
  "Notice Type":"নোটিশের ধরন","General Notice":"সাধারণ নোটিশ",
  "Result Published":"রেজাল্ট প্রকাশিত","Fee Due":"বেতন বকেয়া","➕ Add Homework":"➕ বাড়ির কাজ যোগ করুন",
  "Due Date":"জমা দেওয়ার তারিখ","Homework Details":"বাড়ির কাজের বিবরণ","📈 Progress Report":"📈 অগ্রগতি রিপোর্ট",
+ "🕌 Madrasa Profile":"🕌 মাদ্রাসা প্রোফাইল","🏫 School Profile":"🏫 স্কুল প্রোফাইল",
+ "Madrasa Name (মাদ্রাসার নাম)":"মাদ্রাসার নাম","School / Institution Name":"স্কুল / প্রতিষ্ঠানের নাম",
+ "Madrasa Start Time":"মাদ্রাসা শুরুর সময়","School Start Time":"স্কুল শুরুর সময়",
+ "Madrasa Logo":"মাদ্রাসার লোগো","School Logo":"স্কুলের লোগো",
+ "💾 Save Madrasa Profile":"💾 মাদ্রাসা প্রোফাইল সেভ করুন","💾 Save School Profile":"💾 স্কুল প্রোফাইল সেভ করুন",
+ "Principal (অধ্যক্ষ)":"অধ্যক্ষ","Head Teacher":"প্রধান শিক্ষক",
  "Close":"বন্ধ করুন","Cancel":"বাতিল","Delete":"মুছে ফেলুন","Remove":"সরান","Edit":"এডিট","View":"দেখুন","Logout":"লগআউট"
 };
 var appLang="en", appTheme="light";
 try{ appLang=localStorage.getItem("schoolLang")||"en"; appTheme=localStorage.getItem("schoolTheme")||"light"; }catch(e){}
-function t(key){ var e=LANG_DICT[key]; return e?(appLang==="bn"?e[1]:e[0]):key; }
+function t(key){
+  if(isQawmi() && (key==="students"||key==="teachers"))
+    return key==="students"?"🌙 ছাত্রী":"শিক্ষিকা";
+  var e=LANG_DICT[key]; return e?(appLang==="bn"?e[1]:e[0]):key;
+}
 function applyPrefs(){
   document.body.classList.toggle("dark",appTheme==="dark");
   document.documentElement.lang=appLang==="bn"?"bn":"en";
@@ -5011,7 +5207,7 @@ function printCertificate(studentId){
     '<tr><th>Class / Roll</th><td>'+esc(s.className)+' / Roll '+esc(s.roll)+'</td><th>Academic Year</th><td>'+esc(state.settings.academicYear)+'</td></tr>'+
     '<tr><th>Guardian</th><td>'+esc(s.guardianName)+'</td><th>Guardian Mobile</th><td>'+esc(s.guardianPhone)+'</td></tr>'+
     '<tr><th>Date of Birth</th><td>'+esc(s.dob||"—")+'</td><th>Admission Date</th><td>'+esc(s.admissionDate||"—")+'</td></tr></table>'+
-    '<div class="sigrow" style="margin-top:26mm"><div>Class Teacher</div><div>Head Teacher</div></div></div>');
+    '<div class="sigrow" style="margin-top:26mm"><div>'+classTeacherTitle()+'</div><div>"+headTitle()+"</div></div></div>');
 }
 /* ---------- Dashboard charts ---------- */
 function dashboardChartsHTML(){
@@ -5105,7 +5301,7 @@ function pendingAdmissionsHTML(){
   '<p class="muted">Office and Online — all admissions come here first. The student will be added to the school only after <b>Approve</b>.</p>'+
   (list.length?'<div class="tablewrap"><table><tr><th>Photo</th><th>Name / Class</th><th>Guardian</th><th>Source</th><th>Date</th><th>Action</th></tr>'+
     list.map(function(p){
-      return "<tr><td>"+(p.photo?'<img class="avatar" src="'+p.photo+'">':'<div class="avatar"></div>')+"</td>"+
+      return "<tr><td>"+(p.photo?'<img class="avatar" loading="lazy" decoding="async" src="'+p.photo+'">':'<div class="avatar"></div>')+"</td>"+
       "<td><b>"+esc(p.name)+"</b><br><span class='muted'>"+esc(p.className)+(p.section?" ("+esc(p.section)+")":"")+"</span></td>"+
       "<td>"+esc(p.guardianName)+"<br><span class='muted'>"+esc(p.guardianPhone)+"</span></td>"+
       "<td>"+(p.source==="Office"?'<span class="badge">🏫 Office</span>':'<span class="badge green">🌐 Online</span>')+"</td>"+
@@ -5160,7 +5356,7 @@ function rejectPending(id){
   toast("Admission rejected: "+p.name);
 }
 /* ---------- Public admission form (School Code diye, licence key na) ---------- */
-var publicCode="", publicScopeId="", publicPhoto="",
+var publicCode="", publicScopeId="", publicPhoto="", publicInstType="school",
     publicClasses=DEFAULT_CLASSES.slice(), publicSchoolName="";
 function publicFbGet(path){
   return fetch(DEFAULT_FIREBASE.replace(/\/+$/,"")+"/"+path+".json")
@@ -5189,6 +5385,7 @@ function startPublicAdmission(codeParam){
     return Promise.all([publicFbGet(base+"/settings"), publicFbGet(base+"/classes")])
       .then(function(res){
         if(res[0]&&res[0].schoolName) publicSchoolName=res[0].schoolName;
+        if(res[0]&&res[0].institutionType) publicInstType=res[0].institutionType;
         if(Array.isArray(res[1])&&res[1].length) publicClasses=res[1];
         renderPublicAdmission();
       });
@@ -5198,21 +5395,22 @@ function renderPublicAdmission(){
   function f(label,id,type){return '<div class="field"><label>'+label+'</label><input id="'+id+'" type="'+(type||"text")+'"></div>';}
   $("publicAdmission").innerHTML=
   '<div style="max-width:760px;margin:0 auto;padding:18px 12px 40px">'+
-  '<div style="text-align:center;margin-bottom:14px"><div style="font-size:52px">🏫</div>'+
+  '<div style="text-align:center;margin-bottom:14px"><div style="font-size:52px">'+
+  (publicInstType==="qawmi"?"🌙":(publicInstType==="madrasa"?"🕌":"🏫"))+'</div>'+
   '<h1 style="color:var(--green);margin:4px 0">'+esc(publicSchoolName||"School Admission")+'</h1>'+
   '<p class="muted">Online Admission Form — fill in the form and Submit; the school will contact you.</p></div>'+
-  '<div class="card"><h3>Student Information</h3><div class="grid g2">'+
+  '<div class="card"><h3>'+(publicInstType==="qawmi"?"ছাত্রীর তথ্য":"Student Information")+'</h3><div class="grid g2">'+
   f("Full Name *","pa-name")+
   '<div class="field"><label>Class *</label><select id="pa-class">'+
   publicClasses.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+"</option>";}).join("")+"</select></div>"+
   f("Section","pa-section")+
-  '<div class="field"><label>Gender</label><select id="pa-gender"><option>Male</option><option>Female</option><option>Other</option></select></div>'+
+  '<div class="field"><label>Gender</label><select id="pa-gender"><option'+(publicInstType==="qawmi"?"": "")+'>Male</option><option'+(publicInstType==="qawmi"?" selected":"")+'>Female</option><option>Other</option></select></div>'+
   f("Date of Birth","pa-dob","date")+
   '<div class="field"><label>Blood Group</label><select id="pa-blood"><option value="">—</option>'+
   ["A+","A-","B+","B-","AB+","AB-","O+","O-"].map(function(g){return "<option>"+g+"</option>";}).join("")+"</select></div>"+
   f("Religion","pa-religion")+f("Previous School","pa-prev")+
   '</div><div class="field"><label>Address</label><textarea id="pa-address"></textarea></div>'+
-  '<div class="field"><label>Passport-size Photo</label>'+
+  '<div class="field"><label>Passport-size Photo'+(publicInstType==="qawmi"?" (Optional — না দিলেও চলবে)":"")+'</label>'+
   '<img class="photoprev" id="pa-photo-prev" alt="" style="visibility:hidden">'+
   '<input type="file" accept="image/*" style="margin-top:8px" onchange="publicPhotoPicked(this)"></div></div>'+
   '<div class="card"><h3>Guardian Information</h3><div class="grid g2">'+
@@ -5277,7 +5475,9 @@ function guardianViewHTML(ctx){
   '<h1 style="color:var(--green);margin:4px 0">'+esc(ctx.schoolName||(snap&&snap.schoolName)||"School")+'</h1>'+
   '<p class="muted">Guardian View — only your child\'s information</p></div>'+
   '<div class="card" style="text-align:center">'+
-  (s.photo?'<img src="'+s.photo+'" style="width:110px;height:132px;object-fit:cover;border-radius:12px;border:3px solid var(--gold)">':'<div style="font-size:64px">🎓</div>')+
+  ((s.photo && !(snap&&snap.institutionType==="qawmi"&&snap.showIdPhoto!==true))?
+    '<img src="'+s.photo+'" style="width:110px;height:132px;object-fit:cover;border-radius:12px;border:3px solid var(--gold)">':
+    '<div style="font-size:64px">'+((snap&&snap.institutionType==="qawmi")?"🌙":"🎓")+'</div>')+
   '<h3 style="font-size:22px;margin:8px 0 2px">'+esc(s.name)+'</h3>'+
   '<p class="muted">'+esc(s.className)+(s.section?" ("+esc(s.section)+")":"")+' • Roll '+esc(s.roll)+' • '+esc(s.id)+'</p>'+
   '<div class="grid g3">'+
@@ -5555,7 +5755,7 @@ function printSalarySlip(payId){
     '<tr><th>Teacher Name</th><td><b>'+esc(p.teacherName)+'</b></td><th>Subject</th><td>'+esc(t.subject||"—")+'</td></tr>'+
     '<tr><th>Month</th><td>'+esc(p.month)+'</td><th>Method</th><td>'+esc(p.method)+'</td></tr>'+
     '<tr><th>Amount Paid</th><td colspan="3"><b>৳ '+Number(p.amount).toLocaleString()+'</b></td></tr></table>'+
-    '<div class="sigrow"><div>Received By (Teacher)</div><div>Head Teacher</div></div></div>');
+    '<div class="sigrow"><div>Received By (Teacher)</div><div>"+headTitle()+"</div></div></div>');
 }
 /* ---------- Seat plan / merit / tabulation ---------- */
 function seatPlanHTML(){
@@ -5609,7 +5809,7 @@ function printMeritList(){
       esc(r.total)+"/"+esc(r.fullTotal)+"</td><td>"+esc(r.percentage)+"%</td><td>"+Number(r.gpa||0).toFixed(2)+
       "</td><td><b>"+esc(r.grade)+"</b></td></tr>";
     }).join("")+"</table>"+
-    '<div class="sigrow"><div>Class Teacher</div><div>Head Teacher</div></div>');
+    '<div class="sigrow"><div>Class Teacher</div><div>"+headTitle()+"</div></div>');
 }
 function printTabulation(){
   if(!resultPrintGate()) return;
@@ -5629,7 +5829,7 @@ function printTabulation(){
       "<td><b>"+(r.status==="Absent"?"Absent":esc(r.total))+"</b></td><td>"+Number(r.gpa||0).toFixed(2)+
       "</td><td><b>"+esc(r.grade)+"</b></td><td>"+(r.position||"—")+"</td><td>"+esc(r.status)+"</td></tr>";
     }).join("")+"</table>"+
-    '<div class="sigrow"><div>Class Teacher</div><div>Head Teacher</div></div>');
+    '<div class="sigrow"><div>Class Teacher</div><div>"+headTitle()+"</div></div>');
 }
 /* ---------- Holidays & events ---------- */
 function holidaysHTML(){
@@ -5842,10 +6042,11 @@ function progressReportHTML(s, results, att, feeDue, comment, school){
   '<div class="p-head">'+(school.logo?'<img src="'+school.logo+'">':"")+
     "<h1>"+esc(school.schoolName||"School Name")+"</h1>"+
     (school.address?"<p>"+esc(school.address)+"</p>":"")+
-    "<p>"+esc(school.slogan||"শিক্ষাই জাতির মেরুদণ্ড")+"</p></div>"+
+    "<p>"+esc(school.slogan||defaultSlogan())+"</p></div>"+
   '<div class="p-title">📈 STUDENT PROGRESS REPORT — শিক্ষার্থীর অগ্রগতি রিপোর্ট</div>'+
   '<div style="display:flex;gap:14px;align-items:flex-start">'+
-  (s.photo?'<img src="'+s.photo+'" style="width:28mm;height:34mm;object-fit:cover;border:1px solid #999">':"")+
+  ((s.photo && !(school&&school.institutionType==="qawmi"&&school.showIdPhoto!==true))?
+    '<img src="'+s.photo+'" style="width:28mm;height:34mm;object-fit:cover;border:1px solid #999">':"")+
   '<table class="p-table" style="flex:1"><tr><th style="width:36mm">Student Name</th><td><b>'+esc(s.name)+'</b></td>'+
   '<th style="width:32mm">Student ID</th><td>'+esc(s.id)+'</td></tr>'+
   '<tr><th>Class / Roll</th><td>'+esc(s.className)+(s.section?" ("+esc(s.section)+")":"")+' / Roll '+esc(s.roll)+'</td>'+
@@ -5867,7 +6068,9 @@ function progressReportHTML(s, results, att, feeDue, comment, school){
   }).join(""):'<p>No exam results yet.</p>')+
   '<div style="border:1px solid #999;border-radius:3mm;padding:4mm;margin-top:10px"><b>✍️ Teacher Comment:</b><br>'+
   esc(comment||"—")+"</div>"+
-  '<div class="sigrow"><div>Class Teacher</div><div>Head Teacher</div></div></div>';
+  '<div class="sigrow"><div>'+((school&&school.institutionType==="qawmi")?"শ্রেণি শিক্ষিকা":classTeacherTitle())+'</div><div>'+
+  ((school&&school.institutionType==="qawmi")?"মুহতামিমা":
+   ((school&&school.institutionType==="madrasa")?"Principal (অধ্যক্ষ)":headTitle()))+'</div></div></div>';
 }
 function printProgressReport(studentId){
   var s=studentById(studentId); if(!s) return;
@@ -5884,7 +6087,7 @@ function printGuardianProgress(){
     printHTML(progressReportHTML(snap,(snap.results||[]).slice().reverse(),
       {pct:snap.attendancePct||0,present:snap.attendancePresent||0,absent:snap.attendanceAbsent||0},
       snap.feeDue||0,snap.progressComment||"",
-      {schoolName:ctx.schoolName||snap.schoolName,address:"",slogan:"শিক্ষাই জাতির মেরুদণ্ড",logo:""}));
+      {schoolName:ctx.schoolName||snap.schoolName,address:"",slogan:snap.slogan||"",institutionType:snap.institutionType||"school",showIdPhoto:snap.showIdPhoto===true,logo:""}));
   }else if(ctx.student){
     printProgressReport(ctx.student.id);
   }
