@@ -496,12 +496,26 @@ body.dark ::placeholder{color:#7d9487}
  .stat:hover,.btn:hover,.navbtn:hover{transform:none}
 }
 
-/* --- Mode change shohoje khuje pawa: header dropdown + compact sidebar --- */
-.modeSelect{width:auto;max-width:178px;padding:7px 28px 7px 11px;border-radius:999px;
+/* --- Mode change: sidebar-er niche (header-e na, school naam katbe na) --- */
+#sidebar{display:flex;flex-direction:column}
+.sideModeWrap{margin-top:auto;padding:10px 2px 6px;border-top:1px solid rgba(255,255,255,.2)}
+.sideModeWrap label{display:block;color:var(--gold2);font-size:11.5px;font-weight:800;
+ letter-spacing:.6px;text-transform:uppercase;margin:0 0 5px}
+.modeSelect{width:100%;max-width:none;padding:7px 28px 7px 11px;border-radius:999px;
  border:1.5px solid var(--gold2);background:#fff8dc;color:#173b2c;font-size:13px;font-weight:800;
  cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.18)}
 .modeSelect:disabled{opacity:.85;cursor:default}
 body.dark .modeSelect{background:#f3d97a;color:#173b2c}
+#deskHeader .dh-t{flex:1 1 auto;min-width:0}
+#deskHeader .dh-name{white-space:nowrap;overflow:visible}
+#deskHeader .dh-actions{flex:0 1 auto;min-width:0}
+#topbar .t b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15;overflow-wrap:break-word}
+@media(max-width:1180px){
+ #deskHeader{gap:10px;padding:10px 14px}
+ #deskHeader img{width:46px;height:46px;flex-basis:46px}
+ #deskHeader .dh-btn{padding:6px 9px;font-size:12px}
+ #deskHeader .licbadge{font-size:11px;padding:3px 8px}
+}
 #sidebar{padding-bottom:8px}
 #sidebar .brand{padding:10px 6px 8px;margin-bottom:7px}
 #sidebar .brand img{width:44px;height:44px;border-width:2px}
@@ -519,12 +533,10 @@ body.dark .modeSelect{background:#f3d97a;color:#173b2c}
  #topbar img{width:36px;height:36px}
  #topLicBadge{display:none!important}
  #topbar .installbtn{display:none}
- #topbar .modeSelect{max-width:132px;padding:6px 24px 6px 9px;font-size:12.5px}
  #topbar .iconbtn{padding:6px 8px}
 }
 @media(max-width:430px){
  #topbar .t span{display:none}
- #topbar .modeSelect{max-width:116px}
 }
 
 /* ===== PRINT ===== */
@@ -545,14 +557,14 @@ body.dark .modeSelect{background:#f3d97a;color:#173b2c}
  .idcard{width:86mm;height:54mm;border:.45mm solid #064e39;border-radius:3mm;overflow:hidden;background:#fff;
    display:flex;flex-direction:column;font-family:Arial,Helvetica,sans-serif;color:#17231e;
    page-break-inside:avoid;break-inside:avoid;position:relative}
- .id-head{height:13.4mm;flex:0 0 13.4mm;display:flex;align-items:center;gap:2mm;padding:1.4mm 2.4mm;
+ .id-head{min-height:13.4mm;flex:0 0 auto;display:flex;align-items:center;gap:1.6mm;padding:1.3mm 2.2mm;
    background:linear-gradient(120deg,#006a4e,#064e39 70%,#043d2c);color:#fff;overflow:hidden}
- .id-logo{width:9mm;height:9mm;flex:0 0 9mm;object-fit:contain;background:#fff;border-radius:1.6mm;padding:.5mm}
- .id-logo-ph{width:9mm;height:9mm;flex:0 0 9mm;border-radius:1.6mm;background:#c9a227;color:#064e39;
+ .id-logo{width:8mm;height:8mm;flex:0 0 8mm;object-fit:contain;background:#fff;border-radius:1.6mm;padding:.5mm}
+ .id-logo-ph{width:8mm;height:8mm;flex:0 0 8mm;border-radius:1.6mm;background:#c9a227;color:#064e39;
    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11pt}
  .id-school{flex:1;min-width:0}
- .id-school-name{font-weight:800;line-height:1.12;letter-spacing:.2px;overflow:hidden;white-space:nowrap}
- .id-school-addr{line-height:1.25;color:#e6f4ec;margin-top:.6mm;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+ .id-school-name{font-weight:800;line-height:1.14;letter-spacing:.1px;white-space:normal;overflow:visible;overflow-wrap:break-word}
+ .id-school-addr{line-height:1.22;color:#e6f4ec;margin-top:.5mm;white-space:normal;overflow:visible;word-break:break-word}
  .id-year{flex:0 0 auto;background:#c9a227;color:#241b02;font-weight:800;font-size:7.5pt;
    border-radius:2mm;padding:1mm 1.8mm;text-align:center;line-height:1.15}
  .id-goldline{height:.8mm;flex:0 0 .8mm;background:linear-gradient(90deg,#c9a227,#f3d97a,#c9a227)}
@@ -607,14 +619,14 @@ body.dark .modeSelect{background:#f3d97a;color:#173b2c}
  /* ===== VERTICAL (LOMBA) ID CARD 54mm x 86mm =====
     Height budget: head 12.4 + goldline .8 + body ~63 + footer 4.2 = ~80.4mm < 86mm */
  .idcard.vertical{width:54mm;height:86mm}
- .v-head{flex:0 0 auto;display:flex;align-items:center;gap:2mm;background:linear-gradient(160deg,#006a4e,#064e39 70%,#043d2c);color:#fff;
-   text-align:left;padding:1.6mm 2.2mm;overflow:hidden}
- .v-logo{width:8.5mm;height:8.5mm;flex:0 0 8.5mm;object-fit:contain;background:#fff;border-radius:1.6mm;padding:.5mm}
- .v-logo-ph{width:8.5mm;height:8.5mm;flex:0 0 8.5mm;border-radius:1.6mm;background:#c9a227;color:#064e39;
+ .v-head{flex:0 0 auto;display:flex;align-items:center;gap:1.6mm;background:linear-gradient(160deg,#006a4e,#064e39 70%,#043d2c);color:#fff;
+   text-align:center;padding:1.5mm 2mm;overflow:hidden}
+ .v-logo{width:7.5mm;height:7.5mm;flex:0 0 7.5mm;object-fit:contain;background:#fff;border-radius:1.6mm;padding:.5mm}
+ .v-logo-ph{width:7.5mm;height:7.5mm;flex:0 0 7.5mm;border-radius:1.6mm;background:#c9a227;color:#064e39;
    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:10pt}
- .v-head-txt{flex:1;min-width:0}
- .v-school-name{font-weight:800;line-height:1.12;letter-spacing:.1px;white-space:nowrap;overflow:hidden}
- .v-school-addr{line-height:1.25;color:#e6f4ec;overflow:hidden;margin-top:.5mm;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+ .v-head-txt{flex:1;min-width:0;text-align:center}
+ .v-school-name{font-weight:800;line-height:1.14;letter-spacing:.1px;white-space:normal;overflow:visible;overflow-wrap:break-word;text-align:center}
+ .v-school-addr{line-height:1.22;color:#e6f4ec;margin-top:.5mm;white-space:normal;overflow:visible;word-break:break-word;text-align:center}
  .v-year{display:inline-block;background:#c9a227;color:#241b02;font-weight:800;font-size:6pt;
    border-radius:2mm;padding:.45mm 1.8mm;margin-top:.7mm;letter-spacing:.5px;line-height:1.15}
  .v-body{flex:1;display:flex;flex-direction:column;align-items:center;padding:1.5mm 2.6mm .8mm;min-height:0;overflow:hidden}
@@ -774,9 +786,6 @@ body.dark .modeSelect{background:#f3d97a;color:#173b2c}
   <button class="iconbtn" onclick="openDrawer()" aria-label="Menu">☰</button>
   <img id="topLogo" alt="">
   <div class="t"><b id="topSchool">School Management</b><span id="topSub">Management System</span></div>
-  <select class="modeSelect" id="topModeSelect" aria-label="Institution Mode" title="Mode Change" onchange="setInstitutionType(this.value)">
-    <option value="school">🏫 School</option><option value="madrasa">🕌 Madrasa</option><option value="qawmi">🌙 Qawmi Mohila</option>
-  </select>
   <span class="licbadge" id="topLicBadge" style="display:none"></span>
   <button class="iconbtn" id="themeBtnTop" onclick="toggleTheme()" style="font-size:13px">🌙 Dark</button>
   <button class="iconbtn" id="langBtnTop" onclick="toggleLang()" style="font-size:13px">বাংলা</button>
@@ -795,6 +804,10 @@ body.dark .modeSelect{background:#f3d97a;color:#173b2c}
     <button class="navbtn" id="sideGuardianBtn" onclick="openGuardianInApp()">👨‍👩‍👧 &nbsp;Guardian View</button>
     <button class="navbtn" id="themeBtnSide" onclick="toggleTheme()">🌙 Dark</button>
     <button class="navbtn" id="langBtnSide" onclick="toggleLang()">বাংলা</button>
+    <div class="sideModeWrap"><label for="sideModeSelect">⚙️ Mode</label>
+    <select class="modeSelect" id="sideModeSelect" aria-label="Institution Mode" title="Mode Change — School / Madrasa / Qawmi Mohila" onchange="setInstitutionType(this.value)">
+      <option value="school">🏫 School</option><option value="madrasa">🕌 Madrasa</option><option value="qawmi">🌙 Qawmi Mohila</option>
+    </select></div>
     <button class="navbtn" id="sideLogoutBtn" onclick="logoutLicence()">🔑 &nbsp;Logout Licence</button>
   </aside>
   <main id="main">
@@ -802,9 +815,6 @@ body.dark .modeSelect{background:#f3d97a;color:#173b2c}
       <img id="headLogo" alt="">
       <div class="dh-t"><div class="dh-name" id="headSchool">School Management</div><div class="dh-slogan" id="headSlogan">শিক্ষাই জাতির মেরুদণ্ড</div></div>
       <div class="dh-actions">
-        <select class="modeSelect" id="headModeSelect" aria-label="Institution Mode" title="Mode Change — School / Madrasa / Qawmi Mohila" onchange="setInstitutionType(this.value)">
-          <option value="school">🏫 School</option><option value="madrasa">🕌 Madrasa</option><option value="qawmi">🌙 Qawmi Mohila</option>
-        </select>
         <span class="licbadge" id="headYear" style="display:none"></span>
         <span class="licbadge" id="headLicBadge" style="display:none"></span>
         <button class="dh-btn" onclick="installApp()">📲 App Download</button>
@@ -840,6 +850,10 @@ body.dark .modeSelect{background:#f3d97a;color:#173b2c}
   <button class="navbtn" id="drawerGuardianBtn" onclick="closeDrawer();openGuardianInApp()">👨‍👩‍👧 &nbsp;Guardian View</button>
   <button class="navbtn" id="themeBtnDrawer" onclick="toggleTheme()">🌙 Dark</button>
   <button class="navbtn" id="langBtnDrawer" onclick="toggleLang()">বাংলা</button>
+  <div class="sideModeWrap"><label for="drawerModeSelect">⚙️ Mode</label>
+  <select class="modeSelect" id="drawerModeSelect" aria-label="Institution Mode" title="Mode Change — School / Madrasa / Qawmi Mohila" onchange="setInstitutionType(this.value)">
+  <option value="school">🏫 School</option><option value="madrasa">🕌 Madrasa</option><option value="qawmi">🌙 Qawmi Mohila</option>
+  </select></div>
   <button class="navbtn" id="drawerLogoutBtn" onclick="closeDrawer();logoutLicence()">🔑 &nbsp;Logout Licence</button>
 </div></div>
 <nav id="bottomnav"><div class="row" id="bottomNavRow"></div></nav>
@@ -1188,6 +1202,65 @@ function fitFontPt(text, basePt, minPt, charsAtBase){
   if(len<=charsAtBase) return basePt;
   var pt=basePt*charsAtBase/len*0.92;
   return Math.max(minPt, Math.round(pt*10)/10);
+}
+/* Arial Bold glyph width (em) — ID card-e naam kata bondho korte sothik hisab */
+function textEmWidth(text){
+  var t=String(text||""), w=0;
+  for(var i=0;i<t.length;i++){ var ch=t.charAt(i), c=t.charCodeAt(i);
+    if(ch===" ") w+=0.30;
+    else if(ch==="I"||ch==="i"||ch==="l"||ch==="|"||ch==="."||ch===",") w+=0.30;
+    else if(ch==="J"||ch==="j") w+=0.44;
+    else if(ch==="M") w+=0.92;
+    else if(ch==="W") w+=1.00;
+    else if(ch==="m") w+=0.92;
+    else if(ch==="w") w+=0.86;
+    else if(ch>="0"&&ch<="9") w+=0.62;
+    else if(ch>="A"&&ch<="Z") w+=0.74;
+    else if(ch>="a"&&ch<="z") w+=0.58;
+    else if(c>0x900) w+=0.78; /* Bangla */
+    else w+=0.40;
+  }
+  return w;
+}
+function fitPtForWidth(text, widthMm, basePt, minPt){
+  var em=textEmWidth(text); if(!em) return basePt;
+  var pt=(widthMm*0.97)/(em*0.3528);
+  return Math.max(minPt, Math.min(basePt, Math.round(pt*10)/10));
+}
+function splitNameLines(name, nLines){
+  var words=String(name||"").trim().split(/\s+/).filter(Boolean);
+  if(words.length<=1||nLines<=1) return [String(name||"")];
+  if(nLines>=words.length) return words.slice();
+  var best=null;
+  /* sob split try kore longest line sobcheye chhoto jeta, setai */
+  function rec(start, left, acc){
+    if(left===1){ var cand=acc.concat([words.slice(start).join(" ")]);
+      var mx=Math.max.apply(null,cand.map(textEmWidth));
+      if(!best||mx<best.mx) best={lines:cand,mx:mx}; return; }
+    for(var i=start+1;i<=words.length-left+1;i++)
+      rec(i,left-1,acc.concat([words.slice(start,i).join(" ")]));
+  }
+  rec(0,nLines,[]);
+  return best?best.lines:[String(name||"")];
+}
+/* School naam: 1 line-e pora gele 1 line, na hole 2/3 line-e venge boro font-e FULL naam */
+function schoolNameFit(name, widthMm, basePt, oneLineMinPt){
+  var one=fitPtForWidth(name,widthMm,basePt,4.5);
+  if(one>=oneLineMinPt) return {lines:[name],pt:one};
+  var two=splitNameLines(name,2);
+  var twoPt=fitPtForWidth(two.slice().sort(function(a,b){return textEmWidth(b)-textEmWidth(a);})[0],widthMm,basePt,4.5);
+  if(twoPt>=6.2||String(name).trim().split(/\s+/).length<3) return {lines:two,pt:twoPt};
+  var three=splitNameLines(name,3);
+  var threePt=fitPtForWidth(three.slice().sort(function(a,b){return textEmWidth(b)-textEmWidth(a);})[0],widthMm,basePt,4.5);
+  return {lines:three,pt:threePt};
+}
+function schoolNameHTML(name, widthMm, basePt, oneLineMinPt){
+  var f=schoolNameFit(name,widthMm,basePt,oneLineMinPt);
+  return {html:f.lines.map(esc).join("<br>"), pt:f.pt, lines:f.lines.length};
+}
+/* Address 2 line-e fit: effective width = width x 1.7 (word-wrap opochoy shoho) */
+function addrFitPt(addr, widthMm, basePt){
+  return fitPtForWidth(prettyAddr(addr), widthMm*1.7, basePt, 4.7);
 }
 function initialsOf(name){
   var w=String(name||"").trim().split(/\s+/).filter(Boolean);
@@ -1677,7 +1750,7 @@ function setShowIdPhoto(on){
 function sloganOf(set){ set=set||state.settings; return (set&&set.slogan)||defaultSlogan(); }
 function renderModeSelects(){
   var adminOnly=!isTeacher() && !demoMode;
-  ["headModeSelect","topModeSelect"].forEach(function(id){
+  ["sideModeSelect","drawerModeSelect"].forEach(function(id){
     var el=$(id); if(!el) return;
     el.value=instType();
     el.disabled=!adminOnly;
@@ -2267,10 +2340,13 @@ function renderNav(){
     var el=$(id); if(el) el.innerHTML=isTeacher()?"🚪 &nbsp;Logout (Teacher)":"🔑 &nbsp;Logout Licence";
   });
   var headLogout=$("headLogoutBtn"); if(headLogout) headLogout.textContent=demoMode?"Exit Demo":(isTeacher()?"Logout (Teacher)":"Logout");
-  $("sideSchool").textContent=name; $("topSchool").textContent=name; $("drawerSchool").textContent=name;
+  $("sideSchool").textContent=name; $("drawerSchool").textContent=name;
+  var topName=$("topSchool");
+  if(topName){ topName.textContent=name;
+    topName.style.fontSize=(name.length<=22?15.5:name.length<=30?14:name.length<=40?12.5:11.5)+"px"; }
   var headName=$("headSchool");
   if(headName){ headName.textContent=name;
-    headName.style.fontSize=(name.length<=24?24:name.length<=34?20:name.length<=46?17:15)+"px"; }
+    headName.style.fontSize=(name.length<=20?24:name.length<=26?21:name.length<=32?19:name.length<=40?17:name.length<=52?15:13.5)+"px"; }
   var headSlogan=$("headSlogan");
   if(headSlogan) headSlogan.textContent=sloganOf();
   var headYear=$("headYear");
@@ -2664,9 +2740,11 @@ function idStyleSelectorHTML(){
 }
 /* ===== Professional ID card: FRONT + BACK, 86mm x 54mm ===== */
 function prettyAddr(a){ return String(a||"").replace(/\s*,\s*/g,", ").replace(/\s+/g," ").trim(); }
-function idReturnHTML(){
+function idReturnHTML(widthMm){
   var set=state.settings;
-  var h='<div class="id-return"><span class="ret-line ret-school">'+esc(set.schoolName||"School")+'</span>';
+  var nm=set.schoolName||"School";
+  var h='<div class="id-return"><span class="ret-line ret-school" style="font-size:'+
+    fitPtForWidth(nm,(widthMm||56)*1.7,7.4,5)+'pt">'+esc(nm)+'</span>';
   if(set.address) h+='<span class="ret-line">'+esc(prettyAddr(set.address))+'</span>';
   var cp=[set.phone,set.email].filter(Boolean).join("  •  ");
   if(cp) h+='<span class="ret-line">'+esc(cp)+'</span>';
@@ -2683,12 +2761,13 @@ function idPhotoHTML(person, imgCls, phCls, cap){
 function idHeadHTML(back, role){
   var set=state.settings;
   var name=set.schoolName||(instWord()+" Name");
+  var nf=schoolNameHTML(name,53.5,10,8);
   return '<div class="id-head">'+
     (set.logo?'<img class="id-logo" src="'+set.logo+'">'
              :'<div class="id-logo-ph">'+esc(initialsOf(name))+'</div>')+
     '<div class="id-school"><div class="id-school-name" style="font-size:'+
-      fitFontPt(name,9.8,6.4,29)+'pt">'+esc(name)+'</div>'+
-    (set.address?'<div class="id-school-addr" style="font-size:'+fitFontPt(set.address,6.2,5.2,64)+'pt">'+esc(prettyAddr(set.address))+'</div>':"")+'</div>'+
+      nf.pt+'pt">'+nf.html+'</div>'+
+    (set.address?'<div class="id-school-addr" style="font-size:'+addrFitPt(set.address,53.5,6.2)+'pt">'+esc(prettyAddr(set.address))+'</div>':"")+'</div>'+
     '<div class="id-year">'+esc(set.academicYear)+'<br><span style="font-size:5.8pt;letter-spacing:.6px">'+
       (back?"ID CARD":(isQawmi()?(role==="TEACHER"?"শিক্ষিকা":"ছাত্রী"):(role||"STUDENT")))+'</span></div></div>'+
     '<div class="id-goldline"></div>';
@@ -2755,11 +2834,12 @@ function idCardBackHTML(s, qrKey){
 function vHeadHTML(back, role){
   var set=state.settings;
   var name=set.schoolName||(instWord()+" Name");
+  var nf=schoolNameHTML(name,39.6,9,7.6);
   return '<div class="v-head">'+
     (set.logo?'<img class="v-logo" src="'+set.logo+'">'
              :'<div class="v-logo-ph">'+esc(initialsOf(name))+'</div>')+
-    '<div class="v-head-txt"><div class="v-school-name" style="font-size:'+fitFontPt(name,8.6,6,24)+'pt">'+esc(name)+'</div>'+
-    (set.address?'<div class="v-school-addr" style="font-size:'+fitFontPt(set.address,5.8,5,52)+'pt">'+esc(prettyAddr(set.address))+'</div>':"")+
+    '<div class="v-head-txt"><div class="v-school-name" style="font-size:'+nf.pt+'pt">'+nf.html+'</div>'+
+    (set.address?'<div class="v-school-addr" style="font-size:'+addrFitPt(set.address,39.6,5.8)+'pt">'+esc(prettyAddr(set.address))+'</div>':"")+
     '<span class="v-year">'+esc(set.academicYear)+' • '+(back?"ID CARD":(isQawmi()?(role==="TEACHER"?"শিক্ষিকা":"ছাত্রী"):(role||"STUDENT")))+'</span></div></div>'+
     '<div class="id-goldline"></div>';
 }
@@ -2794,7 +2874,7 @@ function idCardBackVerticalHTML(s, qrKey){
   return '<div class="idcard vertical back">'+vHeadHTML(true)+
     '<div class="v-back-body">'+
       '<div class="id-label">If found, please return to</div>'+
-      '<div style="margin-top:1mm">'+idReturnHTML()+'</div>'+
+      '<div style="margin-top:1mm">'+idReturnHTML(46)+'</div>'+
       '<div class="id-label" style="margin-top:1.6mm">Guardian Contact</div>'+
       '<div class="id-return" style="white-space:nowrap;overflow:hidden;max-width:47mm;font-size:'+
         fitFontPt(s.guardianName+" — "+s.guardianPhone,7.4,5.4,26)+'pt">'+
@@ -2922,7 +3002,7 @@ function teacherBackHTML(t, qrKey){
     return '<div class="idcard vertical teacher back">'+vHeadHTML(true,"TEACHER")+
     '<div class="v-back-body">'+
       '<div class="id-label">If found, please return to</div>'+
-      '<div style="margin-top:1mm">'+idReturnHTML()+'</div>'+
+      '<div style="margin-top:1mm">'+idReturnHTML(46)+'</div>'+
       '<div class="id-label" style="margin-top:1.6mm">'+teacherWord()+' Contact</div>'+
       '<div class="id-return" style="white-space:nowrap;overflow:hidden;max-width:47mm;font-size:'+fitFontPt(t.name+" — "+(t.phone||""),7.4,5.4,26)+'pt">'+esc(t.name)+(t.phone?' — <b>'+esc(t.phone)+'</b>':"")+'</div>'+
       (t.qualification?'<div class="id-return" style="margin-top:1.2mm">Qualification: <b>'+esc(t.qualification)+'</b></div>':"")+
