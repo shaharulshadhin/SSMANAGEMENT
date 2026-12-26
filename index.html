@@ -944,18 +944,31 @@ function applyAttNote(meta, date, sid, note){
   return meta;
 }
 
-/* Exam Type: Final Exam dropdown select korlei final; naam-e Final thaklei final na. */
-var EXAM_TYPES=["1st Samoyik","2nd Samoyik","Saptahik Exam","Final Exam","Other"];
+/* Exam Type — Bangladesh school exam names in Bangla.
+   বার্ষিক পরীক্ষা / চূড়ান্ত পরীক্ষা = Final (Year Update feed). */
+var EXAM_TYPES=["সাপ্তাহিক পরীক্ষা","মাসিক পরীক্ষা","প্রথম সাময়িক পরীক্ষা","অর্ধবার্ষিক পরীক্ষা",
+  "দ্বিতীয় সাময়িক পরীক্ষা","বার্ষিক পরীক্ষা","প্রাক-নির্বাচনি পরীক্ষা","নির্বাচনি পরীক্ষা (Test)",
+  "মডেল টেস্ট","চূড়ান্ত পরীক্ষা (Final Exam)","Other"];
+var OLD_EXAM_TYPE_MAP={"1st Samoyik":"প্রথম সাময়িক পরীক্ষা","2nd Samoyik":"দ্বিতীয় সাময়িক পরীক্ষা",
+  "Saptahik Exam":"সাপ্তাহিক পরীক্ষা","Final Exam":"চূড়ান্ত পরীক্ষা (Final Exam)"};
+function normalizeExamType(t){
+  t=String(t||"").trim();
+  return OLD_EXAM_TYPE_MAP[t]||t;
+}
+function isFinalExamType(t){
+  t=normalizeExamType(t);
+  return t==="বার্ষিক পরীক্ষা" || t==="চূড়ান্ত পরীক্ষা (Final Exam)";
+}
 function examTypeOf(exam){
   if(!exam) return "";
-  if(exam.examType) return exam.examType;
-  return exam.isFinal ? "Final Exam" : "";
+  if(exam.examType) return normalizeExamType(exam.examType);
+  return exam.isFinal ? "চূড়ান্ত পরীক্ষা (Final Exam)" : "";
 }
-function isFinalExam(exam){ return !!(exam && (exam.isFinal===true || exam.examType==="Final Exam")); }
+function isFinalExam(exam){ return !!(exam && (exam.isFinal===true || isFinalExamType(exam.examType))); }
 function examTypeBadge(exam){
   var t=examTypeOf(exam);
-  if(!t) return "";
-  return isFinalExam(exam) ? "🎯 Final Exam" : t;
+  if(!t || t==="Other") return isFinalExam(exam)?"🎯 চূড়ান্ত পরীক্ষা (Final Exam)":"";
+  return isFinalExam(exam) ? "🎯 "+t : t;
 }
 /* Final sheet upload -> finalResults auto. Non-final hole kichui bodlabe na.
    Sudhu oi exam-er class-er record bosbe, onno class ager moto thakbe. */
@@ -1231,7 +1244,7 @@ var DEFAULT_SHEET = "https://script.google.com/macros/s/AKfycbx_ehm5kuI0t3ShszAr
 var DEFAULT_CLASSES = ["Nursery","KG","Class 1","Class 2","Class 3","Class 4","Class 5","Class 6","Class 7","Class 8","Class 9","Class 10"];
 var state = {
   settings:{schoolName:"",slogan:"শিক্ষাই জাতির মেরুদণ্ড",address:"",phone:"",email:"",startTime:"",academicYear:String(new Date().getFullYear()),
-            logo:"",adminPinHash:"",feeByClass:{},schoolCode:""},
+            logo:"",adminPinHash:"",feeByClass:{},schoolCode:"",customSubjects:[]},
   classes:DEFAULT_CLASSES.slice(),
   teachers:[], students:[], fees:[], results:[], archive:[],
   routine:[], notices:[], exams:[], attendance:{}, attendanceMeta:{}, finalResults:{},
@@ -1244,7 +1257,7 @@ function isTeacher(){ return session.role==="teacher"; } /* {key, scriptUrl, exp
 var config = {sheetUrl:DEFAULT_SHEET, firebaseUrl:DEFAULT_FIREBASE};
 function freshState(){
   return {settings:{schoolName:"",slogan:"শিক্ষাই জাতির মেরুদণ্ড",address:"",phone:"",email:"",startTime:"",
-            academicYear:String(new Date().getFullYear()),logo:"",adminPinHash:"",feeByClass:{},schoolCode:""},
+            academicYear:String(new Date().getFullYear()),logo:"",adminPinHash:"",feeByClass:{},schoolCode:"",customSubjects:[]},
     classes:DEFAULT_CLASSES.slice(), teachers:[], students:[], fees:[], results:[], archive:[],
     routine:[], notices:[], exams:[], attendance:{}, attendanceMeta:{}, finalResults:{},
     pendingAdmissions:[], teacherAttendance:{}, teacherSalary:{salaries:{},payments:[]}, holidays:[]};
@@ -2411,7 +2424,7 @@ function renderTeachers(){
   (formOpen?"✕ Close":"➕ Add Teacher")+'</button></div>'+
   (formOpen?'<div class="card"><h3>'+(editing?"Edit Teacher":"Add Teacher")+'</h3><div class="grid g2">'+
   '<div class="field"><label>Name *</label><input id="tc-name" value="'+esc(editing?editing.name:"")+'"></div>'+
-  '<div class="field"><label>Subject</label><input id="tc-subject" value="'+esc(editing?editing.subject:"")+'"></div>'+
+  '<div class="field"><label>Subject</label><input id="tc-subject" list="subjectSuggestions" value="'+esc(editing?editing.subject:"")+'"></div>'+subjectSuggestionsHTML()+
   '<div class="field"><label>Mobile</label><input id="tc-phone" type="tel" value="'+esc(editing?editing.phone:"")+'"></div>'+
   '<div class="field"><label>Qualification</label><input id="tc-qual" value="'+esc(editing?editing.qualification:"")+'"></div>'+
   '<div class="field"><label>Designation (shown on ID card)</label><input id="tc-desig" placeholder="Assistant Teacher / Head Teacher" value="'+esc(editing?(editing.designation||""):"")+'"></div>'+
@@ -2474,7 +2487,7 @@ function renderRoutine(){
   '<div class="field"><label>Period</label><input id="rt-period" placeholder="1st / 2nd / 3rd"></div>'+
   '<div class="field"><label>Start Time</label><input id="rt-start" type="time"></div>'+
   '<div class="field"><label>End Time</label><input id="rt-end" type="time"></div>'+
-  '<div class="field"><label>Subject</label><input id="rt-subject"></div>'+
+  '<div class="field"><label>Subject</label><input id="rt-subject" list="subjectSuggestions"></div>'+subjectSuggestionsHTML()+
   '<div class="field"><label>Teacher</label><select id="rt-teacher"><option value="">—</option>'+
     state.teachers.map(function(t){return '<option value="'+esc(t.id)+'">'+esc(t.name)+"</option>";}).join("")+"</select></div>"+
   '</div><div class="btnrow"><button class="btn gold" onclick="addRoutine()">➕ Add Period</button>'+
@@ -2933,23 +2946,67 @@ function printAttendance(){
 }
 
 /* ================= EXAMS + ADMIT CARD ================= */
-var DEFAULT_EXAM_SUBJECTS=["Bangla","English","Mathematics","Science","Social Science","Religion","ICT","Agriculture","Home Science","Physical Education","Art & Craft"];
-function examSubjectCatalog(selected){
+/* Bangladesh curriculum subjects by class (Nursery–Class 10), Bangla book names. */
+function classLevelOf(className){
+  var c=String(className||"").trim().toLowerCase();
+  if(/nursery|play|pre/.test(c)) return 0;
+  if(c==="kg"||/kindergarten/.test(c)) return 0;
+  var m=c.match(/(\d+)/);
+  return m?Number(m[1]):6;
+}
+function subjectCatalogForClass(className){
+  var lv=classLevelOf(className), out=[];
+  function add(group,names){ names.forEach(function(n){ out.push({group:group,name:n}); }); }
+  var religion=["ইসলাম ধর্ম ও নৈতিক শিক্ষা","হিন্দু ধর্ম ও নৈতিক শিক্ষা","বৌদ্ধ ধর্ম ও নৈতিক শিক্ষা","খ্রিষ্টান ধর্ম ও নৈতিক শিক্ষা"];
+  if(lv===0) add("",["বাংলা","English","গণিত","ছবি আঁকা","সাধারণ জ্ঞান"]);
+  else if(lv<=2) add("",["বাংলা","English","গণিত"]);
+  else if(lv<=5){ add("",["বাংলা","English","গণিত","প্রাথমিক বিজ্ঞান","বাংলাদেশ ও বিশ্বপরিচয়"]);
+    add("ধর্ম ও নৈতিক শিক্ষা",religion);
+    add("",["চারু ও কারুকলা","সংগীত","শারীরিক শিক্ষা"]); }
+  else if(lv<=8){ add("",["বাংলা ১ম পত্র","বাংলা ২য় পত্র","English 1st Paper","English 2nd Paper","গণিত","বিজ্ঞান",
+      "বাংলাদেশ ও বিশ্বপরিচয়","তথ্য ও যোগাযোগ প্রযুক্তি"]);
+    add("ধর্ম ও নৈতিক শিক্ষা",religion);
+    add("",["কৃষি শিক্ষা","গার্হস্থ্য বিজ্ঞান","চারু ও কারুকলা","শারীরিক শিক্ষা ও স্বাস্থ্য"]); }
+  else { add("সাধারণ (Common)",["বাংলা ১ম পত্র","বাংলা ২য় পত্র","English 1st Paper","English 2nd Paper","গণিত",
+      "তথ্য ও যোগাযোগ প্রযুক্তি","বাংলাদেশ ও বিশ্বপরিচয়"]);
+    add("ধর্ম ও নৈতিক শিক্ষা",religion);
+    add("বিজ্ঞান বিভাগ (Science)",["উচ্চতর গণিত","পদার্থবিজ্ঞান","রসায়ন","জীববিজ্ঞান"]);
+    add("মানবিক বিভাগ (Humanities)",["ভূগোল ও পরিবেশ","পৌরনীতি ও নাগরিকতা","বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা","অর্থনীতি","কৃষি শিক্ষা","গার্হস্থ্য বিজ্ঞান"]);
+    add("ব্যবসায় শিক্ষা বিভাগ (Commerce)",["হিসাববিজ্ঞান","ফিন্যান্স ও ব্যাংকিং","ব্যবসায় উদ্যোগ","সাধারণ বিজ্ঞান","কৃষি শিক্ষা"]); }
+  return out;
+}
+function allSubjectSuggestions(){
   var names=[], seen={};
   function add(n){ n=String(n||"").trim(); var k=n.toLowerCase();
     if(n && !seen[k]){ seen[k]=1; names.push(n); } }
-  (selected||[]).forEach(function(x){ add(x.name); });
-  DEFAULT_EXAM_SUBJECTS.forEach(add);
+  ["Nursery","Class 1","Class 3","Class 6","Class 9"].forEach(function(c){
+    subjectCatalogForClass(c).forEach(function(x){ add(x.name); }); });
+  ((state.settings&&state.settings.customSubjects)||[]).forEach(add);
   (state.routine||[]).forEach(function(r){ add(r.subject); });
   (state.teachers||[]).forEach(function(t){ add(t.subject); });
   return names;
 }
-function subjectRowHTML(name, full, teacherId, checked){
+function subjectSuggestionsHTML(){
+  return '<datalist id="subjectSuggestions">'+
+    allSubjectSuggestions().map(function(n){ return '<option value="'+esc(n)+'">'; }).join("")+"</datalist>";
+}
+function examSubjectCatalog(selected, className){
+  var out=[], seen={};
+  function add(name,group){ name=String(name||"").trim(); var k=name.toLowerCase();
+    if(name && !seen[k]){ seen[k]=1; out.push({name:name,group:group||""}); } }
+  subjectCatalogForClass(className).forEach(function(x){ add(x.name,x.group); });
+  ((state.settings&&state.settings.customSubjects)||[]).forEach(function(n){ add(n,"Custom Subject"); });
+  (state.routine||[]).forEach(function(r){ if(!className||r.className===className) add(r.subject,"Routine"); });
+  (state.teachers||[]).forEach(function(t){ add(t.subject,"Teacher Subject"); });
+  (selected||[]).forEach(function(x){ add(x.name,""); });
+  return out;
+}
+function subjectRowHTML(name, full, teacherId, checked, group){
   var tid=teacherId||defaultSubjectTeacherId(name,state.teachers);
   var dis=checked?"":" disabled";
   return '<div class="subj-row" style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;padding:8px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;'+(checked?"":"opacity:.55")+'">'+
     '<label style="display:flex;align-items:center;gap:6px;font-weight:800;min-width:150px;flex:1"><input type="checkbox" class="subj-include" style="width:20px;height:20px"'+(checked?" checked":"")+' onchange="toggleSubjectRow(this)"> Exam will be held</label>'+
-    '<div class="field" style="flex:2;min-width:140px;margin:0"><label>Subject</label><input class="subj-name" value="'+esc(name)+'"'+dis+'></div>'+
+    '<div class="field" style="flex:2;min-width:140px;margin:0"><label>Subject'+(group?' <span class="badge gold">'+esc(group)+'</span>':"")+'</label><input class="subj-name" list="subjectSuggestions" value="'+esc(name)+'"'+dis+'></div>'+
     '<div class="field" style="flex:0 0 100px;margin:0"><label>Full Marks</label><input class="subj-full" type="number" min="1" value="'+esc(full||100)+'"'+dis+'></div>'+
     '<div class="field" style="flex:2;min-width:160px;margin:0"><label>👩‍🏫 Subject Teacher</label><select class="subj-teacher"'+dis+'><option value="">— Select a teacher —</option>'+
     state.teachers.map(function(t){
@@ -2961,14 +3018,25 @@ function toggleSubjectRow(cb){
   row.style.opacity=cb.checked?"1":".55";
   row.querySelectorAll(".subj-name,.subj-full,.subj-teacher").forEach(function(el){ el.disabled=!cb.checked; });
 }
-function subjectRowsHTML(subjects){
+function subjectRowsHTML(subjects, className){
   var selected=subjects||[];
   var byName={};
   selected.forEach(function(x){ byName[String(x.name||"").trim().toLowerCase()]=x; });
-  return examSubjectCatalog(selected).map(function(name){
-    var sel=byName[name.toLowerCase()];
-    return subjectRowHTML(name, sel?sel.full:100, sel?sel.teacherId:"", !!sel);
+  return subjectSuggestionsHTML()+examSubjectCatalog(selected,className).map(function(item){
+    var sel=byName[item.name.toLowerCase()];
+    return subjectRowHTML(item.name, sel?sel.full:100, sel?sel.teacherId:"", !!sel, item.group);
   }).join("");
+}
+function refreshExamSubjects(){
+  var cls=val("ex-class"), box=$("ex-subjects"); if(!box) return;
+  var current=[];
+  box.querySelectorAll(".subj-row").forEach(function(row){
+    var inc=row.querySelector(".subj-include");
+    if(inc&&inc.checked) current.push({name:row.querySelector(".subj-name").value.trim(),
+      full:Number(row.querySelector(".subj-full").value)||100,
+      teacherId:row.querySelector(".subj-teacher").value});
+  });
+  box.innerHTML=subjectRowsHTML(current.filter(function(x){return x.name;}), cls);
 }
 function readSubjects(containerId){
   var rows=document.querySelectorAll("#"+containerId+" .subj-row");
@@ -2988,17 +3056,17 @@ function renderExams(){
   var editing=ui.editingExamId?state.exams.find(function(e){return e.id===ui.editingExamId;}):null;
   $("page-exams").innerHTML='<h2 class="page-title">Exams & Admit Cards</h2><p class="sub">Create an exam, then print Admit Cards for the whole class or for one student.</p>'+
   '<div class="card"><h3>'+(editing?"Edit Exam":"Create Exam")+'</h3>'+
-  '<p class="muted">Choose from the Exam Type dropdown. If you select <b>Final Exam</b>, uploading that exam\'s Result Sheet will automatically fill the total/status in <b>Final &amp; Year Update</b> — no need to type marks separately. For 1st/2nd Samoyik or Saptahik, type the name.</p><div class="grid g3">'+
+  '<p class="muted">Choose the exam from the <b>Exam Type</b> dropdown. <b>বার্ষিক পরীক্ষা</b> or <b>🎯 চূড়ান্ত পরীক্ষা (Final Exam)</b> results fill into <b>Final &amp; Year Update</b> automatically. Subjects below change with the class — Bangladesh curriculum books for that class.</p><div class="grid g3">'+
   '<div class="field"><label>Exam Type *</label><select id="ex-type" onchange="onExamTypeChange()">'+
     EXAM_TYPES.map(function(t){
-      var cur=editing?examTypeOf(editing):(ui.newExamType||"1st Samoyik");
-      return '<option value="'+t+'"'+(t===cur?" selected":"")+'>'+(t==="Other"?"Other (type the name)":t)+"</option>";
+      var cur=editing?examTypeOf(editing):normalizeExamType(ui.newExamType||"প্রথম সাময়িক পরীক্ষা");
+      return '<option value="'+t+'"'+(t===cur?" selected":"")+'>'+(t==="Other"?"অন্যান্য (নাম লিখুন)":(isFinalExamType(t)?"🎯 ":"")+t)+"</option>";
     }).join("")+"</select></div>"+
-  '<div class="field"><label>Exam Name *</label><input id="ex-name" value="'+esc(editing?editing.name:(ui.newExamType==="Final Exam"?"Final Exam":ui.newExamType||""))+'" placeholder="1st Samoyik / Saptahik Exam / Final Exam"></div>'+
-  '<div class="field"><label>Class *</label><select id="ex-class">'+classOptions(editing?editing.className:state.classes[0])+"</select></div>"+
+  '<div class="field"><label>Exam Name *</label><input id="ex-name" value="'+esc(editing?editing.name:(normalizeExamType(ui.newExamType)||"প্রথম সাময়িক পরীক্ষা"))+'" placeholder="প্রথম সাময়িক পরীক্ষা / বার্ষিক পরীক্ষা"></div>'+
+  '<div class="field"><label>Class *</label><select id="ex-class" onchange="refreshExamSubjects()">'+classOptions(editing?editing.className:state.classes[0])+"</select></div>"+
   '<div class="field"><label>Exam Date</label><input id="ex-date" type="date" value="'+esc(editing?editing.date:"")+'"></div></div>'+
   '<p class="muted"><b>Select only the subjects in which the exam will be held</b> — a subject that is not selected will not count in the result, will not show as pending, and will not block Year Update.</p>'+
-  '<div id="ex-subjects">'+subjectRowsHTML(editing?editing.subjects:null)+"</div>"+
+  '<div id="ex-subjects">'+subjectRowsHTML(editing?editing.subjects:null, editing?editing.className:state.classes[0])+"</div>"+
   '<div class="btnrow"><button class="btn light" onclick="addSubjectRow(\'ex-subjects\')">➕ Custom Subject Add</button>'+
   '<button class="btn gold" onclick="saveExam()">'+(editing?"💾 Save Exam":"✅ Create Exam")+"</button>"+
   (editing?'<button class="btn light" onclick="ui.editingExamId=\'\';renderExams()">Cancel</button>':"")+"</div></div>"+
@@ -3020,9 +3088,9 @@ function addSubjectRow(containerId){
 function onExamTypeChange(){
   var t=val("ex-type"), nameEl=$("ex-name");
   if(!nameEl) return;
-  if(t==="Final Exam") nameEl.value="Final Exam";
-  else if(t!=="Other" && (!nameEl.value.trim() || EXAM_TYPES.indexOf(nameEl.value.trim())!==-1)) nameEl.value=t;
-  else if(t==="Other" && EXAM_TYPES.indexOf(nameEl.value.trim())!==-1) nameEl.value="";
+  var known=EXAM_TYPES.concat(Object.keys(OLD_EXAM_TYPE_MAP));
+  if(t!=="Other" && (!nameEl.value.trim() || known.indexOf(nameEl.value.trim())!==-1)) nameEl.value=t;
+  else if(t==="Other" && known.indexOf(nameEl.value.trim())!==-1) nameEl.value="";
 }
 function saveExam(){
   var type=val("ex-type")||"Other";
@@ -3030,10 +3098,20 @@ function saveExam(){
   if(!name){ toast("Exam name required — for Other, type the name",true); return; }
   if(!subjects.length){ toast("Select at least 1 subject — the subjects in which the exam will be held",true); return; }
   var oldExam=ui.editingExamId?state.exams.find(function(e){return e.id===ui.editingExamId;}):null;
-  var exam={id:ui.editingExamId||uid("EXM"),name:name,examType:type,isFinal:type==="Final Exam",
+  var exam={id:ui.editingExamId||uid("EXM"),name:name,examType:type,isFinal:isFinalExamType(type),
             className:val("ex-class"),date:val("ex-date"),subjects:subjects,
             subjectTeachers:{},subjectResults:(oldExam&&oldExam.subjectResults)||{}};
   subjects.forEach(function(sub){ if(sub.teacherId) exam.subjectTeachers[sub.name]=sub.teacherId; });
+  /* Custom subjects mone rakha — porer exam-e list-e ashbe */
+  if(!state.settings.customSubjects) state.settings.customSubjects=[];
+  var catalogNames={};
+  subjectCatalogForClass(exam.className).forEach(function(x){ catalogNames[x.name.toLowerCase()]=1; });
+  subjects.forEach(function(sub){
+    if(!catalogNames[sub.name.toLowerCase()] &&
+       state.settings.customSubjects.map(function(x){return x.toLowerCase();}).indexOf(sub.name.toLowerCase())===-1)
+      state.settings.customSubjects.push(sub.name);
+  });
+  syncFirebasePart("settings");
   if(ui.editingExamId) state.exams=state.exams.map(function(e){return e.id===exam.id?exam:e;});
   else state.exams.push(exam);
   ui.editingExamId=""; ui.newExamType="";
@@ -3047,8 +3125,8 @@ function saveExam(){
     }
   }
   saveLocal(); syncFirebasePart("exams"); renderExams();
-  toast(fed?("Results of "+fed+" students from the Final Exam sheet have been filled into Year Update")
-           :("Exam saved: "+name+(exam.isFinal?" (Final Exam)":"")));
+  toast(fed?("Results of "+fed+" students have been filled into Year Update")
+           :("Exam saved: "+name+(exam.isFinal?" 🎯":"")));
 }
 function deleteExam(id){
   if(!requirePin("Delete exam")) return;
@@ -3335,7 +3413,7 @@ function renderResultSheet(){
   }).join(""):'<option value="">'+(isTeacher()?"No exam for your subject":"No exam yet — create one on the Exams page")+'</option>')+"</select></div>"+
   (exam?'<p class="muted">'+(examTypeBadge(exam)?'<span class="badge '+(isFinalExam(exam)?"gold":"green")+'">'+esc(examTypeBadge(exam))+"</span> ":"")+
     'Class: '+esc(exam.className)+" &nbsp;•&nbsp; Students: "+classStudents(activeStudents(),exam.className).length+"</p>":"")+
-  (isTeacher()?"":'<div class="btnrow"><button class="btn light" onclick="ui.newExamType=\'Final Exam\';ui.editingExamId=\'\';goPage(\'exams\')">➕ Create New Final Exam</button></div>'+
+  (isTeacher()?"":'<div class="btnrow"><button class="btn light" onclick="ui.newExamType=\'চূড়ান্ত পরীক্ষা (Final Exam)\';ui.editingExamId=\'\';goPage(\'exams\')">➕ Create New Final Exam</button></div>'+
   '<p class="muted"><b>Admin:</b> if you wish, you can also upload one sheet for the whole class (all subjects will be Published at once).</p>'+
   '<div class="btnrow"><button class="btn gold" onclick="downloadResultTemplate()">⬇ Whole Class Excel Template (Admin)</button>'+
   '<label class="btn" style="margin:0">⬆ Whole Class Excel Upload (Admin)<input type="file" accept=".xlsx,.xls" style="display:none" onchange="uploadResultExcel(this)"></label></div>')+
@@ -3760,7 +3838,7 @@ function renderFinal(){
 function goFinalResultSheet(){
   var finals=state.exams.filter(isFinalExam);
   if(finals.length) ui.resultExamId=finals[finals.length-1].id;
-  else ui.newExamType="Final Exam";
+  else ui.newExamType="চূড়ান্ত পরীক্ষা (Final Exam)";
   goPage(finals.length?"resultsheet":"exams");
   if(!finals.length) toast("First select Final Exam from the Exam Type dropdown and create the exam, then upload the sheet");
 }
