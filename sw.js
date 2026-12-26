@@ -1,8 +1,15 @@
 /* School Management System — service worker
-   App shell cache kore offline khola jabe.
+   App shell + CDN library cache kore speed barano hobe.
    Apps Script / Firebase API response KOKHONO cache hobe na. */
-var CACHE = "school-app-v2";
+var CACHE = "school-app-v3";
 var SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
+var CDN_HOSTS = [
+  "cdnjs.cloudflare.com",
+  "unpkg.com",
+  "cdn.jsdelivr.net",
+  "fonts.googleapis.com",
+  "fonts.gstatic.com"
+];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(
@@ -21,9 +28,22 @@ self.addEventListener("activate", function (e) {
   );
 });
 
+function staleWhileRevalidate(e, cacheKey) {
+  return caches.open(CACHE).then(function (c) {
+    return c.match(cacheKey || e.request).then(function (cached) {
+      var network = fetch(e.request).then(function (r) {
+        if (r && (r.ok || r.type === "opaque")) {
+          c.put(cacheKey || e.request, r.clone());
+        }
+        return r;
+      }).catch(function () { return cached; });
+      return cached || network;
+    });
+  });
+}
+
 self.addEventListener("fetch", function (e) {
   var url = new URL(e.request.url);
-  /* API / data request: sobsomoy network, cache na */
   if (e.request.method !== "GET" ||
       url.hostname.indexOf("script.google.com") !== -1 ||
       url.hostname.indexOf("googleusercontent.com") !== -1 ||
@@ -31,33 +51,15 @@ self.addEventListener("fetch", function (e) {
       url.hostname.indexOf("firebasedatabase.app") !== -1) {
     return;
   }
-  /* Page navigation: network first, offline hole cached index */
   if (e.request.mode === "navigate") {
-    e.respondWith(
-      fetch(e.request).then(function (r) {
-        var copy = r.clone();
-        caches.open(CACHE).then(function (c) { c.put("./index.html", copy); });
-        return r;
-      }).catch(function () {
-        return caches.match("./index.html");
-      })
-    );
+    e.respondWith(staleWhileRevalidate(e, "./index.html"));
     return;
   }
-  /* Nijer file (icon/manifest): cache first, pichone update */
   if (url.origin === self.location.origin) {
-    e.respondWith(
-      caches.match(e.request).then(function (cached) {
-        var network = fetch(e.request).then(function (r) {
-          if (r && r.ok) {
-            var copy = r.clone();
-            caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
-          }
-          return r;
-        }).catch(function () { return cached; });
-        return cached || network;
-      })
-    );
+    e.respondWith(staleWhileRevalidate(e));
+    return;
   }
-  /* CDN library: network theke, cache na */
+  if (CDN_HOSTS.indexOf(url.hostname) !== -1) {
+    e.respondWith(staleWhileRevalidate(e));
+  }
 });
