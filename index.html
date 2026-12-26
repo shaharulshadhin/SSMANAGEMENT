@@ -320,6 +320,7 @@ h2.page-title::after{content:"";display:block;width:64px;height:4px;border-radiu
 .stat:hover{transform:translateY(-3px);box-shadow:0 6px 14px rgba(0,66,47,.1),0 16px 32px rgba(0,66,47,.12)}
 .stat .n{font-family:"Poppins","Hind Siliguri",sans-serif;font-size:30px;font-weight:700;color:#04402f;line-height:1.15}
 .stat .l{color:var(--muted);font-size:13px;font-weight:600;margin-top:2px}
+.stat.clickable{cursor:pointer;transition:transform .15s,box-shadow .15s}.stat.clickable:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,60,40,.18)}.stat.clickable:focus{outline:3px solid var(--gold);outline-offset:2px}
 #page-dashboard .grid.g4 .stat{padding-left:70px;min-height:86px}
 #page-dashboard .grid.g4 .stat::before{position:absolute;left:14px;top:50%;transform:translateY(-50%);
  width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
@@ -729,6 +730,7 @@ body.dark ::placeholder{color:#7d9487}
         <p class="gatehint">অভিভাবক শুধু নিজের সন্তানের তথ্য দেখতে পারবেন</p>
       </div>
       <div id="gateError" role="alert"></div>
+      <button class="btn" style="width:100%;margin-top:14px" onclick="enterDemo()">👀 Demo Dekhun / View Demo — ডেমো দেখুন</button>
       <div class="gatefoot">
         <button class="btn small light" onclick="installApp()">📲 App Download</button>
         <button class="btn small light" id="themeBtnGate" onclick="toggleTheme()">🌙 Dark</button>
@@ -786,6 +788,8 @@ body.dark ::placeholder{color:#7d9487}
     <section class="page" id="page-final"></section>
     <section class="page" id="page-fees"></section>
     <section class="page" id="page-notices"></section>
+    <section class="page" id="page-noticecenter"></section>
+    <section class="page" id="page-homework"></section>
     <section class="page" id="page-settings"></section>
   </main>
 </div>
@@ -1067,13 +1071,11 @@ function buildGuardianSnapshot(student, ctx){
   ctx=ctx||{};
   var month=ctx.month||"", att=ctx.attendance||{}, fees=ctx.fees||[],
       results=ctx.results||[], feeByClass=ctx.feeByClass||{};
-  var present=0, absent=0, recent=[];
-  Object.keys(att).sort().reverse().forEach(function(d){
-    var st=(att[d]||{})[student.id];
-    if(!st) return;
-    if(d.slice(0,7)===month){ if(st==="Present")present++; else if(st==="Absent")absent++; }
-    if(recent.length<14) recent.push({date:d,status:st});
-  });
+  var hist=studentAttendanceHistory(student,ctx.students||[student],att,{},month+"-01",month+"-31",
+    ctx.attendanceDays,ctx.holidays);
+  var present=hist.present, absent=hist.absent;
+  var recent=hist.rows.slice().reverse().slice(0,14)
+    .map(function(r){return {date:r.date,status:r.status};});
   var marked=present+absent;
   var fee=Number(feeByClass[student.className]||0);
   var pays=fees.filter(function(f){return f.studentId===student.id;});
@@ -1091,9 +1093,13 @@ function buildGuardianSnapshot(student, ctx){
     payments:pays.slice().reverse().slice(0,8).map(function(f){
       return {month:f.month,amount:Number(f.amount)||0,date:f.date||"",receiptNo:f.receiptNo||""};
     }),
-    results:results.filter(function(r){return r.studentId===student.id;}).slice().reverse().slice(0,6)
+    results:results.filter(function(r){return r.studentId===student.id;}).slice().reverse().slice(0,10)
       .map(function(r){return {examName:r.examName||"",total:r.total,fullTotal:r.fullTotal,
-        grade:r.grade||"",gpa:Number(r.gpa||0),position:r.position||null,status:r.status||""};}),
+        grade:r.grade||"",gpa:Number(r.gpa||0),position:r.position||null,status:r.status||"",
+        subjects:(r.subjects||[]).map(function(x){return {subject:x.subject,full:x.full,mark:x.mark,grade:x.grade};})};}),
+    homework:homeworkForClass(ctx.homework||[],student.className).slice(0,10)
+      .map(function(h){return {subject:h.subject,date:h.date,dueDate:h.dueDate||"",description:h.description,teacherName:h.teacherName||""};}),
+    progressComment:(ctx.progressComments||{})[student.id]||"",
     updatedAt:ctx.updatedAt||""
   };
 }
@@ -1148,37 +1154,77 @@ function initialsOf(name){
   if(!w.length) return "S";
   return (w[0].charAt(0)+(w.length>1?w[w.length-1].charAt(0):"")).toUpperCase();
 }
-/* Daily class-wise summary: scan/mark Present = Present,
-   baki sobai (scan hoi nai + Absent mark) = Absent. Left bad. */
-function dailyClassSummary(students, classes, dayMap){
+/* Attendance day status: Holiday / NoCall din-e kew Absent na.
+   Naam daka na hole (kun mark nai, status-o nai) = auto No Call.
+   Absent sudhu jei class-e hajira newa hoyeche sei class-e. */
+function attDayExplicit(attendanceDays, date, className, holidays){
+  var rec=(attendanceDays||{})[date]||{};
+  var cls=(rec.classes||{})[className];
+  if(cls && cls.status) return cls;
+  if(rec.all && rec.all.status) return rec.all;
+  var hol=(holidays||[]).find(function(h){return h.date===date && h.type==="Holiday";});
+  if(hol) return {status:"Holiday", reason:hol.title||"", fromCalendar:true};
+  return null;
+}
+function attendanceTakenForClass(students, attendance, date, className, attendanceDays, holidays){
+  var ex=attDayExplicit(attendanceDays,date,className,holidays);
+  if(ex) return ex.status==="Taken";
+  var day=(attendance||{})[date]||{};
+  return (students||[]).some(function(x){
+    return x.className===className && (day[x.id]==="Present"||day[x.id]==="Absent");
+  });
+}
+function attDayKind(students, attendance, date, className, attendanceDays, holidays){
+  var ex=attDayExplicit(attendanceDays,date,className,holidays);
+  if(ex) return ex.status; /* Holiday | NoCall | Taken */
+  return attendanceTakenForClass(students,attendance,date,className,attendanceDays,holidays)
+    ? "Taken" : "NoCall"; /* mark nai = naam daka hoi nai = No Call */
+}
+function attDayKindLabel(kind){
+  return kind==="Holiday"?"🏖 Holiday":kind==="Taken"?"✅ Attendance Day":"🚫 No Call (attendance not taken)";
+}
+/* Daily class-wise summary: Holiday/No Call class-e Absent 0. */
+function dailyClassSummary(students, classes, dayMap, attendanceDays, date, attendance, holidays){
   dayMap=dayMap||{};
   var rows=(classes||[]).map(function(c){
     var list=(students||[]).filter(function(x){ return x.className===c && x.status!=="Left"; });
     var present=list.filter(function(x){ return dayMap[x.id]==="Present"; }).length;
     var left=(students||[]).filter(function(x){ return x.className===c && x.status==="Left"; }).length;
-    return {className:c, total:list.length, present:present, absent:list.length-present,
-            pct:list.length?Math.round(present*100/list.length):0, left:left};
+    var kind=date?attDayKind(students,attendance||{},date,c,attendanceDays,holidays):"Taken";
+    var taken=kind==="Taken";
+    return {className:c, total:list.length, present:present,
+            absent:taken?list.length-present:0, taken:taken, kind:kind,
+            pct:taken&&list.length?Math.round(present*100/list.length):0, left:left};
   });
-  var g={total:0,present:0,absent:0,left:0};
-  rows.forEach(function(r){ g.total+=r.total; g.present+=r.present; g.absent+=r.absent; g.left+=r.left; });
-  g.pct=g.total?Math.round(g.present*100/g.total):0;
+  var g={total:0,present:0,absent:0,left:0,takenTotal:0};
+  rows.forEach(function(r){ g.total+=r.total; g.present+=r.present; g.absent+=r.absent; g.left+=r.left;
+    if(r.taken) g.takenTotal+=r.total; });
+  g.pct=g.takenTotal?Math.round(g.present*100/g.takenTotal):0;
   return {rows:rows, grand:g};
 }
-/* Student hajira history: class-e hajira newa dine scan/mark Present na hole Absent */
-function studentAttendanceHistory(student, students, attendance, meta, from, to){
-  if(!student) return {rows:[],total:0,present:0,absent:0,pct:0};
-  var classIds={};
-  (students||[]).forEach(function(x){ if(x.className===student.className) classIds[x.id]=1; });
-  classIds[student.id]=1;
+function absentTodayCount(students, classes, attendance, date, attendanceDays, holidays){
+  return dailyClassSummary(students,classes,(attendance||{})[date]||{},attendanceDays,date,attendance,holidays).grand.absent;
+}
+/* Student hajira history: sudhu hajira newa din; Holiday/No Call din bad */
+function studentAttendanceHistory(student, students, attendance, meta, from, to, attendanceDays, holidays){
+  if(!student) return {rows:[],total:0,present:0,absent:0,pct:0,excluded:[]};
   var adm=/^\d{4}-\d{2}-\d{2}$/.test(student.admissionDate||"")?student.admissionDate:"";
-  var rows=[];
-  Object.keys(attendance||{}).sort().forEach(function(d){
+  var dateSet={};
+  Object.keys(attendance||{}).forEach(function(d){dateSet[d]=1;});
+  Object.keys(attendanceDays||{}).forEach(function(d){dateSet[d]=1;});
+  (holidays||[]).forEach(function(h){ if(h.type==="Holiday") dateSet[h.date]=1; });
+  var rows=[], excluded=[];
+  Object.keys(dateSet).sort().forEach(function(d){
     if(from && d<from) return;
     if(to && d>to) return;
     if(adm && d<adm) return;
-    var day=attendance[d]||{};
-    var classDay=Object.keys(day).some(function(id){ return classIds[id] && (day[id]==="Present"||day[id]==="Absent"); });
-    if(!classDay) return;
+    var kind=attDayKind(students,attendance,d,student.className,attendanceDays,holidays);
+    if(kind!=="Taken"){
+      var ex=attDayExplicit(attendanceDays,d,student.className,holidays);
+      if(ex) excluded.push({date:d,kind:kind,reason:ex.reason||""});
+      return;
+    }
+    var day=(attendance||{})[d]||{};
     var m=((meta||{})[d]||{})[student.id]||{};
     var present=day[student.id]==="Present";
     rows.push({date:d,status:present?"Present":"Absent",time:present?(m.time||""):"",
@@ -1186,7 +1232,7 @@ function studentAttendanceHistory(student, students, attendance, meta, from, to)
   });
   var present=rows.filter(function(r){return r.status==="Present";}).length;
   return {rows:rows,total:rows.length,present:present,absent:rows.length-present,
-          pct:rows.length?Math.round(present*100/rows.length):0};
+          pct:rows.length?Math.round(present*100/rows.length):0,excluded:excluded};
 }
 function attNoteOf(meta, date, sid){
   var m=((meta||{})[date]||{})[sid]||{};
@@ -1283,8 +1329,8 @@ function findTeacherForLogin(teachers, idOrMobile){
   return null;
 }
 function roleAllowedPages(role){
-  if(role==="teacher") return ["dashboard","attendance","students","resultsheet"];
-  return ["dashboard","admission","students","teachers","routine","attendance","exams","resultsheet","final","fees","notices","settings"];
+  if(role==="teacher") return ["dashboard","attendance","students","resultsheet","homework","noticecenter"];
+  return ["dashboard","admission","students","teachers","routine","attendance","exams","resultsheet","final","fees","notices","noticecenter","homework","settings"];
 }
 function canUndoAttendance(meta, role, teacherId){
   if(role!=="teacher") return true; /* Admin sob undo korte parbe */
@@ -1490,6 +1536,40 @@ function combinedRecordsFromSubjects(exam, students, today){
       subjects:e.res.rows, date:today||""};
   });
 }
+
+/* ===== Notice / Homework / Progress / Seat (pure logic) ===== */
+function noticeMessage(type, schoolName, student, detail){
+  var head="আসসালামু আলাইকুম, "+(schoolName||"বিদ্যালয়")+" থেকে বলছি। আপনার সন্তান "+
+    student.name+" ("+student.className+", রোল "+student.roll+")";
+  if(type==="absent") return head+" আজ ("+(detail||"")+") স্কুলে অনুপস্থিত ছিল। অনুগ্রহ করে কারণ জানাবেন। ধন্যবাদ।";
+  if(type==="result") return head+"-এর পরীক্ষার ফলাফল প্রকাশিত হয়েছে। "+(detail||"")+" বিস্তারিত জানতে স্কুলে যোগাযোগ করুন। ধন্যবাদ।";
+  if(type==="fee") return head+"-এর "+(detail||"")+"। অনুগ্রহ করে বকেয়া বেতন পরিশোধ করুন। ধন্যবাদ।";
+  return head+" সম্পর্কে একটি জরুরি নোটিশ: "+(detail||"")+" ধন্যবাদ।";
+}
+function homeworkForClass(list, className){
+  return (list||[]).filter(function(h){return !className||className==="All"||h.className===className;})
+    .slice().sort(function(a,b){return (b.date||"")<(a.date||"")?-1:1;});
+}
+function progressSummary(results){
+  var rows=(results||[]).filter(function(r){return r.status!=="Absent";});
+  var avg=rows.length?Math.round(rows.reduce(function(a,r){
+    return a+(Number(r.fullTotal)?Number(r.total)*100/Number(r.fullTotal):0);},0)/rows.length):0;
+  return {exams:(results||[]).length, averagePct:avg,
+    best:rows.length?Math.max.apply(null,rows.map(function(r){
+      return Number(r.fullTotal)?Math.round(Number(r.total)*100/Number(r.fullTotal)):0;})):0};
+}
+/* groups: [{className, students:[...]}] — ekadhik class hole seat-e palakrome bosbe */
+function allocateSeats(groups, roomName, seatsPerRoom){
+  var per=Math.max(1,Number(seatsPerRoom)||30), queues=(groups||[]).map(function(g){
+    return (g.students||[]).map(function(st){return {student:st,className:g.className};});});
+  var mixed=[], more=true;
+  while(more){ more=false;
+    queues.forEach(function(q){ if(q.length){ mixed.push(q.shift()); more=true; } }); }
+  var rooms=[];
+  for(var i=0;i<mixed.length;i+=per)
+    rooms.push({room:(roomName||"Room")+" "+(rooms.length+1), seats:mixed.slice(i,i+per)});
+  return rooms;
+}
 /* ================= PURE LOGIC END ================= */
 
 /* ================= STATE ================= */
@@ -1504,7 +1584,8 @@ var state = {
   classes:DEFAULT_CLASSES.slice(),
   teachers:[], students:[], fees:[], results:[], archive:[],
   routine:[], notices:[], exams:[], attendance:{}, attendanceMeta:{}, finalResults:{},
-  pendingAdmissions:[], teacherAttendance:{}, teacherSalary:{salaries:{},payments:[]}, holidays:[]
+  pendingAdmissions:[], teacherAttendance:{}, teacherSalary:{salaries:{},payments:[]}, holidays:[], attendanceDays:{},
+  homework:[], progressComments:{}
 };
 var LICENSE_API_URL = "https://script.google.com/macros/s/AKfycbzq2Y3UI-I5ydX6vJgvYUph3hHqzVGK8sXDaooTtwzStqDJ5S6LlHBtatjLIQFJwBTkJQ/exec";
 var licence = null;
@@ -1516,15 +1597,17 @@ function freshState(){
             academicYear:String(new Date().getFullYear()),logo:"",adminPinHash:"",feeByClass:{},schoolCode:"",customSubjects:[]},
     classes:DEFAULT_CLASSES.slice(), teachers:[], students:[], fees:[], results:[], archive:[],
     routine:[], notices:[], exams:[], attendance:{}, attendanceMeta:{}, finalResults:{},
-    pendingAdmissions:[], teacherAttendance:{}, teacherSalary:{salaries:{},payments:[]}, holidays:[]};
+    pendingAdmissions:[], teacherAttendance:{}, teacherSalary:{salaries:{},payments:[]}, holidays:[], attendanceDays:{},
+    homework:[], progressComments:{}};
 }
 function storageKey(base){ return licence ? base+"_"+licence.key : base; }
 function ownLicence(){ return !!(licence && licence.scriptUrl===DEFAULT_SHEET); }
-var ui = {page:"dashboard", studentClass:"All", studentSearch:"", attClass:"", attDate:todayStr(), attMonth:todayStr().slice(0,7),
+var ui = {page:"dashboard", studentClass:"All", studentSearch:"", studentStatus:"All", attDayScope:"class", attClass:"", attDate:todayStr(), attMonth:todayStr().slice(0,7),
           feeMonth:todayStr().slice(0,7), feeClass:"All", finalClass:"", resultExamId:"", routineClass:"",
           pinUnlocked:false, editingStudentId:"", editingTeacherId:"", teacherFormOpen:false, editingExamId:"", lastResults:[],
-          attMode:"Present", attMarkedBy:"", attMarkedById:"", subjectErrors:[], subjectMsg:"", directSubject:"", directErrorIds:{}, attReportClass:"All", histQuery:"", histStudentId:"", histFrom:"", histTo:"", histFilter:"All", histMatches:[], newExamType:"", finalFeedMsg:"", boardYear:"", boardSearch:"", tAttDate:todayStr(), tSalMonth:todayStr().slice(0,7), seatExamId:""};
+          attMode:"Present", noticeType:"absent", noticeClass:"All", noticeExamId:"", hwClass:"All", hwFilterDate:"", attMarkedBy:"", attMarkedById:"", subjectErrors:[], subjectMsg:"", directSubject:"", directErrorIds:{}, attReportClass:"All", histQuery:"", histStudentId:"", histFrom:"", histTo:"", histFilter:"All", histMatches:[], newExamType:"", finalFeedMsg:"", boardYear:"", boardSearch:"", tAttDate:todayStr(), tSalMonth:todayStr().slice(0,7), seatExamId:""};
 var deferredInstall = null, qrScanner = null, scanning = false;
+var demoMode=false, demoSaved=null, demoSentMarks={}, lastGuardianCtx=null;
 
 function todayStr(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function uid(prefix){ return prefix + "-" + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2,6).toUpperCase(); }
@@ -1536,6 +1619,7 @@ function toast(msg, isErr){
   clearTimeout(t._h); t._h=setTimeout(function(){ t.style.display="none"; }, 3400);
 }
 function saveLocal(){
+  if(demoMode) return; /* Demo data kokhono real save-e jabe na */
   try{ localStorage.setItem(storageKey("schoolAppState"), JSON.stringify(state));
        localStorage.setItem(storageKey("schoolAppConfig"), JSON.stringify(config)); }catch(e){}
   if(typeof scheduleGuardianSync==="function") scheduleGuardianSync();
@@ -1559,6 +1643,7 @@ function loadLocal(){
 }
 function pinHash(pin){ var h=0; for(var i=0;i<pin.length;i++){ h=((h<<5)-h+pin.charCodeAt(i))|0; } return "h"+h; }
 function requirePin(actionLabel){
+  if(demoMode) return true;
   var licHash=(licence && licence.passwordHash)||"";
   if((!state.settings.adminPinHash && !licHash) || ui.pinUnlocked) return true;
   var pin=prompt("Admin Password required for " + actionLabel + ":");
@@ -1633,7 +1718,7 @@ function publishSchoolPublic(){
    alada snapshot scoped node-e jay. Guardian sudhu nijer sontan-er ta pore. */
 var guardianSyncTimer=null, pullDone=false;
 function scheduleGuardianSync(){
-  if(!licence || isTeacher()) return;
+  if(demoMode || !licence || isTeacher()) return;
   clearTimeout(guardianSyncTimer);
   guardianSyncTimer=setTimeout(function(){ syncGuardianData(false); },2500);
 }
@@ -1644,8 +1729,8 @@ function syncGuardianData(manual){
     if(!scopeId){ if(manual) toast("Connection failed — please try again",true); return false; }
     var month=todayStr().slice(0,7), obj={};
     (state.students||[]).filter(function(st){return st.status!=="Left";}).forEach(function(st){
-      obj[st.id]=buildGuardianSnapshot(st,{month:month,attendance:state.attendance,
-        fees:state.fees,results:state.results,feeByClass:state.settings.feeByClass,
+      obj[st.id]=buildGuardianSnapshot(st,{month:month,attendance:state.attendance,students:state.students,attendanceDays:state.attendanceDays,holidays:state.holidays,
+        fees:state.fees,results:state.results,homework:state.homework,progressComments:state.progressComments,feeByClass:state.settings.feeByClass,
         schoolName:state.settings.schoolName,academicYear:state.settings.academicYear,
         updatedAt:new Date().toISOString()});
     });
@@ -1659,7 +1744,7 @@ function syncGuardianData(manual){
    teacher School Code diye login kore sudhu oi data pore. Licence key lage na. */
 var portalSyncTimer=null;
 function schedulePortalSync(){
-  if(!licence || isTeacher() || !pullDone) return;
+  if(demoMode || !licence || isTeacher() || !pullDone) return;
   clearTimeout(portalSyncTimer);
   portalSyncTimer=setTimeout(function(){ syncPortalData(); },2500);
 }
@@ -1698,14 +1783,15 @@ function fbPutRoot(data){
     .then(function(r){ return r.ok; }).catch(function(){ return false; });
 }
 function syncFirebasePart(part){
+  if(demoMode){ toast("Demo Mode — sample data, changes are not saved"); return Promise.resolve(false); }
   ensureStateParts();
   if(licence && !licence.scopeId){
     return resolveScopeId().then(function(){ return syncFirebasePart(part); });
   }
   var map={settings:state.settings, classes:state.classes, routine:state.routine,
            notices:state.notices, exams:state.exams, finalResults:state.finalResults,
-           pendingAdmissions:state.pendingAdmissions, teacherAttendance:state.teacherAttendance,
-           teacherSalary:state.teacherSalary, holidays:state.holidays};
+           pendingAdmissions:state.pendingAdmissions, homework:state.homework, progressComments:state.progressComments, teacherAttendance:state.teacherAttendance,
+           teacherSalary:state.teacherSalary, holidays:state.holidays, attendanceDays:state.attendanceDays};
   if(part==="attendanceDay"){
     fbPut("attendanceMeta/"+ui.attDate, (state.attendanceMeta||{})[ui.attDate]||{});
     return fbPut("attendance/"+ui.attDate, state.attendance[ui.attDate]||{});
@@ -1742,10 +1828,8 @@ function queueSheet(payload){
   pendingSheet.push(payload); savePendingSheet();
 }
 function sheetPost(payload, noQueue){
-  if(isTeacher()) return Promise.resolve(false);
-  if(isTeacher() || config.sheetUrl && !pendingSheet.length){
-    b.innerHTML='';
-  } else if(!config.sheetUrl){ if(!noQueue) queueSheet(payload); return Promise.resolve(false); }
+  if(demoMode || isTeacher()) return Promise.resolve(false);
+  if(!config.sheetUrl){ if(!noQueue) queueSheet(payload); return Promise.resolve(false); }
   return fetch(config.sheetUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
     .then(function(r){ return r.json().catch(function(){return {};}); })
     .then(function(j){
@@ -1785,6 +1869,11 @@ function sheetGetAll(){
 function connected(){ return !!(config.sheetUrl || fbBase()); }
 function renderBanner(){
   var b=$("connBanner");
+  if(demoMode){
+    b.innerHTML='<div class="banner warn" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b>👀 Demo Mode — sample data (নমুনা তথ্য)</b>'+
+      '<button class="btn small red" onclick="exitDemo()">Exit Demo</button></div>';
+    return;
+  }
   if(isTeacher() || config.sheetUrl && !pendingSheet.length){
     b.innerHTML='';
   } else if(!config.sheetUrl){
@@ -1799,6 +1888,7 @@ function renderBanner(){
   }
 }
 function pullRemote(){
+  if(demoMode) return Promise.resolve(false);
   if(!licence) return Promise.resolve(false);
   if(!licence.scopeId) return resolveScopeId().then(function(){ return pullRemote(); });
   return Promise.all([fbGetAll(), sheetGetAll()]).then(function(res){
@@ -1839,6 +1929,9 @@ function finishPull(d, j){
       var ta=pick("teacherAttendance", d&&d.teacherAttendance); if(ta) state.teacherAttendance=ta;
       var ts=pick("teacherSalary", d&&d.teacherSalary); if(ts) state.teacherSalary=ts;
       var hol=pick("holidays", d&&d.holidays); if(hol) state.holidays=hol;
+      var adays=pick("attendanceDays", d&&d.attendanceDays); if(adays) state.attendanceDays=adays;
+      var hw=pick("homework", d&&d.homework); if(hw) state.homework=Array.isArray(hw)?hw:Object.keys(hw).map(function(k){return hw[k];});
+      var pc=pick("progressComments", d&&d.progressComments); if(pc) state.progressComments=pc;
       /* Pending admissions: public form map akare lekhe, admin array rakhe — merge */
       var pendById={};
       (state.pendingAdmissions||[]).forEach(function(p){ if(p&&p.id) pendById[p.id]=p; });
@@ -1957,7 +2050,7 @@ function finishPull(d, j){
     /* Backfill: Sheet-e na thaka settings/attendance auto Sheet-e pathano
        hobe (purono script hole queue-te thakbe, redeploy-er por jabe). */
     if(sheetData && !isTeacher()){
-      ["settings","classes","routine","notices","exams","finalResults","pendingAdmissions","teacherAttendance","teacherSalary","holidays"].forEach(function(part){
+      ["settings","classes","routine","notices","exams","finalResults","pendingAdmissions","teacherAttendance","teacherSalary","holidays","attendanceDays","homework","progressComments"].forEach(function(part){
         if(backup[part]===undefined) syncFirebasePart(part);
       });
       if(!(sheetData.Attendance && sheetData.Attendance.length)){
@@ -1977,6 +2070,7 @@ function finishPull(d, j){
     if(!isTeacher()){ publishSchoolPublic(); scheduleGuardianSync(); schedulePortalSync(); }
 }
 function persist(sheetName, record){
+  if(demoMode){ toast("Demo Mode — sample data, changes are not saved"); return Promise.resolve(false); }
   saveLocal();
   if(isTeacher()){
     if(sheetName==="Students") return portalPut("students", state.students);
@@ -1991,7 +2085,7 @@ var PAGES=[
  ["dashboard","🏠","Dashboard"],["admission","📝","Admission"],["students","🎓","Students"],
  ["teachers","👩‍🏫","Teachers"],["routine","🕘","Routine"],["attendance","✅","Attendance"],
  ["exams","📄","Exams & Admit"],["resultsheet","🏆","Result Sheet"],["final","🎯","Final & Year Update"],
- ["fees","💰","Fees"],["notices","📢","Notices"],["settings","⚙️","Settings"]
+ ["fees","💰","Fees"],["notices","📢","Notices"],["noticecenter","📲","WhatsApp Notice"],["homework","📚","Homework"],["settings","⚙️","Settings"]
 ];
 function renderNav(){
   var pendCount=isTeacher()?0:(state.pendingAdmissions||[]).length;
@@ -2016,7 +2110,7 @@ function renderNav(){
   ["sideLogoutBtn","drawerLogoutBtn"].forEach(function(id){
     var el=$(id); if(el) el.innerHTML=isTeacher()?"🚪 &nbsp;Logout (Teacher)":"🔑 &nbsp;Logout Licence";
   });
-  var headLogout=$("headLogoutBtn"); if(headLogout) headLogout.textContent=isTeacher()?"Logout (Teacher)":"Logout";
+  var headLogout=$("headLogoutBtn"); if(headLogout) headLogout.textContent=demoMode?"Exit Demo":(isTeacher()?"Logout (Teacher)":"Logout");
   $("sideSchool").textContent=name; $("topSchool").textContent=name; $("drawerSchool").textContent=name;
   var headName=$("headSchool");
   if(headName){ headName.textContent=name;
@@ -2033,6 +2127,12 @@ function renderNav(){
   renderLicenceBadge();
 }
 function renderLicenceBadge(){
+  if(demoMode){
+    ["sideLicBadge","topLicBadge","headLicBadge"].forEach(function(id){
+      var el=$(id); if(el){ el.textContent="👀 Demo Mode"; el.style.display="inline-block"; el.className="licbadge warn"; }
+    });
+    return;
+  }
   if(isTeacher()){
     ["sideLicBadge","topLicBadge","headLicBadge"].forEach(function(id){
       var el=$(id); if(el){ el.textContent="👩‍🏫 Teacher"; el.style.display="inline-block"; el.className="licbadge"; }
@@ -2069,7 +2169,7 @@ function goPage(page){
 function renderPage(page){
   ({dashboard:renderDashboard,admission:renderAdmission,students:renderStudents,teachers:renderTeachers,
     routine:renderRoutine,attendance:renderAttendance,exams:renderExams,resultsheet:renderResultSheet,
-    final:renderFinal,fees:renderFees,notices:renderNotices,settings:renderSettings}[page]||renderDashboard)();
+    final:renderFinal,fees:renderFees,notices:renderNotices,noticecenter:renderNoticeCenter,homework:renderHomework,settings:renderSettings}[page]||renderDashboard)();
   translateChrome();
 }
 function renderAll(){ renderBanner(); renderNav(); renderPage(ui.page); }
@@ -2130,7 +2230,10 @@ function renderDashboard(){
   if(isTeacher()){ renderTeacherDashboard(); return; }
   var today=state.attendance[todayStr()]||{};
   var present=activeStudents().filter(function(x){ return today[x.id]==="Present"; }).length;
-  var absentMarked=activeStudents().length-present;
+  var absentMarked=absentTodayCount(state.students,state.classes,state.attendance,todayStr(),state.attendanceDays,state.holidays);
+  var todayKinds=state.classes.map(function(c){return attDayKind(state.students,state.attendance,todayStr(),c,state.attendanceDays,state.holidays);});
+  var absentLabel=todayKinds.every(function(k){return k==="Holiday";})?"Absent Today (🏖 Holiday)"
+    :todayKinds.every(function(k){return k!=="Taken";})?"Absent Today (🚫 No Call)":"Absent Today";
   var month=todayStr().slice(0,7);
   var feeMonth=state.fees.filter(function(f){ return f.month===month; })
     .reduce(function(a,f){ return a+(Number(f.amount)||0); },0);
@@ -2139,16 +2242,21 @@ function renderDashboard(){
     esc(state.settings.schoolName||"Set your school name in Settings")+
     (state.settings.startTime?(" &nbsp;•&nbsp; School starts "+esc(state.settings.startTime)):"")+"</p>"+
     '<div class="grid g4">'+
-    stat(activeStudents().length,"Total Students")+stat(state.teachers.length,"Total Teachers")+
-    stat(state.classes.length,"Classes")+stat(present,"Present Today")+
-    stat(absentMarked,"Absent Today")+stat("৳ "+feeMonth.toLocaleString(),"Fee Collected ("+month+")")+
-    stat(state.students.filter(function(s){return s.status==="Left";}).length,"Left (waiting Year Update)")+
-    stat(state.archive.length,"Archived Students")+"</div>"+
+    stat(activeStudents().length,"Total Students","ui.studentStatus='All';ui.studentClass='All';goPage('students')")+
+    stat(state.teachers.length,"Total Teachers","goPage('teachers')")+
+    stat(state.classes.length,"Classes","goPage('settings')")+
+    stat(present,"Present Today","ui.attDate=todayStr();goPage('attendance')")+
+    stat(absentMarked,absentLabel,"ui.attDate=todayStr();ui.attFocusAbsent=true;goPage('attendance')")+
+    stat("৳ "+feeMonth.toLocaleString(),"Fee Collected ("+month+")","goPage('fees')")+
+    stat(state.students.filter(function(s){return s.status==="Left";}).length,"Left (waiting Year Update)","ui.studentStatus='Left';ui.studentClass='All';goPage('students')")+
+    stat(state.archive.length,"Archived Students","goPage('final')")+"</div>"+
     '<div class="card" style="margin-top:16px"><h3>Quick Actions</h3><div class="btnrow">'+
     '<button class="btn" onclick="goPage(\'admission\')">📝 New Admission</button>'+
     '<button class="btn gold" onclick="goPage(\'attendance\')">✅ Take Attendance (QR Scan)</button>'+
     '<button class="btn light" onclick="goPage(\'students\')">🎓 Students & ID Cards</button>'+
     '<button class="btn light" onclick="goPage(\'fees\')">💰 Collect Fee</button>'+
+    '<button class="btn light" onclick="goPage(\'noticecenter\')">📲 WhatsApp Notice</button>'+
+    '<button class="btn light" onclick="goPage(\'homework\')">📚 Homework</button>'+
     '<button class="btn gold" onclick="installApp()">📲 App Download / Install</button></div></div>'+
     '<div class="card"><h3>📢 Notice Board</h3>'+
     (state.notices.length? state.notices.slice().reverse().slice(0,5).map(function(n){
@@ -2160,7 +2268,11 @@ function renderDashboard(){
       return "<tr><td>"+esc(c)+"</td><td>"+classStudents(activeStudents(),c).length+"</td><td>৳ "+
         Number(state.settings.feeByClass[c]||0).toLocaleString()+"</td></tr>";
     }).join("")+"</table></div></div>";
-  function stat(n,l){ return '<div class="stat"><div class="n">'+n+'</div><div class="l">'+l+"</div></div>"; }
+  function stat(n,l,onclick){
+    return '<div class="stat'+(onclick?" clickable":"")+'"'+(onclick?' role="button" tabindex="0" title="Open" onclick="'+onclick+
+      '" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();this.click()}"':"")+
+      '><div class="n">'+n+'</div><div class="l">'+l+"</div></div>";
+  }
 }
 
 
@@ -2174,15 +2286,23 @@ function renderTeacherDashboard(){
         myPending.push(e.name+" • "+e.className+" • "+r.subject);
     });
   });
-  function stat(n,l){return '<div class="stat"><div class="n">'+n+'</div><div class="l">'+l+"</div></div>";}
+  function stat(n,l,onclick){return '<div class="stat'+(onclick?" clickable":"")+'"'+(onclick?' role="button" tabindex="0" title="Open" onclick="'+onclick+
+    '" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();this.click()}"':"")+
+    '><div class="n">'+n+'</div><div class="l">'+l+"</div></div>";}
   $("page-dashboard").innerHTML='<h2 class="page-title">👩‍🏫 Teacher Dashboard</h2><p class="sub">'+
     esc(session.teacherName)+' • '+esc(state.settings.schoolName||"School")+'</p>'+
-    '<div class="grid g4">'+stat(activeStudents().length,"Total Students")+stat(state.classes.length,"Classes")+
-    stat(present,"Present Today")+stat(activeStudents().length-present,"Absent Today")+"</div>"+
+    '<div class="grid g4">'+
+    stat(activeStudents().length,"Total Students","ui.studentStatus='All';goPage('students')")+
+    stat(state.classes.length,"Classes","goPage('attendance')")+
+    stat(present,"Present Today","ui.attDate=todayStr();goPage('attendance')")+
+    stat(absentTodayCount(state.students,state.classes,state.attendance,todayStr(),state.attendanceDays,state.holidays),
+      "Absent Today","ui.attDate=todayStr();ui.attFocusAbsent=true;goPage('attendance')")+"</div>"+
     '<div class="card" style="margin-top:16px"><h3>Quick Actions</h3><div class="btnrow">'+
     '<button class="btn gold" onclick="goPage(\'attendance\')">✅ Take Attendance (Scan / Roll Call)</button>'+
     '<button class="btn light" onclick="goPage(\'students\')">🎓 Students</button>'+
-    '<button class="btn" onclick="goPage(\'resultsheet\')">🏆 My Subject Result</button></div>'+
+    '<button class="btn" onclick="goPage(\'resultsheet\')">🏆 My Subject Result</button>'+
+    '<button class="btn light" onclick="goPage(\'homework\')">📚 Homework</button>'+
+    '<button class="btn light" onclick="goPage(\'noticecenter\')">📲 WhatsApp Notice</button></div>'+
     '<p class="muted">A teacher can only update attendance, student profiles and the result of their own subject.</p></div>'+
     '<div class="card"><h3>⏳ My Pending Subject Results</h3>'+
     (myPending.length?myPending.map(function(x){return '<div class="notice"><b>'+esc(x)+'</b> — Pending</div>';}).join("")
@@ -2283,6 +2403,8 @@ function submitAdmission(){
 function renderStudents(){
   var list=state.students.filter(function(s){
     if(ui.studentClass!=="All" && s.className!==ui.studentClass) return false;
+    if(ui.studentStatus==="Left" && s.status!=="Left") return false;
+    if(ui.studentStatus==="Active" && s.status==="Left") return false;
     var q=ui.studentSearch.toLowerCase();
     if(q && (s.name+" "+s.id+" "+(s.guardianPhone||"")).toLowerCase().indexOf(q)===-1) return false;
     return true;
@@ -2291,8 +2413,10 @@ function renderStudents(){
     return ca!==cb?ca-cb:(Number(a.roll)||0)-(Number(b.roll)||0);
   });
   $("page-students").innerHTML='<h2 class="page-title">Students</h2><p class="sub">'+list.length+' student(s) shown. Once an ID card is printed, delete is blocked — mark as Left instead; the student will be removed at Year Update.</p>'+
-  '<div class="card"><div class="grid g2">'+
+  '<div class="card"><div class="grid g3">'+
   '<div class="field"><label>Class</label><select onchange="ui.studentClass=this.value;renderStudents()">'+classOptions(ui.studentClass,true)+"</select></div>"+
+  '<div class="field"><label>Status</label><select onchange="ui.studentStatus=this.value;renderStudents()">'+
+  ["All","Active","Left"].map(function(x){return '<option value="'+x+'"'+(ui.studentStatus===x?" selected":"")+">"+(x==="All"?"All Students":x)+"</option>";}).join("")+"</select></div>"+
   '<div class="field"><label>Search (name / ID / guardian mobile)</label><input value="'+esc(ui.studentSearch)+'" oninput="ui.studentSearch=this.value;renderStudents();var i=document.querySelector(\'#page-students input\');i.focus();i.setSelectionRange(i.value.length,i.value.length)"></div>'+
   '</div><div class="btnrow">'+(isTeacher()?"":'<button class="btn" onclick="goPage(\'admission\')">📝 New Admission</button>')+
   (isTeacher()?"":'<button class="btn gold" onclick="printBulkIdCards(\''+esc(ui.studentClass)+'\')">🖨 Bulk ID</button>'+
@@ -2308,6 +2432,7 @@ function renderStudents(){
     (s.idPrinted?' <span class="badge gold">ID Printed</span>':"")+"</td>"+
     '<td><div class="btnrow" style="margin:0">'+
     '<button class="btn small light" onclick="editStudent(\''+s.id+'\')">Edit</button>'+
+    '<button class="btn small gold" onclick="printProgressReport(\''+s.id+'\')">📈 Progress</button>'+
     (isTeacher()?"":'<button class="btn small" onclick="printIdCardSingle(\''+s.id+'\',\'both\')">🪪 ID Print</button>'+
     '<button class="btn small light" onclick="printIdCardSingle(\''+s.id+'\',\'front\')">Front Only</button>'+
     (s.status!=="Left"?'<button class="btn small gold" onclick="markLeft(\''+s.id+'\')">Left</button>':"")+
@@ -2780,7 +2905,10 @@ function renderAttendance(){
   var day=attDay();
   var activeList=list.filter(function(s){return s.status!=="Left";});
   var present=activeList.filter(function(s){return day[s.id]==="Present";}).length;
-  var absent=activeList.length-present;
+  var dayKind=attDayKind(state.students,state.attendance,ui.attDate,ui.attClass,state.attendanceDays,state.holidays);
+  var dayExplicit=attDayExplicit(state.attendanceDays,ui.attDate,ui.attClass,state.holidays);
+  var dayTaken=dayKind==="Taken";
+  var absent=dayTaken?activeList.length-present:0;
   $("page-attendance").innerHTML='<h2 class="page-title">Daily Attendance</h2>'+
   '<div class="card"><h3>📋 Attendance — Select Teacher and Class</h3>'+
   '<div class="grid g3">'+
@@ -2795,22 +2923,41 @@ function renderAttendance(){
   (ui.attMarkedBy
     ? '<p class="muted" style="margin:4px 0 0">✅ <b>'+esc(ui.attMarkedBy)+'</b> — '+esc(ui.attClass)+' class student list is shown below. Call the roll or scan to mark Present.</p>'
     : '<p class="muted" style="margin:4px 0 0">👆 First select the teacher name, then choose the class — the student list will appear below.</p>')+
+  '<div style="margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 12px">'+
+  '<b>📅 Day Status — '+esc(ui.attDate)+': '+esc(attDayKindLabel(dayKind))+'</b>'+
+  (dayExplicit&&dayExplicit.reason?' <span class="muted">('+esc(dayExplicit.reason)+')</span>':"")+
+  (dayKind!=="Taken"?'<div class="banner warn" style="margin:8px 0">'+esc(attDayKindLabel(dayKind))+
+    ' — <b>nobody will be Absent on this day.</b> To take attendance (today or a past day), select ✅ Attendance Day first.</div>':"")+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px">'+
+  '<select id="attDayScope" style="width:auto" onchange="ui.attDayScope=this.value">'+
+  '<option value="class"'+(ui.attDayScope!=="school"?" selected":"")+'>This Class ('+esc(ui.attClass)+')</option>'+
+  '<option value="school"'+(ui.attDayScope==="school"?" selected":"")+'>Whole School</option></select>'+
+  '<input id="attDayReason" placeholder="Reason (optional) — Eid, rain, exam..." style="flex:1;min-width:160px" value="'+esc(dayExplicit&&!dayExplicit.fromCalendar?dayExplicit.reason||"":"")+'">'+
+  '<button class="btn small gold" onclick="setAttDayStatus(\'Holiday\')">🏖 Holiday</button>'+
+  '<button class="btn small red" onclick="setAttDayStatus(\'NoCall\')">🚫 No Call</button>'+
+  '<button class="btn small" onclick="setAttDayStatus(\'Taken\')">✅ Attendance Day</button>'+
+  (dayExplicit&&!dayExplicit.fromCalendar?'<button class="btn small light" onclick="setAttDayStatus(\'\')">↩ Clear</button>':"")+
+  '</div><p class="muted" style="margin:6px 0 0">No roll call = nobody Absent. Past date can be selected above to mark that day later.</p></div>'+
   '<div class="grid g3" style="margin-top:12px"><div class="stat"><div class="n">'+present+'</div><div class="l">✅ Present</div></div>'+
   '<div class="stat"><div class="n">'+absent+'</div><div class="l">❌ Absent</div></div>'+
   '<div class="stat"><div class="n">'+activeList.length+'</div><div class="l">Total Students</div></div></div>'+
-  '<p class="muted" style="text-align:center;margin:12px 0 8px">Scan, or tap ✅ Present from the list. <b>Not scanned = Absent.</b></p>'+
+  '<p class="muted" style="text-align:center;margin:12px 0 8px">'+(dayTaken
+    ? 'Scan, or tap ✅ Present from the list. <b>Not scanned = Absent (attendance taken day).</b>'
+    : '<b>'+esc(attDayKindLabel(dayKind))+'</b> — marking is closed, nobody Absent.')+'</p>'+
   '<div id="scanResult" class="bigscan"></div><div id="qr-reader"></div>'+
   '<div class="btnrow" style="justify-content:center;margin:0">'+
-  '<button class="btn gold" id="scanBtn" style="padding:14px 26px;font-size:17px" onclick="toggleScan()">📷 Start QR Scan</button></div>'+
+  '<button class="btn gold" id="scanBtn" style="padding:14px 26px;font-size:17px" '+(dayTaken?"":"disabled ")+'onclick="toggleScan()">📷 Start QR Scan</button></div>'+
   '<div class="field" style="margin-top:12px"><label>If the camera does not work, type the Student ID to mark Present</label>'+
   '<div style="display:flex;gap:8px"><input id="manualId" placeholder="STU-..." style="flex:1;min-width:0">'+
-  '<button class="btn" onclick="markById(val(\'manualId\'))">Present</button></div></div></div>'+
+  '<button class="btn" '+(dayTaken?"":"disabled ")+'onclick="markById(val(\'manualId\'))">Present</button></div></div></div>'+
   '<div class="card"><h3>🧑‍🎓 Roll Call List — '+esc(ui.attClass)+" • "+esc(ui.attDate)+'</h3><p class="muted" style="margin-top:0">Click a name to open the profile. Call the roll and tap ✅ Present.</p>'+'<div class="tablewrap"><table><tr><th>Roll</th><th>Name</th><th>Status</th><th>Note</th><th>Mark</th></tr>'+
   (list.length?list.map(function(s){
     var st=day[s.id]||"";
     return "<tr><td><b>"+esc(s.roll)+"</b></td><td><button class='namebtn' onclick=\"openStudentProfile('"+s.id+"')\">"+esc(s.name)+"</button>"+
       (s.status==="Left"?' <span class="badge red">Left</span>':"")+"</td><td>"+
-      (s.status==="Left"?'<span class="badge red">Left</span>':st==="Present"?'<span class="badge green">Present</span>':st==="Absent"?'<span class="badge red">Absent</span>':'<span class="badge red">Absent</span> <span class="muted">(not scanned)</span>')+
+      (s.status==="Left"?'<span class="badge red">Left</span>':st==="Present"?'<span class="badge green">Present</span>'
+        :!dayTaken?'<span class="badge gold">'+esc(attDayKindLabel(dayKind))+'</span>'
+        :'<span class="badge red">Absent</span>'+(st==="Absent"?"":' <span class="muted">(not scanned)</span>'))+
       '</td><td><input value="'+esc(attNoteOf(state.attendanceMeta,ui.attDate,s.id))+'" placeholder="Write a note — sick, on leave, late..." '+
       (s.status==="Left"?"disabled ":"")+'onchange="saveAttNote(\''+s.id+'\',this)" style="min-width:130px;width:100%;padding:8px 9px;font-size:13px"></td>'+
       '<td><div class="btnrow" style="margin:0">'+
@@ -2818,11 +2965,12 @@ function renderAttendance(){
         ? (canUndoAttendance(((state.attendanceMeta||{})[ui.attDate]||{})[s.id],session.role,session.teacherId)
             ? '<button class="btn small light" onclick="setAttendance(\''+s.id+'\',\'Absent\')">↩ Undo</button>'
             : '<span class="muted" style="font-size:12px">Marked Present by another teacher — cannot be made Absent</span>')
-        : '<button class="btn" style="padding:11px 16px;font-size:15px;white-space:nowrap" onclick="setAttendance(\''+s.id+'\',\'Present\')">✅ Present</button>')+
+        : '<button class="btn" style="padding:11px 16px;font-size:15px;white-space:nowrap" '+(dayTaken?"":"disabled ")+'onclick="setAttendance(\''+s.id+'\',\'Present\')">✅ Present</button>')+
       '</div></td></tr>';
   }).join(""):'<tr><td colspan="6" class="muted">No students in this class.</td></tr>')+"</table></div>"+
-  '<h3 style="margin-top:16px">Absent List ('+absent+') — including not scanned</h3>'+
-  (activeList.filter(function(s){return day[s.id]!=="Present";}).length?
+  '<h3 id="absentListHead" style="margin-top:16px">Absent List ('+absent+')'+(dayTaken?' — including not scanned':' — '+esc(attDayKindLabel(dayKind))+', nobody absent')+'</h3>'+
+  (!dayTaken?'<p><span class="muted">No absent students — roll call was not taken on this day.</span></p>'
+  :activeList.filter(function(s){return day[s.id]!=="Present";}).length?
     activeList.filter(function(s){return day[s.id]!=="Present";}).map(function(s){
       var nt=attNoteOf(state.attendanceMeta,ui.attDate,s.id);
       return '<div class="classrow"><span class="nm">'+esc(s.roll)+'. <button class="namebtn" onclick="openStudentProfile(\''+s.id+'\')">'+esc(s.name)+"</button>"+
@@ -2832,6 +2980,26 @@ function renderAttendance(){
     }).join("")
     :'<p><span class="muted">None marked absent</span></p>')+
   "</div>"+dailyReportHTML()+hajiraHistoryHTML()+monthlyAttendanceHTML(list);
+  if(ui.attFocusAbsent){ ui.attFocusAbsent=false;
+    setTimeout(function(){ var el=$("absentListHead"); if(el) el.scrollIntoView({behavior:"smooth"}); },120); }
+}
+function setAttDayStatus(status){
+  ensureStateParts();
+  var scope=val("attDayScope")||ui.attDayScope||"class";
+  var reason=val("attDayReason");
+  if(!state.attendanceDays[ui.attDate]) state.attendanceDays[ui.attDate]={};
+  var rec=state.attendanceDays[ui.attDate];
+  if(!rec.classes) rec.classes={};
+  var entry=status?{status:status,reason:reason,
+    by:isTeacher()?session.teacherName:(ui.attMarkedBy||"Admin"),at:new Date().toISOString()}:null;
+  if(scope==="school"){ if(entry) rec.all=entry; else delete rec.all; }
+  else { if(entry) rec.classes[ui.attClass]=entry; else delete rec.classes[ui.attClass]; }
+  saveLocal();
+  syncFirebasePart("attendanceDays").then(function(ok){
+    toast(ok?("Day status saved online ✅ — "+ui.attDate+" "+(status?attDayKindLabel(status):"cleared"))
+            :"NOT SAVED ❌ — day status could not be saved online",!ok);
+  });
+  renderAttendance();
 }
 
 /* ===== Student Hajira History (Student ID diye) ===== */
@@ -2862,13 +3030,13 @@ function openHajiraHistory(id){
 function hajiraHistoryData(){
   var s=ui.histStudentId?studentById(ui.histStudentId):null;
   if(!s) return null;
-  var h=studentAttendanceHistory(s,state.students,state.attendance,state.attendanceMeta,ui.histFrom,ui.histTo);
+  var h=studentAttendanceHistory(s,state.students,state.attendance,state.attendanceMeta,ui.histFrom,ui.histTo,state.attendanceDays,state.holidays);
   return {student:s,history:h};
 }
 function hajiraHistoryHTML(){
   var d=hajiraHistoryData();
   var html='<div class="card" id="hajiraHistoryCard" style="border:2px solid var(--gold)"><h3>🔍 Student Attendance History (by Student ID)</h3>'+
-  '<p class="muted" style="margin-top:0">Search by Student ID, name or guardian mobile — it will show <b>who was Absent and when</b>, with dates. Rule: on a day attendance was taken for the class, not scanned/marked Present means <b>Absent</b>.</p>'+
+  '<p class="muted" style="margin-top:0">Search by Student ID, name or guardian mobile — it will show <b>who was Absent and when</b>, with dates. Rule: Absent only on a day attendance was taken for the class. <b>Holiday / No Call days — nobody Absent.</b></p>'+
   '<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="hist-q" placeholder="Student ID / Name / Guardian Mobile" value="'+esc(ui.histQuery)+'" style="flex:1;min-width:200px" onkeydown="if(event.key===\'Enter\')searchHajiraHistory()">'+
   '<button class="btn gold" onclick="searchHajiraHistory()">🔍 Search</button></div>'+
   '<div class="grid g2" style="margin-top:10px">'+
@@ -2918,7 +3086,7 @@ function printHajiraHistory(){
     ' &nbsp; <b>Student ID:</b> '+esc(s.id)+' &nbsp; <b>Guardian Mobile:</b> '+esc(s.guardianPhone)+'</p>'+
     '<p><b>School Days:</b> '+h.total+' &nbsp; <b>Present:</b> '+h.present+' &nbsp; <b>Absent:</b> '+h.absent+
     ' &nbsp; <b>Present %:</b> '+h.pct+'%'+((ui.histFrom||ui.histTo)?' &nbsp; <b>Range:</b> '+esc(ui.histFrom||"Start")+" to "+esc(ui.histTo||"Today"):"")+'</p>'+
-    '<p>Scanned/marked = Present; not scanned on a day attendance was taken for the class = Absent.</p>'+
+    '<p>Absent only on attendance-taken days. Holiday / No Call days are excluded — nobody Absent.</p>'+
     '<table class="p-table"><tr><th>Date</th><th>Status</th><th>Time</th><th>Note</th><th>Marked By</th></tr>'+
     rows.map(function(r){
       return '<tr'+(r.status==="Absent"?' style="background:#fdeceb"':"")+'><td>'+esc(r.date)+'</td><td><b>'+esc(r.status)+'</b></td><td>'+
@@ -2944,15 +3112,22 @@ function downloadHajiraHistoryCsv(){
   toast("Attendance history is downloading — it will open in Excel");
 }
 function monthlyAttendanceRows(list){
-  var dates=Object.keys(state.attendance||{}).filter(function(d){return d.slice(0,7)===ui.attMonth;}).sort();
-  return {dates:dates, rows:list.map(function(s){
-    var present=0, absent=0;
-    dates.forEach(function(d){
-      var st=(state.attendance[d]||{})[s.id];
-      if(st==="Present") present++; else absent++; /* scan na kora = Absent */
-    });
-    var marked=dates.length;
-    return {student:s, present:present, absent:absent, marked:marked,
+  var dateSet={};
+  Object.keys(state.attendance||{}).forEach(function(d){ if(d.slice(0,7)===ui.attMonth) dateSet[d]=1; });
+  Object.keys(state.attendanceDays||{}).forEach(function(d){ if(d.slice(0,7)===ui.attMonth) dateSet[d]=1; });
+  (state.holidays||[]).forEach(function(h){ if(h.type==="Holiday"&&h.date.slice(0,7)===ui.attMonth) dateSet[h.date]=1; });
+  var dates=[], excluded=[];
+  Object.keys(dateSet).sort().forEach(function(d){
+    var kind=attDayKind(state.students,state.attendance,d,ui.attClass,state.attendanceDays,state.holidays);
+    if(kind==="Taken") dates.push(d);
+    else { var ex=attDayExplicit(state.attendanceDays,d,ui.attClass,state.holidays);
+      if(ex) excluded.push({date:d,kind:kind,reason:ex.reason||""}); }
+  });
+  return {dates:dates, excluded:excluded, rows:list.map(function(s){
+    var present=0;
+    dates.forEach(function(d){ if((state.attendance[d]||{})[s.id]==="Present") present++; });
+    var marked=s.status==="Left"?0:dates.length;
+    return {student:s, present:present, absent:marked-present, marked:marked,
             pct:marked?Math.round(present*100/marked):0};
   })};
 }
@@ -2962,7 +3137,9 @@ function monthlyAttendanceHTML(list){
   '<p class="muted">Each day\'s Present/Absent is saved online. Select a month to see that month\'s summary.</p>'+
   '<div class="grid g2"><div class="field"><label>Month</label><input type="month" value="'+esc(ui.attMonth)+'" onchange="ui.attMonth=this.value;renderAttendance()"></div>'+
   '<div class="field"><label>&nbsp;</label><button class="btn light" onclick="printMonthlyAttendance()">🖨 Print Monthly Report</button></div></div>'+
-  '<p><b>'+esc(ui.attMonth)+'</b> — attendance taken on <b>'+m.dates.length+' day(s)</b></p>'+
+  '<p><b>'+esc(ui.attMonth)+'</b> — school days (attendance taken) <b>'+m.dates.length+' day(s)</b>'+
+  (m.excluded.length?'<br><span class="muted">Excluded (nobody Absent): '+m.excluded.map(function(x){
+    return esc(x.date)+" "+esc(attDayKindLabel(x.kind))+(x.reason?" ("+esc(x.reason)+")":"");}).join(", ")+'</span>':"")+'</p>'+
   '<div class="tablewrap"><table><tr><th>Roll</th><th>Name</th><th>Present (days)</th><th>Absent (days)</th><th>Present %</th></tr>'+
   (m.rows.length?m.rows.map(function(r){
     return "<tr><td><b>"+esc(r.student.roll)+"</b></td><td>"+esc(r.student.name)+"</td><td>"+r.present+"</td><td>"+r.absent+"</td><td><b>"+r.pct+"%</b></td></tr>";
@@ -2972,7 +3149,9 @@ function printMonthlyAttendance(){
   var list=classStudents(state.students,ui.attClass);
   var m=monthlyAttendanceRows(list);
   printHTML(schoolHeaderHTML()+'<div class="p-title">Monthly Attendance Report — '+esc(ui.attClass)+" • "+esc(ui.attMonth)+"</div>"+
-    "<p>Attendance taken on: "+m.dates.length+" day(s)</p>"+
+    "<p>School days (attendance taken): "+m.dates.length+" day(s)"+
+    (m.excluded.length?"<br>Excluded — nobody Absent: "+m.excluded.map(function(x){
+      return esc(x.date)+" "+esc(attDayKindLabel(x.kind))+(x.reason?" ("+esc(x.reason)+")":"");}).join(", "):"")+"</p>"+
     '<table class="p-table"><tr><th>Roll</th><th>Name</th><th>ID</th><th>Present (days)</th><th>Absent (days)</th><th>Present %</th></tr>'+
     m.rows.map(function(r){return "<tr><td>"+esc(r.student.roll)+"</td><td>"+esc(r.student.name)+"</td><td>"+esc(r.student.id)+"</td><td>"+r.present+"</td><td>"+r.absent+"</td><td>"+r.pct+"%</td></tr>";}).join("")+"</table>");
 }
@@ -3024,21 +3203,21 @@ function saveAttNote(studentId, inputEl){
 }
 /* Daily Class-wise Report: kun class-e koto jon present */
 function dailyReportHTML(){
-  var sum=dailyClassSummary(state.students, state.classes, state.attendance[ui.attDate]||{});
+  var sum=dailyClassSummary(state.students, state.classes, state.attendance[ui.attDate]||{}, state.attendanceDays, ui.attDate, state.attendance, state.holidays);
   var opts='<option value="All"'+(ui.attReportClass==="All"?" selected":"")+'>All Classes</option>'+
     state.classes.map(function(c){
       return '<option value="'+esc(c)+'"'+(ui.attReportClass===c?" selected":"")+">"+esc(c)+"</option>";
     }).join("");
   return '<div class="card" style="border:2px solid var(--gold)"><h3>📋 Daily Class-wise Attendance Report — '+esc(ui.attDate)+'</h3>'+
-  '<p class="muted"><b>Scanned/marked = Present, not scanned = Absent.</b> See how many are present in each class here, and print from here too.</p>'+
+  '<p class="muted"><b>Absent only where roll call was taken.</b> 🏖 Holiday / 🚫 No Call class — Absent 0.</p>'+
   '<div class="grid g2"><div class="field"><label>Report Class</label>'+
   '<select onchange="ui.attReportClass=this.value;renderAttendance()">'+opts+'</select></div>'+
   '<div class="field"><label>&nbsp;</label><button class="btn gold" onclick="printAttendance()">🖨 Print / PDF Report</button></div></div>'+
-  '<div class="tablewrap"><table><tr><th>Class</th><th>Total Students</th><th>Present</th><th>Absent</th><th>Present %</th></tr>'+
+  '<div class="tablewrap"><table><tr><th>Class</th><th>Day Status</th><th>Total Students</th><th>Present</th><th>Absent</th><th>Present %</th></tr>'+
   sum.rows.map(function(r){
-    return "<tr><td><b>"+esc(r.className)+"</b></td><td>"+r.total+"</td><td><b>"+r.present+"</b></td><td>"+r.absent+"</td><td><b>"+r.pct+"%</b></td></tr>";
+    return "<tr><td><b>"+esc(r.className)+"</b></td><td>"+esc(attDayKindLabel(r.kind))+"</td><td>"+r.total+"</td><td><b>"+r.present+"</b></td><td>"+r.absent+"</td><td><b>"+(r.taken?r.pct+"%":"—")+"</b></td></tr>";
   }).join("")+
-  '<tr style="font-weight:800"><td>Grand Total</td><td>'+sum.grand.total+'</td><td>'+sum.grand.present+'</td><td>'+sum.grand.absent+'</td><td>'+sum.grand.pct+'%</td></tr>'+
+  '<tr style="font-weight:800"><td>Grand Total</td><td></td><td>'+sum.grand.total+'</td><td>'+sum.grand.present+'</td><td>'+sum.grand.absent+'</td><td>'+sum.grand.pct+'%</td></tr>'+
   "</table></div>"+
   (sum.grand.left?'<p class="muted">Left student(s): '+sum.grand.left+' — not counted in the total.</p>':"")+
   "</div>";
@@ -3046,6 +3225,12 @@ function dailyReportHTML(){
 function setAttendance(studentId, status, silent){
   var s=studentById(studentId);
   if(!s) return Promise.resolve(false);
+  var kindNow=attDayKind(state.students,state.attendance,ui.attDate,s.className,state.attendanceDays,state.holidays);
+  if(kindNow!=="Taken" && status==="Present"){
+    toast(attDayKindLabel(kindNow)+" — marking is closed for "+ui.attDate+". Select ✅ Attendance Day first.",true);
+    showScanResult(false,s.name,attDayKindLabel(kindNow)+" — nothing was saved");
+    return Promise.resolve(false);
+  }
   var curMeta=((state.attendanceMeta||{})[ui.attDate]||{})[studentId]||{};
   if(status==="Absent" && attDay()[studentId]==="Present" &&
      !canUndoAttendance(curMeta,session.role,session.teacherId)){
@@ -3146,6 +3331,9 @@ function markById(rawId){
 }
 function toggleScan(){ scanning?stopScan():startScan(); }
 function startScan(){
+  if(attDayKind(state.students,state.attendance,ui.attDate,ui.attClass,state.attendanceDays,state.holidays)!=="Taken"){
+    toast("Holiday / No Call day — select ✅ Attendance Day first to scan.",true); return;
+  }
   if(typeof Html5Qrcode==="undefined"){ toast("QR scanner did not load — check your internet, or type the ID to mark Present",true); return; }
   qrScanner=new Html5Qrcode("qr-reader");
   scanning=true;
@@ -3173,26 +3361,26 @@ function stopScan(){
 }
 function printAttendance(){
   var day=state.attendance[ui.attDate]||{};
-  var sum=dailyClassSummary(state.students, state.classes, day);
+  var sum=dailyClassSummary(state.students, state.classes, day, state.attendanceDays, ui.attDate, state.attendance, state.holidays);
   var classes=ui.attReportClass==="All"?state.classes:[ui.attReportClass];
   var html=schoolHeaderHTML()+
     '<div class="p-title">Daily Class-wise Attendance Report — '+esc(ui.attDate)+"</div>"+
-    "<p>Scanned/marked = Present, not scanned = Absent.</p>"+
-    '<table class="p-table"><tr><th>Class</th><th>Total Students</th><th>Present</th><th>Absent</th><th>Present %</th></tr>'+
+    "<p>Absent only where roll call was taken. Holiday / No Call — nobody Absent.</p>"+
+    '<table class="p-table"><tr><th>Class</th><th>Day Status</th><th>Total Students</th><th>Present</th><th>Absent</th><th>Present %</th></tr>'+
     sum.rows.map(function(r){
-      return "<tr><td>"+esc(r.className)+"</td><td>"+r.total+"</td><td>"+r.present+"</td><td>"+r.absent+"</td><td>"+r.pct+"%</td></tr>";
+      return "<tr><td>"+esc(r.className)+"</td><td>"+esc(attDayKindLabel(r.kind))+"</td><td>"+r.total+"</td><td>"+r.present+"</td><td>"+r.absent+"</td><td>"+(r.taken?r.pct+"%":"—")+"</td></tr>";
     }).join("")+
-    '<tr><td><b>Grand Total</b></td><td><b>'+sum.grand.total+'</b></td><td><b>'+sum.grand.present+'</b></td><td><b>'+sum.grand.absent+'</b></td><td><b>'+sum.grand.pct+'%</b></td></tr></table>'+
+    '<tr><td><b>Grand Total</b></td><td></td><td><b>'+sum.grand.total+'</b></td><td><b>'+sum.grand.present+'</b></td><td><b>'+sum.grand.absent+'</b></td><td><b>'+sum.grand.pct+'%</b></td></tr></table>'+
     (sum.grand.left?"<p>Left student(s): "+sum.grand.left+" — not counted in the total.</p>":"");
   classes.forEach(function(c){
     var list=classStudents(activeStudents(),c);
     var row=sum.rows.filter(function(r){return r.className===c;})[0]||{total:0,present:0,absent:0};
-    html+='<div class="p-title" style="font-size:15px">'+esc(c)+" — Present "+row.present+" / "+row.total+" • Absent "+row.absent+"</div>"+
+    html+='<div class="p-title" style="font-size:15px">'+esc(c)+" — "+esc(attDayKindLabel(row.kind||"Taken"))+" • Present "+row.present+" / "+row.total+" • Absent "+row.absent+"</div>"+
       '<table class="p-table"><tr><th>Roll</th><th>Name</th><th>Student ID</th><th>Status</th><th>Note</th></tr>'+
       (list.length?list.map(function(s){
-        var st=day[s.id]==="Present"?"Present":"Absent";
         var m=((state.attendanceMeta||{})[ui.attDate]||{})[s.id]||{};
-        var stTxt=st==="Present"?"Present"+(m.time?" ("+fmtAttTime(m.time)+")":""):"Absent";
+        var stTxt=day[s.id]==="Present"?"Present"+(m.time?" ("+fmtAttTime(m.time)+")":"")
+          :row.taken?"Absent":attDayKindLabel(row.kind||"NoCall");
         return "<tr><td>"+esc(s.roll)+"</td><td>"+esc(s.name)+"</td><td>"+esc(s.id)+"</td><td>"+esc(stTxt)+"</td><td>"+esc(m.note||"")+"</td></tr>";
       }).join(""):'<tr><td colspan="5">No students in this class.</td></tr>')+"</table>";
   });
@@ -3256,7 +3444,7 @@ function examSubjectCatalog(selected, className){
   (selected||[]).forEach(function(x){ add(x.name,""); });
   return out;
 }
-function subjectRowHTML(name, full, teacherId, checked, group){
+function subjectRowHTML(name, full, teacherId, checked, group, routine){
   var tid=teacherId||defaultSubjectTeacherId(name,state.teachers);
   var dis=checked?"":" disabled";
   return '<div class="subj-row" style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;padding:8px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;'+(checked?"":"opacity:.55")+'">'+
@@ -3266,12 +3454,16 @@ function subjectRowHTML(name, full, teacherId, checked, group){
     '<div class="field" style="flex:2;min-width:160px;margin:0"><label>👩‍🏫 Subject Teacher</label><select class="subj-teacher"'+dis+'><option value="">— Select a teacher —</option>'+
     state.teachers.map(function(t){
       return '<option value="'+esc(t.id)+'"'+(t.id===tid?" selected":"")+">"+esc(t.name)+(t.subject?" ("+esc(t.subject)+")":"")+"</option>";
-    }).join("")+'</select></div></div>';
+    }).join("")+'</select></div>'+
+    '<div class="field" style="flex:1;min-width:130px;margin:0"><label>📅 Exam Date</label><input class="subj-date" type="date" value="'+esc((routine||{}).examDate||"")+'"'+dis+'></div>'+
+    '<div class="field" style="flex:0 0 110px;margin:0"><label>Start Time</label><input class="subj-start" type="time" value="'+esc((routine||{}).startTime||"")+'"'+dis+'></div>'+
+    '<div class="field" style="flex:0 0 110px;margin:0"><label>End Time</label><input class="subj-end" type="time" value="'+esc((routine||{}).endTime||"")+'"'+dis+'></div>'+
+    '<div class="field" style="flex:1;min-width:110px;margin:0"><label>Room</label><input class="subj-room" placeholder="Room 1" value="'+esc((routine||{}).room||"")+'"'+dis+'></div></div>';
 }
 function toggleSubjectRow(cb){
   var row=cb.closest(".subj-row"); if(!row) return;
   row.style.opacity=cb.checked?"1":".55";
-  row.querySelectorAll(".subj-name,.subj-full,.subj-teacher").forEach(function(el){ el.disabled=!cb.checked; });
+  row.querySelectorAll(".subj-name,.subj-full,.subj-teacher,.subj-date,.subj-start,.subj-end,.subj-room").forEach(function(el){ el.disabled=!cb.checked; });
 }
 function subjectRowsHTML(subjects, className){
   var selected=subjects||[];
@@ -3279,7 +3471,7 @@ function subjectRowsHTML(subjects, className){
   selected.forEach(function(x){ byName[String(x.name||"").trim().toLowerCase()]=x; });
   return subjectSuggestionsHTML()+examSubjectCatalog(selected,className).map(function(item){
     var sel=byName[item.name.toLowerCase()];
-    return subjectRowHTML(item.name, sel?sel.full:100, sel?sel.teacherId:"", !!sel, item.group);
+    return subjectRowHTML(item.name, sel?sel.full:100, sel?sel.teacherId:"", !!sel, item.group, sel);
   }).join("");
 }
 function refreshExamSubjects(){
@@ -3289,7 +3481,9 @@ function refreshExamSubjects(){
     var inc=row.querySelector(".subj-include");
     if(inc&&inc.checked) current.push({name:row.querySelector(".subj-name").value.trim(),
       full:Number(row.querySelector(".subj-full").value)||100,
-      teacherId:row.querySelector(".subj-teacher").value});
+      teacherId:row.querySelector(".subj-teacher").value,
+      examDate:row.querySelector(".subj-date").value,startTime:row.querySelector(".subj-start").value,
+      endTime:row.querySelector(".subj-end").value,room:row.querySelector(".subj-room").value.trim()});
   });
   box.innerHTML=subjectRowsHTML(current.filter(function(x){return x.name;}), cls);
 }
@@ -3303,7 +3497,9 @@ function readSubjects(containerId){
     if(!name || seen[name.toLowerCase()]) return;
     seen[name.toLowerCase()]=1;
     out.push({name:name, full:Number(row.querySelector(".subj-full").value)||100,
-      teacherId:row.querySelector(".subj-teacher").value});
+      teacherId:row.querySelector(".subj-teacher").value,
+      examDate:row.querySelector(".subj-date").value,startTime:row.querySelector(".subj-start").value,
+      endTime:row.querySelector(".subj-end").value,room:row.querySelector(".subj-room").value.trim()});
   });
   return out;
 }
@@ -3396,8 +3592,10 @@ function admitHTML(exam,s){
     "<tr><th>Class / Roll</th><td>"+esc(s.className)+(s.section?" ("+esc(s.section)+")":"")+" / Roll "+esc(s.roll)+"</td></tr>"+
     "<tr><th>Student ID</th><td>"+esc(s.id)+"</td></tr>"+
     "<tr><th>Exam Date</th><td>"+esc(exam.date||"—")+"</td></tr></table></div>"+
-    '<table class="p-table" style="margin-top:10px"><tr><th>Subject</th><th>Full Marks</th></tr>'+
-    exam.subjects.map(function(sub){return "<tr><td>"+esc(sub.name)+"</td><td>"+esc(sub.full)+"</td></tr>";}).join("")+"</table>"+
+    '<div class="p-title" style="font-size:15px;margin-top:12px">EXAM ROUTINE</div>'+
+    '<table class="p-table"><tr><th>Subject</th><th>Full Marks</th><th>Date</th><th>Time</th><th>Room</th></tr>'+
+    exam.subjects.map(function(sub){return "<tr><td><b>"+esc(sub.name)+"</b></td><td>"+esc(sub.full)+"</td><td>"+esc(sub.examDate||exam.date||"—")+
+      "</td><td>"+esc([sub.startTime,sub.endTime].filter(Boolean).join(" – ")||"—")+"</td><td>"+esc(sub.room||"—")+"</td></tr>";}).join("")+"</table>"+
     '<div class="sigrow"><div>Class Teacher</div><div>Head of Institution</div></div></div>';
 }
 function printAdmitCards(examId, singleId){
@@ -4491,7 +4689,7 @@ function importBackup(input){
       syncFirebasePart("settings"); syncFirebasePart("classes"); syncFirebasePart("routine");
       syncFirebasePart("notices"); syncFirebasePart("exams"); syncFirebasePart("finalResults");
       syncFirebasePart("pendingAdmissions"); syncFirebasePart("teacherAttendance");
-      syncFirebasePart("teacherSalary"); syncFirebasePart("holidays");
+      syncFirebasePart("teacherSalary"); syncFirebasePart("holidays"); syncFirebasePart("attendanceDays");
       sheetReplaceAll("Students",state.students); sheetReplaceAll("Teachers",state.teachers);
       sheetReplaceAll("Fees",state.fees); sheetReplaceAll("Results",state.results);
       sheetReplaceAll("Archive",state.archive);
@@ -4518,7 +4716,7 @@ var LANG_DICT={
  teachers:["Teachers","শিক্ষক"],routine:["Routine","রুটিন"],attendance:["Attendance","হাজিরা"],
  exams:["Exams & Admit","পরীক্ষা ও এডমিট"],resultsheet:["Result Sheet","রেজাল্ট শীট"],
  final:["Final & Year Update","ফাইনাল ও ইয়ার আপডেট"],fees:["Fees","বেতন"],notices:["Notices","নোটিশ"],
- settings:["Settings","সেটিংস"],home:["Home","হোম"],present:["Present","উপস্থিত"],more:["More","আরো"]
+ settings:["Settings","সেটিংস"],noticecenter:["WhatsApp Notice","হোয়াটসঅ্যাপ নোটিশ"],homework:["Homework","বাড়ির কাজ"],home:["Home","হোম"],present:["Present","উপস্থিত"],more:["More","আরো"]
 };
 var TEXT_BN={
  "Dashboard":"ড্যাশবোর্ড","Online Admission Form":"অনলাইন ভর্তি ফরম","Edit Student":"শিক্ষার্থী এডিট",
@@ -4542,7 +4740,7 @@ var TEXT_BN={
  "Class":"ক্লাস","Month":"মাস","Date":"তারিখ","Day":"দিন","Period":"পিরিয়ড","Subject":"বিষয়","Exam":"পরীক্ষা",
  "Year":"বছর","Name":"নাম","Gender":"লিঙ্গ","Address":"ঠিকানা","Phone":"ফোন","Email":"ইমেইল","Section":"শাখা",
  "Roll":"রোল","Status":"অবস্থা","Note":"নোট","Mark":"নম্বর","Amount (৳)":"পরিমাণ (৳)","Method":"মাধ্যম",
- "Absent Today":"আজ অনুপস্থিত","Archived Students":"আর্কাইভের শিক্ষার্থী","Left (waiting Year Update)":"Left (Year Update-এর অপেক্ষায়)",
+ "Absent Today":"আজ অনুপস্থিত","Absent Today (🏖 Holiday)":"আজ অনুপস্থিত (🏖 ছুটি)","Absent Today (🚫 No Call)":"আজ অনুপস্থিত (🚫 নাম ডাকা হয়নি)","Archived Students":"আর্কাইভের শিক্ষার্থী","Left (waiting Year Update)":"Left (Year Update-এর অপেক্ষায়)",
  "Fee Collected":"বেতন আদায়","👩‍🏫 Teacher Dashboard":"👩‍🏫 শিক্ষক ড্যাশবোর্ড",
  "📝 New Admission":"📝 নতুন ভর্তি","✅ Take Attendance (QR Scan)":"✅ হাজিরা নিন (QR স্ক্যান)",
  "🎓 Students & ID Cards":"🎓 শিক্ষার্থী ও আইডি কার্ড","💰 Collect Fee":"💰 বেতন নিন",
@@ -4638,6 +4836,10 @@ var TEXT_BN={
  "Salary Payment History":"বেতন পরিশোধের ইতিহাস","No salary payments this month.":"এই মাসে বেতন পরিশোধ নেই।",
  "📊 Students by Class":"📊 ক্লাস অনুযায়ী শিক্ষার্থী","📅 Upcoming Holidays & Events":"📅 আসন্ন ছুটি ও অনুষ্ঠান",
  "No upcoming holiday/event. Add one from the Notices page.":"আসন্ন কোনো ছুটি/অনুষ্ঠান নেই। নোটিশ পেজ থেকে যোগ করুন।",
+ "📲 WhatsApp Notice Center":"📲 হোয়াটসঅ্যাপ নোটিশ সেন্টার","📚 Homework Diary":"📚 বাড়ির কাজের ডায়েরি",
+ "Notice Type":"নোটিশের ধরন","General Notice":"সাধারণ নোটিশ",
+ "Result Published":"রেজাল্ট প্রকাশিত","Fee Due":"বেতন বকেয়া","➕ Add Homework":"➕ বাড়ির কাজ যোগ করুন",
+ "Due Date":"জমা দেওয়ার তারিখ","Homework Details":"বাড়ির কাজের বিবরণ","📈 Progress Report":"📈 অগ্রগতি রিপোর্ট",
  "Close":"বন্ধ করুন","Cancel":"বাতিল","Delete":"মুছে ফেলুন","Remove":"সরান","Edit":"এডিট","View":"দেখুন","Logout":"লগআউট"
 };
 var appLang="en", appTheme="light";
@@ -4685,6 +4887,10 @@ function ensureStateParts(){
   if(!state.teacherSalary.salaries) state.teacherSalary.salaries={};
   if(!Array.isArray(state.teacherSalary.payments)) state.teacherSalary.payments=[];
   if(!Array.isArray(state.holidays)) state.holidays=[];
+  if(!state.attendanceDays||typeof state.attendanceDays!=="object") state.attendanceDays={};
+  if(!Array.isArray(state.homework)) state.homework=state.homework&&typeof state.homework==="object"
+    ?Object.keys(state.homework).map(function(k){return state.homework[k];}):[];
+  if(!state.progressComments||typeof state.progressComments!=="object") state.progressComments={};
 }
 function waLink(phone,msg){
   return "https://wa.me/"+normalizePhone(phone)+"?text="+encodeURIComponent(msg);
@@ -4703,14 +4909,9 @@ function feeWaLink(s,month,due){
 }
 function studentMonthStats(s,month,att){
   att=att||state.attendance||{};
-  var present=0,absent=0;
-  Object.keys(att).forEach(function(d){
-    if(d.slice(0,7)!==month) return;
-    var st=(att[d]||{})[s.id];
-    if(st==="Present") present++; else if(st==="Absent") absent++;
-  });
-  var marked=present+absent;
-  return {present:present,absent:absent,marked:marked,pct:marked?Math.round(present*100/marked):0};
+  var h=studentAttendanceHistory(s,state.students,att,{},month+"-01",month+"-31",
+    state.attendanceDays,state.holidays);
+  return {present:h.present,absent:h.absent,marked:h.total,pct:h.pct};
 }
 function studentFeeDue(s,month,fees,feeByClass){
   fees=fees||state.fees; feeByClass=feeByClass||state.settings.feeByClass||{};
@@ -4764,6 +4965,13 @@ function openStudentProfile(id){
   (results.length?'<div class="tablewrap"><table style="min-width:0"><tr><th>Exam</th><th>Total</th><th>Grade</th><th>GPA</th><th>Position</th></tr>'+
     results.map(function(r){return "<tr><td>"+esc(r.examName)+"</td><td>"+(r.status==="Absent"?"Absent":esc(r.total)+"/"+esc(r.fullTotal))+"</td><td><b>"+esc(r.grade)+"</b></td><td>"+Number(r.gpa||0).toFixed(2)+"</td><td>"+(r.position||"—")+"</td></tr>";}).join("")+"</table></div>"
     :'<p class="muted">No results yet.</p>')+
+  '<h3 style="margin-top:16px">📚 Recent Homework ('+esc(s.className)+')</h3>'+
+  (function(){ var hw=homeworkForClass(state.homework,s.className).slice(0,5);
+    return hw.length?hw.map(function(h){return '<div class="notice"><b>'+esc(h.subject)+'</b> <small>'+esc(h.date)+(h.dueDate?" • Due: "+esc(h.dueDate):"")+'</small><br>'+esc(h.description)+'</div>';}).join("")
+      :'<p class="muted">No homework for this class yet.</p>'; })()+
+  '<div class="field" style="margin-top:16px"><label>✍️ Teacher Comment (Progress Report)</label>'+
+  '<textarea id="progressComment" placeholder="Write a comment for the progress report">'+esc((state.progressComments||{})[s.id]||"")+'</textarea></div>'+
+  '<div class="btnrow"><button class="btn small" onclick="saveProgressComment(\''+s.id+'\')">💾 Save Comment</button></div>'+
   (isTeacher()?"":'<div class="field" style="margin-top:16px"><label>Certificate Type</label><select id="certType">'+
   '<option>Transfer Certificate</option><option>Character Certificate</option><option>Testimonial</option></select></div>'+
   '<div style="margin-top:16px">'+idStyleSelectorHTML()+'</div>')+
@@ -4771,6 +4979,7 @@ function openStudentProfile(id){
   (isTeacher()?"":'<button class="btn" onclick="printIdCardSingle(\''+s.id+'\',\'both\')">🪪 ID Print</button>'+
   '<button class="btn light" onclick="printIdCardSingle(\''+s.id+'\',\'front\')">Front Only</button>'+
   '<button class="btn gold" onclick="printCertificate(\''+s.id+'\')">📜 Certificate Print</button>')+
+  '<button class="btn gold" onclick="printProgressReport(\''+s.id+'\')">📈 Progress Report</button>'+
   '<button class="btn light" onclick="openHajiraHistory(\''+s.id+'\')">🔍 Attendance History</button>'+
   '<button class="btn light" onclick="closeModal();editStudent(\''+s.id+'\')">✏️ Edit</button>'+
   '<button class="btn light" onclick="closeModal()">Close</button></div>');
@@ -4810,8 +5019,9 @@ function dashboardChartsHTML(){
   var max=Math.max(1,Math.max.apply(null,counts.map(function(x){return x.n;})));
   var today=state.attendance[todayStr()]||{};
   var present=activeStudents().filter(function(x){return today[x.id]==="Present";}).length;
-  var absent=activeStudents().length-present;
-  var marked=activeStudents().length, pct=marked?Math.round(present*100/marked):0;
+  var sumToday=dailyClassSummary(state.students,state.classes,today,state.attendanceDays,todayStr(),state.attendance,state.holidays);
+  var absent=sumToday.grand.absent;
+  var marked=sumToday.grand.takenTotal, pct=marked?Math.round(present*100/marked):0;
   var month=todayStr().slice(0,7);
   var collected=state.fees.filter(function(f){return f.month===month;}).reduce(function(a,f){return a+(Number(f.amount)||0);},0);
   var dueTotal=activeStudents().reduce(function(a,s){return a+studentFeeDue(s,month).due;},0);
@@ -4826,7 +5036,7 @@ function dashboardChartsHTML(){
   }).join("")+'</div>'+
   '<div class="card"><h3>✅ Today Present: '+pct+'%</h3>'+
   '<div class="chartbar big"><span style="width:'+pct+'%"></span></div>'+
-  '<p class="muted">'+present+' present • '+absent+' absent (not scanned = absent) • total '+marked+' student</p>'+
+  '<p class="muted">'+present+' present • '+absent+' absent'+(marked?' (attendance taken classes)':' — 🚫 No Call / 🏖 Holiday, nobody absent')+' • total '+activeStudents().length+' student</p>'+
   (isTeacher()?"":'<h3 style="margin-top:16px">💰 Fee This Month ('+month+')</h3>'+
   '<div class="chartrow"><span class="chartlabel">Collected</span><span class="chartbar"><span style="width:'+Math.round(collected*100/feeMax)+'%"></span></span><b>৳'+collected.toLocaleString()+'</b></div>'+
   '<div class="chartrow"><span class="chartlabel">Due</span><span class="chartbar red"><span style="width:'+Math.round(dueTotal*100/feeMax)+'%"></span></span><b>৳'+dueTotal.toLocaleString()+'</b></div>'+
@@ -5076,10 +5286,16 @@ function guardianViewHTML(ctx){
   '<div class="stat"><div class="n">৳ '+fd.paid.toLocaleString()+'</div><div class="l">Fee Paid ('+month+')</div></div></div></div>'+
   (recent.length?'<div class="card"><h3>✅ Recent Attendance</h3><p>'+
     recent.map(function(r){return esc(r.date)+": <b>"+esc(r.status)+"</b>";}).join(" &nbsp;•&nbsp; ")+'</p></div>':"")+
+  '<div class="card"><h3>📚 Homework Diary</h3>'+
+  (function(){ var hw=snap?(snap.homework||[]):homeworkForClass(state.homework,s.className).slice(0,10);
+    return hw.length?hw.map(function(h){return '<div class="notice"><b>'+esc(h.subject)+'</b> <small>'+esc(h.date)+(h.dueDate?" • Due: "+esc(h.dueDate):"")+'</small><br>'+esc(h.description)+'</div>';}).join("")
+      :'<p class="muted">No homework yet.</p>'; })()+'</div>'+
   '<div class="card"><h3>🏆 Latest Results</h3>'+
   (results.length?'<div class="tablewrap"><table style="min-width:0"><tr><th>Exam</th><th>Total</th><th>Grade</th><th>GPA</th><th>Position</th></tr>'+
     results.slice(0,6).map(function(r){return "<tr><td>"+esc(r.examName)+"</td><td>"+(r.status==="Absent"?"Absent":esc(r.total)+"/"+esc(r.fullTotal))+"</td><td><b>"+esc(r.grade)+"</b></td><td>"+Number(r.gpa||0).toFixed(2)+"</td><td>"+(r.position||"—")+"</td></tr>";}).join("")+"</table></div>"
-    :'<p class="muted">No results yet.</p>')+'</div>'+
+    :'<p class="muted">No results yet.</p>')+
+  ((snap&&snap.progressComment)?'<p><b>✍️ Teacher Comment:</b> '+esc(snap.progressComment)+'</p>':"")+
+  '<div class="btnrow"><button class="btn gold" onclick="printGuardianProgress()">📈 Progress Report Print / PDF</button></div></div>'+
   '<div class="card"><h3>💰 Fee Payment History</h3>'+
   (pays.length?'<div class="tablewrap"><table style="min-width:0"><tr><th>Month</th><th>Amount</th><th>Date</th><th>Receipt</th></tr>'+
     pays.slice(0,8).map(function(f){return "<tr><td>"+esc(f.month)+"</td><td>৳ "+Number(f.amount).toLocaleString()+"</td><td>"+esc(f.date)+"</td><td>"+esc(f.receiptNo)+"</td></tr>";}).join("")+"</table></div>"
@@ -5087,6 +5303,7 @@ function guardianViewHTML(ctx){
   '<div class="btnrow"><button class="btn red" onclick="closeGuardianView()">Logout</button></div></div></div>';
 }
 function showGuardianView(ctx){
+  lastGuardianCtx=ctx;
   $("guardianView").innerHTML=guardianViewHTML(ctx);
   $("guardianView").style.display="block";
   $("licenceGate").style.display="none";
@@ -5348,6 +5565,9 @@ function seatPlanHTML(){
   (state.exams.length?state.exams.map(function(e){
     return '<option value="'+e.id+'"'+(e.id===ui.seatExamId?" selected":"")+">"+esc(e.name)+" — "+esc(e.className)+"</option>";
   }).join(""):'<option value="">No exam yet</option>')+"</select></div>"+
+  '<div class="field"><label>Second Exam (same day — alternating seats, optional)</label><select id="seat-exam2"><option value="">— None —</option>'+
+  state.exams.filter(function(e){return e.id!==ui.seatExamId;}).map(function(e){
+    return '<option value="'+e.id+'">'+esc(e.name)+" — "+esc(e.className)+"</option>";}).join("")+"</select></div>"+
   '<div class="field"><label>Room Name</label><input id="seat-room" value="Room"></div>'+
   '<div class="field"><label>Seats Per Room</label><input id="seat-per" type="number" min="1" value="30"></div></div>'+
   '<label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="seat-shuffle" style="width:auto"> Shuffle seats (mix up the roll order)</label>'+
@@ -5362,13 +5582,18 @@ function printSeatPlan(){
   if(shuffleEl&&shuffleEl.checked){
     for(var i=list.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var tmp=list[i]; list[i]=list[j]; list[j]=tmp; }
   }
-  var rooms=distributeSeatPlan(list,val("seat-room")||"Room",Number(val("seat-per"))||30);
-  printHTML(schoolHeaderHTML()+'<div class="p-title">SEAT PLAN — '+esc(exam.name)+' ('+esc(exam.className)+')</div>'+
+  var groups=[{className:exam.className,students:list}];
+  var exam2=state.exams.find(function(e){return e.id===val("seat-exam2");});
+  if(exam2) groups.push({className:exam2.className,
+    students:classStudents(activeStudents(),exam2.className)});
+  var rooms=allocateSeats(groups,val("seat-room")||"Room",Number(val("seat-per"))||30);
+  printHTML(schoolHeaderHTML()+'<div class="p-title">SEAT PLAN — '+esc(exam.name)+' ('+esc(exam.className)+')'+
+    (exam2?' + '+esc(exam2.name)+' ('+esc(exam2.className)+') — alternating seats':"")+'</div>'+
     rooms.map(function(r){
-      return '<h3>'+esc(r.room)+' ('+r.students.length+' students)</h3>'+
-      '<table class="p-table"><tr><th>Seat</th><th>Roll</th><th>Student Name</th><th>Student ID</th></tr>'+
-      r.students.map(function(s,i){
-        return "<tr><td>"+(i+1)+"</td><td><b>"+esc(s.roll)+"</b></td><td>"+esc(s.name)+"</td><td>"+esc(s.id)+"</td></tr>";
+      return '<h3>'+esc(r.room)+' ('+r.seats.length+' students)</h3>'+
+      '<table class="p-table"><tr><th>Seat</th><th>Class</th><th>Roll</th><th>Student Name</th><th>Student ID</th></tr>'+
+      r.seats.map(function(x,i){
+        return "<tr><td>"+(i+1)+"</td><td>"+esc(x.className)+"</td><td><b>"+esc(x.student.roll)+"</b></td><td>"+esc(x.student.name)+"</td><td>"+esc(x.student.id)+"</td></tr>";
       }).join("")+"</table>";
     }).join(""));
 }
@@ -5464,6 +5689,286 @@ function installApp(){
       '<div class="btnrow"><button class="btn gold" onclick="closeModal()">Got it</button></div>');
   }
 }
+/* ================= WHATSAPP NOTICE CENTER ================= */
+function noticeSentMarks(){
+  if(demoMode) return demoSentMarks;
+  try{ return JSON.parse(localStorage.getItem(storageKey("schoolNoticeSent"))||"{}"); }catch(e){ return {}; }
+}
+function markNoticeSent(type, studentId){
+  var key=todayStr()+"|"+type+"|"+studentId;
+  if(demoMode){ demoSentMarks[key]=true; }
+  else{
+    var marks=noticeSentMarks(); marks[key]=true;
+    try{ localStorage.setItem(storageKey("schoolNoticeSent"),JSON.stringify(marks)); }catch(e){}
+  }
+  setTimeout(renderNoticeCenter,300);
+}
+function noticeRows(){
+  var type=ui.noticeType, cls=ui.noticeClass, month=todayStr().slice(0,7);
+  var list=activeStudents().filter(function(s){return cls==="All"||s.className===cls;});
+  if(type==="absent"){
+    var day=state.attendance[todayStr()]||{};
+    return list.filter(function(s){
+      return attDayKind(state.students,state.attendance,todayStr(),s.className,state.attendanceDays,state.holidays)==="Taken"
+        && day[s.id]!=="Present";
+    }).map(function(s){return {student:s,detail:todayStr(),info:"Absent — "+todayStr()};});
+  }
+  if(type==="result"){
+    var exam=state.exams.find(function(e){return e.id===ui.noticeExamId;})||state.exams[state.exams.length-1];
+    if(!exam) return [];
+    ui.noticeExamId=exam.id;
+    return state.results.filter(function(r){return r.examId===exam.id;})
+      .map(function(r){return {student:studentById(r.studentId),result:r,
+        detail:exam.name+"-এ মোট "+(r.status==="Absent"?"অনুপস্থিত":r.total+"/"+r.fullTotal)+
+          ", গ্রেড "+r.grade+", GPA "+Number(r.gpa||0).toFixed(2)+(r.position?", মেধাক্রম "+r.position:"")+".",
+        info:exam.name+" • "+(r.status==="Absent"?"Absent":r.total+"/"+r.fullTotal)+" • "+r.grade};})
+      .filter(function(x){return x.student&&(cls==="All"||x.student.className===cls);});
+  }
+  if(type==="fee"){
+    return list.map(function(s){var fd=studentFeeDue(s,month);return {student:s,fd:fd,
+        detail:month+" মাসের বেতন বকেয়া আছে ৳"+fd.due.toLocaleString(),
+        info:"Fee due ৳"+fd.due.toLocaleString()+" ("+month+")"};})
+      .filter(function(x){return x.fd.due>0;});
+  }
+  var text=val("notice-general-text")||ui.noticeText||"";
+  return list.map(function(s){return {student:s,detail:text,info:"General Notice"};});
+}
+function renderNoticeCenter(){
+  if(isTeacher()&&ui.noticeType==="fee") ui.noticeType="absent";
+  var rows=noticeRows(), marks=noticeSentMarks();
+  var types=[["absent","❌ Absent Today"],["result","🏆 Result Published"]];
+  if(!isTeacher()) types.push(["fee","💰 Fee Due"]);
+  types.push(["general","📢 General Notice"]);
+  $("page-noticecenter").innerHTML='<h2 class="page-title">📲 WhatsApp Notice Center</h2>'+
+  '<p class="sub">Tap WhatsApp beside a student — the message opens ready in WhatsApp. Nothing is sent automatically; you press Send yourself. A ✓ Sent mark is kept for today so the same notice is not sent twice.</p>'+
+  '<div class="card"><div class="grid g3">'+
+  '<div class="field"><label>Notice Type</label><select onchange="ui.noticeType=this.value;renderNoticeCenter()">'+
+    types.map(function(t){return '<option value="'+t[0]+'"'+(ui.noticeType===t[0]?" selected":"")+">"+t[1]+"</option>";}).join("")+"</select></div>"+
+  '<div class="field"><label>Class</label><select onchange="ui.noticeClass=this.value;renderNoticeCenter()">'+classOptions(ui.noticeClass,true)+"</select></div>"+
+  (ui.noticeType==="result"
+    ?'<div class="field"><label>Exam</label><select onchange="ui.noticeExamId=this.value;renderNoticeCenter()">'+
+      (state.exams.length?state.exams.map(function(e){return '<option value="'+e.id+'"'+(e.id===ui.noticeExamId?" selected":"")+">"+esc(e.name)+" — "+esc(e.className)+"</option>";}).join(""):'<option value="">No exam yet</option>')+"</select></div>"
+    :"")+
+  "</div>"+
+  (ui.noticeType==="general"
+    ?'<div class="field"><label>General Notice Message (বাংলায় লিখুন)</label><textarea id="notice-general-text" placeholder="আগামীকাল স্কুল বন্ধ থাকবে…" oninput="ui.noticeText=this.value">'+esc(ui.noticeText||"")+'</textarea>'+
+     '<div class="btnrow"><button class="btn gold" onclick="renderNoticeCenter()">Show Student List</button></div></div>'
+    :"")+
+  (ui.noticeType==="absent"&&!rows.length
+    ?'<div class="banner ok">No absent students to notify — if today is a Holiday / No Call day, nobody is absent.</div>':"")+
+  '<div class="tablewrap"><table><tr><th>Roll</th><th>Student / Class</th><th>Guardian Mobile</th><th>Details</th><th>Status</th><th>WhatsApp</th></tr>'+
+  (rows.length?rows.map(function(x){
+    var s=x.student, sent=!!marks[todayStr()+"|"+ui.noticeType+"|"+s.id];
+    var msg=noticeMessage(ui.noticeType,schoolDisplayName(),s,x.detail);
+    return "<tr><td><b>"+esc(s.roll)+"</b></td><td><b>"+esc(s.name)+"</b><br><span class='muted'>"+esc(s.className)+"</span></td>"+
+      "<td>"+esc(s.guardianPhone||"—")+"</td><td>"+esc(x.info)+"</td>"+
+      "<td>"+(sent?'<span class="badge green">✓ Sent</span>':'<span class="badge gold">Not sent</span>')+"</td>"+
+      '<td>'+(s.guardianPhone
+        ?'<a class="btn small gold" target="_blank" rel="noopener" href="'+waLink(s.guardianPhone,msg)+
+          '" onclick="markNoticeSent(\''+ui.noticeType+"','"+s.id+'\')">💬 WhatsApp</a>'
+        :'<span class="muted">No mobile</span>')+"</td></tr>";
+  }).join(""):'<tr><td colspan="6" class="muted">No students in this list.</td></tr>')+
+  "</table></div></div>";
+  translateChrome();
+}
+
+/* ================= HOMEWORK DIARY ================= */
+function renderHomework(){
+  ensureStateParts();
+  var list=homeworkForClass(state.homework,ui.hwClass)
+    .filter(function(h){return !ui.hwFilterDate||h.date===ui.hwFilterDate;});
+  $("page-homework").innerHTML='<h2 class="page-title">📚 Homework Diary</h2>'+
+  '<p class="sub">Teachers add homework by class and subject. Guardians see their own child\'s class homework in Guardian Login.</p>'+
+  '<div class="card"><h3>➕ Add Homework</h3><div class="grid g3">'+
+  '<div class="field"><label>Class *</label><select id="hw-class">'+classOptions(ui.hwClass!=="All"?ui.hwClass:state.classes[0])+"</select></div>"+
+  '<div class="field"><label>Subject *</label><input id="hw-subject" list="subjectSuggestions" placeholder="গণিত / English"></div>'+
+  '<div class="field"><label>Date</label><input id="hw-date" type="date" value="'+todayStr()+'"></div>'+
+  '<div class="field"><label>Due Date</label><input id="hw-due" type="date"></div></div>'+
+  subjectSuggestionsHTML()+
+  '<div class="field"><label>Homework Details *</label><textarea id="hw-desc" placeholder="Write the homework…"></textarea></div>'+
+  '<div class="btnrow"><button class="btn gold" onclick="addHomework()">➕ Add Homework</button></div></div>'+
+  '<div class="card"><h3>Homework List</h3><div class="grid g3">'+
+  '<div class="field"><label>Class</label><select onchange="ui.hwClass=this.value;renderHomework()">'+classOptions(ui.hwClass,true)+"</select></div>"+
+  '<div class="field"><label>Date</label><input type="date" value="'+esc(ui.hwFilterDate)+'" onchange="ui.hwFilterDate=this.value;renderHomework()"></div>'+
+  '<div class="field"><label>&nbsp;</label><button class="btn light" onclick="ui.hwFilterDate=\'\';renderHomework()">Show All Dates</button></div></div>'+
+  (list.length?list.map(function(h){
+    var mine=!isTeacher()||h.createdById===session.teacherId;
+    return '<div class="notice"><b>'+esc(h.className)+' • '+esc(h.subject)+'</b> <small>'+esc(h.date)+
+      (h.dueDate?" • Due: "+esc(h.dueDate):"")+(h.teacherName?" • "+esc(h.teacherName):"")+'</small><br>'+esc(h.description)+
+      (mine?'<div class="btnrow"><button class="btn small red" onclick="deleteHomework(\''+h.id+'\')">Delete</button></div>':"")+"</div>";
+  }).join(""):'<p class="muted">No homework found for this class/date.</p>')+"</div>";
+  translateChrome();
+}
+function addHomework(){
+  var subject=val("hw-subject"), desc=val("hw-desc");
+  if(!subject||!desc){ toast("Subject and Homework Details are required",true); return; }
+  ensureStateParts();
+  state.homework.push({id:uid("HW"),className:val("hw-class"),subject:subject,
+    date:val("hw-date")||todayStr(),dueDate:val("hw-due"),description:desc,
+    teacherName:isTeacher()?session.teacherName:"Admin",
+    createdById:isTeacher()?session.teacherId:"ADMIN",createdAt:new Date().toISOString()});
+  saveLocal(); syncFirebasePart("homework"); renderHomework();
+  toast("Homework added ✅ Guardians will see it in Guardian Login");
+}
+function deleteHomework(id){
+  var h=(state.homework||[]).find(function(x){return x.id===id;});
+  if(isTeacher()&&(!h||h.createdById!==session.teacherId)){
+    toast("You can delete only your own homework",true); return; }
+  if(!confirm("Delete this homework?")) return;
+  state.homework=state.homework.filter(function(x){return x.id!==id;});
+  saveLocal(); syncFirebasePart("homework"); renderHomework();
+}
+
+/* ================= PROGRESS REPORT CARD ================= */
+function saveProgressComment(studentId){
+  ensureStateParts();
+  state.progressComments[studentId]=val("progressComment");
+  saveLocal(); syncFirebasePart("progressComments");
+  toast("Teacher comment saved ✅ It will show on the Progress Report");
+}
+function progressReportHTML(s, results, att, feeDue, comment, school){
+  results=(results||[]).slice();
+  var sum=progressSummary(results);
+  var maxPct=Math.max(1,sum.best);
+  var bars=results.filter(function(r){return r.status!=="Absent";}).map(function(r){
+    var pct=Number(r.fullTotal)?Math.round(Number(r.total)*100/Number(r.fullTotal)):0;
+    return '<div style="display:flex;align-items:center;gap:8px;margin:5px 0;font-size:12px">'+
+      '<span style="width:44mm;text-align:right">'+esc(r.examName)+'</span>'+
+      '<span style="flex:1;background:#e6efe9;border-radius:6px;height:14px;overflow:hidden">'+
+      '<span style="display:block;height:14px;width:'+Math.round(pct*100/maxPct)+'%;background:linear-gradient(90deg,#006a4e,#c9a227)"></span></span>'+
+      '<b style="width:16mm">'+pct+'%</b></div>';
+  }).join("");
+  return '<div class="resultcard">'+
+  '<div class="p-head">'+(school.logo?'<img src="'+school.logo+'">':"")+
+    "<h1>"+esc(school.schoolName||"School Name")+"</h1>"+
+    (school.address?"<p>"+esc(school.address)+"</p>":"")+
+    "<p>"+esc(school.slogan||"শিক্ষাই জাতির মেরুদণ্ড")+"</p></div>"+
+  '<div class="p-title">📈 STUDENT PROGRESS REPORT — শিক্ষার্থীর অগ্রগতি রিপোর্ট</div>'+
+  '<div style="display:flex;gap:14px;align-items:flex-start">'+
+  (s.photo?'<img src="'+s.photo+'" style="width:28mm;height:34mm;object-fit:cover;border:1px solid #999">':"")+
+  '<table class="p-table" style="flex:1"><tr><th style="width:36mm">Student Name</th><td><b>'+esc(s.name)+'</b></td>'+
+  '<th style="width:32mm">Student ID</th><td>'+esc(s.id)+'</td></tr>'+
+  '<tr><th>Class / Roll</th><td>'+esc(s.className)+(s.section?" ("+esc(s.section)+")":"")+' / Roll '+esc(s.roll)+'</td>'+
+  '<th>Guardian</th><td>'+esc(s.guardianName||"")+'</td></tr>'+
+  '<tr><th>Attendance</th><td><b>'+(att?att.pct:0)+'%</b> ('+(att?att.present:0)+' present / '+(att?att.absent:0)+' absent, this month)</td>'+
+  '<th>Fee Due (this month)</th><td><b>৳ '+Number(feeDue||0).toLocaleString()+'</b></td></tr>'+
+  '<tr><th>Exams</th><td>'+sum.exams+'</td><th>Average / Best</th><td><b>'+sum.averagePct+'% / '+sum.best+'%</b></td></tr>'+
+  "</table></div>"+
+  (bars?'<h3 style="margin:14px 0 4px">Exam-wise Progress Graph</h3>'+bars:"")+
+  '<h3 style="margin:14px 0 6px">All Exam Results</h3>'+
+  (results.length?results.map(function(r){
+    return '<table class="p-table" style="margin-bottom:8px"><tr><th colspan="4">'+esc(r.examName)+
+      ' — Total: <b>'+(r.status==="Absent"?"Absent":esc(r.total)+"/"+esc(r.fullTotal))+'</b> • GPA '+Number(r.gpa||0).toFixed(2)+
+      ' • Grade <b>'+esc(r.grade)+'</b>'+(r.position?' • Position <b>'+esc(r.position)+'</b>':"")+' • '+esc(r.status)+'</th></tr>'+
+      ((r.subjects||[]).length
+        ?'<tr><th>Subject</th><th>Full Marks</th><th>Mark</th><th>Grade</th></tr>'+
+          r.subjects.map(function(x){return "<tr><td>"+esc(x.subject)+"</td><td>"+esc(x.full)+"</td><td><b>"+esc(x.mark)+"</b></td><td>"+esc(x.grade||"")+"</td></tr>";}).join("")
+        :"")+"</table>";
+  }).join(""):'<p>No exam results yet.</p>')+
+  '<div style="border:1px solid #999;border-radius:3mm;padding:4mm;margin-top:10px"><b>✍️ Teacher Comment:</b><br>'+
+  esc(comment||"—")+"</div>"+
+  '<div class="sigrow"><div>Class Teacher</div><div>Head Teacher</div></div></div>';
+}
+function printProgressReport(studentId){
+  var s=studentById(studentId); if(!s) return;
+  var month=todayStr().slice(0,7);
+  printHTML(progressReportHTML(s,
+    state.results.filter(function(r){return r.studentId===s.id;}),
+    studentMonthStats(s,month), studentFeeDue(s,month).due,
+    (state.progressComments||{})[s.id]||"", state.settings));
+}
+function printGuardianProgress(){
+  var ctx=lastGuardianCtx; if(!ctx) return;
+  var snap=ctx.snapshot;
+  if(snap){
+    printHTML(progressReportHTML(snap,(snap.results||[]).slice().reverse(),
+      {pct:snap.attendancePct||0,present:snap.attendancePresent||0,absent:snap.attendanceAbsent||0},
+      snap.feeDue||0,snap.progressComment||"",
+      {schoolName:ctx.schoolName||snap.schoolName,address:"",slogan:"শিক্ষাই জাতির মেরুদণ্ড",logo:""}));
+  }else if(ctx.student){
+    printProgressReport(ctx.student.id);
+  }
+}
+
+/* ================= DEMO SCHOOL ================= */
+function buildDemoState(){
+  var st=freshState(), today=todayStr(), month=today.slice(0,7), year=String(new Date().getFullYear());
+  st.settings={schoolName:"আদর্শ মডেল স্কুল (Demo)",slogan:"শিক্ষাই জাতির মেরুদণ্ড",
+    address:"Demo Road, Dhaka, Bangladesh",phone:"01XXXXXXXXX",email:"",startTime:"08:00 AM",
+    academicYear:year,logo:"",adminPinHash:"",schoolCode:"DEMO",customSubjects:[],
+    feeByClass:{"Class 5":800,"Class 6":1000,"Class 10":1500}};
+  var names=[["আরিফ হোসেন","Class 6",1],["ফাতিমা আক্তার","Class 6",2],["তানভীর আহমেদ","Class 6",3],
+    ["নুসরাত জাহান","Class 6",4],["রাহুল দাস","Class 5",1],["সুমাইয়া ইসলাম","Class 5",2],
+    ["ইমরান খান","Class 5",3],["মারিয়া আক্তার","Class 5",4],["সাকিব হাসান","Class 10",1],
+    ["তাসনিম রহমান","Class 10",2],["হাসান মাহমুদ","Class 10",3],["আয়েশা সিদ্দিকা","Class 10",4]];
+  st.students=names.map(function(n,i){
+    return {id:"STU-"+year+"-"+String(i+1).padStart(4,"0")+"-DEMO",name:n[0],className:n[1],
+      section:"A",roll:n[2],status:"Active",guardianName:"অভিভাবক "+n[0].split(" ")[0],
+      guardianPhone:"017000000"+String(10+i),dob:"2012-01-01",blood:"B+",address:"Dhaka",
+      admissionDate:year+"-01-05",photo:"",idPrinted:true};
+  });
+  st.teachers=[
+    {id:"TCH-DEMO-1",name:"মোঃ আব্দুল করিম",subject:"গণিত",phone:"01700000101",designation:"Assistant Teacher",qualification:"B.Sc, M.Sc",blood:"O+",photo:""},
+    {id:"TCH-DEMO-2",name:"শারমিন আক্তার",subject:"English",phone:"01700000102",designation:"Assistant Teacher",qualification:"B.A (Hons)",blood:"A+",photo:""},
+    {id:"TCH-DEMO-3",name:"রফিকুল ইসলাম",subject:"বাংলা",phone:"01700000103",designation:"Senior Teacher",qualification:"M.A",blood:"B+",photo:""},
+    {id:"TCH-DEMO-4",name:"নাজমা বেগম",subject:"বিজ্ঞান",phone:"01700000104",designation:"Assistant Teacher",qualification:"B.Sc",blood:"AB+",photo:""}];
+  st.routine=[
+    {id:"RT-D1",className:"Class 6",day:"Sunday",period:1,time:"08:00-08:45",subject:"গণিত",teacher:"মোঃ আব্দুল করিম",teacherId:"TCH-DEMO-1"},
+    {id:"RT-D2",className:"Class 6",day:"Sunday",period:2,time:"08:45-09:30",subject:"English",teacher:"শারমিন আক্তার",teacherId:"TCH-DEMO-2"},
+    {id:"RT-D3",className:"Class 6",day:"Sunday",period:3,time:"09:30-10:15",subject:"বাংলা",teacher:"রফিকুল ইসলাম",teacherId:"TCH-DEMO-3"}];
+  st.attendance={}; st.attendance[today]={}; st.attendanceMeta={}; st.attendanceMeta[today]={};
+  st.students.forEach(function(s,i){
+    if(i%5!==4){ st.attendance[today][s.id]="Present";
+      st.attendanceMeta[today][s.id]={status:"Present",time:"08:05",markedBy:"Demo Teacher",markedByTeacherId:"TCH-DEMO-1",note:""}; }
+  });
+  st.attendanceDays={}; st.attendanceDays[today]={all:{status:"Taken",reason:""}};
+  var subjects=[{name:"বাংলা",full:100,teacherId:"TCH-DEMO-3",examDate:today,startTime:"10:00",endTime:"13:00",room:"Room 1"},
+    {name:"English",full:100,teacherId:"TCH-DEMO-2",examDate:today,startTime:"10:00",endTime:"13:00",room:"Room 1"},
+    {name:"গণিত",full:100,teacherId:"TCH-DEMO-1",examDate:today,startTime:"10:00",endTime:"13:00",room:"Room 2"}];
+  st.exams=[{id:"EXM-DEMO-1",name:"প্রথম সাময়িক পরীক্ষা",examType:"প্রথম সাময়িক পরীক্ষা",isFinal:false,
+    className:"Class 6",date:today,subjects:subjects,subjectTeachers:{},subjectResults:{}}];
+  st.results=st.students.filter(function(s){return s.className==="Class 6";}).map(function(s,i){
+    var marks=[78+i*4,72+i*5,84-i*3], c=computeResult(subjects,marks);
+    return {id:"RES-DEMO-"+i,examId:"EXM-DEMO-1",examName:"প্রথম সাময়িক পরীক্ষা",className:"Class 6",
+      studentId:s.id,studentName:s.name,roll:s.roll,subjects:c.rows,total:c.total,fullTotal:c.fullTotal,
+      percentage:c.percentage,gpa:c.gpa,grade:c.grade,status:c.status,position:i+1};
+  });
+  st.fees=st.students.slice(0,8).map(function(s,i){
+    return {id:"FEE-DEMO-"+i,studentId:s.id,studentName:s.name,className:s.className,roll:s.roll,
+      month:month,amount:st.settings.feeByClass[s.className]||500,date:today,method:"Cash",
+      receiptNo:"RCP-DEMO-"+(100+i)};
+  });
+  st.notices=[{id:"NT-DEMO",title:"ডেমো নোটিশ",body:"এটি একটি নমুনা নোটিশ। Demo Mode-এ কোনো তথ্য সেভ হয় না।",date:today}];
+  st.homework=[{id:"HW-DEMO-1",className:"Class 6",subject:"গণিত",date:today,dueDate:today,
+    description:"অধ্যায় ৩-এর ১–১০ নম্বর অঙ্ক বাড়ির কাজ হিসেবে করে আনবে।",
+    teacherName:"মোঃ আব্দুল করিম",createdById:"TCH-DEMO-1",createdAt:new Date().toISOString()},
+    {id:"HW-DEMO-2",className:"Class 6",subject:"English",date:today,dueDate:today,
+    description:"Write a paragraph on 'My School' in 10 lines.",
+    teacherName:"শারমিন আক্তার",createdById:"TCH-DEMO-2",createdAt:new Date().toISOString()}];
+  st.progressComments={}; st.progressComments[st.students[0].id]="খুব ভালো অগ্রগতি। গণিতে আরো অনুশীলন করলে আরো ভালো হবে।";
+  st.holidays=[{id:"HOL-DEMO",date:today,title:"Demo Event",type:"Event"}];
+  return st;
+}
+function enterDemo(){
+  if(demoMode) return;
+  demoSaved={state:state,licence:licence,session:session,config:config,pullDone:pullDone};
+  demoMode=true; demoSentMarks={};
+  licence=null; session={role:"admin",teacherId:"",teacherName:"",schoolCode:"DEMO"};
+  state=buildDemoState(); ensureStateParts();
+  ui.page="dashboard"; ui.pinUnlocked=true; ui.attClass="Class 6"; ui.noticeType="absent"; ui.noticeClass="All";
+  hideGate(); renderAll(); goPage("dashboard");
+  toast("👀 Demo Mode — sample data. Changes will not be saved.");
+}
+function exitDemo(){
+  if(!demoMode) return;
+  demoMode=false;
+  if(demoSaved){ state=demoSaved.state; licence=demoSaved.licence;
+    session=demoSaved.session; config=demoSaved.config; pullDone=demoSaved.pullDone; demoSaved=null; }
+  ui.pinUnlocked=false; ui.page="dashboard";
+  closeModal(); showGate("");
+  toast("Demo Mode closed — please log in with your licence key.");
+}
+
 /* ================= LICENCE GATE (SFBD style) ================= */
 function loadLicence(){
   try{
@@ -5494,6 +5999,7 @@ function lockLicence(msg){
   showGate(msg);
 }
 function logoutLicence(){
+  if(demoMode){ exitDemo(); return; }
   if(isTeacher()){
     if(!confirm("Log out as Teacher?")) return;
     try{localStorage.removeItem("schoolTeacherSession");}catch(e){}
