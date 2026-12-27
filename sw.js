@@ -1,7 +1,7 @@
-/* School Management System — service worker v4
+/* School Management System — service worker v5
    Page NETWORK-FIRST: notun update sathe sathe, purono cache design na. App shell + CDN library cache kore speed barano hobe.
    Apps Script / Firebase API response KOKHONO cache hobe na. */
-var CACHE = "school-app-v4";
+var CACHE = "school-app-v5";
 var SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 var CDN_HOSTS = [
   "cdnjs.cloudflare.com",
