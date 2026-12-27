@@ -1,7 +1,7 @@
-/* School Management System — service worker
-   App shell + CDN library cache kore speed barano hobe.
+/* School Management System — service worker v4
+   Page NETWORK-FIRST: notun update sathe sathe, purono cache design na. App shell + CDN library cache kore speed barano hobe.
    Apps Script / Firebase API response KOKHONO cache hobe na. */
-var CACHE = "school-app-v3";
+var CACHE = "school-app-v4";
 var SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 var CDN_HOSTS = [
   "cdnjs.cloudflare.com",
@@ -42,6 +42,19 @@ function staleWhileRevalidate(e, cacheKey) {
   });
 }
 
+function networkFirst(e, cacheKey) {
+  return caches.open(CACHE).then(function (c) {
+    return fetch(e.request).then(function (r) {
+      if (r && r.ok) c.put(cacheKey || e.request, r.clone());
+      return r;
+    }).catch(function () {
+      return c.match(cacheKey || e.request).then(function (cached) {
+        return cached || c.match("./index.html");
+      });
+    });
+  });
+}
+
 self.addEventListener("fetch", function (e) {
   var url = new URL(e.request.url);
   if (e.request.method !== "GET" ||
@@ -51,8 +64,10 @@ self.addEventListener("fetch", function (e) {
       url.hostname.indexOf("firebasedatabase.app") !== -1) {
     return;
   }
-  if (e.request.mode === "navigate") {
-    e.respondWith(staleWhileRevalidate(e, "./index.html"));
+  if (e.request.mode === "navigate" ||
+      url.pathname.slice(-10) === "index.html" ||
+      url.pathname.slice(-1) === "/") {
+    e.respondWith(networkFirst(e, "./index.html"));
     return;
   }
   if (url.origin === self.location.origin) {
