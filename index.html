@@ -752,12 +752,12 @@ body.dark .modeSelect{background:#f3d97a;color:#173b2c}
  .id-foot .dot{color:#f42a41}
  .id-foot .gold{color:#f3d97a;letter-spacing:.4px}
  /* back */
- .id-back-body{flex:1;display:flex;gap:2.4mm;padding:1.1mm 2.4mm .6mm;min-height:0;overflow:hidden}
+ .id-back-body{flex:1;display:flex;gap:2.4mm;padding:1mm 2.3mm .5mm;min-height:0;overflow:hidden}
  .id-back-left{flex:1;min-width:0;overflow:hidden}
  .id-return{font-size:6.8pt;line-height:1.24;color:#2b3a33;overflow:hidden;word-break:break-word}
  .id-return .ret-school{font-weight:800;color:#043d2c;font-size:7.4pt}
  .id-return .ret-line{display:block}
- .id-rules{margin:1mm 0 0;padding-left:3.4mm;font-size:6.4pt;line-height:1.32;color:#2b3a33;text-align:left}
+ .id-rules{margin:1.1mm 0 0;padding-left:3.4mm;font-size:6.2pt;line-height:1.28;color:#2b3a33;text-align:left}
  .id-rules li{margin-bottom:.15mm}
  .id-back-right{flex:0 0 24mm;text-align:center;overflow:hidden}
  .id-back-right .id-qrbox img,.id-back-right .id-qrbox canvas{width:13mm!important;height:13mm!important}
@@ -805,14 +805,52 @@ body.dark .modeSelect{background:#f3d97a;color:#173b2c}
  .v-qr .id-qrbox img,.v-qr .id-qrbox canvas{width:11mm!important;height:11mm!important}
  .v-qr .id-qrcap{margin-top:.4mm;font-size:5.4pt}
  .v-back-body{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;
-   padding:1.4mm 3mm .8mm;min-height:0;overflow:hidden}
+   padding:1.3mm 2.7mm .7mm;min-height:0;overflow:hidden}
  .v-back-body .id-return{font-size:6.8pt;line-height:1.25}
- .v-back-body .id-rules{text-align:left;font-size:6.6pt;line-height:1.32;margin-top:1.2mm;width:100%}
- .v-back-qr{text-align:center;margin-top:1.2mm;margin-bottom:1mm;overflow:hidden;flex:0 0 auto}
+ .v-back-body .id-rules{text-align:left;font-size:6.3pt;line-height:1.3;margin-top:1.2mm;width:100%}
+ .v-back-qr{text-align:center;margin-top:1mm;margin-bottom:.6mm;overflow:hidden;flex:0 0 auto}
  .v-back-qr .id-qrbox{padding:.5mm}
- .v-back-qr .id-qrbox img,.v-back-qr .id-qrbox canvas{width:11mm!important;height:11mm!important}
+ .v-back-qr .id-qrbox img,.v-back-qr .id-qrbox canvas{width:9.2mm!important;height:9.2mm!important}
  .v-back-qr .id-qrcap{margin-top:.4mm;font-size:5.4pt}
  .v-sig{margin-top:auto;border-top:.3mm solid #333;padding-top:.7mm;font-size:6.4pt;font-weight:700;color:#064e39;width:32mm}
+ /* back beautify: halka sobuj box/table, overlap na */
+ .v-back-body>*{flex:0 0 auto;width:100%}
+ .v-back-body .v-sig{width:32mm}
+ .bb-box{width:100%;border:.3mm solid #cfe3d8;border-radius:1.8mm;overflow:hidden;background:#fff;text-align:left}
+ .bb-box+.bb-box{margin-top:1.2mm}
+ .bb-title{font-size:5.4pt;font-weight:800;letter-spacing:.8px;color:#0f6b4f;text-transform:uppercase;
+   background:#e2f0e7;padding:.55mm 1.8mm;border-bottom:.22mm solid #cfe3d8;text-align:center;line-height:1.2}
+ .bb-body{padding:.8mm 1.6mm .9mm;text-align:center;background:#fbfefc}
+ .bb-school{font-weight:800;color:#043d2c;white-space:nowrap;overflow:hidden;line-height:1.2}
+ .bb-line{white-space:nowrap;overflow:hidden;line-height:1.28;color:#2b3a33;margin-top:.2mm}
+ .bb-row{display:grid;grid-template-columns:16.5mm 1fr;column-gap:1.6mm;align-items:center;
+   padding:.38mm 1.7mm;border-bottom:.22mm solid #dcebe2;background:#fff;text-align:left}
+ .bb-row:nth-child(odd){background:#eef7f2}
+ .bb-row:last-child{border-bottom:0}
+ .bb-label{font-size:5.3pt;font-weight:700;letter-spacing:.6px;color:#52705f;text-transform:uppercase;line-height:1.2}
+ .bb-val{font-weight:700;color:#17231e;white-space:nowrap;overflow:hidden;line-height:1.25;min-width:0}
+ .bb-val.mobile{color:#064e39;letter-spacing:.3px}
+ .id-back-body{flex-direction:column}
+ .id-back-main{flex:1;display:flex;gap:2.4mm;min-height:0;width:100%}
+ .id-rules-row{display:flex;gap:2.5mm;justify-content:space-between;align-items:center;
+   list-style:none;margin:1.1mm 0 0;padding:1mm .4mm 0;border-top:.22mm dashed #b9cec2;width:100%}
+ .id-rules-row li{white-space:nowrap;margin:0}
+ .id-rules-row li:before{content:"• ";color:#0f6b4f;font-weight:800}
+ .idcard.vertical.back .v-head{padding:.9mm 1.8mm}
+ .idcard.vertical.back .v-logo,.idcard.vertical.back .v-logo-ph{width:6.4mm;height:6.4mm;flex-basis:6.4mm}
+ .idcard.back:not(.vertical) .id-head{min-height:11mm;padding:.8mm 2.2mm}
+ .idcard.back:not(.vertical) .id-logo,.idcard.back:not(.vertical) .id-logo-ph{width:7mm;height:7mm;flex-basis:7mm}
+ .idcard.back .bb-title{padding:.45mm 1.8mm}
+ .idcard.back .bb-body{padding:.6mm 1.6mm .7mm}
+ .idcard.back .bb-row{padding:.3mm 1.7mm}
+ .idcard.back .id-rules-row{margin-top:.8mm;padding-top:.7mm}
+ .idcard.back .id-sig{margin-top:1.4mm}
+ .idcard.back:not(.vertical) .id-head{min-height:9.6mm;padding:.6mm 2.2mm}
+ .idcard.back:not(.vertical) .id-back-body{padding-top:.7mm}
+ .idcard.back:not(.vertical) .bb-box+.bb-box{margin-top:.9mm}
+ .idcard.back:not(.vertical) .bb-title{padding:.35mm 1.8mm}
+ .idcard.back:not(.vertical) .bb-body{padding:.5mm 1.6mm .55mm}
+ .idcard.back:not(.vertical) .bb-row{padding:.22mm 1.7mm}
  /* ===== TEACHER PREMIUM ID CARD ===== */
  .idcard.teacher{border:.7mm solid #c9a227;box-shadow:inset 0 0 0 .35mm #f3d97a}
  .idcard.teacher .id-head,.idcard.teacher .v-head{background:linear-gradient(120deg,#043d2c,#064e39 45%,#8a6d14 130%)}
@@ -2917,6 +2955,33 @@ function idReturnHTML(widthMm){
   if(cp) h+='<span class="ret-line">'+esc(cp)+'</span>';
   return h+'</div>';
 }
+/* Back beautify: return address box + contact table (halka sobuj) */
+function bbRow(label, val, chars, extra){
+  return '<div class="bb-row"><span class="bb-label">'+label+'</span>'+
+    '<span class="bb-val'+(extra?" "+extra:"")+'" style="font-size:'+
+    fitFontPt(val,7.3,5.1,chars||24)+'pt">'+esc(val)+'</span></div>';
+}
+function idContactBoxHTML(title, rowsHTML){
+  return '<div class="bb-box"><div class="bb-title">'+esc(title)+'</div>'+rowsHTML+'</div>';
+}
+function idReturnBoxHTML(widthMm, compact){
+  var set=state.settings, w=widthMm||54;
+  var nm=set.schoolName||"School";
+  var h='<div class="bb-box"><div class="bb-title">If found, please return to</div><div class="bb-body">'+
+    '<div class="bb-school" style="font-size:'+fitPtForWidth(nm,w-4,7.6,4.8)+'pt">'+esc(nm)+'</div>';
+  if(set.address) h+='<div class="bb-line" style="font-size:'+
+    fitPtForWidth(prettyAddr(set.address),w-4,6.7,4.6)+'pt">'+esc(prettyAddr(set.address))+'</div>';
+  if(compact && set.phone && set.email){
+    var cp=set.phone+"  •  "+set.email;
+    h+='<div class="bb-line" style="font-size:'+fitPtForWidth(cp,w-4,6.5,4.4)+'pt">'+esc(cp)+'</div>';
+  }else{
+    if(set.phone) h+='<div class="bb-line" style="font-size:'+
+      fitPtForWidth(set.phone,w-4,6.7,4.8)+'pt">'+esc(set.phone)+'</div>';
+    if(set.email) h+='<div class="bb-line" style="font-size:'+
+      fitPtForWidth(set.email,w-4,6.5,4.4)+'pt">'+esc(set.email)+'</div>';
+  }
+  return h+'</div></div>';
+}
 /* ID photo: toggle OFF hole photo-r jaygay 🌙 + naam-er prothom okkhor design */
 function idPhotoHTML(person, imgCls, phCls, cap){
   if(person.photo && idPhotoShown())
@@ -2974,18 +3039,13 @@ function idCardFrontHTML(s, qrKey){
 function idCardBackHTML(s, qrKey){
   var set=state.settings;
   return '<div class="idcard back">'+idHeadHTML(true)+
-    '<div class="id-back-body">'+
+    '<div class="id-back-body"><div class="id-back-main">'+
     '<div class="id-back-left">'+
-      '<div class="id-label">If found, please return to</div>'+
-      idReturnHTML()+
-      '<div class="id-label" style="margin-top:1.2mm">Guardian Contact</div>'+
-      '<div class="id-return" style="white-space:nowrap;font-size:'+fitFontPt(s.guardianName+" — "+s.guardianPhone,7,5.4,30)+'pt">'+esc(s.guardianName)+' — <b>'+esc(s.guardianPhone)+'</b></div>'+
-      (s.blood?'<div class="id-return" style="margin-top:1mm">Blood Group: <b>'+esc(s.blood)+'</b></div>':"")+
-      '<ul class="id-rules">'+
-        '<li>কার্ডটি সবসময় সঙ্গে রাখুন।</li>'+
-        '<li>হারিয়ে গেলে অফিসে জানান।</li>'+
-        '<li>অন্যের কার্ড ব্যবহার নিষিদ্ধ।</li>'+
-      '</ul>'+
+      idReturnBoxHTML(54,true)+
+      idContactBoxHTML("Guardian Contact",
+        bbRow("Guardian",s.guardianName,20)+
+        bbRow("Mobile",s.guardianPhone,20,"mobile")+
+        (s.blood?bbRow("Blood",s.blood,20):""))+
     '</div>'+
     '<div class="id-back-right">'+
       '<span class="id-qrbox" data-qr="'+qrKey+'"></span>'+
@@ -2994,7 +3054,13 @@ function idCardBackHTML(s, qrKey){
         var t=cs.className+(cs.shakha?" ("+cs.shakha+")":"")+" • Roll "+s.roll;
         return '<div style="white-space:nowrap;overflow:hidden;font-weight:700;margin-top:.6mm;font-size:'+fitFontPt(t,6.8,5.2,20)+'pt">'+esc(t)+'</div>';})()+
       '<div class="id-sig">'+headTitle()+'</div>'+
-    '</div></div>'+idFootHTML()+'</div>';
+    '</div></div>'+
+    '<ul class="id-rules id-rules-row">'+
+        '<li>কার্ডটি সবসময় সঙ্গে রাখুন।</li>'+
+        '<li>হারিয়ে গেলে অফিসে জানান।</li>'+
+        '<li>অন্যের কার্ড ব্যবহার নিষিদ্ধ।</li>'+
+      '</ul>'+
+    '</div>'+idFootHTML()+'</div>';
 }
 /* ===== Vertical (lomba) ID card: FRONT + BACK, 54mm x 86mm ===== */
 function vHeadHTML(back, role){
@@ -3038,22 +3104,19 @@ function idCardBackVerticalHTML(s, qrKey){
   var t=cs.className+(cs.shakha?" ("+cs.shakha+")":"")+" • Roll "+s.roll;
   return '<div class="idcard vertical back">'+vHeadHTML(true)+
     '<div class="v-back-body">'+
-      '<div class="id-label">If found, please return to</div>'+
-      '<div style="margin-top:1mm">'+idReturnHTML(46)+'</div>'+
-      '<div class="id-label" style="margin-top:1.6mm">Guardian Contact</div>'+
-      '<div class="id-return" style="white-space:nowrap;overflow:hidden;max-width:47mm;font-size:'+
-        fitFontPt(s.guardianName+" — "+s.guardianPhone,7.4,5.4,26)+'pt">'+
-        esc(s.guardianName)+' — <b>'+esc(s.guardianPhone)+'</b></div>'+
-      (s.blood?'<div class="id-return" style="margin-top:.9mm">Blood Group: <b>'+esc(s.blood)+'</b></div>':"")+
+      idReturnBoxHTML(48.6)+
+      idContactBoxHTML("Guardian Contact",
+        bbRow("Guardian",s.guardianName,17)+
+        bbRow("Mobile",s.guardianPhone,17,"mobile")+
+        (s.blood?bbRow("Blood",s.blood,17):""))+
       '<ul class="id-rules">'+
         '<li>কার্ডটি সবসময় সঙ্গে রাখুন।</li>'+
         '<li>হারিয়ে গেলে অফিসে জানান।</li>'+
         '<li>অন্যের কার্ড ব্যবহার নিষিদ্ধ।</li>'+
       '</ul>'+
       '<div class="v-back-qr"><span class="id-qrbox" data-qr="'+qrKey+'"></span>'+
-        '<div class="id-qrcap">'+esc(s.id)+'</div>'+
-        '<div style="white-space:nowrap;overflow:hidden;max-width:47mm;font-weight:700;margin-top:.6mm;font-size:'+
-          fitFontPt(t,7,5.2,22)+'pt">'+esc(t)+'</div></div>'+
+        '<div style="white-space:nowrap;overflow:hidden;max-width:47mm;font-weight:700;margin-top:.5mm;font-size:'+
+          fitFontPt(s.id+" • "+t,6.6,4.9,30)+'pt">'+esc(s.id)+' • '+esc(t)+'</div></div>'+
       '<div class="v-sig">'+headTitle()+'</div>'+
     '</div>'+idFootHTML()+'</div>';
 }
@@ -3163,31 +3226,34 @@ function teacherFrontHTML(t, qrKey){
 function teacherBackHTML(t, qrKey){
   var set=state.settings;
   var rules='<ul class="id-rules"><li>কার্ডটি সবসময় সঙ্গে রাখুন।</li><li>হারিয়ে গেলে অফিসে জানান।</li><li>অন্যের কার্ড ব্যবহার নিষিদ্ধ।</li></ul>';
+  var rulesRow='<ul class="id-rules id-rules-row"><li>কার্ডটি সবসময় সঙ্গে রাখুন।</li><li>হারিয়ে গেলে অফিসে জানান।</li><li>অন্যের কার্ড ব্যবহার নিষিদ্ধ।</li></ul>';
   if(idCardStyle()==="vertical"){
     return '<div class="idcard vertical teacher back">'+vHeadHTML(true,"TEACHER")+
     '<div class="v-back-body">'+
-      '<div class="id-label">If found, please return to</div>'+
-      '<div style="margin-top:1mm">'+idReturnHTML(46)+'</div>'+
-      '<div class="id-label" style="margin-top:1.6mm">'+teacherWord()+' Contact</div>'+
-      '<div class="id-return" style="white-space:nowrap;overflow:hidden;max-width:47mm;font-size:'+fitFontPt(t.name+" — "+(t.phone||""),7.4,5.4,26)+'pt">'+esc(t.name)+(t.phone?' — <b>'+esc(t.phone)+'</b>':"")+'</div>'+
-      (t.qualification?'<div class="id-return" style="margin-top:1.2mm">Qualification: <b>'+esc(t.qualification)+'</b></div>':"")+
-      (t.blood?'<div class="id-return" style="margin-top:.7mm">Blood Group: <b>'+esc(t.blood)+'</b></div>':"")+rules+
+      idReturnBoxHTML(48.6)+
+      idContactBoxHTML(teacherWord()+" Contact",
+        bbRow(teacherWord(),t.name,17)+
+        (t.phone?bbRow("Mobile",t.phone,17,"mobile"):"")+
+        (t.qualification&&t.blood?bbRow("Qualification",t.qualification+" • Blood "+t.blood,17)
+          :(t.qualification?bbRow("Qualification",t.qualification,17):"")+
+           (t.blood?bbRow("Blood",t.blood,17):"")))+rules+
       '<div class="v-back-qr"><span class="id-qrbox" data-qr="'+qrKey+'"></span><div class="id-qrcap">'+esc(teacherDisplayId(t))+'</div></div>'+
       '<div class="v-sig">'+headTitle()+'</div>'+
     '</div>'+idFootHTML("TEACHER")+'</div>';
   }
   return '<div class="idcard teacher back">'+idHeadHTML(true,"TEACHER")+
-    '<div class="id-back-body"><div class="id-back-left">'+
-      '<div class="id-label">If found, please return to</div>'+
-      idReturnHTML()+
-      '<div class="id-label" style="margin-top:1.2mm">'+teacherWord()+' Contact</div>'+
-      '<div class="id-return" style="white-space:nowrap;overflow:hidden;font-size:'+fitFontPt(t.name+" — "+(t.phone||""),7,5.4,30)+'pt">'+esc(t.name)+(t.phone?' — <b>'+esc(t.phone)+'</b>':"")+'</div>'+
-      (t.qualification?'<div class="id-return" style="margin-top:.8mm">Qualification: <b>'+esc(t.qualification)+'</b></div>':"")+
-      (t.blood?'<div class="id-return" style="margin-top:.8mm">Blood Group: <b>'+esc(t.blood)+'</b></div>':"")+rules+
+    '<div class="id-back-body"><div class="id-back-main"><div class="id-back-left">'+
+      idReturnBoxHTML(54,true)+
+      idContactBoxHTML(teacherWord()+" Contact",
+        bbRow(teacherWord(),t.name,20)+
+        (t.phone?bbRow("Mobile",t.phone,20,"mobile"):"")+
+        (t.qualification&&t.blood?bbRow("Qualification",t.qualification+" • Blood "+t.blood,20)
+          :(t.qualification?bbRow("Qualification",t.qualification,20):"")+
+           (t.blood?bbRow("Blood",t.blood,20):"")))+
     '</div><div class="id-back-right">'+
       '<span class="id-qrbox" data-qr="'+qrKey+'"></span><div class="id-qrcap">'+esc(teacherDisplayId(t))+'</div>'+
       '<div class="id-sig">'+headTitle()+'</div>'+
-    '</div></div>'+idFootHTML("TEACHER")+'</div>';
+    '</div></div>'+rulesRow+'</div>'+idFootHTML("TEACHER")+'</div>';
 }
 function printTeacherIdSingle(id){
   var t=state.teachers.find(function(x){return x.id===id;});
@@ -6203,7 +6269,7 @@ window.addEventListener("appinstalled",function(){ deferredInstall=null; toast("
 window.addEventListener("online",function(){ flushPendingSheet(); });
 if("serviceWorker" in navigator){
   window.addEventListener("load",function(){
-    navigator.serviceWorker.register("sw.js?v=4").then(function(r){ if(r) r.update(); }).catch(function(){});
+    navigator.serviceWorker.register("sw.js?v=5").then(function(r){ if(r) r.update(); }).catch(function(){});
   });
 }
 function installApp(){
