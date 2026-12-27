@@ -539,6 +539,155 @@ body.dark .modeSelect{background:#f3d97a;color:#173b2c}
  #topbar .t span{display:none}
 }
 
+
+/* ===== MOBILE-FIRST APP LOOK (<=768px) — desktop/print untouched ===== */
+.m-only{display:none}
+.att-sticky{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+ padding:16px;margin-bottom:16px;box-shadow:0 1px 4px rgba(11,61,46,.06)}
+.att-sticky h3{margin:0 0 12px;color:var(--green);font-size:17px}
+.att-stats{margin-top:12px}
+.scanbtn{padding:14px 26px;font-size:17px}
+.qa-grid{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+@media(max-width:768px){
+ html{-webkit-text-size-adjust:100%}
+ #sidebar{display:none!important}#deskHeader{display:none!important}
+ body{font-size:15px}
+ #main{margin-left:0;padding:10px 10px calc(92px + env(safe-area-inset-bottom));max-width:none}
+ .m-only{display:block}.d-only{display:none!important}
+ .card{padding:13px;border-radius:16px;margin-bottom:12px}
+ h2.page-title{font-size:20px;margin:0 0 2px}
+ .sub{font-size:13px;margin-bottom:10px}
+ input,select,textarea{font-size:16px!important;padding:12px;min-height:50px;border-radius:12px}
+ label{font-size:13px}
+ .btn{min-height:50px;padding:12px 16px;font-size:15.5px;border-radius:13px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px}
+ .btn.small{min-height:44px;padding:9px 13px;font-size:14px}
+ .btnrow{gap:8px}
+ .grid.g2,.grid.g3,.grid.g4{grid-template-columns:repeat(2,1fr);gap:9px}
+ .field{margin-bottom:10px}
+ .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
+ .tablewrap th:first-child,.tablewrap td:first-child{position:sticky;left:0;background:var(--card);z-index:2}
+ .tablewrap th:first-child{background:#eef4f0}
+ body.dark .tablewrap th:first-child{background:#0e5a42}
+ .modal{padding:10px 8px}.modal .box{padding:16px 14px;border-radius:18px;max-height:92dvh;overflow-y:auto}
+ #toast{bottom:calc(88px + env(safe-area-inset-bottom));width:max-content;max-width:92vw}
+
+ /* compact mobile header: logo + 1-line name + icon buttons, nothing cut */
+ #topbar{display:flex;gap:7px;padding:7px 9px;position:sticky;top:0;z-index:55}
+ #topbar img{width:36px;height:36px;flex:0 0 36px}
+ #topbar .t{min-width:0;flex:1}
+ #topbar .t b{white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:1.15}
+ #topbar .t span{display:none}
+ #topLicBadge{display:none!important}
+ #topbar .installbtn{display:none}
+ #topbar .iconbtn{min-width:44px;min-height:44px;padding:6px 8px;font-size:13px!important;border-radius:12px;flex:0 0 auto}
+
+ /* bottom navigation: app-like, safe area */
+ #bottomnav{display:block;padding:5px 6px calc(5px + env(safe-area-inset-bottom));
+  border-radius:18px 18px 0 0}
+ #bottomnav button{min-height:56px;font-size:12px;border-radius:14px;padding:5px 2px}
+ #bottomnav button .ic{font-size:22px;line-height:1.1}
+ #bottomnav button.active{background:linear-gradient(135deg,#007a57,#006a4e);color:#fff;
+  box-shadow:0 5px 14px rgba(0,106,78,.35)}
+ body.dark #bottomnav button.active{background:linear-gradient(135deg,#dcb63a,var(--gold));color:#1a1405}
+ /* More = bottom sheet */
+ #drawer .panel{position:absolute;left:0;right:0;bottom:0;width:auto;max-width:none;height:auto;
+  max-height:86dvh;border-radius:22px 22px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom));
+  overflow-y:auto;box-shadow:0 -14px 40px rgba(0,0,0,.35)}
+ #drawer .panel::before{content:"";display:block;width:46px;height:5px;border-radius:99px;
+  background:rgba(255,255,255,.45);margin:0 auto 10px}
+ #drawer .navbtn{min-height:50px;font-size:15.5px;padding:11px 12px;border-radius:12px}
+ #drawer .brand{display:none!important}
+
+ /* dashboard */
+ #page-dashboard .grid.g4{grid-template-columns:repeat(2,1fr)}
+ #page-dashboard .grid.g4 .stat{padding:12px 10px 12px 52px;min-height:74px;border-radius:16px}
+ #page-dashboard .grid.g4 .stat::before{width:34px;height:34px;font-size:16px;left:9px}
+ .stat .n{font-size:23px}.stat .l{font-size:12px;line-height:1.3}
+ .qa-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+ .qa-grid .btn{width:100%;min-height:58px;font-size:15px;text-align:center}
+ .chartbar-row,.chartlabel{font-size:12.5px}
+
+ /* ===== ATTENDANCE / HAJIRA — one-hand mobile ===== */
+ .att-sticky{position:sticky;top:50px;z-index:40;padding:10px 11px 11px;margin-bottom:10px;
+  border-radius:16px;box-shadow:0 10px 24px rgba(0,66,47,.16)}
+ .att-sticky h3{font-size:15.5px;margin:0 0 8px}
+ .grid.att-selects{display:grid;grid-template-columns:1.25fr 1fr 1.05fr;gap:7px}
+ .att-selects .field{margin:0;min-width:0}
+ .att-selects label{font-size:11.5px;margin-bottom:3px;white-space:nowrap;overflow:hidden}
+ .att-selects select,.att-selects input{min-height:48px;padding:9px 7px;font-size:15px!important}
+ .att-hint{display:none}
+ .att-selects input[type=date]{font-size:13.5px!important;padding:9px 4px}
+ .stu-filter .grid{grid-template-columns:1fr 1fr}
+ .stu-filter .field:last-child{grid-column:1/-1}
+ .grid.att-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}
+ .att-stats .stat{padding:7px 4px;text-align:center;border-radius:999px;border-top-width:3px}
+ .att-stats .stat .n{font-size:21px;line-height:1.1}
+ .att-stats .stat .l{font-size:11.5px;font-weight:700}
+ .daystatus{margin-top:0!important;padding:9px 10px!important;border-radius:14px!important}
+ .daystatus select,.daystatus input{width:100%!important;flex:1 1 100%}
+ .daystatus .btn.small{min-height:48px;flex:1 1 30%;white-space:normal;line-height:1.2}
+ .scanrow{margin:4px 0 0!important}
+ .scanbtn{width:100%;min-height:68px;font-size:20px!important;font-weight:800;border-radius:18px;
+  padding:16px!important;box-shadow:0 12px 26px rgba(201,162,39,.4)}
+ .scanbtn:active{transform:scale(.985)}
+ .bigscan{padding:18px 12px;border-radius:18px}
+ .bigscan .nm{font-size:24px}
+ .manualid .btn{min-height:50px;white-space:nowrap}
+ .rollcall-card{padding:11px}
+ .att-cards{display:flex;flex-direction:column;gap:9px}
+ .att-card{display:flex;align-items:center;gap:10px;background:var(--card);
+  border:1.5px solid var(--line);border-radius:16px;padding:10px}
+ .att-card.is-present{border-color:#2fbf8f;background:linear-gradient(120deg,rgba(47,191,143,.13),transparent 65%)}
+ .att-card.is-left{opacity:.62}
+ body.dark .att-card{background:#15231b}
+ body.dark .att-card.is-present{background:linear-gradient(120deg,rgba(47,191,143,.2),#15231b 65%)}
+ .att-ava{width:48px;height:56px;flex:0 0 48px;border-radius:12px;object-fit:cover;
+  background:linear-gradient(150deg,#007a57,#04402f);color:#f3d97a;display:flex;
+  align-items:center;justify-content:center;font-weight:800;font-size:17px;border:2px solid var(--gold)}
+ .att-mid{flex:1;min-width:0}
+ .att-name{display:block;width:100%;text-align:left;background:none;border:0;padding:2px 0;
+  font-size:16.5px;font-weight:800;color:var(--text);line-height:1.25;overflow-wrap:anywhere}
+ .att-sub{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px}
+ .att-roll{background:#eef4f0;color:#04402f;border-radius:999px;padding:2px 9px;
+  font-size:12px;font-weight:800}
+ body.dark .att-roll{background:#24382d;color:#ffe9a8}
+ .att-note-btn{min-width:46px;min-height:46px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--card);font-size:18px;flex:0 0 auto}
+ .att-present{min-width:104px;min-height:56px;font-size:16px!important;border-radius:15px;flex:0 0 auto}
+ .att-undo{min-width:88px;min-height:52px;flex:0 0 auto}
+ .att-note-row{margin:-2px 2px 2px}
+ .att-note-row input{min-height:48px}
+ .att-other{font-size:11.5px;color:var(--muted);max-width:96px;text-align:center}
+ .classrow{flex-wrap:wrap;padding:11px 0}
+ .classrow .btn{flex:1;min-height:50px}
+
+ /* students: cards, sticky search */
+ .stu-filter{position:sticky;top:50px;z-index:35;background:var(--card);
+  border:1px solid var(--line);border-radius:16px;padding:11px;margin-bottom:11px;
+  box-shadow:0 10px 24px rgba(0,66,47,.13)}
+ .stu-cards{display:flex;flex-direction:column;gap:9px}
+ .stu-card{display:flex;gap:11px;background:var(--card);border:1.5px solid var(--line);
+  border-radius:16px;padding:11px}
+ body.dark .stu-card{background:#15231b}
+ .stu-ava{width:54px;height:64px;flex:0 0 54px;border-radius:12px;object-fit:cover;
+  background:linear-gradient(150deg,#007a57,#04402f);color:#f3d97a;display:flex;
+  align-items:center;justify-content:center;font-weight:800;font-size:18px;border:2px solid var(--gold)}
+ .stu-mid{flex:1;min-width:0}
+ .stu-name{display:block;width:100%;text-align:left;background:none;border:0;padding:1px 0;
+  font-size:16.5px;font-weight:800;color:var(--text);line-height:1.25;overflow-wrap:anywhere}
+ .stu-meta{font-size:13px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+ .stu-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:9px}
+ .stu-actions .btn{width:100%;min-height:48px}
+ .profile-actions .btn{min-height:54px;flex:1;font-size:16px}
+}
+@media(max-width:400px){
+ .att-present{min-width:94px;font-size:15px!important}
+ .att-name{font-size:15.5px}
+ #page-dashboard .grid.g4 .stat{padding-left:10px;padding-top:46px}
+ #page-dashboard .grid.g4 .stat::before{top:9px;transform:none}
+}
+
 /* ===== PRINT ===== */
 @media print{
  @page{margin:10mm}
@@ -2318,9 +2467,7 @@ function renderNav(){
     return '<button class="navbtn'+(ui.page===p[0]?" active":"")+'" onclick="goPage(\''+p[0]+'\')">'+p[1]+" &nbsp;"+t(p[0])+badge+"</button>";
   }).join("");
   $("sideNav").innerHTML=html; $("drawerNav").innerHTML=html;
-  var bottom=isTeacher()
-    ? [["dashboard","🏠","home"],["attendance","✅","present"],["students","🎓","students"],["resultsheet","🏆","resultsheet"]]
-    : [["dashboard","🏠","home"],["students","🎓","students"],["attendance","✅","present"],["fees","💰","fees"]];
+  var bottom=[["dashboard","🏠","home"],["attendance","✅","present"],["students","🎓","students"]];
   $("bottomNavRow").innerHTML=bottom.map(function(p){
     return '<button class="'+(ui.page===p[0]?"active":"")+'" onclick="goPage(\''+p[0]+'\')"><span class="ic">'+p[1]+"</span>"+t(p[2])+"</button>";
   }).join("")+'<button onclick="openDrawer()"><span class="ic">☰</span>'+t("more")+'</button>';
@@ -2486,7 +2633,7 @@ function renderDashboard(){
     stat("৳ "+feeMonth.toLocaleString(),"Fee Collected ("+month+")","goPage('fees')")+
     stat(state.students.filter(function(s){return s.status==="Left";}).length,"Left (waiting Year Update)","ui.studentStatus='Left';ui.studentClass='All';goPage('students')")+
     stat(state.archive.length,isQawmi()?"আর্কাইভের ছাত্রী":"Archived Students","goPage('final')")+"</div>"+
-    '<div class="card" style="margin-top:16px"><h3>Quick Actions</h3><div class="btnrow">'+
+    '<div class="card" style="margin-top:16px"><h3>Quick Actions</h3><div class="qa-grid">'+
     '<button class="btn" onclick="goPage(\'admission\')">📝 New Admission</button>'+
     '<button class="btn gold" onclick="goPage(\'attendance\')">✅ Take Attendance (QR Scan)</button>'+
     '<button class="btn light" onclick="goPage(\'students\')">'+(isQawmi()?"🌙 ছাত্রী ও আইডি কার্ড":"🎓 Students & ID Cards")+'</button>'+
@@ -2534,7 +2681,7 @@ function renderTeacherDashboard(){
     stat(present,"Present Today","ui.attDate=todayStr();goPage('attendance')")+
     stat(absentTodayCount(state.students,state.classes,state.attendance,todayStr(),state.attendanceDays,state.holidays),
       "Absent Today","ui.attDate=todayStr();ui.attFocusAbsent=true;goPage('attendance')")+"</div>"+
-    '<div class="card" style="margin-top:16px"><h3>Quick Actions</h3><div class="btnrow">'+
+    '<div class="card" style="margin-top:16px"><h3>Quick Actions</h3><div class="qa-grid">'+
     '<button class="btn gold" onclick="goPage(\'attendance\')">✅ Take Attendance (Scan / Roll Call)</button>'+
     '<button class="btn light" onclick="goPage(\'students\')">🎓 Students</button>'+
     '<button class="btn" onclick="goPage(\'resultsheet\')">🏆 My Subject Result</button>'+
@@ -2652,7 +2799,7 @@ function renderStudents(){
     return ca!==cb?ca-cb:(Number(a.roll)||0)-(Number(b.roll)||0);
   });
   $("page-students").innerHTML='<h2 class="page-title">'+(isQawmi()?"🌙 ছাত্রী":"Students")+'</h2><p class="sub">'+list.length+' student(s) shown. Once an ID card is printed, delete is blocked — mark as Left instead; the student will be removed at Year Update.</p>'+
-  '<div class="card"><div class="grid g3">'+
+  '<div class="card stu-filter"><div class="grid g3">'+
   '<div class="field"><label>Class</label><select onchange="ui.studentClass=this.value;ui.studentLimit=100;renderStudents()">'+classOptions(ui.studentClass,true)+"</select></div>"+
   '<div class="field"><label>Status</label><select onchange="ui.studentStatus=this.value;ui.studentLimit=100;renderStudents()">'+
   ["All","Active","Left"].map(function(x){return '<option value="'+x+'"'+(ui.studentStatus===x?" selected":"")+">"+(x==="All"?"All Students":x)+"</option>";}).join("")+"</select></div>"+
@@ -2661,7 +2808,25 @@ function renderStudents(){
   (isTeacher()?"":'<button class="btn gold" onclick="printBulkIdCards(\''+esc(ui.studentClass)+'\')">🖨 Bulk ID</button>'+
   '<span class="muted">Per A4 page: '+(idCardStyle()==="vertical"?"3":"4")+' students, FRONT on the left and BACK on the right, side by side</span>')+'</div>'+
   (isTeacher()?"":'<div style="margin-top:12px">'+idStyleSelectorHTML()+'</div>')+'</div>'+
-  '<div class="card"><div class="tablewrap"><table><tr><th>Photo</th><th>Roll</th><th>Name / ID</th><th>Class</th><th>Guardian</th><th>Status</th><th>Actions</th></tr>'+
+  '<div class="card"><div class="m-only stu-cards">'+
+  (list.length?list.slice(0,ui.studentLimit||100).map(function(s){
+    return '<div class="stu-card">'+
+      (s.photo?'<img class="stu-ava" loading="lazy" src="'+s.photo+'">'
+              :'<div class="stu-ava">'+esc(initialsOf(s.name))+'</div>')+
+      '<div class="stu-mid"><button class="stu-name" onclick="openStudentProfile(\''+s.id+'\')">'+esc(s.name)+'</button>'+
+      '<div class="stu-meta">'+esc(s.className)+(s.section?" ("+esc(s.section)+")":"")+' • Roll '+esc(s.roll)+' • '+esc(s.id)+'<br>'+
+      esc(s.guardianName)+' • <b>'+esc(s.guardianPhone)+'</b></div>'+
+      '<div class="att-sub">'+(s.status==="Left"?'<span class="badge red">Left</span>':'<span class="badge green">Active</span>')+
+      (s.idPrinted?' <span class="badge gold">ID Printed</span>':"")+'</div>'+
+      '<div class="stu-actions">'+
+      '<a class="btn" href="tel:'+esc(s.guardianPhone)+'">📞 Call</a>'+
+      '<a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/'+normalizePhone(s.guardianPhone)+'">💬 WhatsApp</a>'+
+      '<button class="btn light" onclick="editStudent(\''+s.id+'\')">✏️ Edit</button>'+
+      (isTeacher()?'<button class="btn light" onclick="printProgressReport(\''+s.id+'\')">📈 Progress</button>'
+        :'<button class="btn light" onclick="printIdCardSingle(\''+s.id+'\',\'both\')">🪪 ID Print</button>')+
+      '</div></div></div>';
+  }).join(""):'<p class="muted">No students found. Add a student from the Admission form.</p>')+'</div>'+
+  '<div class="tablewrap d-only"><table><tr><th>Photo</th><th>Roll</th><th>Name / ID</th><th>Class</th><th>Guardian</th><th>Status</th><th>Actions</th></tr>'+
   (list.length?list.slice(0,ui.studentLimit||100).map(function(s){
     return "<tr><td>"+(s.photo?'<img class="avatar" loading="lazy" decoding="async" src="'+s.photo+'">':'<div class="avatar"></div>')+"</td>"+
     "<td><b>"+esc(s.roll)+"</b></td><td><button class='namebtn' onclick=\"openStudentProfile('"+s.id+"')\">"+esc(s.name)+"</button><br><span class='muted'>"+esc(s.id)+"</span></td>"+
@@ -3165,8 +3330,8 @@ function renderAttendance(){
   var dayTaken=dayKind==="Taken";
   var absent=dayTaken?activeList.length-present:0;
   $("page-attendance").innerHTML='<h2 class="page-title">Daily Attendance</h2>'+
-  '<div class="card"><h3>📋 Attendance — Select Teacher and Class</h3>'+
-  '<div class="grid g3">'+
+  '<div class="att-sticky"><h3>📋 Attendance — Select Teacher and Class</h3>'+
+  '<div class="grid g3 att-selects">'+
   '<div class="field"><label>👩‍🏫 Teacher Name</label>'+
   (isTeacher()
     ? '<input value="'+esc(session.teacherName)+' (Teacher)" disabled>'
@@ -3175,10 +3340,14 @@ function renderAttendance(){
       '</select>')+'</div>'+
   '<div class="field"><label>🏫 Class</label><select onchange="ui.attClass=this.value;renderAttendance()">'+classOptions(ui.attClass)+"</select></div>"+
   '<div class="field"><label>📅 Date</label><input type="date" value="'+ui.attDate+'" onchange="ui.attDate=this.value;renderAttendance()"></div></div>'+
+  '<div class="grid g3 att-stats"><div class="stat"><div class="n">'+present+'</div><div class="l">✅ Present</div></div>'+
+  '<div class="stat"><div class="n">'+absent+'</div><div class="l">❌ Absent</div></div>'+
+  '<div class="stat"><div class="n">'+activeList.length+'</div><div class="l">Total Students</div></div></div></div>'+
+  '<div class="card">'+
   (ui.attMarkedBy
-    ? '<p class="muted" style="margin:4px 0 0">✅ <b>'+esc(ui.attMarkedBy)+'</b> — '+esc(ui.attClass)+' class student list is shown below. Call the roll or scan to mark Present.</p>'
-    : '<p class="muted" style="margin:4px 0 0">👆 First select the teacher name, then choose the class — the student list will appear below.</p>')+
-  '<div style="margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 12px">'+
+    ? '<p class="muted att-hint" style="margin:4px 0 0">✅ <b>'+esc(ui.attMarkedBy)+'</b> — '+esc(ui.attClass)+' class student list is shown below. Call the roll or scan to mark Present.</p>'
+    : '<p class="muted att-hint" style="margin:4px 0 0">👆 First select the teacher name, then choose the class — the student list will appear below.</p>')+
+  '<div class="daystatus" style="margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 12px">'+
   '<b>📅 Day Status — '+esc(ui.attDate)+': '+esc(attDayKindLabel(dayKind))+'</b>'+
   (dayExplicit&&dayExplicit.reason?' <span class="muted">('+esc(dayExplicit.reason)+')</span>':"")+
   (dayKind!=="Taken"?'<div class="banner warn" style="margin:8px 0">'+esc(attDayKindLabel(dayKind))+
@@ -3193,19 +3362,16 @@ function renderAttendance(){
   '<button class="btn small" onclick="setAttDayStatus(\'Taken\')">✅ Attendance Day</button>'+
   (dayExplicit&&!dayExplicit.fromCalendar?'<button class="btn small light" onclick="setAttDayStatus(\'\')">↩ Clear</button>':"")+
   '</div><p class="muted" style="margin:6px 0 0">No roll call = nobody Absent. Past date can be selected above to mark that day later.</p></div>'+
-  '<div class="grid g3" style="margin-top:12px"><div class="stat"><div class="n">'+present+'</div><div class="l">✅ Present</div></div>'+
-  '<div class="stat"><div class="n">'+absent+'</div><div class="l">❌ Absent</div></div>'+
-  '<div class="stat"><div class="n">'+activeList.length+'</div><div class="l">Total Students</div></div></div>'+
   '<p class="muted" style="text-align:center;margin:12px 0 8px">'+(dayTaken
     ? 'Scan, or tap ✅ Present from the list. <b>Not scanned = Absent (attendance taken day).</b>'
     : '<b>'+esc(attDayKindLabel(dayKind))+'</b> — marking is closed, nobody Absent.')+'</p>'+
   '<div id="scanResult" class="bigscan"></div><div id="qr-reader"></div>'+
-  '<div class="btnrow" style="justify-content:center;margin:0">'+
-  '<button class="btn gold" id="scanBtn" style="padding:14px 26px;font-size:17px" '+(dayTaken?"":"disabled ")+'onclick="toggleScan()">📷 Start QR Scan</button></div>'+
-  '<div class="field" style="margin-top:12px"><label>If the camera does not work, type the Student ID to mark Present</label>'+
+  '<div class="btnrow scanrow" style="justify-content:center;margin:0">'+
+  '<button class="btn gold scanbtn" id="scanBtn" '+(dayTaken?"":"disabled ")+'onclick="toggleScan()">📷 Start QR Scan</button></div>'+
+  '<div class="field manualid" style="margin-top:12px"><label>If the camera does not work, type the Student ID to mark Present</label>'+
   '<div style="display:flex;gap:8px"><input id="manualId" placeholder="STU-..." style="flex:1;min-width:0">'+
   '<button class="btn" '+(dayTaken?"":"disabled ")+'onclick="markById(val(\'manualId\'))">Present</button></div></div></div>'+
-  '<div class="card"><h3>🧑‍🎓 Roll Call List — '+esc(ui.attClass)+" • "+esc(ui.attDate)+'</h3><p class="muted" style="margin-top:0">Click a name to open the profile. Call the roll and tap ✅ Present.</p>'+'<div class="tablewrap"><table><tr><th>Roll</th><th>Name</th><th>Status</th><th>Note</th><th>Mark</th></tr>'+
+  '<div class="card rollcall-card"><h3>🧑‍🎓 Roll Call List — '+esc(ui.attClass)+" • "+esc(ui.attDate)+'</h3><p class="muted" style="margin-top:0">Click a name to open the profile. Call the roll and tap ✅ Present.</p>'+'<div class="tablewrap d-only"><table><tr><th>Roll</th><th>Name</th><th>Status</th><th>Note</th><th>Mark</th></tr>'+
   (list.length?list.map(function(s){
     var st=day[s.id]||"";
     return "<tr><td><b>"+esc(s.roll)+"</b></td><td><button class='namebtn' onclick=\"openStudentProfile('"+s.id+"')\">"+esc(s.name)+"</button>"+
@@ -3223,6 +3389,30 @@ function renderAttendance(){
         : '<button class="btn" style="padding:11px 16px;font-size:15px;white-space:nowrap" '+(dayTaken?"":"disabled ")+'onclick="setAttendance(\''+s.id+'\',\'Present\')">✅ Present</button>')+
       '</div></td></tr>';
   }).join(""):'<tr><td colspan="6" class="muted">No students in this class.</td></tr>')+"</table></div>"+
+  '<div class="m-only att-cards">'+
+  (list.length?list.map(function(s){
+    var st=day[s.id]||"";
+    var note=attNoteOf(state.attendanceMeta,ui.attDate,s.id);
+    var chip=s.status==="Left"?'<span class="badge red">Left</span>'
+      :st==="Present"?'<span class="badge green">✅ Present</span>'
+      :!dayTaken?'<span class="badge gold">'+esc(attDayKindLabel(dayKind))+'</span>'
+      :'<span class="badge red">Absent</span>';
+    var act=st==="Present"
+      ?(canUndoAttendance(((state.attendanceMeta||{})[ui.attDate]||{})[s.id],session.role,session.teacherId)
+        ?'<button class="btn light att-undo" onclick="setAttendance(\''+s.id+'\',\'Absent\')">↩ Undo</button>'
+        :'<span class="att-other">Present by another teacher</span>')
+      :'<button class="btn att-present" '+(dayTaken?"":"disabled ")+'onclick="setAttendance(\''+s.id+'\',\'Present\')">✅ Present</button>';
+    return '<div><div class="att-card'+(st==="Present"?" is-present":"")+(s.status==="Left"?" is-left":"")+'">'+
+      (s.photo?'<img class="att-ava" loading="lazy" src="'+s.photo+'">'
+              :'<div class="att-ava">'+esc(initialsOf(s.name))+'</div>')+
+      '<div class="att-mid"><button class="att-name" onclick="openStudentProfile(\''+s.id+'\')">'+esc(s.name)+'</button>'+
+      '<div class="att-sub"><span class="att-roll">Roll '+esc(s.roll)+'</span>'+chip+'</div></div>'+
+      '<button class="att-note-btn" aria-label="Note" onclick="var n=document.getElementById(\'attnote-'+s.id+'\');n.style.display=n.style.display===\'none\'?\'block\':\'none\'">📝</button>'+
+      act+'</div>'+
+      '<div class="att-note-row" id="attnote-'+s.id+'" style="display:'+(note?"block":"none")+'">'+
+      '<input value="'+esc(note)+'" placeholder="Note — sick, on leave, late..." '+
+      (s.status==="Left"?"disabled ":"")+'onchange="saveAttNote(\''+s.id+'\',this)"></div></div>';
+  }).join(""):'<p class="muted">No students in this class.</p>')+'</div>'+
   '<h3 id="absentListHead" style="margin-top:16px">Absent List ('+absent+')'+(dayTaken?' — including not scanned':' — '+esc(attDayKindLabel(dayKind))+', nobody absent')+'</h3>'+
   (!dayTaken?'<p><span class="muted">No absent students — roll call was not taken on this day.</span></p>'
   :activeList.filter(function(s){return day[s.id]!=="Present";}).length?
@@ -5272,7 +5462,7 @@ function openStudentProfile(id){
   '<tr><th>Blood Group</th><td>'+esc(s.blood||"—")+'</td></tr>'+
   '<tr><th>Address</th><td>'+esc(s.address||"—")+'</td></tr>'+
   '<tr><th>Admission Date</th><td>'+esc(s.admissionDate||"—")+'</td></tr></table></div>'+
-  '<div class="btnrow">'+
+  '<div class="btnrow profile-actions">'+
   '<a class="btn" href="tel:'+esc(s.guardianPhone)+'">📞 Call Guardian</a>'+
   '<a class="btn gold" target="_blank" rel="noopener" href="'+absentWaLink(s,todayStr())+'">💬 WhatsApp (Absent)</a>'+
   (!isTeacher()&&fd.due>0?'<a class="btn light" target="_blank" rel="noopener" href="'+feeWaLink(s,month,fd.due)+'">💬 WhatsApp (Fee Due)</a>':"")+
