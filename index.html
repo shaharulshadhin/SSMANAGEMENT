@@ -145,6 +145,14 @@ th{background:#eef4f0;color:var(--green);white-space:nowrap}
 #licenceGate .gateform input{font-size:16px;padding:14px 15px;border-radius:13px;border:1.5px solid #c9dacf;background:#fbfdfb;min-height:54px}
 #licenceGate .gateform input:focus{outline:none;border-color:#006a4e;box-shadow:0 0 0 4px rgba(0,106,78,.14);background:#fff}
 #gateKey{text-align:center;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+#gateOtp{text-align:center;font-weight:800;font-size:26px!important;letter-spacing:10px;padding-left:24px!important}
+.gateotpinfo{background:#eef7f1;border:1.5px solid #cfe3d6;border-radius:13px;padding:13px 14px;margin-bottom:14px;font-size:14.5px;line-height:1.6;color:#173f30;text-align:center}
+body.dark .gateotpinfo{background:#0e2a1e;border-color:#2c5540;color:#d8efe1}
+.gateremember{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14.5px;margin:12px 2px 4px;cursor:pointer}
+.gateremember input{width:21px;height:21px;min-height:21px!important;flex:none}
+.gaterow{display:flex;gap:8px;margin-top:10px}
+.gaterow .btn{flex:1}
+#licenceGate .gateform .btn:disabled{opacity:.55;transform:none}
 #gg-code{text-transform:uppercase;font-weight:700;letter-spacing:1px}
 #licenceGate .gateform .btn{width:100%;padding:15px;font-size:16.5px;margin-top:6px;border-radius:13px;min-height:55px;
  box-shadow:0 10px 22px rgba(0,106,78,.24);transition:transform .15s,box-shadow .15s}
@@ -945,12 +953,36 @@ body.dark .modeSelect{background:#f3d97a;color:#173b2c}
         <button type="button" class="gatetab" id="tabGuardianBtn" role="tab" aria-selected="false" onclick="setGateTab('guardian')">👨‍👩‍👧 Guardian Login</button>
       </div>
       <div id="licenceGateForm" class="gateform">
-        <div class="field"><label>Licence Key • লাইসেন্স কী</label>
-          <input id="gateKey" placeholder="ENTER LICENCE KEY" autocomplete="off" autocapitalize="characters"
-            onkeydown="if(event.key==='Enter')verifyLicenceFromGate()">
+        <div id="gateStepKey">
+          <div class="field"><label>Licence Key • লাইসেন্স কী</label>
+            <input id="gateKey" placeholder="ENTER LICENCE KEY" autocomplete="off" autocapitalize="characters"
+              onkeydown="if(event.key==='Enter')verifyLicenceFromGate()">
+          </div>
+          <button class="btn gold" id="gateBtn" onclick="verifyLicenceFromGate()">➡️ Continue • এগিয়ে যান</button>
+          <p class="gatehint">প্রথমবার আপনার ইমেইল চাইবে। এরপর প্রতিবার ওই ইমেইলেই ৬ সংখ্যার কোড যাবে — নতুন করে ইমেইল দিতে হবে না।<br>For school admin only</p>
         </div>
-        <button class="btn gold" id="gateBtn" onclick="verifyLicenceFromGate()">🔑 Verify &amp; Login</button>
-        <p class="gatehint">প্রতিষ্ঠানের অ্যাডমিনের জন্য • For school admin only</p>
+        <div id="gateStepEmail" style="display:none">
+          <div class="gateotpinfo">🔐 <b>প্রথমবার লগইন</b><br>আপনার ইমেইল বসান, ওই ইমেইলে ৬ সংখ্যার কোড যাবে। কোড দিয়ে Verify করলেই ইমেইলটি সেভ হয়ে যাবে — এরপর প্রতিবার এই ইমেইলেই কোড যাবে, নতুন করে ইমেইল দিতে হবে না।</div>
+          <div class="field"><label>Admin Email • অ্যাডমিন ইমেইল</label>
+            <input id="gateEmail" type="email" placeholder="you@gmail.com" autocomplete="email" onkeydown="if(event.key==='Enter')submitGateEmail()"></div>
+          <button class="btn gold" id="gateEmailBtn" onclick="submitGateEmail()">✉️ Send OTP • কোড পাঠান</button>
+          <div class="gaterow"><button class="btn light" onclick="gateBackToKey()">← Back</button></div>
+        </div>
+        <div id="gateStepOtp" style="display:none">
+          <div class="gateotpinfo">✉️ কোড পাঠানো হয়েছে<br><b id="gateOtpMasked"></b><br>
+          <span style="font-size:13px">ইমেইল খুলে ৬ সংখ্যার কোডটি বসান। কোড ৫ মিনিট পর্যন্ত কাজ করবে।</span></div>
+          <div class="field"><label>OTP Code • ওটিপি কোড</label>
+            <input id="gateOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------"
+              oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6)"
+              onkeydown="if(event.key==='Enter')submitGateOtp()"></div>
+          <label class="gateremember"><input type="checkbox" id="gateRemember"> এই ডিভাইসে ৩০ দিন মনে রাখুন • Remember this device for 30 days</label>
+          <button class="btn gold" id="gateOtpBtn" onclick="submitGateOtp()">✅ Verify &amp; Login</button>
+          <div class="gaterow">
+            <button class="btn light" id="gateResendBtn" onclick="resendGateOtp()">↻ Resend Code</button>
+            <button class="btn light" onclick="gateBackToKey()">← Back</button>
+          </div>
+          <p class="gatehint">কোড না পেলে ইমেইলের Spam ফোল্ডার দেখুন।</p>
+        </div>
       </div>
       <div id="teacherGateForm" class="gateform" style="display:none">
         <div class="field"><label>School Code • স্কুল কোড</label><input id="tg-code" placeholder="SCHOOL CODE" autocomplete="off" autocapitalize="characters"></div>
@@ -1302,6 +1334,30 @@ function hashString(str){
   return ("0000000"+(h1>>>0).toString(16)).slice(-8)+("0000000"+(h2>>>0).toString(16)).slice(-8);
 }
 function licenceIndexId(key){ return "LIC-"+hashString(normalizeLicenceKey(key)); }
+/* Email OTP login: key thik hole admin email-e 6-digit code, code chara
+   login na. Code server-e hash kore rakha, plain code kothao save na. */
+function validEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e||"").trim()); }
+function maskEmail(e){
+  var s=String(e||"").trim(), at=s.indexOf("@");
+  if(at<1) return "***";
+  var name=s.slice(0,at), dom=s.slice(at+1);
+  return name.charAt(0)+"***@"+dom;
+}
+function otpCodeValid(c){ return /^\d{6}$/.test(String(c||"").trim()); }
+function otpStepDecision(registered, sheetEmail){
+  if(registered) return "otp";
+  if(validEmail(sheetEmail)) return "register-sheet-email";
+  return "set-email";
+}
+function otpSessionValid(saved, nowMs){
+  if(!saved || !saved.otpToken) return false;
+  var exp=Number(saved.otpExp)||0;
+  return exp > (nowMs||Date.now());
+}
+function resendCooldownLeft(lastSentMs, nowMs){
+  var left=60-Math.floor(((nowMs||Date.now())-(Number(lastSentMs)||0))/1000);
+  return left>0?left:0;
+}
 function scopeDecision(indexVal, legacyHasData, newScopeId){
   if(indexVal && indexVal.scopeId) return {action:"use", scopeId:String(indexVal.scopeId)};
   if(legacyHasData) return {action:"create-migrate", scopeId:newScopeId};
@@ -5166,6 +5222,28 @@ function renderSettings(){
   '<button class="btn light" onclick="syncGuardianData(true)">🔄 Guardian Data Update</button></div>'+
   '<p class="muted">Guardian login needs: <b>School Code</b> ('+esc(normalizeSchoolCode(s.schoolCode)||"not set yet")+') + <b>Student ID</b> + <b>Guardian Mobile</b>. '+
   'A guardian can see only their own child\'s attendance, results and fees.</p></div>'+
+  '<div class="card" id="login-security-card" style="border:3px solid var(--gold);box-shadow:0 8px 24px rgba(0,106,78,.18)"><h3>📧 Login Security — Email OTP</h3>'+
+  '<p class="muted">Login needs the <b>Licence Key + a 6-digit code</b> sent to the admin email. '+
+  'Even if someone knows the key, they cannot log in without the code from your email.</p>'+
+  '<p style="font-size:17px">Current Admin Email: <b>'+esc((licence&&licence.adminEmailMasked)||"not set yet")+'</b></p>'+
+  '<button class="btn gold" style="width:100%;min-height:54px;font-size:18px;font-weight:800" onclick="toggleChangeEmail()">✉️ Change Email</button>'+
+  '<div id="change-email-box" style="display:none;margin-top:14px">'+
+  '<p class="muted"><b>Step 1:</b> Type the new email and send a code to the <b>current</b> email.<br>'+
+  '<b>Step 2:</b> Enter that code — a second code will go to the <b>new</b> email.<br>'+
+  '<b>Step 3:</b> Enter the new-email code and confirm. From the next login, OTP will go to the new email.</p>'+
+  '<div class="field"><label>New Admin Email</label>'+
+  '<input id="otp-new-email" type="email" placeholder="new@gmail.com" style="min-height:50px;font-size:17px"></div>'+
+  '<div class="btnrow"><button class="btn light" style="min-height:50px" onclick="sendChangeEmailOtp()">📧 Send Code to Current Email</button></div>'+
+  '<div class="field"><label>Code from Current Email</label>'+
+  '<input id="otp-change-code" inputmode="numeric" maxlength="6" placeholder="6-digit code" style="min-height:50px;font-size:18px;letter-spacing:3px" '+
+  'oninput="this.value=this.value.replace(/[^0-9]/g,\'\').slice(0,6)"></div>'+
+  '<div class="btnrow"><button class="btn" style="min-height:50px" onclick="verifyOldAndSendNewOtp()">✅ Verify Current & Send Code to New Email</button></div>'+
+  '<div class="field"><label>Code from New Email</label>'+
+  '<input id="otp-new-code" inputmode="numeric" maxlength="6" placeholder="6-digit code" style="min-height:50px;font-size:18px;letter-spacing:3px" '+
+  'oninput="this.value=this.value.replace(/[^0-9]/g,\'\').slice(0,6)"></div>'+
+  '<div class="btnrow"><button class="btn gold" style="min-height:54px;font-size:17px;font-weight:800" onclick="confirmChangeEmail()">✅ Confirm Email Change</button></div></div>'+
+  '<div class="btnrow" style="margin-top:12px"><button class="btn red" onclick="logoutAllDevices()">🚪 Logout All Devices</button></div>'+
+  '<p class="muted">Logout All Devices signs out every device — everyone must log in again with the key and OTP.</p></div>'+
   '<div class="card"><h3>🔐 Admin PIN & Backup</h3>'+
   '<p class="muted">If a PIN is set, the PIN will be required for Settings, Delete and Year Update. '+(s.adminPinHash?"<b>PIN is set.</b>":"PIN is not set.")+'</p>'+
   '<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="new-pin" type="password" inputmode="numeric" placeholder="New PIN (4-8 digit)" style="max-width:220px">'+
@@ -5196,6 +5274,62 @@ function saveSchoolCodeFromSettings(){
   var code=normalizeSchoolCode(val("st-schoolcode"))||suggestSchoolCode(state.settings.schoolName);
   if(!code){ toast("Enter a School Code (e.g. RUHS)",true); return; }
   saveSchoolCodeValue(code).then(function(ok){ if(ok) renderSettings(); });
+}
+/* Login Security settings: email change (OTP to old email first),
+   logout all devices. */
+function sendChangeEmailOtp(){
+  if(!licence || demoMode){ toast("Login first",true); return; }
+  var email=val("otp-new-email").trim().toLowerCase();
+  if(!validEmail(email)){ toast("Please enter a correct new email address.",true); return; }
+  otpApi(licence.scriptUrl,{action:"otpSend",keyId:otpKeyId(licence.key),purpose:"change"})
+  .then(function(j){
+    if(j && j.ok) toast("📧 Code sent to "+(j.maskedEmail||licence.adminEmailMasked||"your email"));
+    else toast((j&&j.error)||"Code could not be sent.",true);
+  }).catch(function(){ toast("Please check your internet connection.",true); });
+}
+function toggleChangeEmail(){
+  var b=$("change-email-box"); if(!b) return;
+  b.style.display=(b.style.display==="none"||!b.style.display)?"block":"none";
+  if(b.style.display==="block"){ var i=$("otp-new-email"); if(i) i.focus(); }
+}
+function verifyOldAndSendNewOtp(){
+  if(!licence || demoMode){ toast("Login first",true); return; }
+  var email=val("otp-new-email").trim().toLowerCase();
+  var code=val("otp-change-code").trim();
+  if(!validEmail(email)){ toast("Please enter a correct new email address.",true); return; }
+  if(!otpCodeValid(code)){ toast("Please enter the 6-digit code from the current email.",true); return; }
+  otpApi(licence.scriptUrl,{action:"otpChangeVerifyOld",keyId:otpKeyId(licence.key),
+    token:licence.otpToken||"",code:code,newEmail:email})
+  .then(function(j){
+    if(j && j.ok) toast("📧 Code sent to new email "+(j.maskedEmail||maskEmail(email))+" — enter it below.");
+    else toast((j&&j.error)||"Could not verify. Please try again.",true);
+  }).catch(function(){ toast("Please check your internet connection.",true); });
+}
+function confirmChangeEmail(){
+  if(!licence || demoMode){ toast("Login first",true); return; }
+  var code=val("otp-new-code").trim();
+  if(!otpCodeValid(code)){ toast("Please enter the 6-digit code from the new email.",true); return; }
+  otpApi(licence.scriptUrl,{action:"otpChangeConfirm",keyId:otpKeyId(licence.key),
+    token:licence.otpToken||"",code:code})
+  .then(function(j){
+    if(j && j.ok){
+      licence.adminEmailMasked=j.maskedEmail||licence.adminEmailMasked;
+      saveLicence(); renderSettings();
+      toast("✅ Admin email changed — next login OTP will go to the new email.");
+    } else toast((j&&j.error)||"Email could not be changed.",true);
+  }).catch(function(){ toast("Please check your internet connection.",true); });
+}
+function logoutAllDevices(){
+  if(!licence || demoMode){ toast("Login first",true); return; }
+  if(!confirm("Log out ALL devices? Everyone, including this device, must log in again with the licence key and email OTP.")) return;
+  otpApi(licence.scriptUrl,{action:"otpLogoutAll",keyId:otpKeyId(licence.key),token:licence.otpToken||""})
+  .then(function(j){
+    if(j && j.ok){
+      licence=null; saveLicence();
+      toast("All devices logged out.");
+      setTimeout(function(){ location.reload(); },600);
+    } else toast((j&&j.error)||"Could not log out all devices.",true);
+  }).catch(function(){ toast("Please check your internet connection.",true); });
 }
 function addClass(){
   var name=val("new-class"); if(!name) return;
@@ -6583,6 +6717,7 @@ function saveLicence(){
 }
 function showGate(msg){
   $("licenceGate").style.display="flex";
+  gateShowStep("key");
   var err=$("gateError");
   if(msg){ err.textContent=msg; err.style.display="block"; }
   else err.style.display="none";
@@ -6603,7 +6738,7 @@ function logoutLicence(){
     try{localStorage.removeItem("schoolTeacherSession");}catch(e){}
     location.reload(); return;
   }
-  if(!confirm("Log out of the licence? You will need the licence key to log in again.")) return;
+  if(!confirm("Log out? Next login will need the licence key and the email OTP code again.")) return;
   licence=null; saveLicence();
   location.reload();
 }
@@ -6611,36 +6746,185 @@ function licenceFromResponse(key, j){
   var scriptUrl=pickLicenceField(j,["scriptUrl","script_url","appsScriptUrl","Apps_Script_URL","apps_script_url"]);
   var expiry=pickLicenceField(j,["expiryDate","expiry","expireDate","Expiry_Date","Expire_Date","validUntil","valid_until"]);
   var password=pickLicenceField(j,["password","Password","adminPassword","managerPassword","Admin_Password"]);
+  var email=pickLicenceField(j,["email","Email","adminEmail","Admin_Email","otpEmail"]);
+  var same=licence&&licence.key===key;
   return {key:key, scriptUrl:scriptUrl||DEFAULT_SHEET, expiry:expiry,
           passwordHash:password?pinHash(password):"",
-          scopeId:(licence&&licence.key===key&&licence.scopeId)?licence.scopeId:""};
+          sheetEmail:validEmail(email)?email.toLowerCase():"",
+          scopeId:(same&&licence.scopeId)?licence.scopeId:"",
+          otpToken:(same&&licence.otpToken)?licence.otpToken:"",
+          otpExp:(same&&licence.otpExp)?licence.otpExp:0,
+          adminEmailMasked:(same&&licence.adminEmailMasked)?licence.adminEmailMasked:""};
 }
 function fetchLicence(key){
   return fetch(LICENSE_API_URL+"?key="+encodeURIComponent(key))
     .then(function(r){ return r.json(); });
 }
+/* ===== Email OTP login flow =====
+   Pending licence sudhu memory-te, OTP verify na hole save/enter na. */
+var pendingLicence=null, otpLastSentAt=0, otpResendTimer=null;
+function gateShowStep(step){
+  var map={key:"gateStepKey",email:"gateStepEmail",otp:"gateStepOtp"};
+  Object.keys(map).forEach(function(k){
+    var el=$(map[k]); if(el) el.style.display=(k===step)?"block":"none";
+  });
+  if(step!=="otp" && otpResendTimer){ clearInterval(otpResendTimer); otpResendTimer=null; }
+}
+function gateBackToKey(){
+  pendingLicence=null;
+  var err=$("gateError"); if(err) err.style.display="none";
+  gateShowStep("key");
+}
+function otpApi(scriptUrl, payload){
+  return fetch(scriptUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify(payload)})
+    .then(function(r){ return r.json().catch(function(){return {};}); });
+}
+function otpKeyId(key){ return licenceIndexId(key); }
+function gateErrorShow(msg){
+  var err=$("gateError");
+  err.textContent=msg; err.style.display="block";
+}
+function startOtpCountdown(){
+  var btn=$("gateResendBtn"); if(!btn) return;
+  if(otpResendTimer) clearInterval(otpResendTimer);
+  function tick(){
+    var left=resendCooldownLeft(otpLastSentAt);
+    if(left>0){ btn.disabled=true; btn.textContent="↻ Resend ("+left+"s)"; }
+    else { btn.disabled=false; btn.textContent="↻ Resend Code";
+      if(otpResendTimer){ clearInterval(otpResendTimer); otpResendTimer=null; } }
+  }
+  tick(); otpResendTimer=setInterval(tick,1000);
+}
+function showOtpStep(masked){
+  $("gateOtpMasked").textContent=masked||"";
+  $("gateOtp").value="";
+  var err=$("gateError"); if(err) err.style.display="none";
+  gateShowStep("otp");
+  startOtpCountdown();
+  setTimeout(function(){ var i=$("gateOtp"); if(i) i.focus(); },80);
+}
+function sendGateOtp(){
+  if(!pendingLicence) return Promise.resolve(false);
+  return otpApi(pendingLicence.scriptUrl,
+    {action:"otpSend", keyId:otpKeyId(pendingLicence.key), purpose:"login"})
+  .then(function(j){
+    if(j && j.ok){
+      otpLastSentAt=Date.now();
+      pendingLicence.adminEmailMasked=j.maskedEmail||pendingLicence.adminEmailMasked||"";
+      showOtpStep(pendingLicence.adminEmailMasked);
+      return true;
+    }
+    gateErrorShow((j&&j.error)||"OTP code could not be sent. Please try again.");
+    return false;
+  }).catch(function(){
+    gateErrorShow("Please check your internet connection — the OTP code could not be sent.");
+    return false;
+  });
+}
+function resendGateOtp(){
+  if(resendCooldownLeft(otpLastSentAt)>0) return;
+  var btn=$("gateResendBtn"); btn.disabled=true; btn.textContent="⏳ Sending…";
+  sendGateOtp();
+}
+function submitGateEmail(){
+  if(!pendingLicence) return;
+  var email=val("gateEmail").trim().toLowerCase();
+  if(!validEmail(email)){ gateErrorShow("Please enter a correct email address."); return; }
+  var btn=$("gateEmailBtn"); btn.disabled=true; btn.textContent="⏳ Saving…";
+  otpApi(pendingLicence.scriptUrl,
+    {action:"otpRegister", keyId:otpKeyId(pendingLicence.key), email:email})
+  .then(function(j){
+    btn.disabled=false; btn.textContent="✉️ Send OTP • কোড পাঠান";
+    if(j && j.ok){
+      pendingLicence.adminEmailMasked=j.maskedEmail||maskEmail(email);
+      return sendGateOtp();
+    }
+    gateErrorShow((j&&j.error)||"Email could not be saved. Please try again.");
+  }).catch(function(){
+    btn.disabled=false; btn.textContent="✉️ Send OTP • কোড পাঠান";
+    gateErrorShow("Please check your internet connection — the email could not be saved.");
+  });
+}
+function submitGateOtp(){
+  if(!pendingLicence) return;
+  var code=val("gateOtp").trim();
+  if(!otpCodeValid(code)){ gateErrorShow("Please enter the 6-digit code from your email."); return; }
+  var remember=!!($("gateRemember") && $("gateRemember").checked);
+  var btn=$("gateOtpBtn"); btn.disabled=true; btn.textContent="⏳ Checking…";
+  otpApi(pendingLicence.scriptUrl,
+    {action:"otpVerify", keyId:otpKeyId(pendingLicence.key), code:code,
+     purpose:"login", remember:remember})
+  .then(function(j){
+    btn.disabled=false; btn.textContent="✅ Verify & Login";
+    if(!j || !j.ok || !j.token){
+      gateErrorShow((j&&j.error)||"Wrong code. Please check the email and try again.");
+      return;
+    }
+    var lic=pendingLicence; pendingLicence=null;
+    lic.otpToken=j.token; lic.otpExp=j.exp||0;
+    if(j.maskedEmail) lic.adminEmailMasked=j.maskedEmail;
+    var switched=!licence || licence.key!==lic.key;
+    session={role:"admin",teacherId:"",teacherName:"",schoolCode:""};
+    try{localStorage.removeItem("schoolTeacherSession");}catch(e){}
+    licence=lic; saveLicence();
+    gateShowStep("key");
+    enterApp(switched, true);
+    toast("✅ Login successful — welcome!");
+  }).catch(function(){
+    btn.disabled=false; btn.textContent="✅ Verify & Login";
+    gateErrorShow("Please check your internet connection — the code could not be checked.");
+  });
+}
 function verifyLicenceFromGate(){
   var key=normalizeLicenceKey(val("gateKey"));
   if(!key){ showGate("Enter the licence key."); return; }
   var btn=$("gateBtn"); btn.disabled=true; btn.textContent="⏳ Checking…";
+  function done(){ btn.disabled=false; btn.textContent="➡️ Continue • এগিয়ে যান"; }
   fetchLicence(key).then(function(j){
-    btn.disabled=false; btn.textContent="🔑 Verify & Login";
     if(!j || j.status!=="SUCCESS"){
-      showGate((j&&j.message)||"Invalid Licence Key!");
+      done();
+      showGate("Invalid Licence Key! Please check the key and try again.");
       return;
     }
     var lic=licenceFromResponse(key,j);
     if(licenceGateDecision(lic)==="expired"){
+      done();
       showGate("Licence expired ("+lic.expiry+"). Please renew and log in again.");
       return;
     }
-    var switched=!licence || licence.key!==key;
-    session={role:"admin",teacherId:"",teacherName:"",schoolCode:""};
-    try{localStorage.removeItem("schoolTeacherSession");}catch(e){}
-    licence=lic; saveLicence();
-    enterApp(switched, true);
+    pendingLicence=lic;
+    /* Registered admin email ache kina check — wrong key-te ekhane asbei na,
+       tai email leak hobe na. */
+    return otpApi(lic.scriptUrl,{action:"otpStatus",keyId:otpKeyId(key)})
+    .then(function(st){
+      done();
+      var decision=otpStepDecision(!!(st&&st.registered), lic.sheetEmail);
+      if(decision==="otp"){
+        lic.adminEmailMasked=(st&&st.maskedEmail)||lic.adminEmailMasked||"";
+        return sendGateOtp();
+      }
+      if(decision==="register-sheet-email"){
+        return otpApi(lic.scriptUrl,{action:"otpRegister",keyId:otpKeyId(key),email:lic.sheetEmail})
+        .then(function(rj){
+          if(rj && rj.ok){
+            lic.adminEmailMasked=rj.maskedEmail||maskEmail(lic.sheetEmail);
+            return sendGateOtp();
+          }
+          gateShowStep("email");
+          gateErrorShow((rj&&rj.error)||"Please set the admin email to continue.");
+        });
+      }
+      var err=$("gateError"); if(err) err.style.display="none";
+      gateShowStep("email");
+      setTimeout(function(){ var i=$("gateEmail"); if(i) i.focus(); },80);
+    }).catch(function(){
+      done();
+      pendingLicence=null;
+      showGate("Please check your internet connection — the licence could not be verified.");
+    });
   }).catch(function(){
-    btn.disabled=false; btn.textContent="🔑 Verify & Login";
+    done();
     showGate("Please check your internet connection — the licence could not be verified.");
   });
 }
@@ -6660,6 +6944,14 @@ function verifyLicenceBackground(){
     }
     var sheetChanged=lic.scriptUrl!==licence.scriptUrl;
     licence=lic; saveLicence();
+    if(licence.otpToken){
+      otpApi(licence.scriptUrl,{action:"otpSession",keyId:otpKeyId(key),token:licence.otpToken})
+      .then(function(sj){
+        if(sj && sj.ok===false && licence && licence.key===key){
+          lockLicence("This device was logged out. Please log in again with the licence key and email OTP.");
+        }
+      }).catch(function(){});
+    }
     resolveScopeId().then(function(){ publishSchoolPublic(); scheduleGuardianSync(); });
     if(sheetChanged){ config.sheetUrl=lic.scriptUrl; saveLocal(); pullRemote(); }
     renderLicenceBadge();
@@ -6696,9 +6988,17 @@ if(admissionParam){
   startPublicAdmission(admissionParam);
 } else {
 loadLicence();
-if(licenceGateDecision(licence)==="enter"){
+if(licenceGateDecision(licence)==="enter" && otpSessionValid(licence)){
   enterApp(true,false);
   verifyLicenceBackground();
+} else if(licenceGateDecision(licence)==="enter"){
+  /* Licence saved ache kintu OTP session nai/sesh — abar OTP login lagbe */
+  var savedKey=licence.key;
+  licence=null; saveLicence();
+  if(!restoreTeacherSession()){
+    showGate("Please log in again — the licence key and email OTP code are needed.");
+    $("gateKey").value=savedKey;
+  }
 } else if(licenceGateDecision(licence)==="expired"){
   var expiredKey=licence.key, expiredDate=licence.expiry;
   licence=null; saveLicence();
