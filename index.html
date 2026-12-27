@@ -731,9 +731,17 @@ body.dark .modeSelect{background:#f3d97a;color:#173b2c}
  .id-cell{min-width:0;overflow:hidden}
  .id-val{font-size:8pt;font-weight:700;line-height:1.18;white-space:nowrap;overflow:hidden}
   .id-val.mobile{font-size:8.6pt;color:#064e39;letter-spacing:.3px}
- .id-line{display:grid;grid-template-columns:14.5mm 1fr;align-items:baseline;column-gap:1.6mm;margin-bottom:1mm;min-width:0}
+ .id-line{display:grid;grid-template-columns:16mm 1fr;align-items:baseline;column-gap:1.6mm;margin-bottom:1mm;min-width:0}
  .id-line .id-label{font-size:5.4pt;color:#52705f;letter-spacing:.5px}
  .id-line .id-val{min-width:0;color:#17231e}
+ .idcard *{box-sizing:border-box}
+ .id-table{border:.3mm solid #cfe3d8;border-radius:1.6mm;overflow:hidden;width:100%;background:#fff}
+ .id-table .id-line{margin:0;padding:.42mm 1.7mm;align-items:center;border-bottom:.22mm solid #dcebe2;background:#ffffff}
+ .id-table .id-line:nth-child(odd){background:#eef7f2}
+ .id-table .id-line:last-child{border-bottom:0}
+ .id-info .id-table{margin-top:.3mm}
+ .v-lines.id-table{margin-top:1mm}
+ .v-lines.id-table .id-line{padding:.5mm 1.7mm}
  .id-qr{flex:0 0 15mm;text-align:center;overflow:hidden}
  .id-qrbox{display:inline-block;background:#fff;padding:.7mm;border:.3mm solid #c9dacf;border-radius:1.2mm;line-height:0}
  .id-qrbox img,.id-qrbox canvas{width:13.5mm!important;height:13.5mm!important}
@@ -781,8 +789,8 @@ body.dark .modeSelect{background:#f3d97a;color:#173b2c}
    border-radius:2mm;padding:.35mm 1.8mm;margin-top:.5mm;letter-spacing:.5px;line-height:1.15}
  .v-body{flex:1;display:flex;flex-direction:column;align-items:center;padding:1.2mm 2.6mm .6mm;min-height:0;overflow:hidden}
  .v-body>*{flex:0 0 auto}
- .v-photo{width:16.5mm;height:18mm;flex:0 0 auto;object-fit:cover;border:.55mm solid #c9a227;box-shadow:0 0 0 .3mm #064e39;border-radius:1.8mm;background:#eef4f0}
- .v-photo-ph{width:16.5mm;height:18mm;flex:0 0 auto;border:.55mm solid #c9a227;box-shadow:0 0 0 .3mm #064e39;border-radius:1.8mm;
+ .v-photo{width:15mm;height:15.5mm;flex:0 0 auto;object-fit:cover;border:.55mm solid #c9a227;box-shadow:0 0 0 .3mm #064e39;border-radius:1.8mm;background:#eef4f0}
+ .v-photo-ph{width:15mm;height:15.5mm;flex:0 0 auto;border:.55mm solid #c9a227;box-shadow:0 0 0 .3mm #064e39;border-radius:1.8mm;
    background:linear-gradient(165deg,#0f6b4f,#064e39);color:#fff;display:flex;flex-direction:column;
    align-items:center;justify-content:center;gap:1mm}
  .v-photo-ph .ini{font-size:19pt;font-weight:800;color:#f3d97a;line-height:1}
@@ -791,10 +799,10 @@ body.dark .modeSelect{background:#f3d97a;color:#173b2c}
    text-align:center;max-width:48.5mm;width:100%;margin-top:.8mm;text-transform:uppercase;flex:0 0 auto}
  .v-lines{width:100%;margin-top:.8mm;flex:0 0 auto}
  .v-lines .id-line{margin-bottom:.65mm}
- .v-lines .id-line{grid-template-columns:15mm 1fr}
+ .v-lines .id-line{grid-template-columns:15.5mm 1fr}
  .v-qr{text-align:center;margin-top:auto;padding-top:.7mm;overflow:hidden;flex:0 0 auto}
  .v-qr .id-qrbox{padding:.5mm}
- .v-qr .id-qrbox img,.v-qr .id-qrbox canvas{width:12.5mm!important;height:12.5mm!important}
+ .v-qr .id-qrbox img,.v-qr .id-qrbox canvas{width:11mm!important;height:11mm!important}
  .v-qr .id-qrcap{margin-top:.4mm;font-size:5.4pt}
  .v-back-body{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;
    padding:1.4mm 3mm .8mm;min-height:0;overflow:hidden}
@@ -802,7 +810,7 @@ body.dark .modeSelect{background:#f3d97a;color:#173b2c}
  .v-back-body .id-rules{text-align:left;font-size:6.6pt;line-height:1.32;margin-top:1.2mm;width:100%}
  .v-back-qr{text-align:center;margin-top:1.2mm;margin-bottom:1mm;overflow:hidden;flex:0 0 auto}
  .v-back-qr .id-qrbox{padding:.5mm}
- .v-back-qr .id-qrbox img,.v-back-qr .id-qrbox canvas{width:12.5mm!important;height:12.5mm!important}
+ .v-back-qr .id-qrbox img,.v-back-qr .id-qrbox canvas{width:11mm!important;height:11mm!important}
  .v-back-qr .id-qrcap{margin-top:.4mm;font-size:5.4pt}
  .v-sig{margin-top:auto;border-top:.3mm solid #333;padding-top:.7mm;font-size:6.4pt;font-weight:700;color:#064e39;width:32mm}
  /* ===== TEACHER PREMIUM ID CARD ===== */
@@ -2951,13 +2959,13 @@ function idCardFrontHTML(s, qrKey){
     idPhotoHTML(s,"id-photo","id-photo-ph","🎓")+
     '<div class="id-info">'+
       '<div class="id-label">'+studentWord()+' Name</div>'+
-      '<div class="id-name" style="font-size:'+fitFontPt(s.name,10.2,6.2,19)+'pt">'+esc(s.name)+'</div>'+
+      '<div class="id-name" style="font-size:'+fitFontPt(s.name,10.2,6.2,19)+'pt">'+esc(s.name)+'</div><div class="id-table">'+
       line("Class", cs.className+(cs.shakha?" ("+cs.shakha+")":""), 8.4, 6, 16)+
       line("Roll", rollTxt, 8.4, 6, 14)+
       line("ID", s.id, 8.4, 6, 16)+
       line("Guardian", s.guardianName, 8.4, 5.8, 16)+
       '<div class="id-line" style="margin-bottom:0"><span class="id-label">Mobile</span>'+
-        '<span class="id-val mobile" style="font-size:'+fitFontPt(s.guardianPhone,8.8,6.4,15)+'pt">'+esc(s.guardianPhone)+'</span></div>'+
+        '<span class="id-val mobile" style="font-size:'+fitFontPt(s.guardianPhone,8.8,6.4,15)+'pt">'+esc(s.guardianPhone)+'</span></div></div>'+
     '</div>'+
     '<div class="id-qr"><span class="id-qrbox" data-qr="'+qrKey+'"></span>'+
       '<div class="id-qrcap">Scan for<br>Attendance</div></div>'+
@@ -3012,10 +3020,10 @@ function idCardFrontVerticalHTML(s, qrKey){
     '<div class="v-body">'+
     idPhotoHTML(s,"v-photo","v-photo-ph","🎓")+
     '<div class="v-name" style="font-size:'+fitFontPt(s.name,10.4,6,19)+'pt">'+esc(s.name)+'</div>'+
-    '<div class="v-lines">'+
+    '<div class="v-lines id-table">'+
       line("Class", cs.className+(cs.shakha?" ("+cs.shakha+")":""), 8.6, 6, 17)+
       line("Roll", String(s.roll), 8.6, 6, 15)+
-      line("ID", s.id, 8.6, 6, 17)+
+      line("ID", s.id, 8.6, 5.8, 14)+
       line("Guardian", s.guardianName, 8.6, 6, 19)+
       '<div class="id-line" style="margin-bottom:0"><span class="id-label">Mobile</span>'+
         '<span class="id-val mobile" style="font-size:'+fitFontPt(s.guardianPhone,9,6.4,16)+'pt">'+esc(s.guardianPhone)+'</span></div>'+
@@ -3129,10 +3137,10 @@ function teacherFrontHTML(t, qrKey){
     idPhotoHTML(t,"v-photo","v-photo-ph","👩‍🏫")+
     '<div class="t-ribbon-wrap"><span class="t-ribbon">'+(isQawmi()?"★ শিক্ষিকা ★":"★ TEACHER ★")+'</span></div>'+
     '<div class="v-name" style="font-size:'+fitFontPt(t.name,10.4,6,19)+'pt">'+esc(t.name)+'</div>'+
-    '<div class="v-lines">'+
-      line("Designation",desig,8.6,6.2,17)+
+    '<div class="v-lines id-table">'+
+      line("Designation",desig,8.6,6,15)+
       (t.subject?line("Subject",t.subject,8.6,6,16):"")+
-      line("ID",teacherDisplayId(t),8.6,6,17)+
+      line("ID",teacherDisplayId(t),8.6,5.8,14)+
       (t.phone?'<div class="id-line" style="margin-bottom:0"><span class="id-label">Mobile</span><span class="id-val mobile" style="font-size:'+fitFontPt(t.phone,9,6.4,16)+'pt">'+esc(t.phone)+'</span></div>':"")+
     '</div>'+
     '<div class="v-qr"><span class="id-qrbox" data-qr="'+qrKey+'"></span><div class="id-qrcap">Teacher ID</div></div>'+
@@ -3143,11 +3151,11 @@ function teacherFrontHTML(t, qrKey){
     idPhotoHTML(t,"id-photo","id-photo-ph","👩‍🏫")+
     '<div class="id-info">'+
       '<div class="t-ribbon-wrap"><span class="t-ribbon">'+(isQawmi()?"★ শিক্ষিকা ★":"★ TEACHER ★")+'</span></div>'+
-      '<div class="id-name" style="margin-top:1mm;font-size:'+fitFontPt(t.name,10.2,6.2,19)+'pt">'+esc(t.name)+'</div>'+
+      '<div class="id-name" style="margin-top:1mm;font-size:'+fitFontPt(t.name,10.2,6.2,19)+'pt">'+esc(t.name)+'</div><div class="id-table">'+
       line("Designation",desig,8.4,6,15)+
       (t.subject?line("Subject",t.subject,8.4,6,15):"")+
       line("ID",teacherDisplayId(t),8.4,6,16)+
-      (t.phone?'<div class="id-line" style="margin-bottom:0"><span class="id-label">Mobile</span><span class="id-val mobile" style="font-size:'+fitFontPt(t.phone,8.8,6.4,15)+'pt">'+esc(t.phone)+'</span></div>':"")+
+      (t.phone?'<div class="id-line" style="margin-bottom:0"><span class="id-label">Mobile</span><span class="id-val mobile" style="font-size:'+fitFontPt(t.phone,8.8,6.4,15)+'pt">'+esc(t.phone)+'</span></div>':"")+'</div>'+
     '</div>'+
     '<div class="id-qr"><span class="id-qrbox" data-qr="'+qrKey+'"></span><div class="id-qrcap">Teacher<br>ID</div></div>'+
     '</div>'+idFootHTML("TEACHER")+'</div>';
@@ -6195,7 +6203,7 @@ window.addEventListener("appinstalled",function(){ deferredInstall=null; toast("
 window.addEventListener("online",function(){ flushPendingSheet(); });
 if("serviceWorker" in navigator){
   window.addEventListener("load",function(){
-    navigator.serviceWorker.register("sw.js").catch(function(){});
+    navigator.serviceWorker.register("sw.js?v=4").then(function(r){ if(r) r.update(); }).catch(function(){});
   });
 }
 function installApp(){
